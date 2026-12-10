@@ -251,6 +251,7 @@ export const typeLabels: Record<string, string> = {
 	SUBSCRIPTIONS: 'set.sub',
 	LIMITED_TIME: 'emote.info.type.limited_time',
 	SUB_OR_GIFT: 'badge.info.type.sub_or_gift',
+	COLLECTIONS: 'emote.info.type.collections',
 	HYPE_TRAIN: 'emote.info.type.hype_train',
 	TWO_FACTOR: 'emote.info.type.2fa',
 	WATCHTIME: 'badge.info.type.watchtime',
