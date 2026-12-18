@@ -99,7 +99,7 @@
 			href={image}
 			target="_blank"
 			rel="external noopener noreferrer"
-			class="group still:transition-none relative flex h-full w-full items-center justify-center transition-[opacity,transform] duration-150 hover:scale-[1.02] hover:opacity-90 active:scale-[0.98]"
+			class="group still:transition-none relative flex h-full w-full items-center justify-center transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
 			aria-label={`${name} (${width} × ${height})`}
 		>
 			{#if waitingFallback}
