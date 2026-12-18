@@ -1,9 +1,22 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export interface AppConfig {
 	server: {
+		host: string;
 		port: number;
+		origin: string;
+		addressHeader: string;
+	};
+	limits: {
+		api: number;
+		search: number;
+		channels: number;
+		translate: number;
+	};
+	analytics: {
+		script: string;
+		websiteId: string;
 	};
 	redis: {
 		enabled: boolean;
@@ -17,6 +30,8 @@ export interface AppConfig {
 	};
 	cache: {
 		staleAfter: number;
+		/** Seconds global lists may age before the background refresh fetches them. 0 turns it off */
+		globalsMaxAge: number;
 	};
 	http: {
 		timeout: number;
@@ -30,6 +45,12 @@ export interface AppConfig {
 	auth: {
 		betterttv: string;
 	};
+	twitch: {
+		/** Empty uses the Twitch website's Client-Id */
+		clientId: string;
+		/** Token without the "OAuth " prefix */
+		oauth: string;
+	};
 	log: {
 		level: 'debug' | 'info' | 'warn' | 'error';
 		slowRequest: number;
@@ -37,7 +58,9 @@ export interface AppConfig {
 }
 
 const defaults: AppConfig = {
-	server: { port: 4935 },
+	server: { host: '0.0.0.0', port: 4935, origin: '', addressHeader: '' },
+	limits: { api: 120, search: 60, channels: 60, translate: 15 },
+	analytics: { script: '', websiteId: '' },
 	redis: {
 		enabled: true,
 		host: '127.0.0.1',
@@ -48,10 +71,11 @@ const defaults: AppConfig = {
 		tls: false,
 		keyPrefix: 'cv:'
 	},
-	cache: { staleAfter: 300 },
+	cache: { staleAfter: 300, globalsMaxAge: 3600 },
 	http: { timeout: 15000, userAgent: '' },
 	youtube: { apiKey: '', invidious: '', cookie: '' },
 	auth: { betterttv: '' },
+	twitch: { clientId: '', oauth: '' },
 	log: { level: 'info', slowRequest: 5000 }
 };
 

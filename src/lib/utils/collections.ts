@@ -3,17 +3,13 @@ import type { Badges, Emotes } from '#lib/types/common.ts';
 import { normalizeText } from './text';
 
 export function isPresent(v: unknown): boolean {
-	if (v == null) return false; // null & undefined
-	if (Array.isArray(v)) return v.length > 0; // array
-	if (typeof v === 'number') return !isNaN(v); // number
-	if (typeof v === 'string') return v.trim().length > 0; // string
-	if (v instanceof Date) return !isNaN(v.valueOf()); // date
-	if (v instanceof Map || v instanceof Set) return v.size > 0; // collection
-
-	if (typeof v === 'object') {
-		// plain object
-		return Object.keys(v).length > 0;
-	}
+	if (v == null) return false;
+	if (Array.isArray(v)) return v.length > 0;
+	if (typeof v === 'number') return !isNaN(v);
+	if (typeof v === 'string') return v.trim().length > 0;
+	if (v instanceof Date) return !isNaN(v.valueOf());
+	if (v instanceof Map || v instanceof Set) return v.size > 0;
+	if (typeof v === 'object') return Object.keys(v).length > 0;
 
 	return true;
 }

@@ -1,5 +1,5 @@
-import { format, number, unwrapFunctionStore } from 'svelte-i18n';
-import { defaultLocale, loadLocale, supportedLocales } from '#lib/i18n/index.ts';
+import { supportedLocales, defaultLocale, loadLocale } from '#lib/i18n/index.ts';
+import { unwrapFunctionStore, format, number } from 'svelte-i18n';
 import { getSubscriptionTier } from '#lib/utils/index.ts';
 
 const $format = unwrapFunctionStore(format);

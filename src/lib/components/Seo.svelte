@@ -1,25 +1,33 @@
 <script lang="ts">
+	import type { User } from '#lib/types/common.ts';
+
 	import {
-		absolute,
+		toOpenGraphLocale,
+		applicationSchema,
+		channelListSchema,
 		breadcrumbSchema,
-		entitySchema,
-		shareableImage,
-		toJsonLd,
-		webPageSchema,
-		websiteSchema,
 		type Breadcrumb,
 		type PageImage,
+		webPageSchema,
+		websiteSchema,
 		type PageType,
-		type Schema
+		socialImage,
+		type Schema,
+		SITE_NAME,
+		absolute,
+		toJsonLd
 	} from '#lib/seo.ts';
+	import { describeError } from '#lib/utils/errors.ts';
+	import { isDarkMode } from '#lib/tools/theme.ts';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
 	const logo: PageImage = {
 		url: '/web-app-manifest-512x512.png',
 		width: 512,
 		height: 512,
-		caption: 'Chat Vault'
+		caption: SITE_NAME
 	};
 
 	let {
@@ -33,6 +41,7 @@
 		noindex = false,
 		breadcrumbs = null,
 		schema = null,
+		channels = null,
 		source = null,
 		datePublished = null,
 		dateModified = null
@@ -46,51 +55,59 @@
 		pageType?: PageType;
 		noindex?: boolean;
 		breadcrumbs?: Breadcrumb[] | null;
-		schema?: Schema | Schema[] | null;
+		schema?: Schema | null;
+		channels?: User[] | null;
 		source?: string | null;
 		datePublished?: Date | string | null;
 		dateModified?: Date | string | null;
 	} = $props();
 
 	const origin = $derived(page.url.origin);
-	const locale = $derived((page.data.locale as string | undefined) ?? 'en');
-	const siteDescription = $derived($_('landing.hero.subtitle'));
-
-	const name = $derived(title ?? 'Chat Vault');
-	const fullTitle = $derived(title ? `${title} | Chat Vault` : 'Chat Vault');
+	const locale = $derived(page.data.locale);
+	const alternates = $derived(page.data.locales.filter(({ code }) => code !== locale));
+	const siteDescription = $derived($_('landing.hero.description'));
+	const failed = $derived(!!page.error || (noindex && path === undefined));
+	const api = $derived(!failed && page.url.pathname === '/api');
+	const name = $derived(api ? $_('seo.api.title') : (title ?? SITE_NAME));
+	const fullTitle = $derived(name === SITE_NAME ? name : `${name} | ${SITE_NAME}`);
 	const summary = $derived.by(() => {
-		const text = (description ?? siteDescription).replace(/\s+/g, ' ').trim();
+		if (failed) return describeError(page.error, $_, page.status);
+		if (api) return $_('seo.api.description');
+		const content =
+			source || primaryImage
+				? `${name} · ${description ?? siteDescription}`
+				: (description ?? siteDescription);
+		const text = content.replace(/\s+/g, ' ').trim();
 		return text.length > 200 ? `${text.slice(0, 197)}...` : text;
 	});
 
 	const canonicalPath = $derived(path === undefined ? page.url.pathname : path);
 	const url = $derived(`${origin}${canonicalPath ?? page.url.pathname}`);
 
-	const preview = $derived.by((): PageImage => {
-		if (image) return { url: absolute(origin, shareableImage(image)) };
-		if (primaryImage) return { ...primaryImage, url: absolute(origin, primaryImage.url) };
-		return { ...logo, url: absolute(origin, logo.url) };
-	});
-
 	const mainImage = $derived.by((): PageImage => {
-		const chosen = primaryImage ?? (image ? { url: shareableImage(image) } : logo);
-		return { ...chosen, url: absolute(origin, chosen.url), caption: chosen.caption ?? name };
+		const chosen = primaryImage ?? (image ? { url: image } : logo);
+		return {
+			...chosen,
+			url: absolute(origin, chosen.url),
+			caption: chosen.caption ?? name
+		};
 	});
+	const preview = $derived(socialImage(mainImage));
 
 	const robots = $derived(
-		noindex
+		noindex || failed
 			? 'noindex, follow'
 			: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 	);
 
-	const crumbs = $derived(
-		breadcrumbs ?? (canonicalPath === '/' ? [] : [{ name: title ?? 'Chat Vault' }])
-	);
-
-	const entities = $derived(schema ? (Array.isArray(schema) ? schema : [schema]) : []);
-
-	const structuredData = $derived(
-		[
+	const structuredData = $derived.by(() => {
+		const mainEntity =
+			canonicalPath === '/'
+				? applicationSchema(origin, summary, locale)
+				: channels
+					? channelListSchema(channels, { origin, name, url })
+					: schema;
+		const schemas = [
 			websiteSchema(origin, siteDescription, locale, [
 				{ name: $_('emote.search'), path: '/emote/search' },
 				{ name: $_('channel.search'), path: '/channel/search' }
@@ -107,14 +124,18 @@
 				source,
 				datePublished,
 				dateModified,
-				mainEntity: entities[0]
-			}),
-			breadcrumbSchema(origin, url, crumbs),
-			...entities.slice(1).map((entity) => entitySchema(entity, url))
-		]
-			.map(toJsonLd)
-			.join('')
-	);
+				mainEntity
+			})
+		];
+		if (breadcrumbs?.length) schemas.push(breadcrumbSchema(origin, url, breadcrumbs));
+		return toJsonLd(schemas);
+	});
+
+	const themeColors = { dark: '#1e1e2e', light: '#eff1f5' };
+	let theme = $state<'dark' | 'light' | null>(null);
+	const activeTheme = $derived(theme ?? page.data.theme);
+
+	onMount(() => isDarkMode.subscribe((dark) => (theme = dark ? 'dark' : 'light')));
 </script>
 
 <svelte:head>
@@ -122,15 +143,33 @@
 	<meta name="description" content={summary} />
 	<meta name="robots" content={robots} />
 
-	{#if !noindex && canonicalPath !== null}
+	<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+	{#if !failed && canonicalPath !== null}
 		<link rel="canonical" href={url} />
 	{/if}
 
-	<meta property="og:title" content={name} />
+	{#if activeTheme}
+		<meta name="theme-color" content={themeColors[activeTheme]} />
+	{:else}
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content={themeColors.light}
+		/>
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColors.dark} />
+	{/if}
+
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:locale" content={toOpenGraphLocale(locale)} />
+	{#each alternates as { code } (code)}
+		<meta property="og:locale:alternate" content={toOpenGraphLocale(code)} />
+	{/each}
+	<meta property="og:title" content={fullTitle} />
 	<meta property="og:description" content={summary} />
 	<meta property="og:type" content={type} />
 	<meta property="og:url" content={url} />
 	<meta property="og:image" content={preview.url} />
+	<meta property="og:image:type" content={preview.type} />
 	{#if preview.url.startsWith('https://')}
 		<meta property="og:image:secure_url" content={preview.url} />
 	{/if}
@@ -141,11 +180,13 @@
 	<meta property="og:image:alt" content={preview.caption ?? name} />
 
 	<meta name="twitter:card" content="summary" />
-	<meta name="twitter:title" content={name} />
+	<meta name="twitter:title" content={fullTitle} />
 	<meta name="twitter:description" content={summary} />
 	<meta name="twitter:image" content={preview.url} />
 	<meta name="twitter:image:alt" content={preview.caption ?? name} />
 
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html structuredData}
+	{#if !failed}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		{@html structuredData}
+	{/if}
 </svelte:head>

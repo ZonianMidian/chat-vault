@@ -1,10 +1,11 @@
 import type { PageServerLoad } from './$types';
 
-import { canonicalBadge, fetchBadge, resolveBadge } from '#lib/server/badges/fetchBadge.ts';
-import { redirectToCanonical, requireParam, resolveOrFail } from '#lib/server/params.ts';
+import { canonicalBadge, resolveBadge, fetchBadge } from '#lib/server/badges/fetchBadge.ts';
+import { redirectToCanonical, resolveOrFail, requireParam } from '#lib/server/params.ts';
 import { fetchExtras } from '#lib/server/badges/fetchExtras.ts';
+import { imageFileSizes } from '#lib/server/metadata/files.ts';
+import { critical, optional } from '#lib/server/load.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
-import { critical } from '#lib/server/load.ts';
 
 export const load: PageServerLoad = async (event) => {
 	const { params, url, locals } = event;
@@ -21,6 +22,10 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		...ref,
 		...(await critical(event, { badge })),
-		extras: badge.then(fetchExtras).catch(() => null)
+		extras: badge.then(fetchExtras).catch(() => null),
+		fileSizes: optional(
+			badge.then(({ provider, images }) => imageFileSizes(provider, 'badge', images)),
+			null
+		)
 	};
 };

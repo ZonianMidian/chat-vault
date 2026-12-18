@@ -1,15 +1,18 @@
 <script lang="ts">
 	import { polyfillCountryFlagEmojis } from 'country-flag-emoji-polyfill';
+	import { createPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { migrateLegacyStorage } from '#lib/tools/preferences.ts';
-	import { locale } from 'svelte-i18n';
-	import { onMount } from 'svelte';
-
+	import { onMount, untrack } from 'svelte';
+	import { locale, _ } from 'svelte-i18n';
 	import '@fontsource-variable/inter';
 	import '../app.css';
 
-	import Navbar from '#lib/components/NavBar.svelte';
+	import Tooltip from '#lib/components/Tooltip.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
 
 	let { data, children } = $props();
+
+	createPreferences(untrack(() => data.preferences));
 
 	// svelte-ignore state_referenced_locally
 	locale.set(data.locale);
@@ -24,14 +27,14 @@
 	});
 </script>
 
-<svelte:head>
-	<meta property="og:site_name" content="Chat Vault" />
-	<meta property="og:locale" content={data.locale.replace('-', '_')} />
-	<meta name="theme-color" content="#74c7ec" />
-	<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-</svelte:head>
-
-<Navbar />
-<main>
+<a
+	href="#main"
+	class="bg-base-100 text-base-content border-base-content/20 sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded-md focus:border focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
+>
+	{$_('common.skip_to_content')}
+</a>
+<NavBar />
+<main id="main" tabindex="-1">
 	{@render children()}
 </main>
+<Tooltip />

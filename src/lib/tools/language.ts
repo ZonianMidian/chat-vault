@@ -1,4 +1,4 @@
-// https://github.com/10xjs/locale-emoji
+// Based on https://github.com/10xjs/locale-emoji
 
 const languages: Record<string, string> = {
 	aa: 'ET',
@@ -733,7 +733,7 @@ const languages: Record<string, string> = {
 	zza: 'TR'
 };
 
-export function getFlagEmoji(locale: string): string {
+function resolveCountryCode(locale: string): string | null {
 	const parts = locale.toUpperCase().split(/-|_/);
 	const lang = parts.shift()!;
 	let code = parts.pop();
@@ -742,22 +742,18 @@ export function getFlagEmoji(locale: string): string {
 		code = languages[lang.toLowerCase()];
 	}
 
+	return code || null;
+}
+
+export function getFlagEmoji(locale: string): string {
+	const code = resolveCountryCode(locale);
 	if (!code) return '';
 
 	const offset = 0x1f1e6 - 0x41;
-	const [codePoint1, codePoint2] = [code.codePointAt(0)!, code.codePointAt(1)!];
-	return String.fromCodePoint(codePoint1 + offset, codePoint2 + offset);
+	return String.fromCodePoint(code.codePointAt(0)! + offset, code.codePointAt(1)! + offset);
 }
 
 export function getFlagImage(locale: string): string {
-	const parts = locale.toLowerCase().split(/-|_/);
-	const lang = parts.shift()!;
-	let code = parts.pop();
-
-	if (!/^[a-z]{2}$/.test(code ?? '')) {
-		code = languages[lang];
-	}
-
-	if (!code) return '';
-	return `/flags/${code.toUpperCase()}.svg`;
+	const code = resolveCountryCode(locale);
+	return code ? `/flags/${code}.svg` : '';
 }

@@ -14,7 +14,12 @@
 		<Seo title={$_('emote.label')} pageType="ItemPage" />
 		<Details type="emote" provider={data.provider} />
 	{:then emote}
-		<EmoteView {emote} extras={data.extras} variants={data.variants} />
+		<EmoteView
+			{emote}
+			extras={data.extras}
+			variants={data.variants}
+			fileSizes={data.fileSizes}
+		/>
 	{:catch error}
 		<LoadError {error} />
 	{/await}

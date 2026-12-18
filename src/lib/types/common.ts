@@ -1,3 +1,5 @@
+import type { ProviderId } from '#lib/providers/index.ts';
+
 export interface Emote {
 	id: string;
 	name: string;
@@ -32,6 +34,15 @@ export interface Emotes {
 	value?: string;
 	type?: string | null;
 	provider: string;
+	description?: string | null;
+	animated?: boolean;
+	approved?: boolean;
+	/** ISO date: provider data, bundled dates or StreamDatabase */
+	createdAt?: string | null;
+	/** Times used in chat, from PotatBotat */
+	uses?: number | null;
+	/** Channels that added it (FrankerFaceZ only) */
+	channelCount?: number | null;
 }
 
 export interface Set {
@@ -51,7 +62,7 @@ export interface User {
 	id?: string;
 	username: string | null;
 	avatar?: string;
-	platform: Platforms | 'kick';
+	platform: ProviderId;
 	source: string;
 	followers?: number | null;
 	viewers?: number | null;
@@ -61,7 +72,7 @@ export interface Channel {
 	id: string;
 	username: string;
 	avatar: string;
-	platform: Platforms | 'kick';
+	platform: ProviderId;
 	posId?: string;
 }
 
@@ -163,6 +174,10 @@ export interface Badges {
 	tier?: number | null;
 	type?: string | null;
 	provider: string;
+	/** ISO date: provider data, bundled dates or StreamDatabase */
+	createdAt?: string | null;
+	/** Times used in chat, from PotatBotat */
+	uses?: number | null;
 }
 
 export interface Extras {
@@ -238,8 +253,6 @@ export interface LocaleInfo {
 	code: string;
 	language: string;
 }
-
-export type Platforms = 'twitch' | 'youtube';
 
 export type Theme = 'dark' | 'light' | 'system' | null;
 

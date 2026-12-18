@@ -1,40 +1,44 @@
 <script lang="ts">
-	import type { DropdownOption } from '#lib/components/OptionDropdown.svelte';
-	import type { User } from '#lib/types/common.ts';
 	import type {
 		ChannelSearchOptions,
 		ChannelSearchResult,
-		ChannelPlatform,
 		ChannelSort
 	} from '#lib/channels/search.ts';
+	import type { DropdownOption } from '#lib/components/OptionDropdown.svelte';
+	import type { ProviderId } from '#lib/providers/index.ts';
+	import type { User } from '#lib/types/common.ts';
 
-	import { getChannelInfo, isLink } from '#lib/channels/getChannelByLink.ts';
-	import { debounce } from '#lib/utils/index.ts';
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
-	import { onMount } from 'svelte';
-	import { _ } from 'svelte-i18n';
-	import {
-		defaultChannelSearch,
-		channelSearchParams,
-		channelPlatforms
-	} from '#lib/channels/search.ts';
 	import {
 		TriangleAlert,
 		ArrowDown01,
 		ArrowDown10,
 		ArrowDownAZ,
 		ArrowDownZA,
+		ArrowUpDown,
 		RotateCcw,
-		Sparkles,
 		Search,
 		Flame,
 		Users
 	} from '@lucide/svelte';
+	import {
+		defaultChannelSearch,
+		channelSearchParams,
+		channelPlatforms
+	} from '#lib/channels/search.ts';
+	import { getChannelInfo, isLink } from '#lib/channels/getChannelByLink.ts';
+	import { providerName, providerLogo } from '#lib/providers/index.ts';
+	import { describeError, debounce } from '#lib/utils/index.ts';
+	import { appear } from '#lib/tools/motion.ts';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { onMount } from 'svelte';
+	import { _ } from 'svelte-i18n';
 
 	import OptionDropdown from '#lib/components/OptionDropdown.svelte';
 	import SearchError from '#lib/components/SearchError.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
+	import TextField from '#lib/components/TextField.svelte';
+	import ErrorBanner from '#lib/components/Error.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -45,6 +49,7 @@
 	let requested = channelSearchParams(data.options).toString();
 
 	const params = $derived(channelSearchParams(data.options).toString());
+	const resolved = $derived(data.result instanceof Promise ? null : data.result);
 	const customized = $derived(channelSearchParams({ ...options, query: '' }).toString() !== '');
 
 	const title = $derived(
@@ -52,18 +57,18 @@
 	);
 
 	const sortOptions = $derived<DropdownOption<ChannelSort>[]>([
-		{ value: 'relevance', label: $_('search.sort.relevance'), icon: Sparkles },
-		{ value: 'name-asc', label: $_('search.sort.name-asc'), icon: ArrowDownAZ },
-		{ value: 'name-desc', label: $_('search.sort.name-desc'), icon: ArrowDownZA },
+		{ value: 'relevance', label: $_('sort.relevance'), icon: ArrowUpDown },
+		{ value: 'name-asc', label: $_('sort.name-asc'), icon: ArrowDownAZ },
+		{ value: 'name-desc', label: $_('sort.name-desc'), icon: ArrowDownZA },
 		{
 			value: 'followers-desc',
-			label: $_('search.sort.followers-desc'),
+			label: $_('sort.followers-desc'),
 			icon: Users,
 			detail: ArrowDown10
 		},
 		{
 			value: 'followers-asc',
-			label: $_('search.sort.followers-asc'),
+			label: $_('sort.followers-asc'),
 			icon: Users,
 			detail: ArrowDown01
 		}
@@ -71,8 +76,8 @@
 
 	const keyOf = (channel: User) => `${channel.platform}:${channel.id ?? channel.username}`;
 
-	let first = $state<User[]>([]);
-	let more = $state<User[]>([]);
+	let first: User[] = [];
+	let more = $state.raw<User[]>([]);
 	let cursor = $state<string | null>(null);
 	let loading = $state(false);
 	let stalled = $state(false);
@@ -160,7 +165,8 @@
 
 	function handleInput(value: string) {
 		const text = value.trim();
-		const channel = isLink(text) ? getChannelInfo(text) : null;
+		const link = isLink(text);
+		const channel = link ? getChannelInfo(text) : null;
 
 		if (channel) {
 			submit.cancel();
@@ -173,11 +179,15 @@
 			return;
 		}
 
-		options.query = isLink(text) ? text : cleanSearchText(value);
+		options.query = link ? text : cleanSearchText(value);
 		submit();
 	}
 
-	function togglePlatform(name: ChannelPlatform) {
+	function clearQuery() {
+		update({ query: '' });
+	}
+
+	function togglePlatform(name: ProviderId) {
 		const selected = options.platforms.includes(name);
 		if (selected && options.platforms.length === 1) return;
 
@@ -206,14 +216,19 @@
 	{title}
 	path="/channel/search"
 	pageType={data.options.query ? 'SearchResultsPage' : 'CollectionPage'}
-	description={$_('landing.features.channels.description')}
+	description={data.options.query
+		? $_('seo.channelResults', { values: { query: data.options.query } })
+		: $_('landing.features.channels.description')}
 	breadcrumbs={[{ name: $_('navbar.channels') }]}
 	noindex={!!params}
+	channels={resolved?.channels.length ? resolved.channels : null}
 />
 
 <div class="container-general">
-	<div class="bg-neutral mx-auto w-full max-w-7xl space-y-5 rounded-xl p-4 shadow-md sm:p-6">
-		<h1 class="text-3xl font-bold sm:text-4xl">{$_('channel.search')}</h1>
+	<div
+		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-5 rounded-xl border p-4 shadow-xs sm:p-6"
+	>
+		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{$_('channel.search')}</h1>
 
 		<form
 			class="space-y-3"
@@ -221,21 +236,22 @@
 			onsubmit={(event) => (event.preventDefault(), submit.flush())}
 		>
 			<div class="flex flex-col gap-2 lg:flex-row">
-				<label class="input bg-base-100 w-full lg:flex-1">
-					<Search class="h-4 w-4 opacity-60" />
-					<input
-						type="search"
-						name="q"
-						autocomplete="off"
-						placeholder={$_('search.message')}
-						value={options.query}
-						oninput={(event) => handleInput(event.currentTarget.value)}
-					/>
-				</label>
+				<TextField
+					class="bg-base-100 min-h-11 w-full sm:min-h-10 lg:flex-1"
+					type="search"
+					name="q"
+					icon={Search}
+					label={$_('channel.search')}
+					placeholder={$_('search.message')}
+					clearLabel={$_('search.clear')}
+					value={options.query}
+					oninput={(event) => handleInput(event.currentTarget.value)}
+					onclear={clearQuery}
+				/>
 
 				<OptionDropdown
 					class="lg:w-56"
-					label={$_('search.sort.label')}
+					label={$_('sort.label')}
 					value={options.sort}
 					options={sortOptions}
 					onselect={(sort) => update({ sort })}
@@ -246,48 +262,67 @@
 				<div
 					class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto"
 					role="group"
-					aria-label={$_('search.filters.platforms')}
+					aria-label={$_('filters.platforms')}
 				>
 					{#each channelPlatforms as name (name)}
 						{@const selected = options.platforms.includes(name)}
 						<button
 							type="button"
-							class="btn btn-sm"
-							class:btn-primary={selected}
-							class:btn-soft={!selected}
+							class="btn press btn-sm min-h-11 sm:min-h-8 {selected
+								? 'btn-secondary'
+								: 'btn-soft hover:bg-secondary/15 hover:border-secondary/30'}"
 							aria-pressed={selected}
 							onclick={() => togglePlatform(name)}
 						>
 							<img
-								src={`/logos/${name}.svg`}
+								src={providerLogo(name)}
 								alt=""
+								width="16"
+								height="16"
+								loading="lazy"
+								decoding="async"
 								class="h-4 w-4"
 								draggable="false"
 							/>
-							{$_(`provider.${name}`)}
+							{providerName(name)}
 						</button>
 					{/each}
 				</div>
 
 				{#if customized}
-					<button type="button" class="btn btn-ghost btn-sm sm:ml-auto" onclick={reset}>
-						<RotateCcw class="h-4 w-4" />
-						{$_('search.filters.reset')}
+					<button
+						type="button"
+						in:appear
+						class="group press btn btn-ghost btn-sm min-h-11 sm:ml-auto sm:min-h-8"
+						onclick={reset}
+					>
+						<RotateCcw
+							class="still:transition-none h-4 w-4 transition-transform duration-200 group-hover:-rotate-45"
+							aria-hidden="true"
+						/>
+						{$_('filters.reset')}
 					</button>
 				{/if}
 			</div>
 		</form>
 
 		{#await data.result}
+			<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
 			{@render section(true)}
 		{:then result}
+			{@const total = result.channels.length + more.length}
+
+			<p class="sr-only" role="status" aria-live="polite">
+				{$_('search.results', { values: { count: total } })}
+			</p>
+
 			{#if result.failed.length}
 				<div role="alert" class="alert alert-warning alert-soft text-sm">
-					<TriangleAlert class="h-5 w-5 shrink-0" />
+					<TriangleAlert class="h-5 w-5 shrink-0" aria-hidden="true" />
 					<span>
 						{$_('search.failed', {
 							values: {
-								providers: result.failed.map((p) => $_(`provider.${p}`)).join(', ')
+								providers: result.failed.map((p) => providerName(p)).join(', ')
 							}
 						})}
 					</span>
@@ -300,7 +335,11 @@
 				{#if !data.options.query}
 					<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
 						{#if loading}
-							<span class="loading loading-dots loading-md text-primary"></span>
+							<span
+								role="status"
+								aria-label={$_('common.loading')}
+								class="loading loading-dots loading-md text-secondary"
+							></span>
 						{:else if stalled}
 							<button
 								type="button"
@@ -310,15 +349,15 @@
 								{$_('search.load_more')}
 							</button>
 						{:else if !cursor && more.length}
-							<span class="text-base-content/60 text-sm">{$_('search.end')}</span>
+							<span class="text-muted text-sm">{$_('search.end')}</span>
 						{/if}
 					</div>
 				{/if}
 			{:else}
-				<SearchError search={data.options.query} />
+				<SearchError search={data.options.query} onclear={clearQuery} />
 			{/if}
-		{:catch}
-			<SearchError search={data.options.query} />
+		{:catch error}
+			<ErrorBanner error={describeError(error, $_)} heading="h2" />
 		{/await}
 	</div>
 </div>
@@ -327,7 +366,7 @@
 	<section class="space-y-3">
 		{#if !data.options.query}
 			<h2 class="flex items-center gap-2 text-xl font-semibold sm:text-2xl">
-				<Flame class="text-warning h-6 w-6" />
+				<Flame class="text-ink-peach h-5 w-5" aria-hidden="true" />
 				{$_('search.trending')}
 			</h2>
 		{/if}
@@ -342,6 +381,7 @@
 				placeholderCount={36}
 				items={channels}
 				logo={true}
+				batch={0}
 				{isLoading}
 			/>
 		</div>

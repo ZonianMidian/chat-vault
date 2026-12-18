@@ -8,11 +8,11 @@
 <Seo
 	title={$_('navbar.emotes')}
 	path="/emote"
-	pageType="CollectionPage"
-	description={$_('landing.features.emotes.description')}
+	description={$_('seo.emotes.description')}
 	breadcrumbs={[{ name: $_('navbar.emotes') }]}
 />
 
 <div class="container-general container-h">
+	<h1 class="sr-only">{$_('navbar.emotes')}</h1>
 	<SelectOption type="emote" />
 </div>

@@ -1,45 +1,54 @@
 <script lang="ts">
+	import { ChevronRight, ChevronLeft } from '@lucide/svelte';
+	import { _ } from 'svelte-i18n';
+
 	let {
 		onPrevPage,
 		onNextPage,
-		itemsPerPage,
 		currentPage,
-		totalItems,
 		maxPage
 	}: {
 		onPrevPage: () => void;
 		onNextPage: () => void;
-		itemsPerPage: number;
 		currentPage: number;
-		totalItems: number;
-		maxPage?: number;
+		maxPage: number;
 	} = $props();
-
-	const calculatedMaxPage = $derived(maxPage ?? Math.ceil(totalItems / itemsPerPage));
 </script>
 
-<div
-	class="mx-auto mb-4 flex w-full justify-center sm:mx-auto sm:mb-4 sm:flex sm:w-full sm:justify-center md:absolute md:top-0 md:right-0 md:mx-0 md:mb-0 md:w-auto"
+<nav
+	aria-label={$_('common.pagination')}
+	class="mx-auto mb-4 flex w-full justify-center md:absolute md:top-0 md:right-0 md:z-10 md:mx-0 md:mb-0 md:w-auto"
 >
 	<div class="join flex w-full md:inline-flex md:w-auto">
 		<button
-			class="join-item btn btn-sm w-full flex-1 md:w-auto md:flex-none"
+			type="button"
+			class="group press join-item btn btn-sm w-full flex-1 md:w-auto md:flex-none"
+			aria-label={$_('common.previous_page')}
 			onclick={onPrevPage}
 			disabled={currentPage === 1}
 		>
-			«
+			<ChevronLeft
+				class="still:transition-none h-4 w-4 transition-transform duration-150 group-enabled:group-hover:-translate-x-0.5"
+				aria-hidden="true"
+			/>
 		</button>
-		<button
-			class="join-item btn btn-sm btn-disabled w-full flex-1 text-xs sm:text-sm md:w-auto md:flex-none"
+		<span
+			aria-current="page"
+			class="join-item btn btn-sm text-ink-secondary pointer-events-none w-full flex-1 cursor-default text-xs font-semibold tabular-nums sm:text-sm md:w-auto md:flex-none"
 		>
 			{currentPage}
-		</button>
+		</span>
 		<button
-			class="join-item btn btn-sm w-full flex-1 md:w-auto md:flex-none"
+			type="button"
+			class="group press join-item btn btn-sm w-full flex-1 md:w-auto md:flex-none"
+			aria-label={$_('common.next_page')}
 			onclick={onNextPage}
-			disabled={currentPage >= calculatedMaxPage}
+			disabled={currentPage >= maxPage}
 		>
-			»
+			<ChevronRight
+				class="still:transition-none h-4 w-4 transition-transform duration-150 group-enabled:group-hover:translate-x-0.5"
+				aria-hidden="true"
+			/>
 		</button>
 	</div>
-</div>
+</nav>

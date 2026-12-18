@@ -1,4 +1,4 @@
-export const definedStatus = [400, 404, 500, 503];
+const definedStatus = [400, 404, 500, 503];
 
 type Translate = (key: string) => string;
 

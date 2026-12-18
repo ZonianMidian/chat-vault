@@ -1,5 +1,5 @@
-import { addMessages, init } from 'svelte-i18n';
 import { chooseSupported } from '#lib/utils/locale.ts';
+import { addMessages, init } from 'svelte-i18n';
 
 type Dictionary = Parameters<typeof addMessages>[1];
 

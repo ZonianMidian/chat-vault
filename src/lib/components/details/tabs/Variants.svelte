@@ -20,12 +20,12 @@
 <TabContent {isActive}>
 	<Pagination
 		{currentPage}
-		totalItems={variants.length}
-		{itemsPerPage}
 		{maxPage}
 		onPrevPage={() => (currentPage = Math.max(1, currentPage - 1))}
 		onNextPage={() => (currentPage = Math.min(maxPage, currentPage + 1))}
 	/>
 
-	<ImageGrid items={pageItems} linkPrefix="emote" />
+	<div class:animate-tab-in={isActive}>
+		<ImageGrid items={pageItems} linkPrefix="emote" />
+	</div>
 </TabContent>

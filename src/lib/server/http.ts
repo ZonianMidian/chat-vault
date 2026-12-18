@@ -62,7 +62,7 @@ export async function request(
 
 		return res;
 	} catch (err) {
-		const reason = (err as Error).name === 'TimeoutError' ? 'timed out' : 'failed';
+		const reason = err instanceof Error && err.name === 'TimeoutError' ? 'timed out' : 'failed';
 		log.error('HTTP', `${target} ${reason} after ${Date.now() - started}ms`, err);
 		throw err;
 	}
@@ -88,18 +88,48 @@ export async function requestOk(
 	return res;
 }
 
-export async function requestJson<T>(
+async function loadJson(
 	source: string,
 	url: string | URL,
 	options?: RequestOptions
-): Promise<T> {
+): Promise<unknown> {
 	const res = await requestOk(source, url, options);
 
 	try {
-		return (await res.json()) as T;
+		return await res.json();
 	} catch {
 		log.error('HTTP', `${describeUrl(url)} did not answer with JSON`, source);
 		throw new ProviderError(source, 502);
+	}
+}
+
+const pendingJson = new Map<string, Promise<unknown>>();
+
+/**
+ * Concurrent identical reads share one request. Headers and body are part of the key, so
+ * credentials and locales never mix; non-string bodies are not shared
+ */
+export async function requestJson<T>(
+	source: string,
+	url: string | URL,
+	options: RequestOptions = {}
+): Promise<T> {
+	const { headers, body, method = 'GET', timeout, ...rest } = options;
+	if (Object.keys(rest).length || (body != null && typeof body !== 'string')) {
+		return (await loadJson(source, url, options)) as T;
+	}
+	const key = JSON.stringify([method, String(url), [...new Headers(headers)], body, timeout]);
+	let pending = pendingJson.get(key);
+	if (!pending) {
+		pending = loadJson(source, url, options).finally(() => pendingJson.delete(key));
+		pendingJson.set(key, pending);
+	}
+	try {
+		return (await pending) as T;
+	} catch (err) {
+		if (err instanceof ProviderError && err.source !== source)
+			throw new ProviderError(source, err.status);
+		throw err;
 	}
 }
 

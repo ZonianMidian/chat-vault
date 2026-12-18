@@ -1,0 +1,177 @@
+import type { CategoryInfo, ChannelData, Socials, Emotes, User } from '#lib/types/common.ts';
+import type { KickEmotes, Category, KickUser, UserData } from './types';
+import type { Translator } from '#lib/server/i18n.ts';
+
+import { subBadgeImage, channelEmotes, emoteImage, getAvatar } from './shared.server';
+import { resizeImageUrl, compareName, getFavicon } from '#lib/utils/index.ts';
+import { ProviderError, requestJson } from '#lib/server/http.ts';
+
+const defaultOffline = 'https://kick.com/img/default-channel-banners/offline-banner.webp';
+
+const getBanner = (id: number): string =>
+	`https://kick.com/img/default-channel-banners/new-default-banner-${(id % 4) + 1}.webp`;
+
+const socialConfig: Record<string, string> = {
+	instagram: 'https://instagram.com/',
+	twitter: 'https://twitter.com/',
+	youtube: 'https://youtube.com/',
+	discord: 'https://discord.gg/',
+	tiktok: 'https://tiktok.com/@',
+	facebook: 'https://facebook.com/'
+};
+
+function getSocials(user: UserData): Socials[] {
+	return Object.entries(socialConfig).flatMap(([name, baseUrl]) => {
+		const handle = user[name as keyof UserData];
+		if (typeof handle !== 'string' || handle.trim() === '') return [];
+
+		try {
+			const { url, icon } = getFavicon(`${baseUrl}${handle.trim()}`);
+			return [{ title: handle.trim(), name, icon, url }];
+		} catch {
+			return [];
+		}
+	});
+}
+
+function getCategory(categories: Category[]): CategoryInfo | null {
+	const category = categories?.[0];
+	if (!category) return null;
+
+	return {
+		url: `https://kick.com/category/${category.slug}`,
+		name: category.name,
+		boxArt: category.banner?.url ?? null
+	};
+}
+
+export async function getKickChannel(userLogin: string, i18n: Translator): Promise<ChannelData> {
+	const source = '[Kick] Channel';
+	const login = encodeURIComponent(userLogin);
+
+	const [emotesData, data] = await Promise.all([
+		requestJson<KickEmotes[]>(source, `https://kick.com/emotes/${login}`),
+		requestJson<KickUser>(source, `https://kick.com/api/v1/channels/${login}`)
+	]).catch(() => {
+		throw new ProviderError(source, 404);
+	});
+
+	if (!emotesData || !data?.user) {
+		throw new ProviderError(source, 500);
+	}
+
+	const emotesList = channelEmotes(emotesData).flatMap((group) => group.emotes);
+
+	const mapEmotes = (subscribersOnly: boolean): Emotes[] =>
+		emotesList
+			.filter((emote) => emote.subscribers_only === subscribersOnly)
+			.map((emote) => ({
+				id: `${emote.id}/${data.slug}`,
+				name: emote.name,
+				image: emoteImage(emote.id),
+				type: subscribersOnly ? 'SUBSCRIPTIONS' : 'FOLLOWER',
+				owner: null,
+				provider: 'kick'
+			}));
+
+	const getOffline = (url: string | undefined): string => {
+		const id = url?.match(/([a-f0-9-]{36})-fullsize\.jpg$/i)?.[1];
+		return id
+			? `https://files.kick.com/images/channel/${data.id}/offline_banner/${id}`
+			: defaultOffline;
+	};
+
+	const getPreview = (responsive: string | undefined): string =>
+		responsive?.split('1280w,')[1]?.split(' ')[1] || defaultOffline;
+
+	const offlineImage = data.offline_banner_image
+		? getOffline(data.offline_banner_image.src)
+		: defaultOffline;
+
+	return {
+		provider: 'kick',
+		source: `https://kick.com/${data.slug}`,
+		user: {
+			id: data.user_id.toString(),
+			color: '#666666',
+			backgroundColor: '#000',
+			createdAt: data.chatroom.created_at,
+			bio: data.user.bio?.length ? data.user.bio : null,
+			username: data.user.username,
+			slug: data.slug,
+			followers: data.followersCount,
+			roles: {
+				isAffiliate: data.is_affiliate && !data.verified,
+				isPartner: !!data.verified,
+				isStaff: false
+			},
+			socials: getSocials(data.user),
+			badge: null,
+			images: {
+				avatar: data.user.profile_pic ?? getAvatar(data.id),
+				banner: data.banner_image ? data.banner_image.url : getBanner(data.id)
+			},
+			offline: {
+				title: data.previous_livestreams?.[0]?.session_title || null,
+				image: offlineImage
+			},
+			stream: data.livestream && {
+				title: data.livestream.session_title,
+				language: data.livestream.lang_iso.toUpperCase(),
+				isMature: data.livestream.is_mature,
+				createdAt: new Date(data.livestream.created_at.replace(' ', 'T') + 'Z'),
+				viewers: data.livestream.viewer_count,
+				category: getCategory(data.recent_categories),
+				preview: getPreview(data.livestream.thumbnail?.responsive)
+			}
+		},
+		content: {
+			follower: {
+				emotes: mapEmotes(false),
+				badges: []
+			},
+			sub: {
+				title: null,
+				emotes: mapEmotes(true),
+				badges: (data.subscriber_badges ?? []).map((badge) => ({
+					id: `subscriber/${badge.months}`,
+					title: i18n.t('channel.subscriber'),
+					value: i18n.duration(badge.months),
+					description: null,
+					version: data.slug,
+					type: 'SUBSCRIPTIONS',
+					image: resizeImageUrl(subBadgeImage(badge.id), 72),
+					provider: 'kick'
+				}))
+			},
+			subT2: null,
+			subT3: null,
+			bits: { emotes: [], badges: [] },
+			special: { emotes: [], badges: [] },
+			campaign: { emotes: [], badges: [] }
+		}
+	};
+}
+
+export async function searchKickChannel(search: string, limit = 50): Promise<User[]> {
+	const source = '[Kick] Channels';
+	const data = (
+		await requestJson<{ channels?: KickUser[] }>(
+			source,
+			`https://kick.com/api/search?searched_word=${encodeURIComponent(search)}`
+		)
+	)?.channels;
+
+	if (!data) {
+		throw new ProviderError(source, 404);
+	}
+
+	return data.slice(0, limit).map((user) => ({
+		id: user.user_id.toString(),
+		avatar: user.user.profilePic ?? getAvatar(user.user_id),
+		source: `https://kick.com/${user.slug}`,
+		username: compareName(user.slug, user.user.username),
+		platform: 'kick',
+		followers: user.followersCount ?? null
+	}));
+}

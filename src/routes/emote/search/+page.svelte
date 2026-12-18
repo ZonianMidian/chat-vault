@@ -2,19 +2,14 @@
 	import type {
 		EmoteSearchOptions,
 		EmoteSearchResult,
-		SearchProvider,
 		EmoteFormat,
 		SearchEmote,
 		EmoteSort
 	} from '#lib/emotes/search.ts';
 	import type { DropdownOption } from '#lib/components/OptionDropdown.svelte';
+	import type { ProviderId } from '#lib/providers/index.ts';
+	import type { LateCounts } from '#lib/utils/usage.ts';
 
-	import {
-		defaultEmoteSearch,
-		emoteSearchParams,
-		searchProviders,
-		supportsSearch
-	} from '#lib/emotes/search.ts';
 	import {
 		Image as ImageIcon,
 		CalendarArrowDown,
@@ -22,9 +17,9 @@
 		TriangleAlert,
 		ArrowDownAZ,
 		ArrowDownZA,
+		ArrowUpDown,
 		RotateCcw,
 		UserRound,
-		Sparkles,
 		UserLock,
 		Layers2,
 		Search,
@@ -34,10 +29,21 @@
 		Film,
 		Info
 	} from '@lucide/svelte';
+	import {
+		defaultEmoteSearch,
+		emoteSearchParams,
+		searchProviders,
+		supportsSearch
+	} from '#lib/emotes/search.ts';
+	import { providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getEmoteByLink } from '#lib/emotes/getEmoteByLink.ts';
+	import { describeError, debounce } from '#lib/utils/index.ts';
 	import { isLink } from '#lib/channels/getChannelByLink.ts';
+	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { withLateUses } from '#lib/utils/usage.ts';
 	import { collectionSchema } from '#lib/seo.ts';
-	import { debounce } from '#lib/utils/index.ts';
+	import { appear } from '#lib/tools/motion.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -47,6 +53,8 @@
 	import OptionDropdown from '#lib/components/OptionDropdown.svelte';
 	import SearchError from '#lib/components/SearchError.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
+	import TextField from '#lib/components/TextField.svelte';
+	import ErrorBanner from '#lib/components/Error.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -77,35 +85,35 @@
 	);
 
 	const formatOptions = $derived<DropdownOption<EmoteFormat>[]>([
-		{ value: 'all', label: $_('search.filters.all'), icon: Shapes },
-		{ value: 'animated', label: $_('search.filters.animated'), icon: Film },
-		{ value: 'static', label: $_('search.filters.static'), icon: ImageIcon }
+		{ value: 'all', label: $_('filters.all'), icon: Shapes },
+		{ value: 'animated', label: $_('filters.animated'), icon: Film },
+		{ value: 'static', label: $_('filters.static'), icon: ImageIcon }
 	]);
 
 	const sortOptions = $derived<DropdownOption<EmoteSort>[]>([
-		{ value: 'relevance', label: $_('search.sort.relevance'), icon: Sparkles },
-		{ value: 'name-asc', label: $_('search.sort.name-asc'), icon: ArrowDownAZ },
-		{ value: 'name-desc', label: $_('search.sort.name-desc'), icon: ArrowDownZA },
+		{ value: 'relevance', label: $_('sort.relevance'), icon: ArrowUpDown },
+		{ value: 'name-asc', label: $_('sort.name-asc'), icon: ArrowDownAZ },
+		{ value: 'name-desc', label: $_('sort.name-desc'), icon: ArrowDownZA },
 		{
 			value: 'owner-asc',
-			label: $_('search.sort.owner-asc'),
+			label: $_('sort.owner-asc'),
 			icon: UserRound,
 			detail: ArrowDownAZ
 		},
 		{
 			value: 'owner-desc',
-			label: $_('search.sort.owner-desc'),
+			label: $_('sort.owner-desc'),
 			icon: UserRound,
 			detail: ArrowDownZA
 		},
-		{ value: 'date-desc', label: $_('search.sort.date-desc'), icon: CalendarArrowDown },
-		{ value: 'date-asc', label: $_('search.sort.date-asc'), icon: CalendarArrowUp }
+		{ value: 'date-desc', label: $_('sort.date-desc'), icon: CalendarArrowDown },
+		{ value: 'date-asc', label: $_('sort.date-asc'), icon: CalendarArrowUp }
 	]);
 
 	const toggles = [
-		{ key: 'zeroWidth', label: 'search.filters.zero_width', icon: Layers2 },
-		{ key: 'personal', label: 'search.filters.personal', icon: UserLock },
-		{ key: 'exact', label: 'search.filters.exact', icon: Equal }
+		{ key: 'zeroWidth', label: 'common.zero_width', icon: Layers2 },
+		{ key: 'personal', label: 'filters.personal', icon: UserLock },
+		{ key: 'exact', label: 'filters.exact', icon: Equal }
 	] as const;
 
 	function navigate() {
@@ -126,7 +134,8 @@
 
 	function handleInput(value: string) {
 		const text = value.trim();
-		const emote = isLink(text) ? getEmoteByLink(text) : null;
+		const link = isLink(text);
+		const emote = link ? getEmoteByLink(text) : null;
 
 		if (emote) {
 			submit.cancel();
@@ -134,11 +143,15 @@
 			return;
 		}
 
-		options.query = isLink(text) ? text : value.replace(/\s+/g, '');
+		options.query = link ? text : value.replace(/\s+/g, '');
 		submit();
 	}
 
-	function toggleProvider(name: SearchProvider) {
+	function clearQuery() {
+		update({ query: '' });
+	}
+
+	function toggleProvider(name: ProviderId) {
 		const selected = options.providers.includes(name);
 		if (selected && options.providers.length === 1) return;
 
@@ -153,17 +166,20 @@
 		update({ ...defaultEmoteSearch, providers: [...searchProviders], query: options.query });
 	}
 
-	const providerList = (list: SearchProvider[]): string =>
-		list.map((name) => $_(`provider.${name}`)).join(', ');
+	const providerList = (list: ProviderId[]): string =>
+		list.map((name) => providerName(name)).join(', ');
 
 	const keyOf = (emote: SearchEmote) => `${emote.provider}:${emote.id}`;
 
-	let first = $state<SearchEmote[]>([]);
-	let more = $state<SearchEmote[]>([]);
+	// Uses that missed the server's deadline
+	const late = pending<LateCounts>(() => data.usage, {});
+
+	let first: SearchEmote[] = [];
+	let more = $state.raw<SearchEmote[]>([]);
 	let cursor = $state<string | null>(null);
 	let loading = $state(false);
 	let stalled = $state(false);
-	let failedMore = $state<SearchProvider[]>([]);
+	let failedMore = $state.raw<ProviderId[]>([]);
 	let sentinel = $state<HTMLElement>();
 	let generation = 0;
 
@@ -242,15 +258,19 @@
 	{title}
 	path="/emote/search"
 	pageType={data.options.query ? 'SearchResultsPage' : 'CollectionPage'}
-	description={$_('emote.search_description')}
+	description={data.options.query
+		? $_('seo.emoteResults', { values: { query: data.options.query } })
+		: $_('emote.search_description')}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('emote.search') }]}
 	noindex={!!params}
 	{schema}
 />
 
 <div class="container-general">
-	<div class="bg-neutral mx-auto w-full max-w-7xl space-y-5 rounded-xl p-4 shadow-md sm:p-6">
-		<h1 class="text-3xl font-bold sm:text-4xl">{$_('emote.search')}</h1>
+	<div
+		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-5 rounded-xl border p-4 shadow-xs sm:p-6"
+	>
+		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{$_('emote.search')}</h1>
 
 		<form
 			class="space-y-3"
@@ -258,30 +278,31 @@
 			onsubmit={(event) => (event.preventDefault(), submit.flush())}
 		>
 			<div class="flex flex-col gap-2 lg:flex-row">
-				<label class="input bg-base-100 w-full lg:flex-1">
-					<Search class="h-4 w-4 opacity-60" />
-					<input
-						type="search"
-						name="q"
-						autocomplete="off"
-						maxlength="100"
-						placeholder={$_('search.message')}
-						value={options.query}
-						oninput={(event) => handleInput(event.currentTarget.value)}
-					/>
-				</label>
+				<TextField
+					class="bg-base-100 min-h-11 w-full sm:min-h-10 lg:flex-1"
+					type="search"
+					name="q"
+					maxlength={100}
+					icon={Search}
+					label={$_('emote.search')}
+					placeholder={$_('search.message')}
+					clearLabel={$_('search.clear')}
+					value={options.query}
+					oninput={(event) => handleInput(event.currentTarget.value)}
+					onclear={clearQuery}
+				/>
 
 				<div class="grid grid-cols-2 gap-2 lg:flex lg:shrink-0">
 					<OptionDropdown
 						class="lg:w-40"
-						label={$_('search.filters.format')}
+						label={$_('filters.format')}
 						value={options.format}
 						options={formatOptions}
 						onselect={(format) => update({ format })}
 					/>
 					<OptionDropdown
 						class="lg:w-52"
-						label={$_('search.sort.label')}
+						label={$_('sort.label')}
 						value={options.sort}
 						options={sortOptions}
 						onselect={(sort) => update({ sort })}
@@ -293,28 +314,39 @@
 				<div
 					class="grid w-full grid-cols-4 gap-2 sm:flex sm:w-auto"
 					role="group"
-					aria-label={$_('search.filters.providers')}
+					aria-label={$_('filters.providers')}
 				>
 					{#each searchProviders as name (name)}
 						{@const selected = options.providers.includes(name)}
 						{@const available = supportsSearch(name, options)}
-						{@const label = $_(`provider.${name}`)}
+						{@const label = providerName(name)}
 						<button
 							type="button"
-							class="btn btn-sm"
-							class:btn-primary={selected}
-							class:btn-soft={!selected}
+							class="btn btn-sm still:transition-none min-h-11 transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.97] sm:min-h-8 {selected
+								? 'btn-secondary'
+								: 'btn-soft hover:bg-secondary/15 hover:border-secondary/30'}"
 							class:opacity-50={selected && !available}
 							aria-pressed={selected}
 							aria-label={label}
-							title={selected && !available
-								? $_('search.skipped', { values: { providers: label } })
-								: label}
+							{@attach tooltip(() =>
+								selected && !available
+									? {
+											title: label,
+											description: $_('search.skipped', {
+												values: { providers: label }
+											})
+										}
+									: null
+							)}
 							onclick={() => toggleProvider(name)}
 						>
 							<img
-								src={`/logos/${name}.svg`}
+								src={providerLogo(name)}
 								alt=""
+								width="16"
+								height="16"
+								loading="lazy"
+								decoding="async"
 								class="h-4 w-4"
 								draggable="false"
 							/>
@@ -325,48 +357,58 @@
 
 				<div class="divider divider-horizontal mx-0 hidden h-6 sm:flex"></div>
 
-				<div
-					class="flex flex-wrap gap-2"
-					role="group"
-					aria-label={$_('search.filters.label')}
-				>
+				<div class="flex flex-wrap gap-2" role="group" aria-label={$_('filters.label')}>
 					{#each toggles as toggle (toggle.key)}
 						{@const active = options[toggle.key]}
 						<button
 							type="button"
-							class="btn btn-sm"
-							class:btn-secondary={active}
-							class:btn-soft={!active}
+							class="btn press btn-sm min-h-11 sm:min-h-8 {active
+								? 'btn-primary'
+								: 'btn-soft hover:bg-primary/15 hover:border-primary/30'}"
 							aria-pressed={active}
 							onclick={() => update({ [toggle.key]: !active })}
 						>
-							<toggle.icon class="h-4 w-4" />
+							<toggle.icon class="h-4 w-4" aria-hidden="true" />
 							{$_(toggle.label)}
 						</button>
 					{/each}
 				</div>
 
 				{#if customized}
-					<button type="button" class="btn btn-ghost btn-sm sm:ml-auto" onclick={reset}>
-						<RotateCcw class="h-4 w-4" />
-						{$_('search.filters.reset')}
+					<button
+						type="button"
+						in:appear
+						class="group press btn btn-ghost btn-sm min-h-11 sm:ml-auto sm:min-h-8"
+						onclick={reset}
+					>
+						<RotateCcw
+							class="still:transition-none h-4 w-4 transition-transform duration-200 group-hover:-rotate-45"
+							aria-hidden="true"
+						/>
+						{$_('filters.reset')}
 					</button>
 				{/if}
 			</div>
 		</form>
 
 		{#await data.result}
+			<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
 			{@render heading()}
 			{@render results(true)}
 		{:then result}
-			{@render heading(result.emotes.length + more.length)}
+			{@const total = result.emotes.length + more.length}
+			{@render heading(total)}
+
+			<p class="sr-only" role="status" aria-live="polite">
+				{$_('search.results', { values: { count: total } })}
+			</p>
 
 			{#if result.failed.length}
 				{@render failure(result.failed)}
 			{/if}
 			{#if result.skipped.length}
 				<div role="status" class="alert alert-info alert-soft text-sm">
-					<Info class="h-5 w-5 shrink-0" />
+					<Info class="h-5 w-5 shrink-0" aria-hidden="true" />
 					<span>
 						{$_('search.skipped', {
 							values: { providers: providerList(result.skipped) }
@@ -376,11 +418,18 @@
 			{/if}
 
 			{#if result.emotes.length}
-				{@render results(false, [...result.emotes, ...more])}
+				{@render results(
+					false,
+					withLateUses([...result.emotes, ...more], late.value, keyOf, true)
+				)}
 
 				<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
 					{#if loading}
-						<span class="loading loading-dots loading-md text-primary"></span>
+						<span
+							role="status"
+							aria-label={$_('common.loading')}
+							class="loading loading-dots loading-md text-secondary"
+						></span>
 					{:else if stalled}
 						{#if failedMore.length}
 							{@render failure(failedMore)}
@@ -393,36 +442,36 @@
 							{$_('search.load_more')}
 						</button>
 					{:else if !cursor && more.length}
-						<span class="text-base-content/60 text-sm">{$_('search.end')}</span>
+						<span class="text-muted text-sm">{$_('search.end')}</span>
 					{/if}
 				</div>
 			{:else}
-				<SearchError search={data.options.query} />
+				<SearchError search={data.options.query} onclear={clearQuery} />
 			{/if}
-		{:catch}
-			<SearchError search={data.options.query} />
+		{:catch error}
+			<ErrorBanner error={describeError(error, $_)} heading="h2" />
 		{/await}
 	</div>
 </div>
 
 {#snippet heading(count?: number)}
-	<h2 class="flex items-center gap-2 text-xl font-semibold sm:text-2xl">
+	<h2 class="flex items-center gap-2 text-xl font-semibold tabular-nums sm:text-2xl">
 		{#if data.options.query}
 			{#if count === undefined}
-				<span class="skeleton h-7 w-32"></span>
+				<span class="skeleton h-7 w-32" aria-hidden="true"></span>
 			{:else}
-				{$_('search.results', { values: { count } })}
+				<span in:appear>{$_('search.results', { values: { count } })}</span>
 			{/if}
 		{:else}
-			<Flame class="text-warning h-6 w-6" />
+			<Flame class="text-ink-peach h-5 w-5" aria-hidden="true" />
 			{$_('search.trending')}
 		{/if}
 	</h2>
 {/snippet}
 
-{#snippet failure(providers: SearchProvider[])}
+{#snippet failure(providers: ProviderId[])}
 	<div role="alert" class="alert alert-warning alert-soft w-full text-sm">
-		<TriangleAlert class="h-5 w-5 shrink-0" />
+		<TriangleAlert class="h-5 w-5 shrink-0" aria-hidden="true" />
 		<span>{$_('search.failed', { values: { providers: providerList(providers) } })}</span>
 	</div>
 {/snippet}
@@ -434,6 +483,7 @@
 			placeholderCount={36}
 			items={emotes}
 			logo={true}
+			batch={0}
 			{isLoading}
 		/>
 	</div>

@@ -14,7 +14,7 @@
 		<Seo title={$_('channel.label')} pageType="ProfilePage" />
 		<ChannelSkeleton />
 	{:then channel}
-		<ChannelView {channel} providers={data.providers} />
+		<ChannelView {channel} providers={data.providers} usage={data.usage} />
 	{:catch error}
 		<LoadError {error} />
 	{/await}

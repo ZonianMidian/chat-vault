@@ -1,7 +1,9 @@
 <script lang="ts">
-	import type { Badge, Badges, Emote, Emotes, Origin, Variant } from '#lib/types/common.ts';
+	import type { Variant, Badges, Emotes, Origin, Badge, Emote } from '#lib/types/common.ts';
+	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
-	import { Info, Users, Images, WandSparkles, BookText } from '@lucide/svelte';
+	import { WandSparkles, BookText, Images, Users, Info } from '@lucide/svelte';
+	import { appear, rise } from '#lib/tools/motion.ts';
 	import { _ } from 'svelte-i18n';
 
 	import ChannelsTab from '#lib/components/details/tabs/Channels.svelte';
@@ -25,7 +27,8 @@
 		origins = [],
 		relatedLoading = false,
 		variantsLoading = false,
-		originLoading = false
+		originLoading = false,
+		fileSizes = null
 	}: {
 		type: 'emote' | 'badge';
 		provider: string;
@@ -38,6 +41,7 @@
 		relatedLoading?: boolean;
 		variantsLoading?: boolean;
 		originLoading?: boolean;
+		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
 	let activeTab = $state('info');
@@ -54,23 +58,35 @@
 </script>
 
 <div class="container-general">
-	<div class="bg-neutral mx-auto w-full max-w-7xl space-y-6 rounded-xl p-6 shadow-md">
+	<div
+		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-6 rounded-xl border p-4 shadow-xs sm:p-6"
+	>
 		<Owner owner={item?.owner ?? null} {provider} source={item?.source} isLoading={!item} />
 
 		<div class="text-center">
 			{#if !item}
 				<div class="skeleton mx-auto h-10 w-48"></div>
 			{:else}
-				<h1 class="text-base-content mt-2 text-3xl font-bold">{item.name}</h1>
+				<h1
+					in:appear
+					class="text-base-content mt-2 text-3xl font-semibold tracking-tight wrap-break-word"
+				>
+					{item.name}
+				</h1>
 			{/if}
-			<div class="mt-2 flex justify-center gap-2">
+			<div class="mt-2 flex flex-wrap justify-center gap-2">
 				{#if !item}
 					{#each [0, 1] as index (index)}
 						<div class="skeleton h-4 w-16"></div>
 					{/each}
 				{:else}
 					{#each emote?.tags ?? [] as tag, i (i)}
-						<div class="badge badge-sm">{tag}</div>
+						<div
+							in:rise={{ index: i }}
+							class="badge badge-sm bg-pink/12 text-ink-pink border-pink/20 font-medium"
+						>
+							{tag}
+						</div>
 					{/each}
 				{/if}
 			</div>
@@ -79,9 +95,11 @@
 		<ImageList
 			zero_width={emote?.zero_width ?? false}
 			global={item?.global ?? false}
+			unapproved={!!emote && emote.approved === false && !emote.deleted}
 			images={item?.images ?? []}
 			name={item?.name ?? ''}
 			isLoading={!item}
+			{fileSizes}
 			{provider}
 			{type}
 		/>

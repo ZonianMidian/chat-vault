@@ -1,10 +1,11 @@
 import type { PageServerLoad } from './$types';
 
+import { resolveChannel, fetchChannel } from '#lib/server/channels/fetchChannel.ts';
 import { redirectToCanonical, requireParam } from '#lib/server/params.ts';
-import { fetchChannel, resolveChannel } from '#lib/server/channels/fetchChannel.ts';
 import { fetchChannelEmotes } from '#lib/server/channels/fetchEmotes.ts';
+import { toHttpError, critical, optional } from '#lib/server/load.ts';
+import { LateUsage } from '#lib/server/metadata/usage.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
-import { critical, optional, toHttpError } from '#lib/server/load.ts';
 
 export const load: PageServerLoad = async (event) => {
 	const { params, url, locals } = event;
@@ -14,14 +15,17 @@ export const load: PageServerLoad = async (event) => {
 		.catch(toHttpError);
 	redirectToCanonical(url, [params.provider, params.login], [ref.provider, ref.login]);
 
-	const channel = fetchChannel(ref, createTranslator(locals.locale));
+	const late = new LateUsage();
+	const channel = fetchChannel(ref, createTranslator(locals.locale), late);
+	const providers = optional(
+		channel.then(({ user, provider }) => fetchChannelEmotes(user.id, provider, late)),
+		[]
+	);
 
 	return {
 		...ref,
 		...(await critical(event, { channel })),
-		providers: optional(
-			channel.then(({ user, provider }) => fetchChannelEmotes(user.id, provider)),
-			[]
-		)
+		providers,
+		usage: late.collect(channel, providers)
 	};
 };

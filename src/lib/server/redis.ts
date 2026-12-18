@@ -1,7 +1,6 @@
 import { building } from '$app/env';
-import { Redis } from 'ioredis';
-
 import { config } from './config';
+import { Redis } from 'ioredis';
 import { log } from './logger';
 
 const state = globalThis as typeof globalThis & {
@@ -42,6 +41,26 @@ function connect(): Redis {
 	});
 
 	return client;
+}
+
+/**
+ * `getRedis` answers `null` until the client is ready, so without this the first requests after a
+ * start could not reach the stale copies a failing upstream needs
+ */
+export function connectRedis(timeout = 3000): Promise<void> {
+	getRedis();
+	const client = state.__chatVaultRedis?.client;
+	if (!client || client.status === 'ready') return Promise.resolve();
+
+	return new Promise((resolve) => {
+		const done = () => {
+			clearTimeout(timer);
+			client.off('ready', done);
+			resolve();
+		};
+		const timer = setTimeout(done, timeout);
+		client.once('ready', done);
+	});
 }
 
 export function getRedis(): Redis | null {

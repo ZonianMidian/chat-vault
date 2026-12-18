@@ -1,12 +1,11 @@
-import type { Badges, Emotes } from '#lib/types/common.ts';
 import type { RequestHandler } from './$types';
 
 import { fetchAllGlobalBadges } from '#lib/server/badges/fetchGlobals.ts';
 import { fetchAllGlobalEmotes } from '#lib/server/emotes/fetchGlobals.ts';
-import { resolveEmote } from '#lib/server/emotes/fetchEmote.ts';
-import { absolute, shareableImage } from '#lib/seo.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
+import { publicText } from '#lib/server/response.ts';
 import { defaultLocale } from '#lib/i18n/index.ts';
+import { itemPath, absolute } from '#lib/seo.ts';
 import { log } from '#lib/server/logger.ts';
 
 interface Entry {
@@ -16,6 +15,7 @@ interface Entry {
 
 const STATIC_PAGES = [
 	'/',
+	'/api',
 	'/emote',
 	'/emote/global',
 	'/emote/search',
@@ -30,26 +30,6 @@ const escapeXml = (text: string): string =>
 		.replace(/>/g, '&gt;')
 		.replace(/"/g, '&quot;')
 		.replace(/'/g, '&apos;');
-
-const segment = (value: string): string => encodeURIComponent(value);
-
-function emoteEntry(emote: Emotes): Entry {
-	const { provider, id } = resolveEmote(emote.provider, emote.id);
-
-	return {
-		path: `/emote/${segment(provider)}/${segment(id)}`,
-		image: emote.image
-	};
-}
-
-function badgeEntry(badge: Badges): Entry {
-	const version = badge.version ? `/${segment(badge.version)}` : '';
-
-	return {
-		path: `/badge/${segment(badge.provider)}/${segment(badge.id)}${version}`,
-		image: badge.image
-	};
-}
 
 async function settle<T>(label: string, task: Promise<T[]>): Promise<T[]> {
 	try {
@@ -70,7 +50,7 @@ function render(origin: string, entries: Entry[]): string {
 		seen.add(loc);
 
 		const image = entry.image
-			? `\n\t\t<image:image><image:loc>${escapeXml(absolute(origin, shareableImage(entry.image)))}</image:loc></image:image>`
+			? `\n\t\t<image:image><image:loc>${escapeXml(absolute(origin, entry.image))}</image:loc></image:image>`
 			: '';
 
 		urls.push(`\t<url>\n\t\t<loc>${escapeXml(loc)}</loc>${image}\n\t</url>`);
@@ -85,7 +65,7 @@ function render(origin: string, entries: Entry[]): string {
 	].join('\n');
 }
 
-export const GET: RequestHandler = async ({ url }) => {
+async function build(origin: string): Promise<string> {
 	const [emotes, badges] = await Promise.all([
 		settle('Global emotes', fetchAllGlobalEmotes()),
 		settle('Global badges', fetchAllGlobalBadges(createTranslator(defaultLocale)))
@@ -93,20 +73,30 @@ export const GET: RequestHandler = async ({ url }) => {
 
 	const entries: Entry[] = [
 		...STATIC_PAGES.map((path) => ({ path })),
-		...emotes.flatMap((emote) => {
-			try {
-				return [emoteEntry(emote)];
-			} catch {
-				return [];
-			}
-		}),
-		...badges.map(badgeEntry)
+		...emotes.map((item) => ({ path: itemPath('emote', item), image: item.image })),
+		...badges.map((item) => ({ path: itemPath('badge', item), image: item.image }))
 	];
 
-	return new Response(render(url.origin, entries), {
-		headers: {
-			'Content-Type': 'application/xml; charset=utf-8',
-			'Cache-Control': 'public, max-age=3600'
-		}
-	});
-};
+	return render(origin, entries);
+}
+
+const REBUILD_AFTER = 10 * 60 * 1000;
+const MAX_ORIGINS = 4;
+const built = new Map<string, { at: number; xml: Promise<string> }>();
+
+/** Crawlers fetch it in bursts, and it is large */
+function sitemap(origin: string): Promise<string> {
+	const known = built.get(origin);
+	if (known && Date.now() - known.at < REBUILD_AFTER) return known.xml;
+
+	const xml = build(origin);
+	built.delete(origin);
+	built.set(origin, { at: Date.now(), xml });
+	if (built.size > MAX_ORIGINS) built.delete(built.keys().next().value as string);
+	xml.catch(() => built.delete(origin));
+
+	return xml;
+}
+
+export const GET: RequestHandler = async ({ url, request }) =>
+	publicText(request, await sitemap(url.origin), 'application/xml; charset=utf-8', 3600);

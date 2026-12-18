@@ -5,24 +5,62 @@
 		TextAlignJustify,
 		ChevronDown,
 		Languages,
+		Settings,
 		Monitor,
 		Moon,
 		Flag,
 		Sun
 	} from '@lucide/svelte';
 	import { getStoredTheme, isDarkMode, setTheme } from '#lib/tools/theme.ts';
+	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { setLocale } from '#lib/tools/preferences.ts';
 	import { getFlagImage } from '#lib/tools/language.ts';
-	import { _, locale } from 'svelte-i18n';
+	import { popover } from '#lib/tools/motion.ts';
+	import { locale, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 
-	const navLinks = [
-		{ href: resolve('/emote'), key: 'navbar.emotes' },
-		{ href: resolve('/badge/global'), key: 'navbar.badges' },
-		{ href: resolve('/channel/search'), key: 'navbar.channels' }
+	import SettingsMenu from '#lib/components/SettingsMenu.svelte';
+
+	type MenuKind = 'theme' | 'language' | 'settings' | 'nav';
+
+	interface NavLink {
+		href: ReturnType<typeof resolve>;
+		key?: string;
+		label?: string;
+		prefixes: string[];
+		width: string;
+	}
+
+	const homeHref = resolve('/');
+	const navLinks: NavLink[] = [
+		{
+			href: resolve('/emote'),
+			key: 'navbar.emotes',
+			prefixes: ['/emote', '/set'],
+			width: 'w-32'
+		},
+		{
+			href: resolve('/badge/global'),
+			key: 'navbar.badges',
+			prefixes: ['/badge'],
+			width: 'w-32'
+		},
+		{
+			href: resolve('/channel/search'),
+			key: 'navbar.channels',
+			prefixes: ['/channel'],
+			width: 'w-32'
+		},
+		{
+			href: resolve('/api'),
+			label: 'API',
+			prefixes: ['/api'],
+			width: 'w-24'
+		}
 	];
+	const menuId = $props.id();
 
 	const themeOptions: { value: Theme; key: string; icon: typeof Monitor }[] = [
 		{ value: 'system', key: 'theme.system', icon: Monitor },
@@ -30,24 +68,64 @@
 		{ value: 'light', key: 'theme.light', icon: Sun }
 	];
 
-	const buttonClass = 'btn btn-ghost transition-all duration-200 hover:bg-base-100';
-	const desktopButtonClass = `${buttonClass} hidden lg:flex text-xl font-medium`;
+	const triggerClass =
+		'btn btn-ghost hover:bg-base-100 press min-h-11 min-w-11 gap-1 px-2.5 lg:min-h-10 lg:min-w-0';
+	const itemClass = 'btn btn-sm btn-block press justify-start gap-3 text-lg font-medium';
+	const linkClass =
+		'text-base-content/80 hover:text-base-content focus-visible:text-base-content aria-[current=page]:text-base-content font-medium transition-colors aria-[current=page]:font-semibold';
 
 	let brokenFlags = $state<Record<string, boolean>>({});
+	let openMenu = $state<MenuKind | null>(null);
+	let navEl: HTMLElement | undefined;
+	const triggers: Partial<Record<MenuKind, HTMLButtonElement>> = {};
 
 	let currentTheme = $state<Theme>(page.data.theme ?? 'system');
 	let darkSchema = $state(page.data.theme !== 'light');
 
 	const currentLocale = $derived($locale ?? page.data.locale);
-	const ThemeIcon = $derived(darkSchema ? Moon : Sun);
+	const ModeIcon = $derived(darkSchema ? Moon : Sun);
+
+	function toggleMenu(kind: MenuKind) {
+		openMenu = openMenu === kind ? null : kind;
+	}
 
 	function changeTheme(theme: Theme) {
 		currentTheme = theme;
 		setTheme(theme);
+		closeMenu();
+	}
+
+	function changeLocale(code: string) {
+		closeMenu();
+		void setLocale(code);
+	}
+
+	function closeMenu() {
+		openMenu = null;
+	}
+
+	function handlePointerDown(event: PointerEvent) {
+		if (openMenu && navEl && !navEl.contains(event.target as Node)) {
+			openMenu = null;
+		}
+	}
+
+	function handleWindowKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape' && openMenu) {
+			const trigger = triggers[openMenu];
+			openMenu = null;
+			trigger?.focus();
+		}
 	}
 
 	function isActiveLocale(code: string): boolean {
 		return currentLocale === code || currentLocale.startsWith(`${code}-`);
+	}
+
+	function isCurrentPage(prefixes: string[]): boolean {
+		return prefixes.some(
+			(prefix) => page.url.pathname === prefix || page.url.pathname.startsWith(`${prefix}/`)
+		);
 	}
 
 	onMount(() => {
@@ -60,134 +138,240 @@
 	});
 </script>
 
-<nav class="navbar bg-base-200 sticky top-0 z-50 shadow">
-	<div class="navbar-start w-fit transition-opacity hover:opacity-80 lg:w-auto">
-		<a href={resolve('/')} class="flex items-center gap-2">
-			<img src="/favicon.svg" alt="Logo" class="h-10 w-10" />
-			<span class="text-2xl font-black">Chat Vault</span>
-		</a>
-	</div>
+<svelte:window onpointerdown={handlePointerDown} onkeydown={handleWindowKeydown} />
 
-	<div class="navbar-end flex-1 justify-end">
-		<ul class="menu menu-horizontal hidden gap-2 lg:flex">
-			{#each navLinks as link (link.href)}
-				<li>
-					<a
-						href={link.href}
-						class="flex w-32 items-center justify-center text-center text-xl font-medium transition-all duration-200 hover:font-black focus:font-black"
-					>
-						{$_(link.key)}
-					</a>
-				</li>
-			{/each}
-		</ul>
-
-		{@render themeDropdown(desktopButtonClass, true)}
-		{@render languageDropdown(desktopButtonClass, true)}
-
-		<div class="flex items-center gap-2 lg:hidden">
-			{@render themeDropdown(buttonClass, false)}
-			{@render languageDropdown(buttonClass, false)}
-			{@render navigationDropdown()}
-		</div>
-	</div>
-</nav>
-
-{#snippet themeDropdown(triggerClass: string, showChevron: boolean)}
-	<div class="dropdown dropdown-end">
-		<div role="button" class={triggerClass} tabindex="0" aria-label={$_('theme.label')}>
-			<ThemeIcon class="h-7 w-7 transition-all" />
-			{#if showChevron}
-				<ChevronDown class="h-3 w-3 opacity-60" />
-			{/if}
-		</div>
-		<div class="dropdown-content bg-base-300 rounded-box z-1 mt-3 w-52 p-2 shadow-2xl">
-			{#each themeOptions as option (option.value)}
-				<button
-					type="button"
-					class="btn btn-sm btn-block mb-1 justify-start gap-2 text-xl font-medium transition-all duration-200 {currentTheme ===
-					option.value
-						? 'btn-active bg-info text-primary-content'
-						: 'btn-ghost hover:bg-accent hover:text-accent-content'}"
-					onclick={() => changeTheme(option.value)}
-				>
-					<option.icon class="h-5 w-5" />
-					<span>{$_(option.key)}</span>
-				</button>
-			{/each}
-		</div>
-	</div>
-{/snippet}
-
-{#snippet languageDropdown(triggerClass: string, showChevron: boolean)}
-	<div class="dropdown dropdown-end">
-		<div
-			role="button"
-			class={triggerClass}
-			tabindex="0"
-			aria-label={$_('common.select_language')}
-		>
-			<Languages class="h-7 w-7 transition-all" />
-			{#if showChevron}
-				<ChevronDown class="h-3 w-3 opacity-60" />
-			{/if}
-		</div>
-		<div
-			class="dropdown-content bg-base-300 rounded-box z-1 mt-3 max-h-72 w-auto min-w-[16rem] overflow-y-auto p-2 shadow-2xl"
-		>
+<header class="bg-base-200 border-base-content/10 sticky top-0 z-50 border-b">
+	<nav bind:this={navEl} aria-label={$_('common.navigation')} class="navbar">
+		<div class="navbar-start w-fit lg:w-auto">
 			<a
-				target="_blank"
-				rel="external noopener noreferrer"
-				href="https://crowdin.com/project/chat-vault"
-				class="btn btn-link hover:text-accent w-full justify-center text-lg font-semibold transition-all duration-200 hover:font-extrabold"
+				href={homeHref}
+				aria-current={page.url.pathname === homeHref ? 'page' : undefined}
+				class="flex items-center gap-2 transition-opacity hover:opacity-80"
 			>
-				{$_('landing.contribute.translate.title')}
+				<img src="/favicon.svg" alt="" width="40" height="40" class="h-10 w-10" />
+				<span
+					class="text-xl font-bold whitespace-nowrap max-[399px]:sr-only min-[420px]:text-2xl"
+				>
+					Chat Vault
+				</span>
 			</a>
-			<div class="divider my-1"></div>
-			{#each page.data.locales as option (option.code)}
-				<button
-					type="button"
-					class="btn btn-sm btn-block mb-1 justify-start gap-3 text-lg font-medium transition-all duration-200 {isActiveLocale(
-						option.code
-					)
-						? 'btn-active bg-info text-primary-content'
-						: 'btn-ghost hover:bg-accent hover:text-accent-content'}"
-					onclick={() => setLocale(option.code)}
-				>
-					<div class="flex h-4 w-6 items-center justify-center">
-						{#if brokenFlags[option.code]}
-							<Flag class="h-4 w-4 opacity-70" />
-						{:else}
-							<img
-								src={getFlagImage(option.code)}
-								alt={option.code}
-								class="h-4 w-6 rounded-sm object-cover"
-								loading="lazy"
-								onerror={() => (brokenFlags[option.code] = true)}
-							/>
-						{/if}
-					</div>
-					<span class="truncate">{option.language}</span>
-				</button>
-			{/each}
 		</div>
-	</div>
-{/snippet}
 
-{#snippet navigationDropdown()}
-	<div class="dropdown dropdown-end">
-		<div role="button" class={buttonClass} aria-label={$_('navbar.menu')} tabindex="0">
-			<TextAlignJustify class="h-7 w-7" />
-		</div>
-		<div class="dropdown-content bg-base-300 rounded-box z-1 mt-3 w-52 p-2 shadow-2xl">
-			{#each navLinks as link (link.href)}
-				<a
-					href={link.href}
-					class="btn btn-sm btn-ghost hover:bg-accent hover:text-accent-content mb-1 flex items-center justify-center gap-2 text-center text-xl font-medium transition-all duration-200 hover:font-black"
+		<div class="navbar-end flex-1 justify-end gap-1 sm:gap-2">
+			<ul class="hidden gap-1 lg:flex">
+				{#each navLinks as link (link.href)}
+					<li>
+						<a
+							href={link.href}
+							aria-current={isCurrentPage(link.prefixes) ? 'page' : undefined}
+							class="rounded-field hover:bg-base-100 aria-[current=page]:bg-base-100 flex h-10 items-center justify-center text-xl {link.width} {linkClass}"
+						>
+							{link.key ? $_(link.key) : link.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
+
+			<div class="relative">
+				<button
+					bind:this={triggers.theme}
+					type="button"
+					class={triggerClass}
+					aria-label={$_('theme.label')}
+					aria-controls={`${menuId}-theme`}
+					aria-expanded={openMenu === 'theme'}
+					{@attach tooltip(() =>
+						openMenu === 'theme' ? null : { title: $_('theme.label') }
+					)}
+					onclick={() => toggleMenu('theme')}
 				>
-					{$_(link.key)}
-				</a>
-			{/each}
+					{#key darkSchema}
+						<span class="animate-icon-pop inline-flex">
+							<ModeIcon class="h-7 w-7" aria-hidden="true" />
+						</span>
+					{/key}
+					<ChevronDown
+						class="hidden h-3 w-3 opacity-60 transition-transform duration-200 lg:block {openMenu ===
+						'theme'
+							? 'rotate-180'
+							: ''}"
+						aria-hidden="true"
+					/>
+				</button>
+
+				{#if openMenu === 'theme'}
+					<div
+						id={`${menuId}-theme`}
+						transition:popover
+						class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 w-52 space-y-1 border p-2"
+					>
+						{#each themeOptions as option (option.value)}
+							{@const active = currentTheme === option.value}
+							<button
+								type="button"
+								aria-current={active ? 'true' : undefined}
+								class="{itemClass} {active
+									? 'btn-active bg-info text-info-content'
+									: 'btn-ghost hover:bg-accent hover:text-accent-content'}"
+								onclick={() => changeTheme(option.value)}
+							>
+								<option.icon
+									class="h-5 w-5 shrink-0 {active ? 'animate-icon-pop' : ''}"
+									aria-hidden="true"
+								/>
+								<span>{$_(option.key)}</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+
+			<div class="relative">
+				<button
+					bind:this={triggers.language}
+					type="button"
+					class={triggerClass}
+					aria-label={$_('common.select_language')}
+					aria-controls={`${menuId}-language`}
+					aria-expanded={openMenu === 'language'}
+					{@attach tooltip(() =>
+						openMenu === 'language' ? null : { title: $_('common.select_language') }
+					)}
+					onclick={() => toggleMenu('language')}
+				>
+					<Languages class="h-7 w-7" aria-hidden="true" />
+					<ChevronDown
+						class="hidden h-3 w-3 opacity-60 transition-transform duration-200 lg:block {openMenu ===
+						'language'
+							? 'rotate-180'
+							: ''}"
+						aria-hidden="true"
+					/>
+				</button>
+
+				{#if openMenu === 'language'}
+					<div
+						id={`${menuId}-language`}
+						transition:popover
+						class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 max-h-72 w-64 max-w-[calc(100vw-2rem)] space-y-1 overflow-y-auto border p-2"
+					>
+						<a
+							target="_blank"
+							rel="external noopener noreferrer"
+							href="https://crowdin.com/project/chat-vault"
+							class="hover:text-ink-accent focus-visible:text-ink-accent rounded-field block py-1 text-center text-base font-medium transition-colors"
+							onclick={closeMenu}
+						>
+							{$_('landing.contribute.translate.title')}
+						</a>
+						<div class="divider my-1"></div>
+						{#each page.data.locales as option (option.code)}
+							{@const active = isActiveLocale(option.code)}
+							<button
+								type="button"
+								aria-current={active ? 'true' : undefined}
+								class="{itemClass} {active
+									? 'btn-active bg-info text-info-content'
+									: 'btn-ghost hover:bg-accent hover:text-accent-content'}"
+								onclick={() => changeLocale(option.code)}
+							>
+								<span class="flex h-4 w-6 shrink-0 items-center justify-center">
+									{#if brokenFlags[option.code]}
+										<Flag class="h-4 w-4 opacity-70" aria-hidden="true" />
+									{:else}
+										<img
+											src={getFlagImage(option.code)}
+											alt=""
+											width="24"
+											height="16"
+											class="h-4 w-6 rounded-sm object-cover"
+											loading="lazy"
+											decoding="async"
+											onerror={() => (brokenFlags[option.code] = true)}
+										/>
+									{/if}
+								</span>
+								<span class="truncate">{option.language}</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+
+			<div class="relative">
+				<button
+					bind:this={triggers.settings}
+					type="button"
+					class={triggerClass}
+					aria-label={$_('settings.label')}
+					aria-controls={`${menuId}-settings`}
+					aria-expanded={openMenu === 'settings'}
+					{@attach tooltip(() =>
+						openMenu === 'settings' ? null : { title: $_('settings.label') }
+					)}
+					onclick={() => toggleMenu('settings')}
+				>
+					<Settings
+						class="h-7 w-7 transition-transform duration-200 {openMenu === 'settings'
+							? 'rotate-45'
+							: ''}"
+						aria-hidden="true"
+					/>
+					<ChevronDown
+						class="hidden h-3 w-3 opacity-60 transition-transform duration-200 lg:block {openMenu ===
+						'settings'
+							? 'rotate-180'
+							: ''}"
+						aria-hidden="true"
+					/>
+				</button>
+
+				{#if openMenu === 'settings'}
+					<div
+						id={`${menuId}-settings`}
+						transition:popover
+						class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 max-h-[calc(100dvh-6rem)] w-72 max-w-[calc(100vw-2rem)] space-y-1 overflow-y-auto border p-2"
+					>
+						<SettingsMenu {itemClass} />
+					</div>
+				{/if}
+			</div>
+
+			<div class="relative lg:hidden">
+				<button
+					bind:this={triggers.nav}
+					type="button"
+					class={triggerClass}
+					aria-label={$_('navbar.menu')}
+					aria-controls={`${menuId}-nav`}
+					aria-expanded={openMenu === 'nav'}
+					{@attach tooltip(() =>
+						openMenu === 'nav' ? null : { title: $_('navbar.menu') }
+					)}
+					onclick={() => toggleMenu('nav')}
+				>
+					<TextAlignJustify class="h-7 w-7" aria-hidden="true" />
+				</button>
+
+				{#if openMenu === 'nav'}
+					<div
+						id={`${menuId}-nav`}
+						transition:popover
+						class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 w-52 space-y-1 border p-2"
+					>
+						{#each navLinks as link (link.href)}
+							<a
+								href={link.href}
+								aria-current={isCurrentPage(link.prefixes) ? 'page' : undefined}
+								class="btn btn-sm btn-ghost btn-block hover:bg-accent hover:text-accent-content aria-[current=page]:bg-base-100 text-xl {linkClass}"
+								onclick={closeMenu}
+							>
+								{link.key ? $_(link.key) : link.label}
+							</a>
+						{/each}
+					</div>
+				{/if}
+			</div>
 		</div>
-	</div>
-{/snippet}
+	</nav>
+</header>

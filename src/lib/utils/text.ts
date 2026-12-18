@@ -1,3 +1,5 @@
+import { getProvider } from '#lib/providers/index.ts';
+
 export function compareName(login: string | null, displayName: string | null): string {
 	if (!login || !displayName) {
 		return '';
@@ -6,17 +8,24 @@ export function compareName(login: string | null, displayName: string | null): s
 	return login.toLowerCase() === displayName.toLowerCase() ? displayName : login;
 }
 
+export function channelLogin(channel: {
+	id?: string;
+	username: string | null;
+	platform: string;
+}): string {
+	return (
+		(getProvider(channel.platform)?.channel?.pathById && channel.id
+			? channel.id
+			: channel.username?.toLocaleLowerCase()) ?? ''
+	);
+}
+
 export function getChannelPath(channel: {
 	id?: string;
 	username: string | null;
 	platform: string;
 }): string {
-	const slug =
-		channel.platform === 'youtube' && channel.id
-			? channel.id
-			: channel.username?.toLocaleLowerCase();
-
-	return `/channel/${channel.platform}/${slug}`;
+	return `/channel/${channel.platform}/${channelLogin(channel)}`;
 }
 
 export function getCheerName(input: string): string {

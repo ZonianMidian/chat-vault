@@ -1,37 +1,36 @@
+import type { ProviderId } from '#lib/providers/index.ts';
 import type { Set } from '#lib/types/common.ts';
 
-import { canonicalId, resolveProvider, type Provider } from '#lib/providers.ts';
-import { getTwitchSet } from '#lib/server/providers/twitch.ts';
-import { getBTTVSet } from '#lib/server/providers/bttv.ts';
-import { getFFZSet } from '#lib/server/providers/ffz.ts';
-import { get7TVSet } from '#lib/server/providers/7tv.ts';
-import { cached, profiles } from '#lib/server/cache.ts';
+import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
+import { type LateUsage, withSetUsage } from '../metadata/usage';
+import { withEmoteDates, globalDates } from '../metadata/dates';
 import { RequestError } from '#lib/server/http.ts';
-
-type SetFetcher = (setId: string) => Promise<Set>;
-
-const fetchers: Partial<Record<Provider, SetFetcher>> = {
-	twitch: getTwitchSet,
-	bttv: getBTTVSet,
-	ffz: getFFZSet,
-	'7tv': get7TVSet
-};
+import { getServerProvider } from '../providers';
 
 export interface SetRef {
-	provider: Provider;
+	provider: ProviderId;
 	id: string;
 }
 
 export function resolveSet(provider: string, setId: string): SetRef {
 	const canonical = resolveProvider(provider);
-	if (!canonical || !fetchers[canonical]) throw new RequestError(400, 'error.provider');
+	if (!canonical || !getServerProvider(canonical)?.set) {
+		throw new RequestError(400, 'error.provider');
+	}
 
 	return { provider: canonical, id: canonicalId(canonical, setId) };
 }
 
-export function fetchSet({ provider, id }: SetRef): Promise<Set> {
-	const fetcher = fetchers[provider];
-	if (!fetcher) return Promise.reject(new RequestError(400, 'error.provider'));
+/** With `late`, counts that miss their deadline are streamed to the page */
+export async function fetchSet({ provider, id }: SetRef, late?: LateUsage): Promise<Set> {
+	const entry = getServerProvider(provider);
+	const fetcher = entry?.set;
+	if (!fetcher) throw new RequestError(400, 'error.provider');
 
-	return cached(`set:${provider}:${id}`, profiles.entity, () => fetcher(id));
+	const [set, dates] = await Promise.all([
+		fetcher(id),
+		id === entry.dates?.globalSet ? globalDates('globalEmotes', [provider]) : null
+	]);
+
+	return withSetUsage({ ...set, emotes: withEmoteDates(set.emotes, dates) }, undefined, late);
 }

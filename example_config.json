@@ -1,6 +1,19 @@
 {
 	"server": {
-		"port": 4935
+		"host": "0.0.0.0",
+		"port": 4935,
+		"origin": "",
+		"addressHeader": ""
+	},
+	"limits": {
+		"api": 120,
+		"search": 60,
+		"channels": 60,
+		"translate": 15
+	},
+	"analytics": {
+		"script": "https://intel.supa.sh/script.js",
+		"websiteId": "7c39eae3-171b-4105-88c5-0ec018ee5a34"
 	},
 	"redis": {
 		"enabled": true,
@@ -13,7 +26,8 @@
 		"keyPrefix": "cv:"
 	},
 	"cache": {
-		"staleAfter": 300
+		"staleAfter": 300,
+		"globalsMaxAge": 3600
 	},
 	"http": {
 		"timeout": 15000,
@@ -26,6 +40,10 @@
 	},
 	"auth": {
 		"betterttv": ""
+	},
+	"twitch": {
+		"clientId": "",
+		"oauth": ""
 	},
 	"log": {
 		"level": "info",

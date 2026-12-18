@@ -1,11 +1,13 @@
 @import 'tailwindcss';
-@plugin 'daisyui';
+@plugin 'daisyui' {
+	themes: false;
+}
 
 @plugin 'daisyui/theme' {
 	name: 'dark';
 	default: false;
 	prefersdark: true;
-	color-scheme: 'dark';
+	color-scheme: dark;
 
 	--radius-selector: 0.25rem;
 	--radius-field: 0.5rem;
@@ -13,17 +15,17 @@
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
 	--border: 1px;
-	--depth: 1;
+	--depth: 0;
 	--noise: 0;
 
 	--color-primary: #74c7ec;
 	--color-primary-content: #181825;
 	--color-secondary: #b4befe;
-	--color-secondary-content: #cdd6f4;
+	--color-secondary-content: #181825;
 	--color-accent: #89b4fa;
 	--color-accent-content: #181825;
 	--color-neutral: #131320;
-	--color-neutral-content: #2a2b3c;
+	--color-neutral-content: #cdd6f4;
 
 	--color-success: #a6e3a1;
 	--color-success-content: #1e1e2e;
@@ -41,13 +43,29 @@
 
 	--color-solid: #0c0c16;
 	--color-contrast: white;
+	--muted: #a6adc8;
+	--overlay: #f5c2e7;
+	--teal: #94e2d5;
+	--peach: #fab387;
+	--pink: #f5c2e7;
+	--ink-primary: #74c7ec;
+	--ink-secondary: #b4befe;
+	--ink-accent: #89b4fa;
+	--ink-info: #cba6f7;
+	--ink-teal: #94e2d5;
+	--ink-sky: #74c7ec;
+	--ink-success: #a6e3a1;
+	--ink-warning: #f9e2af;
+	--ink-error: #f38ba8;
+	--ink-peach: #fab387;
+	--ink-pink: #f5c2e7;
 }
 
 @plugin 'daisyui/theme' {
 	name: 'light';
-	default: false;
+	default: true;
 	prefersdark: false;
-	color-scheme: 'light';
+	color-scheme: light;
 
 	--radius-selector: 0.25rem;
 	--radius-field: 0.5rem;
@@ -55,34 +73,370 @@
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
 	--border: 1px;
-	--depth: 1;
+	--depth: 0;
 	--noise: 0;
 
 	--color-primary: #209fb5;
-	--color-primary-content: #e6e9ef;
+	--color-primary-content: #11111b;
 	--color-secondary: #7287fd;
-	--color-secondary-content: #4c4f69;
+	--color-secondary-content: #11111b;
 	--color-accent: #1e66f5;
-	--color-accent-content: #e6e9ef;
-	--color-neutral: #e4e2ea;
-	--color-neutral-content: #3f4461;
+	--color-accent-content: #ffffff;
+	--color-neutral: #e6e9ef;
+	--color-neutral-content: #4c4f69;
 
 	--color-success: #40a02b;
-	--color-success-content: #eff1f5;
+	--color-success-content: #11111b;
 	--color-warning: #df8e1d;
-	--color-warning-content: #eff1f5;
+	--color-warning-content: #11111b;
 	--color-error: #d20f39;
-	--color-error-content: #eff1f5;
+	--color-error-content: #ffffff;
 	--color-info: #8839ef;
-	--color-info-content: #e6e9ef;
+	--color-info-content: #ffffff;
 
-	--color-base-100: #dad8e2;
-	--color-base-200: #cfccd9;
-	--color-base-300: #c4c1cf;
+	--color-base-100: #eff1f5;
+	--color-base-200: #e6e9ef;
+	--color-base-300: #dce0e8;
 	--color-base-content: #4c4f69;
 
 	--color-solid: #eff1f5;
 	--color-contrast: black;
+	--muted: #5c5f77;
+	--overlay: #8839ef;
+	--teal: #179299;
+	--peach: #fe640b;
+	--pink: #ea76cb;
+	--ink-primary: #0f6070;
+	--ink-secondary: #4050c0;
+	--ink-accent: #1550c6;
+	--ink-info: #7325d6;
+	--ink-teal: #0d656b;
+	--ink-sky: #0a5c8c;
+	--ink-success: #276818;
+	--ink-warning: #865106;
+	--ink-error: #ad0c2f;
+	--ink-peach: #9c3c06;
+	--ink-pink: #a5277c;
+}
+
+@theme inline {
+	--color-muted: var(--muted);
+	--color-overlay: var(--overlay);
+	--color-teal: var(--teal);
+	--color-peach: var(--peach);
+	--color-pink: var(--pink);
+	--color-ink-primary: var(--ink-primary);
+	--color-ink-secondary: var(--ink-secondary);
+	--color-ink-accent: var(--ink-accent);
+	--color-ink-info: var(--ink-info);
+	--color-ink-teal: var(--ink-teal);
+	--color-ink-sky: var(--ink-sky);
+	--color-ink-success: var(--ink-success);
+	--color-ink-warning: var(--ink-warning);
+	--color-ink-error: var(--ink-error);
+	--color-ink-peach: var(--ink-peach);
+	--color-ink-pink: var(--ink-pink);
+}
+
+@theme {
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	--shadow-popover: 0 8px 24px rgb(0 0 0 / 0.1);
+	--animate-reveal: reveal 160ms var(--ease-out);
+	--animate-popover: popover-in 160ms var(--ease-out);
+	--animate-tooltip: tooltip-in 160ms var(--ease-out);
+	--animate-badge-in: badge-in 150ms var(--ease-out);
+	--animate-tab-in: tab-in 160ms var(--ease-out) both;
+	--animate-icon-pop: icon-pop 180ms var(--ease-out) both;
+	--animate-rise: rise 320ms var(--ease-out) backwards;
+	--animate-pop: pop 200ms var(--ease-out);
+
+	@keyframes reveal {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes popover-in {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
+
+	@keyframes tooltip-in {
+		from {
+			opacity: 0;
+			transform: translateY(4px) scale(0.98);
+		}
+	}
+
+	@keyframes badge-in {
+		from {
+			opacity: 0;
+			scale: 0.95;
+		}
+	}
+
+	@keyframes tab-in {
+		from {
+			opacity: 0;
+			transform: translateY(4px);
+		}
+	}
+
+	@keyframes icon-pop {
+		from {
+			opacity: 0;
+			transform: scale(0.84) rotate(-10deg);
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+
+	@keyframes pop {
+		from {
+			opacity: 0;
+			scale: 0.6;
+		}
+	}
+}
+
+::-webkit-scrollbar {
+	width: 0.625rem;
+	height: 0.625rem;
+}
+
+::-webkit-scrollbar-button {
+	display: none;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 0.1875rem solid transparent;
+	border-radius: 9999px;
+	background: color-mix(in oklab, var(--color-base-content) 30%, transparent) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in oklab, var(--color-base-content) 30%, transparent) transparent;
+	}
+}
+
+:where(a, button, summary, select, textarea, input, [tabindex]:not([tabindex='-1'])):not(
+		.input input
+	):focus-visible,
+.input:has(input:focus-visible) {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+:where(a, summary):focus-visible {
+	border-radius: var(--radius-selector);
+}
+
+.input input::placeholder {
+	color: var(--muted);
+	opacity: 1;
+}
+
+.skeleton {
+	@apply bg-base-content/5;
+}
+
+html {
+	scroll-padding-top: 5rem;
+}
+
+.has-tooltip {
+	-webkit-touch-callout: none;
+	user-select: none;
+}
+
+.container-general {
+	@apply flex flex-col items-center justify-center px-4 py-5 xl:py-10 2xl:px-0;
+}
+
+.modal-box {
+	--radius-box: 1rem;
+	box-shadow: var(--shadow-popover);
+	border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+
+.modal,
+.modal-box,
+.btn {
+	transition-timing-function: var(--ease-out);
+}
+
+@utility btn-surface {
+	--btn-bg: var(--surface, var(--color-base-100));
+	--btn-border: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+
+	@media (hover: hover) {
+		&:hover {
+			--btn-bg: color-mix(
+				in oklab,
+				var(--surface, var(--color-base-100)),
+				var(--color-base-content) 10%
+			);
+			--btn-border: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+		}
+	}
+}
+
+[data-theme='dark'] img[src$='ffz.svg'] {
+	filter: brightness(1000%);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) img[src$='ffz.svg'] {
+		filter: brightness(1000%);
+	}
+}
+
+@custom-variant still {
+	&:where([data-motion='off'] *) {
+		@slot;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&:where(:root:not([data-motion='on']) *) {
+			@slot;
+		}
+	}
+}
+
+@utility stagger {
+	animation: var(--animate-rise);
+	animation-delay: calc(min(var(--i, 0), 6) * 30ms);
+}
+
+@utility press {
+	transition-property:
+		color, background-color, border-color, box-shadow, transform, translate, scale;
+	transition-duration: 150ms;
+	transition-timing-function: var(--ease-out);
+
+	&:active:not(:disabled, [aria-disabled='true']) {
+		scale: 0.97;
+	}
+}
+
+@utility nudge {
+	transition-property: rotate, translate;
+	transition-duration: 200ms;
+	transition-timing-function: var(--ease-out);
+
+	@media (hover: hover) {
+		:where(.group):hover:not(:disabled, [aria-disabled='true']) & {
+			rotate: var(--nudge-rotate, 0deg);
+			translate: var(--nudge-x, 0) var(--nudge-y, 0);
+		}
+	}
+}
+
+@layer components {
+	.tooltip-card:popover-open {
+		animation: var(--animate-tooltip);
+	}
+
+	/* Texts that move when they don't fit, see `marquee.ts` */
+	.marquee {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		overflow-x: clip;
+	}
+
+	.marquee-track,
+	.marquee-text {
+		display: block;
+	}
+
+	.marquee-text {
+		width: fit-content;
+		max-width: 100%;
+		margin-inline: auto;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.marquee-moving > .marquee-track {
+		width: max-content;
+		animation: marquee var(--marquee-time) ease-in-out infinite alternate;
+	}
+
+	.marquee-moving .marquee-text {
+		max-width: none;
+		overflow: visible;
+	}
+}
+
+@keyframes marquee {
+	0%,
+	15% {
+		transform: none;
+	}
+	85%,
+	100% {
+		transform: translateX(var(--marquee-distance));
+	}
+}
+
+:root[data-motion='off'],
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+:root[data-motion='off'] .press:active {
+	scale: none;
+}
+
+:root[data-motion='off'] .nudge {
+	rotate: none;
+	translate: none;
+}
+
+/* The system setting applies unless the user turned animations on */
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion='on']),
+	:root:not([data-motion='on']) *,
+	:root:not([data-motion='on']) *::before,
+	:root:not([data-motion='on']) *::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+
+	:root:not([data-motion='on']) .press:active {
+		scale: none;
+	}
+
+	:root:not([data-motion='on']) .nudge {
+		rotate: none;
+		translate: none;
+	}
 }
 
 :root {
@@ -90,20 +444,8 @@
 	margin: 0;
 }
 
-.truncate {
-	display: inline-block !important;
-	max-width: 100% !important;
-	white-space: nowrap !important;
-	overflow: hidden !important;
-	text-overflow: ellipsis !important;
-}
-
-.skeleton {
-	@apply bg-base-content/5;
-}
-
 .markdown-content a {
-	@apply link text-secondary hover:link-secondary;
+	@apply link text-ink-accent hover:text-ink-primary transition-colors;
 }
 
 .markdown-content strong {
@@ -117,14 +459,80 @@
 	width: 1.75em;
 }
 
-.container-general {
-	@apply flex flex-col items-center justify-center px-4 py-5 xl:py-10 2xl:px-0;
-}
-
 .container-h {
 	@apply min-h-[calc(100vh-72px)];
 }
 
-[data-theme='dark'] img[src$='ffz.svg'] {
-	filter: brightness(1000%);
+@layer components {
+	.grid-tile {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 9.5rem;
+	}
+}
+
+@keyframes hero-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes gradient-shift {
+	from {
+		background-position: 0% 50%;
+	}
+	to {
+		background-position: 200% 50%;
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	to {
+		transform: translate3d(var(--drift-x, 24px), var(--drift-y, -16px), 0) scale(1.08);
+	}
+}
+
+.animate-gradient-shift {
+	background-size: 200% auto;
+	animation: gradient-shift 8s linear infinite;
+}
+
+.animate-drift {
+	animation: drift var(--drift-duration, 18s) ease-in-out infinite alternate;
+}
+
+.animate-hero-in {
+	animation: hero-in 0.45s var(--ease-out) both;
+}
+
+.reveal-hidden {
+	opacity: 0;
+	transform: translateY(12px);
+}
+
+.reveal-visible {
+	opacity: 1;
+	transform: translateY(0);
+	transition:
+		opacity 0.4s var(--ease-out),
+		transform 0.4s var(--ease-out);
+}
+
+[data-motion='off'] .reveal-hidden {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion='on']) .reveal-hidden {
+		opacity: 1;
+		transform: none;
+	}
 }

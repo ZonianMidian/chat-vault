@@ -1,6 +1,13 @@
+import type { ProviderId } from '#lib/providers/index.ts';
 import type { Emotes } from '#lib/types/common.ts';
 
-export const searchProviders = ['7tv', 'bttv', 'ffz', 'twitch'] as const;
+import { getProvider, providers, sortedBy } from '#lib/providers/index.ts';
+
+/** Providers with `emoteSearch`, in its order */
+export const searchProviders: readonly ProviderId[] = sortedBy(
+	providers,
+	(meta) => meta.emoteSearch?.order
+).map((meta) => meta.id);
 export const emoteFormats = ['all', 'animated', 'static'] as const;
 export const emoteSorts = [
 	'relevance',
@@ -12,13 +19,12 @@ export const emoteSorts = [
 	'date-asc'
 ] as const;
 
-export type SearchProvider = (typeof searchProviders)[number];
 export type EmoteFormat = (typeof emoteFormats)[number];
 export type EmoteSort = (typeof emoteSorts)[number];
 
 export interface EmoteSearchOptions {
 	query: string;
-	providers: SearchProvider[];
+	providers: ProviderId[];
 	format: EmoteFormat;
 	zeroWidth: boolean;
 	personal: boolean;
@@ -34,8 +40,8 @@ export interface SearchEmote extends Emotes {
 
 export interface EmoteSearchResult {
 	emotes: SearchEmote[];
-	failed: SearchProvider[];
-	skipped: SearchProvider[];
+	failed: ProviderId[];
+	skipped: ProviderId[];
 	next: string | null;
 }
 
@@ -54,26 +60,13 @@ export const defaultEmoteSearch: EmoteSearchOptions = {
 	limit: 25
 };
 
-interface Capabilities {
-	zeroWidth: boolean;
-	personal: boolean;
-	owner: boolean;
-	date: boolean;
-	minQuery: number;
-}
-
-const capabilities: Record<SearchProvider, Capabilities> = {
-	'7tv': { zeroWidth: true, personal: true, owner: true, date: true, minQuery: 1 },
-	bttv: { zeroWidth: true, personal: true, owner: true, date: true, minQuery: 3 },
-	ffz: { zeroWidth: true, personal: false, owner: true, date: true, minQuery: 1 },
-	twitch: { zeroWidth: false, personal: false, owner: false, date: false, minQuery: 1 }
-};
-
 export const sortField = (sort: EmoteSort): 'name' | 'owner' | 'date' | null =>
 	sort === 'relevance' ? null : (sort.split('-')[0] as 'name' | 'owner' | 'date');
 
-export function supportsSearch(provider: SearchProvider, options: EmoteSearchOptions): boolean {
-	const caps = capabilities[provider];
+export function supportsSearch(provider: ProviderId, options: EmoteSearchOptions): boolean {
+	const caps = getProvider(provider)?.emoteSearch;
+	if (!caps) return false;
+
 	const field = sortField(options.sort);
 	const query = options.query.trim();
 
@@ -94,7 +87,7 @@ const flag = (value: string | null): boolean => value === '1' || value === 'true
 export function parseEmoteSearch(params: URLSearchParams): EmoteSearchOptions {
 	const providers = (params.get('providers') ?? '')
 		.split(',')
-		.filter((name): name is SearchProvider => searchProviders.includes(name as SearchProvider));
+		.filter((name) => searchProviders.includes(name));
 
 	const limit = Number(params.get('limit'));
 

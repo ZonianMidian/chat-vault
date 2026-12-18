@@ -1,0 +1,137 @@
+# Adding a provider
+
+A provider is a folder in `src/lib/providers/`. The app finds it at build time: there is no list to register it in. Its folder name is its ID.
+
+```text
+src/lib/providers/<id>/
+  index.ts            Metadata: names, links, ID formats, search options. Runs in the browser too
+  index.server.ts     Capabilities: the functions that fetch data. Server only
+  <topic>.server.ts   The code behind them, e.g. emotes.server.ts, search.server.ts
+  types.ts            Raw upstream response types
+  data/*.json         Bundled data, imported only from .server.ts files
+static/logos/<id>.svg The logo
+```
+
+The `.server.ts` suffix makes SvelteKit refuse to bundle a file into the browser, so tokens and API code stay on the server. A provider never imports another provider. Code several providers share lives in [`src/lib/server/sources/`](../src/lib/server/sources) (PotatBotat, Lurkology, StreamDatabase, Supibot, Twitch GraphQL) or [`src/lib/server/providers/`](../src/lib/server/providers).
+
+[FrankerFaceZ](../src/lib/providers/ffz) is a small, complete example; [Twitch](../src/lib/providers/twitch) uses most hooks.
+
+## Skeleton
+
+`index.ts`:
+
+```ts
+import { defineProvider } from '../types';
+
+export default defineProvider({
+	id: 'example',
+	name: 'Example',
+	website: 'https://example.com',
+	order: 6,
+	kind: 'extension'
+});
+```
+
+`index.server.ts`:
+
+```ts
+import { defineServerProvider } from '#lib/server/providers/types.ts';
+import { getExampleGlobals, getExampleEmote } from './emotes.server';
+
+export default defineServerProvider({
+	emote: getExampleEmote,
+	globalEmotes: getExampleGlobals
+});
+```
+
+Add `static/logos/example.svg`, then run `pnpm dev`: the provider appears on the home page, in global emotes, `/emote/example/<id>`, `/api/providers` and the OpenAPI document.
+
+## Metadata (`index.ts`)
+
+[`ProviderMeta`](../src/lib/providers/types.ts) holds plain data and pure functions. Keep its imports to `../types` and `#lib/utils/ids.ts`.
+
+| Field            | Purpose                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `id`             | Lowercase letters, digits or `-`; must match the folder. Used in URLs, the API and cache keys          |
+| `name`           | Display name in the UI and the API                                                                     |
+| `website`        | Shown in `/api/providers`                                                                              |
+| `order`          | Position in tabs, home page lists, mixed lists and the API                                             |
+| `kind`           | `platform` hosts channels (Twitch); `extension` adds emotes to them (7TV)                              |
+| `aliases`        | Other names accepted in URLs and the API, e.g. `['stv', 'seventv']`                                    |
+| `logo`           | Logo path. Default `/logos/<id>.svg`                                                                   |
+| `canonicalId`    | Converts alternative ID formats, e.g. BetterTTV base58 to ObjectId                                     |
+| `baseEmoteId`    | ID of the emote a variant derives from; dates and origins are looked up for it                         |
+| `emoteDate`      | Reads the upload date from an emote ID, e.g. `ulidDate`                                                |
+| `emoteImage`     | Largest image of an emote by ID, for lists built from IDs only                                         |
+| `emoteIdPattern` | Emote ID format the API accepts. Default `/^[\w-]+$/`                                                  |
+| `emoteLinks`     | `{ hosts, path }` rules: links pasted into emote search open the emote. `path`'s first group is the ID |
+| `emoteIdScore`   | How likely a bare pasted ID is this provider's; `0` skips it, higher is tried first                    |
+| `channel`        | Channel links, login format and URL. Required with the `channel` capability                            |
+| `emoteSearch`    | Search filter support and position. Required with `searchEmotes`                                       |
+| `emoteChannels`  | `paging: 'page' \| 'cursor'` and an optional `pageLimit`. Required with `emoteChannels`                |
+| `images`         | Image sizes, and hosts that block hotlinking, are slow or lack CORS headers                            |
+
+`channel.searchOrder` lists the platform in channel search and live channels; it needs `searchChannels`. The registry checks these pairs when it loads.
+
+List the image kinds whose CDN sends no CORS headers in `images.noCors`. Previews then load them through wsrv.nl, and the server reads their file sizes with a HEAD or a one-byte range request, cached for days, because the browser can't read the original's size and the wsrv.nl copy is re-encoded.
+
+## Capabilities (`index.server.ts`)
+
+[`ServerProvider`](../src/lib/server/providers/types.ts) lists every capability. Only `emote` and `globalEmotes` are required. Leave the rest out and the UI hides the matching tabs, buttons and filters, and the API answers `400` for them. Every function returns the shared types in [`src/lib/types/common.ts`](../src/lib/types/common.ts).
+
+| Capability                           | Called for                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
+| `emote(id, context)`                 | `/emote/<id>/<emote>`                                                          |
+| `globalEmotes()`                     | `/emote/global`                                                                |
+| `set(id)`                            | `/set/<id>/<set>`                                                              |
+| `searchEmotes(options, page)`        | `/emote/search`. Use `fetchRange` and `toOffset` from `server/emotes/pages.ts` |
+| `emoteChannels(id, page, before)`    | The Channels tab of an emote                                                   |
+| `channelEmotes[platform](channelId)` | The provider's tab on a channel of `platform`, e.g. `{ twitch: … }`            |
+| `variants(emote)`                    | The Variants tab                                                               |
+| `badge(id, context)`                 | `/badge/<id>/<badge>`                                                          |
+| `resolveBadge(id, globals)`          | Turns an alternative badge ID into the canonical one                           |
+| `globalBadges(i18n)`                 | `/badge/global`                                                                |
+| `channel(login, i18n)`               | `/channel/<id>/<login>`                                                        |
+| `resolveChannel(login)`              | Turns a handle or ID into the canonical login. Default: lowercase              |
+| `searchChannels(query)`              | `/channel/search`                                                              |
+| `liveChannels`                       | Channel search without a query: `page(cursor, count)`, `isCursor`, `retry`     |
+
+Optional hooks add metadata from outside sources:
+
+| Hook                                       | Adds                                                                                    |
+| ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `dates.local`                              | Bundled `{ id: { addedAt, removedAt } }` dates for emotes or badges                     |
+| `dates.globalEmotes`, `dates.globalBadges` | Remote dates for global lists. `dates.globalSet` names the set that gets them           |
+| `usage.channel(channelId)`                 | Chat usage counts on channel tabs and sets; `potatChannelUsage(code)` covers PotatBotat |
+| `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                       |
+| `usage.globalBadges()`                     | How many chatters wear each global badge                                                |
+| `extras.emote`, `extras.badge`             | Dates and history on emote and badge pages                                              |
+| `origins`                                  | How Supibot origin notes match this provider's emotes                                   |
+| `cache`                                    | Per-capability cache overrides; see [Caching](#caching)                                 |
+
+Fill the `Emotes` fields list responses already carry (`animated`, `zero_width`, `approved`, `createdAt`) without extra requests. Leave `uses` and missing dates to these hooks.
+
+## Fetch and validate
+
+- Use `requestJson<T>(source, url)` or `requestOk` from [`http.ts`](../src/lib/server/http.ts). They apply the timeout and user agent from the config, log slow and failed requests, and share identical concurrent reads. Name the source `[Provider] Action`, e.g. `[FrankerFaceZ] Search`.
+- Throw `new ProviderError(source, 404)` when the item does not exist and `new ProviderError(source, 502)` for a malformed answer. The API turns a 404 into `404 Not Found` and other provider failures into `503`. Throw `RequestError(400, …)` for invalid input before calling upstream.
+- With a fallback source, try it on any failure, including a 404, and rethrow the first error if it fails too. See `getTwitchEmote` in [`twitch/emotes.server.ts`](../src/lib/providers/twitch/emotes.server.ts).
+- Report an upstream rate limit as `ProviderError(source, 503)`, like `gql` in [`7tv/shared.server.ts`](../src/lib/providers/7tv/shared.server.ts). Search waits for each provider only up to a deadline, so a slow one is left out of the page instead of delaying it.
+
+## Caching
+
+Caching is automatic. The registry wraps every capability and hook above (except `resolveBadge`, which makes no requests) in the shared cache from [`cache.ts`](../src/lib/server/cache.ts), keyed by provider, capability and arguments. Write plain async functions and do not call the cache yourself.
+
+- TTLs are set per capability in [`server/providers/cache.ts`](../src/lib/server/providers/cache.ts). Override one in `index.server.ts` with `cache: { searchEmotes: 60 }` (fresh seconds), or `cache: { globalBadges: false }` for data that needs no network.
+- A value past its TTL is refreshed from upstream. If upstream fails or takes longer than a few seconds, the last good value is served instead (it is kept for days) and the request keeps running to update it. While upstream stays down, stale values are served at once and it is retried in the background.
+- Throw on failure; never return placeholder data such as `[]` or `null` for an outage. Errors are never stored, so a throw is what lets the stale value be served.
+- Only data shared beyond one capability, such as an index built from responses or a list every page reads, gets its own `cached(...)` call, with a comment saying why.
+- `globalEmotes` and `globalBadges` are also kept warm in the background: a timer started by the `init` hook in [`hooks.server.ts`](../src/hooks.server.ts) refetches them every few minutes once they are older than `cache.globalsMaxAge` (one hour by default), one at a time, skipping lists whose upstream is down. Global badges stay warm in the default locale and in any other locale a visitor has cached. See [`server/providers/refresh.ts`](../src/lib/server/providers/refresh.ts).
+- Usage hooks answer within a deadline of under two seconds. A page whose counts miss it renders without them and streams them once they arrive; the JSON API leaves them out until they are cached.
+
+## Test
+
+1. Add fetch cases to [`providers.test.ts`](../src/lib/server/providers/providers.test.ts): stub fetch with `responses({ host: [replies] })` and assert the parsed result, the 404 and malformed-response paths, and any fallback.
+2. Add the provider's links and aliases to [`links.test.ts`](../src/lib/links.test.ts), and its order and capabilities to the registry tests in [`src/lib/providers/registry.test.ts`](../src/lib/providers/registry.test.ts) and [`src/lib/server/providers/registry.test.ts`](../src/lib/server/providers/registry.test.ts).
+3. Run `pnpm test`, `pnpm check`, `pnpm lint` and `pnpm build`. The registry throws on a missing export, a duplicate ID or alias, or metadata without its capability.
+4. Run `pnpm dev` and open the provider's pages and their JSON twins, e.g. `/emote/<id>/<emote>` and `/api/emote/<id>/<emote>`, plus `/api/providers`.

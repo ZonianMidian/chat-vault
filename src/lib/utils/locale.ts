@@ -16,7 +16,7 @@ const localeMapping: Record<string, Record<string, string>> = {
 	}
 };
 
-export function normalizeLocale(locale: string): string {
+function normalizeLocale(locale: string): string {
 	return locale.trim().replace(/_/g, '-');
 }
 

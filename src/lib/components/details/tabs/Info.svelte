@@ -1,8 +1,4 @@
 <script lang="ts">
-	import { typeLabels, type Badge, type Emote } from '#lib/types/common.ts';
-
-	import { resolve } from '$app/paths';
-	import { _, date } from 'svelte-i18n';
 	import {
 		SquareMousePointer,
 		CircleCheckBig,
@@ -18,6 +14,10 @@
 		Tags,
 		Eye
 	} from '@lucide/svelte';
+	import { typeLabels, type Badge, type Emote } from '#lib/types/common.ts';
+	import { channelLogin } from '#lib/utils/index.ts';
+	import { date, _ } from 'svelte-i18n';
+	import { resolve } from '$app/paths';
 
 	import MenuContent from '#lib/components/MenuContent.svelte';
 	import TabContent from '#lib/components/TabContent.svelte';
@@ -43,11 +43,11 @@
 
 	const isDeleted = $derived(!!emote?.deleted || !!deletedAt);
 
+	const value = 'text-ink-sky';
+	const linkValue = 'text-ink-sky link hover:decoration-2';
+
 	function artistHref(artist: NonNullable<Emote['artist']>): ReturnType<typeof resolve> {
-		const login =
-			artist.platform === 'youtube' && artist.id
-				? artist.id
-				: (artist.username?.toLocaleLowerCase() ?? '');
+		const login = channelLogin(artist);
 
 		return login
 			? resolve('/channel/[provider]/[login]', { provider: artist.platform, login })
@@ -56,9 +56,9 @@
 </script>
 
 <TabContent {isActive}>
-	<ul class="menu menu-horizontal bg-base-100 w-full">
+	<ul class:animate-tab-in={isActive} class="menu menu-horizontal bg-base-100 w-full">
 		{#if !item}
-			{#each { length: placeholderCount }}
+			{#each Array.from({ length: placeholderCount }, (_, i) => i) as index (index)}
 				<li>
 					<div class="flex items-center gap-2">
 						<div class="skeleton h-4 w-4 rounded"></div>
@@ -71,6 +71,7 @@
 				<MenuContent
 					icon={isDeleted ? Shredder : emote.public ? Eye : Lock}
 					label="emote.info.status.label"
+					valueClass={isDeleted ? 'text-ink-error' : value}
 					content={isDeleted
 						? $_('emote.info.status.deleted')
 						: emote.public
@@ -83,6 +84,7 @@
 				<MenuContent
 					icon={CalendarPlus}
 					label="common.info.created"
+					valueClass={value}
 					content={$date(new Date(createdAt), { format: 'long' })}
 				/>
 			{/if}
@@ -91,6 +93,7 @@
 				<MenuContent
 					icon={CalendarX2}
 					label="common.info.removed"
+					valueClass={value}
 					content={$date(new Date(deletedAt), { format: 'long' })}
 				/>
 			{/if}
@@ -100,6 +103,7 @@
 					icon={Brush}
 					label="emote.info.artist"
 					internalHref={artistHref(emote.artist)}
+					valueClass={linkValue}
 					content={emote.artist.username}
 				/>
 			{/if}
@@ -108,6 +112,7 @@
 				<MenuContent
 					icon={Tags}
 					label="emote.info.type.label"
+					valueClass={value}
 					content={$_(typeLabels[item.type] ?? 'common.unknown')}
 				/>
 			{/if}
@@ -116,18 +121,25 @@
 				<MenuContent
 					icon={Coins}
 					label="badge.info.cost"
+					valueClass={value}
 					content={$_('badge.bits', { values: { cost: item.cost } })}
 				/>
 			{/if}
 
 			{#if item.tier}
-				<MenuContent icon={Coins} label="emote.info.tier" content={String(item.tier)} />
+				<MenuContent
+					icon={Coins}
+					label="emote.info.tier"
+					valueClass={value}
+					content={String(item.tier)}
+				/>
 			{/if}
 
 			{#if badge?.description}
 				<MenuContent
 					icon={TextInitial}
 					label="badge.info.description"
+					valueClass={value}
 					content={badge.description}
 				/>
 			{/if}
@@ -136,6 +148,7 @@
 				<MenuContent
 					icon={SquareMousePointer}
 					label="badge.info.action.label"
+					valueClass={badge.clickURL ? linkValue : value}
 					content={$_(`badge.info.action.${badge.clickAction.toLowerCase()}`)}
 					externalHref={badge.clickURL || null}
 				/>
@@ -145,6 +158,7 @@
 				<MenuContent
 					icon={emote.approved ? CircleCheckBig : CircleX}
 					label="emote.info.approved"
+					valueClass={emote.approved ? value : 'text-ink-error'}
 					content={emote.approved ? $_('common.yes') : $_('common.no')}
 				/>
 			{/if}
@@ -157,6 +171,7 @@
 						provider: item.provider,
 						id: item.setId
 					})}
+					valueClass={linkValue}
 					content={item.setId}
 				/>
 			{/if}

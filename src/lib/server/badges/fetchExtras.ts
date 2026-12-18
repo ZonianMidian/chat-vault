@@ -1,16 +1,8 @@
-import type { Badge, Extras } from '#lib/types/common.ts';
+import type { Extras, Badge } from '#lib/types/common.ts';
 
-import { fetchStreamDatabase } from '#lib/server/streamdatabase.ts';
-import DateData from '#lib/server/badges/data/dates.json';
-import { customBadges } from '#lib/server/providers/twitch.ts';
-import { cached, profiles } from '#lib/server/cache.ts';
+import { localBadgeDates } from '../metadata/dates';
+import { getServerProvider } from '../providers';
 import { log } from '#lib/server/logger.ts';
-
-interface Dates {
-	badgeName: string | null;
-	addedAt: string | null;
-	removedAt: string | null;
-}
 
 function emptyExtras(): Extras {
 	return {
@@ -27,26 +19,15 @@ async function buildExtras(badge: Badge): Promise<Extras> {
 	const { provider } = badge;
 	const version = badge.version.split('/')[0];
 	const badgeId = `${badge.id}${version ? `/${version}` : ''}`;
-	const channel = badge.owner?.username?.toLowerCase();
 
-	if (!['twitch', 'kick'].includes(provider) || /^\d{1,5}$/.test(badgeId)) {
-		return result;
-	}
+	// Bare numeric IDs are channel sub badges, which no source dates
+	if (/^\d{1,5}$/.test(badgeId)) return result;
 
-	const dateInfo = (DateData as Record<string, Record<string, Dates>>)[provider]?.[badge.id];
-	if (dateInfo?.addedAt) result.createdAt = new Date(dateInfo.addedAt);
-	if (dateInfo?.removedAt) result.deletedAt = new Date(dateInfo.removedAt);
+	const local = localBadgeDates(provider, badge.id);
+	result.createdAt = local.createdAt;
+	result.deletedAt = local.deletedAt;
 
-	if (provider !== 'twitch') return result;
-
-	const info =
-		channel && customBadges.includes(badge.id)
-			? await fetchStreamDatabase(
-					'channel-badges',
-					`${encodeURIComponent(channel)}/${badgeId}`
-				)
-			: await fetchStreamDatabase('global-badges', badgeId);
-
+	const info = await getServerProvider(provider)?.extras?.badge?.(badge, badgeId);
 	if (info) {
 		result.createdAt = info.createdAt ?? result.createdAt;
 		result.deletedAt ??= info.deletedAt;
@@ -59,11 +40,7 @@ async function buildExtras(badge: Badge): Promise<Extras> {
 
 export async function fetchExtras(badge: Badge): Promise<Extras> {
 	try {
-		return await cached(
-			`badge-extras:${badge.provider}:${badge.id}:${badge.version}`,
-			profiles.extras,
-			() => buildExtras(badge)
-		);
+		return await buildExtras(badge);
 	} catch (err) {
 		log.error('Badge', `Could not get the extras of ${badge.provider}/${badge.id}`, err);
 		return emptyExtras();

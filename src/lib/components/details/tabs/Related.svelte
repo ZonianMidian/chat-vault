@@ -28,18 +28,18 @@
 <TabContent {isActive}>
 	<Pagination
 		{currentPage}
-		totalItems={items.length}
-		{itemsPerPage}
 		{maxPage}
 		onPrevPage={() => (currentPage = Math.max(1, currentPage - 1))}
 		onNextPage={() => (currentPage = Math.min(maxPage, currentPage + 1))}
 	/>
 
-	<ImageGrid
-		logo={true}
-		linkPrefix={type}
-		items={pageItems}
-		nameKey={type === 'emote' ? 'name' : 'title'}
-		versionKey={type === 'badge' ? 'version' : null}
-	/>
+	<div class:animate-tab-in={isActive}>
+		<ImageGrid
+			logo={true}
+			linkPrefix={type}
+			items={pageItems}
+			nameKey={type === 'emote' ? 'name' : 'title'}
+			versionKey={type === 'badge' ? 'version' : null}
+		/>
+	</div>
 </TabContent>

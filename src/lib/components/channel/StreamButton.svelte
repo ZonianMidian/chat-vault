@@ -1,11 +1,14 @@
 <script lang="ts">
 	import type { OfflineInfo, StreamInfo } from '#lib/types/common.ts';
 
-	import { displayImage, getElapsed } from '#lib/utils/index.ts';
+	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { getFlagEmoji } from '#lib/tools/language.ts';
-	import { X } from '@lucide/svelte';
-	import { onMount } from 'svelte';
+	import { getElapsed } from '#lib/utils/index.ts';
+	import { Clock, Eye, X } from '@lucide/svelte';
 	import { _ } from 'svelte-i18n';
+
+	import MediaImage from '#lib/components/MediaImage.svelte';
+	import Marquee from '#lib/components/Marquee.svelte';
 
 	let {
 		stream,
@@ -20,22 +23,15 @@
 	const hasDetails = $derived(!!stream || !!preview || !!title);
 
 	let modal = $state<HTMLDialogElement>();
-	let previewImage = $state<HTMLImageElement>();
-	let categoryImage = $state<HTMLImageElement>();
-	let previewLoadedFor = $state<string | null>(null);
-	let categoryLoadedFor = $state<string | null>(null);
 	let elapsed = $state('');
 
-	onMount(() => {
-		const update = () => (elapsed = getElapsed(stream?.createdAt ?? null));
+	$effect(() => {
+		const startedAt = stream?.createdAt;
+		if (!startedAt) return;
+
+		const update = () => (elapsed = getElapsed(startedAt));
 
 		update();
-		if (previewImage?.complete && previewImage.naturalWidth > 0) {
-			previewLoadedFor = preview;
-		}
-		if (categoryImage?.complete && categoryImage.naturalWidth > 0) {
-			categoryLoadedFor = stream?.category?.boxArt ?? null;
-		}
 		const timer = setInterval(update, 1000);
 
 		return () => clearInterval(timer);
@@ -43,19 +39,20 @@
 </script>
 
 <button
+	type="button"
 	onclick={() => modal?.showModal()}
 	disabled={!hasDetails}
-	class="btn rounded-full font-semibold transition-colors duration-200 {stream
-		? 'btn-error text-white'
+	class="btn still:transition-none min-h-11 rounded-full font-semibold transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.98] sm:min-h-10 {stream
+		? 'border-transparent bg-[#d20f39] text-white hover:bg-[#b80d32]'
 		: hasDetails
 			? 'btn-soft'
 			: 'btn-soft btn-disabled'}"
 >
 	{#if stream}
-		<span class="flex items-center space-x-2">
-			<span class="relative flex h-3 w-3">
+		<span class="flex items-center gap-2">
+			<span class="relative flex h-2.5 w-2.5" aria-hidden="true">
 				<span
-					class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"
+					class="still:hidden absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"
 				></span>
 				<span class="relative inline-flex h-full w-full rounded-full bg-white"></span>
 			</span>
@@ -69,6 +66,7 @@
 {#if hasDetails}
 	<dialog
 		bind:this={modal}
+		aria-label={title ?? $_('channel.preview')}
 		class="modal modal-backdrop-blur inset-0 z-50 backdrop-brightness-50"
 		onclick={(event) => {
 			if (event.target === modal) modal?.close();
@@ -80,68 +78,50 @@
 		>
 			<form method="dialog">
 				<button
-					class="btn btn-sm btn-circle btn-ghost absolute top-3 right-3 z-10 text-white hover:text-gray-300"
+					type="submit"
+					aria-label={$_('common.close')}
+					{@attach tooltip(() => ({ title: $_('common.close') }))}
+					class="btn press btn-sm btn-circle bg-base-100/85 hover:bg-base-100 text-base-content absolute top-3 right-3 z-10 min-h-10 min-w-10 border-0 shadow sm:min-h-8 sm:min-w-8"
 				>
-					<X class="h-5 w-5" />
+					<X class="h-5 w-5" aria-hidden="true" />
 				</button>
 			</form>
 
 			{#if preview}
 				<figure class="mb-4">
-					<div class="relative">
-						{#if previewLoadedFor !== preview}
-							<div class="skeleton absolute inset-0 z-0 h-90 w-160 rounded-sm"></div>
-						{/if}
-						<img
-							bind:this={previewImage}
-							class="relative z-10 block h-auto w-full max-w-full rounded-sm"
-							title={$_('channel.preview')}
-							alt={$_('channel.preview')}
-							src={displayImage(preview)}
-							draggable="false"
-							loading="lazy"
-							onload={() => (previewLoadedFor = preview)}
-							onerror={() => (previewLoadedFor = preview)}
-						/>
-					</div>
+					<MediaImage
+						src={preview}
+						alt={$_('channel.preview')}
+						width={640}
+						height={360}
+						fit="cover"
+						class="aspect-video w-full rounded-lg"
+					/>
 				</figure>
 			{/if}
 
 			<div class="px-2">
 				{#if title}
-					<h2 class="card-title mt-2 truncate text-xl md:text-2xl">
-						{title}
+					<h2 class="card-title mt-2 text-xl md:text-2xl" {title}>
+						<Marquee text={title} always class="mx-0" />
 					</h2>
 				{/if}
 				{#if stream}
 					<div class="mt-3 flex flex-wrap gap-3">
 						{#if stream.category?.boxArt}
-							<div class="relative shrink-0">
-								{#if categoryLoadedFor !== stream.category.boxArt}
-									<div
-										class="skeleton absolute inset-0 z-0 h-20 w-15 rounded-sm"
-									></div>
-								{/if}
-								<img
-									bind:this={categoryImage}
-									title={$_('channel.category')}
-									src={displayImage(stream.category.boxArt)}
-									alt={$_('channel.category')}
-									class="relative z-10 h-20 w-15 rounded-sm"
-									draggable="false"
-									loading="lazy"
-									onload={() =>
-										(categoryLoadedFor = stream.category?.boxArt ?? null)}
-									onerror={() =>
-										(categoryLoadedFor = stream.category?.boxArt ?? null)}
-								/>
-							</div>
+							<MediaImage
+								src={stream.category.boxArt}
+								alt={stream.category.name}
+								width={60}
+								height={80}
+								fit="cover"
+								class="h-20 w-15 rounded-sm"
+							/>
 						{/if}
 						<div class="flex min-w-0 flex-1 flex-col justify-center space-y-1">
 							{#if stream.category}
 								<a
-									class="link text-md text-secondary hover:link-secondary w-fit truncate md:text-xl"
-									aria-label={$_('channel.category')}
+									class="link text-ink-accent hover:text-ink-primary w-fit max-w-full truncate text-base font-semibold transition-colors md:text-xl"
 									href={stream.category.url}
 									rel="external noopener noreferrer"
 									target="_blank"
@@ -149,16 +129,36 @@
 									{stream.category.name}
 								</a>
 							{/if}
-							<p class="md:text-md text-sm">
-								{$_('channel.viewers', { values: { count: stream.viewers } })}
+							<p
+								class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm md:text-base"
+							>
+								<span
+									class="bg-peach/12 inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium tabular-nums"
+								>
+									<Eye
+										class="text-ink-peach h-3.5 w-3.5 shrink-0"
+										aria-hidden="true"
+									/>
+									{$_('channel.viewers', { values: { count: stream.viewers } })}
+								</span>
 								{#if stream.language}
-									· {stream.language}
-									{getFlagEmoji(stream.language)}
+									<span aria-hidden="true">·</span>
+									<span>{stream.language} {getFlagEmoji(stream.language)}</span>
 								{/if}
-								{stream.isMature ? ` · 🔞 ${$_('channel.mature')}` : ''}
+								{#if stream.isMature}
+									<span aria-hidden="true">·</span>
+									<span class="badge badge-warning badge-sm">
+										{$_('channel.mature')}
+									</span>
+								{/if}
 							</p>
 							{#if stream.createdAt}
-								<p class="md:text-md text-sm text-gray-500">{elapsed}</p>
+								<p
+									class="text-muted flex items-center gap-1.5 text-sm font-medium tabular-nums md:text-base"
+								>
+									<Clock class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+									{elapsed}
+								</p>
 							{/if}
 						</div>
 					</div>

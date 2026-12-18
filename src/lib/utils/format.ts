@@ -1,8 +1,8 @@
 export function formatFileSize(bytes: number): string {
-	if (bytes === 0) return '0 B';
+	if (bytes <= 0) return '0 B';
 	const k = 1024;
 	const sizes = ['B', 'KB', 'MB', 'GB'];
-	const i = Math.floor(Math.log(bytes) / Math.log(k));
+	const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
 	return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
@@ -20,4 +20,11 @@ export function getElapsed(time: Date | string | null): string {
 
 export function getSubscriptionTier(version: number): 1 | 2 | 3 {
 	return version >= 3000 ? 3 : version >= 2000 ? 2 : 1;
+}
+
+export function toIsoDate(value: Date | null | number | string | undefined): null | string {
+	if (value == null || value === '') return null;
+
+	const date = value instanceof Date ? value : new Date(value);
+	return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }

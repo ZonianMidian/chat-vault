@@ -1,30 +1,11 @@
+import type { ImageKind, ImageInfo } from '#lib/providers/types.ts';
 import type { Sizes } from '#lib/types/common.ts';
 
-import { formatFileSize } from './format';
+import { getProvider, providers } from '#lib/providers/index.ts';
 import { includesFromArray } from './text';
+import { formatFileSize } from './format';
 
-export const imageProxy = 'https://wsrv.nl/?n=-1&url=';
-
-const blockingHosts = /^https?:\/\/yt3\.(?:ggpht|googleusercontent)\.com\//i;
-
-type ImageKind = 'emote' | 'badge';
-
-const imageDimensions: Record<ImageKind, Record<string, number[]>> = {
-	emote: {
-		'7tv': [32, 64, 96, 128],
-		twitch: [28, 56, 112],
-		youtube: [24, 48, 96],
-		bttv: [28, 56, 112],
-		kick: [35, 70, 140],
-		ffz: [32, 64, 128]
-	},
-	badge: {
-		'7tv': [18, 36, 54, 72],
-		twitch: [18, 36, 72],
-		kick: [18, 36, 72],
-		ffz: [18, 36, 72]
-	}
-};
+const imageProxy = 'https://wsrv.nl/?n=-1&url=';
 
 const defaultDimensions: Record<ImageKind, number[]> = {
 	emote: [32, 64, 128],
@@ -35,16 +16,43 @@ export function getImageSizes(
 	kind: ImageKind,
 	provider: string
 ): { width: number; height: number }[] {
-	return (imageDimensions[kind][provider] ?? defaultDimensions[kind]).map((size) => ({
+	const sizes = getProvider(provider)?.images?.sizes?.[kind] ?? defaultDimensions[kind];
+
+	return sizes.map((size) => ({
 		width: size,
 		height: size
 	}));
 }
 
-export const proxyImage = (url: string): string => imageProxy + encodeURIComponent(url);
+const hostsOf = (key: 'blockedHosts' | 'slowHosts'): RegExp[] =>
+	providers.flatMap(({ images }) => images?.[key] ?? []);
+
+const blockedHosts = hostsOf('blockedHosts');
+const slowHosts = hostsOf('slowHosts');
+
+const matchesAny = (patterns: RegExp[], url: string): boolean =>
+	patterns.some((pattern) => pattern.test(url));
+
+const proxyImage = (url: string): string => imageProxy + encodeURIComponent(url);
 
 export function displayImage(url: string): string {
-	return blockingHosts.test(url) ? proxyImage(url) : url;
+	return matchesAny(blockedHosts, url) ? proxyImage(url) : url;
+}
+
+export const prefersCdn = (url: string): boolean => matchesAny(slowHosts, url);
+
+/** Image rules of a provider, for previews */
+export const imageRules = (provider: string): ImageInfo => getProvider(provider)?.images ?? {};
+
+/**
+ * wsrv.nl is faster than most provider CDNs, but refuses very long animations: callers fall back
+ * to the original URL. Slow hosts keep WebP output because PNG output with `n=-1` stacks every
+ * frame.
+ */
+export function cdnImage(url: string): string {
+	if (!/^https?:\/\//i.test(url) || /^https?:\/\/wsrv\.nl\//i.test(url)) return url;
+
+	return prefersCdn(url) ? `${proxyImage(url)}&output=webp` : proxyImage(url);
 }
 
 export function resizeImageUrl(url: string, size: number): string {

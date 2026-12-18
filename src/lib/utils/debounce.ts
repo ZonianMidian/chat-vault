@@ -8,32 +8,26 @@ export function debounce<A extends unknown[]>(
 	func: (...args: A) => void,
 	wait: number
 ): Debounced<A> {
-	let timeoutId: ReturnType<typeof setTimeout> | null = null;
-	let lastArgs: A | null = null;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	let pending: A | null = null;
 
 	const debounced = (...args: A): void => {
-		lastArgs = args;
-		if (timeoutId !== null) clearTimeout(timeoutId);
-
-		timeoutId = setTimeout(() => {
-			timeoutId = null;
-			func(...args);
-		}, wait);
+		clearTimeout(timer);
+		pending = args;
+		timer = setTimeout(debounced.flush, wait);
 	};
 
 	debounced.cancel = (): void => {
-		if (timeoutId !== null) {
-			clearTimeout(timeoutId);
-			timeoutId = null;
-		}
+		clearTimeout(timer);
+		timer = undefined;
+		pending = null;
 	};
 
 	debounced.flush = (): void => {
-		if (timeoutId !== null && lastArgs) {
-			clearTimeout(timeoutId);
-			timeoutId = null;
-			func(...lastArgs);
-		}
+		if (!pending) return;
+		const args = pending;
+		debounced.cancel();
+		func(...args);
 	};
 
 	return debounced;

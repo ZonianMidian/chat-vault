@@ -9,30 +9,41 @@
 		content = null,
 		icon: Icon = null,
 		internalHref = null,
-		externalHref = null
+		externalHref = null,
+		valueClass = ''
 	}: {
 		label: string;
 		content?: string | null;
-		icon?: Component<{ class?: string }> | null;
+		icon?: Component<{ class?: string; 'aria-hidden'?: 'true' }> | null;
 		internalHref?: ResolvedPathname | null;
 		externalHref?: string | null;
+		valueClass?: string;
 	} = $props();
+
+	const resolvedValueClass = $derived(
+		valueClass ||
+			(internalHref || externalHref
+				? 'text-ink-accent link hover:text-ink-primary'
+				: 'text-base-content')
+	);
 </script>
 
 {#snippet body()}
 	{#if Icon}
-		<Icon class="h-4 w-4" />
+		<Icon class="text-muted h-4 w-4 shrink-0" aria-hidden="true" />
 	{/if}
 
 	<div>
-		{$_(label)}:
-		<span class={internalHref || externalHref ? 'text-secondary link' : 'text-primary'}>
+		<span class="text-muted">{$_(label)}:</span>
+		<span
+			class="still:transition-none font-medium tabular-nums transition-colors duration-150 {resolvedValueClass}"
+		>
 			{content}
 		</span>
 	</div>
 {/snippet}
 
-<li class="w-fit {internalHref || externalHref ? '' : 'pointer-events-none'}">
+<li class="w-fit">
 	{#if internalHref}
 		<a href={internalHref}>
 			{@render body()}
@@ -42,6 +53,8 @@
 			{@render body()}
 		</a>
 	{:else}
-		<span>{@render body()}</span>
+		<span class="cursor-default hover:bg-transparent active:bg-transparent">
+			{@render body()}
+		</span>
 	{/if}
 </li>

@@ -1,12 +1,27 @@
+<script module lang="ts">
+	const expanded: Record<string, number> = {};
+</script>
+
 <script lang="ts">
-	import type { Badges, Channel, Emotes, Variant, User } from '#lib/types/common.ts';
+	import type { TooltipContent, TooltipPart, CountKind } from '#lib/tools/tooltip.svelte.ts';
+	import type { Channel, Variant, Badges, Emotes, User } from '#lib/types/common.ts';
 
+	import { providerName, providerLogo } from '#lib/providers/index.ts';
+	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
+	import { channelLogin, getCheerName } from '#lib/utils/index.ts';
+	import { animated, appear } from '#lib/tools/motion.ts';
+	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { Layers2, EyeOff } from '@lucide/svelte';
+	import { flip } from 'svelte/animate';
+	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
-	import { getCheerName } from '#lib/utils/index.ts';
-	import { Layers2 } from '@lucide/svelte';
-	import { _ } from 'svelte-i18n';
+	import { browser } from '$app/env';
+	import { page } from '$app/state';
 
-	import GridImage from '#lib/components/GridImage.svelte';
+	import MediaImage from '#lib/components/MediaImage.svelte';
+	import UsageCount from '#lib/components/UsageCount.svelte';
+	import ShowMore from '#lib/components/ShowMore.svelte';
+	import Marquee from '#lib/components/Marquee.svelte';
 
 	type Item = Channel | Emotes | Badges | Variant | User;
 
@@ -20,7 +35,8 @@
 		isLoading = false,
 		nameKey = 'name',
 		logo = false,
-		idKey = 'id'
+		idKey = 'id',
+		batch = 63
 	}: {
 		items?: Item[];
 		versionKey?: null | string;
@@ -32,17 +48,58 @@
 		nameKey?: string;
 		logo?: boolean;
 		idKey?: string;
+		/** Tiles per batch, 0 renders all at once */
+		batch?: number;
 	} = $props();
 
-	const field = (item: Item, key: string): string =>
-		((item as unknown as Record<string, unknown>)[key] as string) ?? '';
+	const preferences = getPreferences();
+
+	const memory = $derived(
+		browser && items.length > batch
+			? `${page.url.pathname}|${items.length}|${items[0] ? itemKey(items[0]) : ''}`
+			: null
+	);
+
+	let limit = $derived(batch > 0 ? Math.max(batch, (memory && expanded[memory]) || 0) : Infinity);
+
+	const shown = $derived(items.length > limit ? items.slice(0, limit) : items);
+
+	const keys = $derived.by(() => {
+		const seen: Record<string, true> = Object.create(null);
+
+		return shown.map((item, index) => {
+			const base = itemKey(item);
+			const key = seen[base] ? `${base}#${index}` : base;
+			seen[key] = true;
+			return key;
+		});
+	});
+
+	const showLogo = $derived(logo && preferences.logos);
+
+	function itemKey(item: Item): string {
+		return [providerKey, idKey, versionKey]
+			.map((key) => (key ? field(item, key) : ''))
+			.join(':');
+	}
+
+	function showMore() {
+		limit += batch;
+		if (memory) expanded[memory] = limit;
+	}
+
+	function field(item: Item, key: string): string {
+		const value = (item as unknown as Record<string, unknown>)[key];
+		return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+	}
+
+	function extra<K extends keyof Emotes>(item: Item, key: K): Emotes[K] | undefined {
+		return key in item ? (item as Emotes)[key] : undefined;
+	}
 
 	function getHref(item: Item): ReturnType<typeof resolve> {
 		if (linkPrefix === 'channel' && 'platform' in item) {
-			const login =
-				item.platform === 'youtube' && 'id' in item && item.id
-					? item.id
-					: item.username?.toLocaleLowerCase();
+			const login = channelLogin(item);
 
 			return login
 				? resolve('/channel/[provider]/[login]', {
@@ -72,41 +129,133 @@
 
 		return name;
 	}
+
+	function getOwner(item: Item): string | undefined {
+		return linkPrefix === 'emote' && 'owner' in item && item.owner ? item.owner : undefined;
+	}
+
+	function getValue(item: Item): string | undefined {
+		return 'value' in item && item.value && linkPrefix ? item.value : undefined;
+	}
+
+	function getCreated(item: Item): string | undefined {
+		const created = extra(item, 'createdAt');
+		const time = created ? new Date(created) : null;
+		if (!time || Number.isNaN(time.getTime())) return undefined;
+
+		return `${$_('common.info.created')} ${$date(time, { format: 'medium' })}`;
+	}
+
+	// One counter per item: uses win over channel counts
+	function getCounts(item: Item): { kind: CountKind; count: number }[] {
+		const uses = extra(item, 'uses');
+		if (typeof uses === 'number') {
+			return [{ kind: linkPrefix === 'badge' ? 'users' : 'uses', count: uses }];
+		}
+
+		const channels = extra(item, 'channelCount');
+		return typeof channels === 'number' ? [{ kind: 'channels', count: channels }] : [];
+	}
+
+	const isHidden = (item: Item): boolean => preferences.blur && extra(item, 'approved') === false;
+
+	function getTooltip(item: Item): TooltipContent {
+		const title = getTitle(item);
+		const provider = field(item, providerKey);
+		const description = extra(item, 'description');
+
+		const owner = getOwner(item);
+		const value = getValue(item);
+		const subtitleParts: TooltipPart[] = [];
+		if (owner) subtitleParts.push({ text: owner, tone: 'info' });
+		if (value) subtitleParts.push({ text: value, tone: 'value' });
+		if (logo && provider) subtitleParts.push({ text: providerName(provider) });
+
+		const created = getCreated(item);
+		const noteParts: TooltipPart[] = [];
+		if (extra(item, 'zero_width')) {
+			noteParts.push({ text: $_('common.zero_width') });
+		}
+		if (extra(item, 'approved') === false) {
+			noteParts.push({ text: $_('filters.unapproved'), tone: 'error' });
+		}
+		if (created) noteParts.push({ text: created });
+
+		return {
+			title,
+			subtitleParts: subtitleParts.length ? subtitleParts : undefined,
+			description:
+				description && description.trim() && description !== title
+					? description
+					: undefined,
+			image: isHidden(item) ? undefined : field(item, imageKey) || undefined,
+			cdn: linkPrefix === 'emote',
+			fallback: linkPrefix === 'channel' ? 'avatar' : 'image',
+			counts: getCounts(item),
+			noteParts: noteParts.length ? noteParts : undefined
+		};
+	}
 </script>
 
 {#snippet content(item: Item)}
-	{@const title = getTitle(item)}
+	{@const provider = field(item, providerKey)}
+	{@const owner = getOwner(item)}
+	{@const value = getValue(item)}
+	{@const counts = preferences.counts ? getCounts(item) : []}
 
-	<div class="absolute top-2 right-2 z-10 drop-shadow-md/50">
-		{#if logo}
+	<div class="absolute top-2 right-2 z-10 flex flex-col items-center gap-0.5">
+		{#if showLogo && provider}
 			<img
-				src={`/logos/${field(item, providerKey)}.svg`}
+				src={providerLogo(provider)}
+				width="20"
+				height="20"
+				loading="lazy"
+				decoding="async"
 				class="h-5 w-5 p-0.5"
 				draggable="false"
-				alt="Provider"
+				alt=""
 			/>
 		{/if}
-		{#if 'zero_width' in item && item.zero_width}
-			<div aria-label={$_('common.zero_width')} class="text-[#ea76cb] dark:text-[#f5c2e7]">
-				<Layers2 class="h-5 w-5 p-0.5" />
-			</div>
+		{#if extra(item, 'zero_width')}
+			<span class="text-overlay">
+				<Layers2 class="h-5 w-5 p-0.5" aria-hidden="true" />
+				<span class="sr-only">{$_('common.zero_width')}</span>
+			</span>
+		{/if}
+		{#if extra(item, 'approved') === false}
+			<span class="text-ink-error">
+				<EyeOff class="h-5 w-5 p-0.5" aria-hidden="true" />
+				<span class="sr-only">{$_('filters.unapproved')}</span>
+			</span>
 		{/if}
 	</div>
 
-	<GridImage
+	<MediaImage
 		src={field(item, imageKey)}
-		alt={title}
-		fallback={linkPrefix === 'channel' ? '/assets/avatar.svg' : '/assets/error.svg'}
-		framed={linkPrefix === 'channel'}
+		alt=""
+		width={64}
+		height={64}
+		fallback={linkPrefix === 'channel' ? 'avatar' : 'image'}
+		cdn={linkPrefix === 'emote'}
+		imgClass={isHidden(item) ? 'blur-md' : ''}
+		class="size-16 rounded-xs"
 	/>
 
-	<span class="mt-1 truncate text-center text-sm font-medium">{title}</span>
+	<Marquee text={getTitle(item)} class="mt-1 text-center text-sm font-medium" />
 
-	{#if linkPrefix === 'emote' && 'owner' in item && item.owner}
-		<small class="text-info/80 truncate text-xs">{item.owner}</small>
+	{#if owner}
+		<Marquee text={owner} class="text-ink-info text-center text-xs" />
 	{/if}
-	{#if 'value' in item && item.value && linkPrefix}
-		<small class="text-primary/80 truncate text-xs">{item.value}</small>
+	{#if value}
+		<Marquee text={value} class="text-ink-primary text-center text-xs" />
+	{/if}
+
+	{#if counts.length}
+		<span in:appear class="mt-1 flex flex-wrap justify-center gap-1">
+			{#each counts as { kind, count } (kind)}
+				<UsageCount {count} {kind} compact />
+			{/each}
+		</span>
 	{/if}
 {/snippet}
 
@@ -114,26 +263,39 @@
 	{#if isLoading}
 		{#each Array.from({ length: placeholderCount }, (_, i) => i) as index (index)}
 			<div class="bg-base-200 flex flex-col items-center rounded-lg px-2 py-5">
-				<div class="skeleton h-16 w-16 rounded-xs"></div>
+				<div class="skeleton size-16 rounded-xs"></div>
 				<div class="skeleton mt-2 h-4 w-16"></div>
 			</div>
 		{/each}
 	{:else}
-		{#each items as item, i (i)}
-			{#if linkPrefix}
-				<a
-					href={getHref(item)}
-					class="bg-base-300 relative flex h-full w-full flex-col items-center rounded-lg px-2 py-5 transition-opacity hover:opacity-80"
-				>
-					{@render content(item)}
-				</a>
-			{:else}
-				<div
-					class="bg-base-300 relative flex h-full w-full flex-col items-center rounded-lg px-2 py-5"
-				>
-					{@render content(item)}
-				</div>
-			{/if}
+		{#each shown as item, index (keys[index])}
+			<div
+				class="grid-tile stagger min-w-0"
+				style:--i={batch > 0 ? index % batch : index}
+				animate:flip={{ duration: animated() ? 200 : 0 }}
+			>
+				{#if linkPrefix}
+					<a
+						href={getHref(item)}
+						{@attach tooltip(() => getTooltip(item))}
+						class="press bg-base-300 hover:bg-base-content/10 relative flex h-full w-full min-w-0 flex-col items-center rounded-lg px-2 py-5"
+					>
+						{@render content(item)}
+					</a>
+				{:else}
+					<div
+						data-marquee-host
+						{@attach tooltip(() => getTooltip(item))}
+						class="bg-base-300 relative flex h-full w-full min-w-0 flex-col items-center rounded-lg px-2 py-5"
+					>
+						{@render content(item)}
+					</div>
+				{/if}
+			</div>
 		{/each}
 	{/if}
 </div>
+
+{#if !isLoading}
+	<ShowMore remaining={Math.max(0, items.length - limit)} onmore={showMore} />
+{/if}

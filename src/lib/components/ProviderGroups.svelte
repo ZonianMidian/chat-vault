@@ -1,11 +1,18 @@
 <script lang="ts" generics="T extends Emotes | Badges">
 	import type { Badges, Emotes } from '#lib/types/common.ts';
+	import type { SortFields } from '#lib/utils/sort.ts';
 
+	import { providerName, providerLogo } from '#lib/providers/index.ts';
+	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
+	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
 	import { groupByProvider } from '#lib/utils/index.ts';
-	import { Search } from '@lucide/svelte';
-	import { _ } from 'svelte-i18n';
+	import { appear } from '#lib/tools/motion.ts';
+	import { locale, _ } from 'svelte-i18n';
+	import { page } from '$app/state';
 
+	import ListToolbar from '#lib/components/ListToolbar.svelte';
 	import SearchError from '#lib/components/SearchError.svelte';
+	import FilterEmpty from '#lib/components/FilterEmpty.svelte';
 	import Collapsible from '#lib/components/Collapsible.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 
@@ -29,49 +36,104 @@
 		placeholderGroups?: number;
 	} = $props();
 
+	const view = new ListView(getPreferences(), page.url.searchParams);
+
 	let search = $state('');
 	let closed = $state<Record<string, boolean>>({});
 
-	const searching = $derived(search.trim().length > 0);
+	const fields: SortFields<T> = {
+		name: (item) => String((item as unknown as Record<string, unknown>)[nameKey] ?? ''),
+		uses: (item) => item.uses,
+		channels: (item) => ('channelCount' in item ? item.channelCount : undefined),
+		date: (item) => item.createdAt
+	};
 
+	const searching = $derived(search.trim().length > 0);
+	const all = $derived(items ?? []);
+	const options = $derived(view.options(all, fields));
+
+	const providers = $derived(Object.entries(groupByProvider(all)));
 	const groups = $derived(
-		Object.entries(groupByProvider(items ?? []))
-			.map(([provider, group]) => [provider, filter(group, search)] as const)
-			.filter(([, group]) => group.length > 0)
+		providers
+			.map(([provider, group]) => {
+				const found = filter(group, search);
+				return {
+					provider,
+					total: group.length,
+					found: found.length,
+					list: arrange(found, options, fields, $locale)
+				};
+			})
+			.filter(({ found }) => found > 0)
 	);
+
+	const totalShown = $derived(groups.reduce((sum, { list }) => sum + list.length, 0));
+	const totalFound = $derived(groups.reduce((sum, { found }) => sum + found, 0));
+
+	const countOf = (count: number): string =>
+		$_(`common.count.${linkPrefix}s`, { values: { count } });
+
+	function counter(shown: number, total: number): string {
+		return shown === total
+			? countOf(total)
+			: $_('filters.shown', { values: { shown, total: countOf(total) } });
+	}
 </script>
 
 <div class="container-general">
-	<div class="bg-neutral mx-auto w-full max-w-7xl space-y-6 rounded-xl p-6 shadow-md">
-		<div
-			class="mb-6 flex w-full flex-col items-center space-y-3 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-4"
-		>
-			<h1 class="flex-1 text-center text-4xl font-bold sm:text-left">{title}</h1>
-			<label class="input w-full sm:max-w-3xs">
-				<Search />
-				<input type="search" required {placeholder} bind:value={search} />
-			</label>
+	<div
+		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-6 rounded-xl border p-4 shadow-xs sm:p-6"
+	>
+		<div class="mb-6 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+			<div class="min-w-0 flex-1 text-center sm:text-left">
+				<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+				<p class="mt-1.5 min-h-6 tabular-nums">
+					{#if items}
+						<span in:appear class="text-ink-secondary text-sm font-medium">
+							{counter(totalShown, all.length)}
+						</span>
+					{:else}
+						<span class="skeleton inline-block h-5 w-24 align-middle"></span>
+					{/if}
+				</p>
+			</div>
+			<ListToolbar label={placeholder} {view} {options} bind:search />
 		</div>
 
+		<p class="sr-only" role="status" aria-live="polite">
+			{#if searching && items}
+				{$_('search.results', { values: { count: totalShown } })}
+			{/if}
+		</p>
+
 		{#if !items}
-			{#each { length: placeholderGroups }}
-				<Collapsible isLoading={true}>
-					<ImageGrid isLoading={true} placeholderCount={36} />
-				</Collapsible>
-			{/each}
-		{:else if groups.length === 0}
-			<SearchError {search} />
+			<div class="space-y-4">
+				{#each Array.from({ length: placeholderGroups }, (_, i) => i) as index (index)}
+					<Collapsible isLoading={true}>
+						<ImageGrid isLoading={true} placeholderCount={36} />
+					</Collapsible>
+				{/each}
+			</div>
+		{:else if totalFound === 0}
+			<SearchError {search} onclear={() => (search = '')} />
+		{:else if totalShown === 0}
+			<FilterEmpty onclear={() => view.clear()} />
 		{:else}
-			{#each groups as [provider, group] (provider)}
-				<Collapsible
-					open={searching || !closed[provider]}
-					logo={`/logos/${provider}.svg`}
-					title={$_(`provider.${provider}`)}
-					onToggle={() => (closed[provider] = !closed[provider])}
-				>
-					<ImageGrid items={group} {linkPrefix} {nameKey} {versionKey} />
-				</Collapsible>
-			{/each}
+			<div class="space-y-4">
+				{#each groups as { provider, list, total } (provider)}
+					{#if list.length}
+						<Collapsible
+							open={searching || !closed[provider]}
+							logo={providerLogo(provider)}
+							title={providerName(provider)}
+							counter={counter(list.length, total)}
+							onToggle={() => (closed[provider] = !closed[provider])}
+						>
+							<ImageGrid items={list} {linkPrefix} {nameKey} {versionKey} />
+						</Collapsible>
+					{/if}
+				{/each}
+			</div>
 		{/if}
 	</div>
 </div>

@@ -1,5 +1,4 @@
 import { redirect } from '@sveltejs/kit';
-
 import { RequestError } from './http';
 import { toHttpError } from './load';
 

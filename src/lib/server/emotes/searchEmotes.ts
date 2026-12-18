@@ -1,48 +1,32 @@
-import type { PageRequest, SearchPage } from './pages';
-import type {
-	EmoteSearchOptions,
-	EmoteSearchResult,
-	SearchEmote,
-	SearchProvider
-} from '#lib/emotes/search.ts';
+import type { EmoteSearchOptions, EmoteSearchResult, SearchEmote } from '#lib/emotes/search.ts';
+import type { ProviderId } from '#lib/providers/index.ts';
+import type { UsageCounts } from '../providers/types';
+import type { PageRequest } from './pages';
 
-import { getTopEmotes, type TopEmotes } from '#lib/server/providers/lurkology.ts';
-import { searchTwitchEmotes } from '#lib/server/providers/twitch.ts';
-import { ProviderError, RequestError } from '#lib/server/http.ts';
-import { emoteIdCandidates } from '#lib/emotes/getEmoteByLink.ts';
-import { searchBTTVEmotes } from '#lib/server/providers/bttv.ts';
-import { search7TVEmotes } from '#lib/server/providers/7tv.ts';
-import { searchFFZEmotes } from '#lib/server/providers/ffz.ts';
-import { calculateSimilarity } from '#lib/utils/index.ts';
-import { cached, profiles } from '#lib/server/cache.ts';
-import { log } from '#lib/server/logger.ts';
-import { fetchEmote } from './fetchEmote';
 import {
 	defaultEmoteSearch,
+	MAX_QUERY_LENGTH,
 	searchProviders,
 	supportsSearch,
 	sortField,
 	MAX_LIMIT,
-	MAX_QUERY_LENGTH,
 	PAGE_SIZE
 } from '#lib/emotes/search.ts';
+import { type LateUsage, USAGE_DEADLINE, countsFor, withUses } from '../metadata/usage';
+import { encodeCursor, interleave, readCursor, relevance, collator } from '../search';
+import { type TopEmotes, getTopEmotes } from '../sources/lurkology';
+import { DeadlineError, withDeadline } from '#lib/server/cache.ts';
+import { ProviderError, RequestError } from '#lib/server/http.ts';
+import { emoteIdCandidates } from '#lib/emotes/getEmoteByLink.ts';
+import { withEmoteDates, globalDates } from '../metadata/dates';
+import { getServerProvider } from '../providers';
+import { log } from '#lib/server/logger.ts';
+import { fetchEmote } from './fetchEmote';
 
-type Searcher = (options: EmoteSearchOptions, page: PageRequest) => Promise<SearchPage>;
+type Cursor = Partial<Record<ProviderId, string>>;
 
-const searchers: Record<SearchProvider, Searcher> = {
-	'7tv': search7TVEmotes,
-	bttv: searchBTTVEmotes,
-	ffz: searchFFZEmotes,
-	twitch: searchTwitchEmotes
-};
-
-type Cursor = Partial<Record<SearchProvider, string>>;
-
+/** ms before a slow provider is left out of the page (its cache still fills) */
 const PROVIDER_BUDGET = 8000;
-const POSITION_WEIGHT = 0.6;
-const SIMILARITY_WEIGHT = 0.4;
-
-const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 
 function normalize(options: Partial<EmoteSearchOptions>): EmoteSearchOptions {
 	const merged = { ...defaultEmoteSearch, ...options };
@@ -57,34 +41,22 @@ function normalize(options: Partial<EmoteSearchOptions>): EmoteSearchOptions {
 	};
 }
 
-const encodeCursor = (cursor: Cursor): string | null =>
-	Object.keys(cursor).length ? Buffer.from(JSON.stringify(cursor)).toString('base64url') : null;
-
 function decodeCursor(value: string): Cursor {
 	try {
-		const parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+		const parsed = readCursor(value);
 
 		if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
 			return Object.fromEntries(
 				Object.entries(parsed).filter(
-					([name, next]) =>
-						searchProviders.includes(name as SearchProvider) && typeof next === 'string'
+					([name, next]) => searchProviders.includes(name) && typeof next === 'string'
 				)
 			) as Cursor;
 		}
 	} catch {
-		// ignore
+		// Invalid cursor: fall through to the 400
 	}
 
 	throw new RequestError(400, 'status.400');
-}
-
-function cacheKey(provider: SearchProvider, options: EmoteSearchOptions, page: PageRequest) {
-	const query = options.exact ? options.query : options.query.toLowerCase();
-	const flags = [options.zeroWidth, options.personal, options.exact].map(Number).join('');
-	const position = `${page.count}@${page.cursor ?? ''}`;
-
-	return `emote-search:${provider}:${options.format}:${flags}:${options.sort}:${position}:${query}`;
 }
 
 function accepts(emote: SearchEmote, options: EmoteSearchOptions): boolean {
@@ -104,6 +76,7 @@ function accepts(emote: SearchEmote, options: EmoteSearchOptions): boolean {
 
 const keyOf = (emote: SearchEmote): string => `${emote.provider}:${emote.id}`;
 
+/** Merges duplicates (link lookup + search), later non-empty fields win */
 function combine(emotes: SearchEmote[]): SearchEmote[] {
 	const byKey = new Map<string, SearchEmote>();
 
@@ -115,29 +88,13 @@ function combine(emotes: SearchEmote[]): SearchEmote[] {
 			continue;
 		}
 
-		for (const [field, value] of Object.entries(emote)) {
-			if (value !== null && value !== undefined) {
-				(known as unknown as Record<string, unknown>)[field] = value;
-			}
-		}
+		Object.assign(
+			known,
+			Object.fromEntries(Object.entries(emote).filter(([, value]) => value != null))
+		);
 	}
 
 	return [...byKey.values()];
-}
-
-function score(term: string, emote: SearchEmote, position: number, size: number): number {
-	const name = emote.name.toLowerCase();
-
-	if (name === term) return 1 + 1 / (position + 1);
-
-	const relevance = Math.max(0, 1 - position / size);
-	return POSITION_WEIGHT * relevance + SIMILARITY_WEIGHT * calculateSimilarity(term, name);
-}
-
-function interleave(lists: SearchEmote[][]): SearchEmote[] {
-	const longest = Math.max(0, ...lists.map((list) => list.length));
-
-	return Array.from({ length: longest }, (_, i) => lists.flatMap((list) => list[i] ?? [])).flat();
 }
 
 function compare(options: EmoteSearchOptions): (a: SearchEmote, b: SearchEmote) => number {
@@ -170,36 +127,81 @@ function arrange(lists: SearchEmote[][], options: EmoteSearchOptions): SearchEmo
 
 	return lists
 		.flatMap((list) =>
-			list.map((emote, position) => ({ emote, score: score(term, emote, position, size) }))
+			list.map((emote, position) => ({
+				emote,
+				score: relevance(term, emote.name.toLowerCase(), position, size)
+			}))
 		)
 		.sort((a, b) => b.score - a.score)
 		.map(({ emote }) => emote);
 }
 
 function withinBudget<T>(provider: string, task: Promise<T>): Promise<T> {
-	let timer: ReturnType<typeof setTimeout> | undefined;
-
-	const deadline = new Promise<never>((_, reject) => {
-		timer = setTimeout(
-			() => reject(new ProviderError(`[Search] ${provider} is still loading`, 504)),
-			PROVIDER_BUDGET
-		);
-	});
-
-	task.catch(() => {});
-	return Promise.race([task, deadline]).finally(() => clearTimeout(timer));
+	return withDeadline(
+		task,
+		PROVIDER_BUDGET,
+		() => new ProviderError(`[Search] ${provider} is still loading`, 504)
+	);
 }
 
-function topEmotes(): Promise<TopEmotes | null> {
-	return cached('emote-trending:lurkology', profiles.trending, getTopEmotes).catch((err) => {
-		log.warn('Search', 'Lurkology is unavailable, showing provider trends only', err);
+/**
+ * Lurkology's top emotes of the week, with their uses. `deadline` keeps a cold cache from slowing
+ * a search.
+ */
+function topEmotes(
+	deadline?: number,
+	late?: { usage: LateUsage; providers: ProviderId[] }
+): Promise<TopEmotes | null> {
+	const top = getTopEmotes();
+	const task = deadline
+		? withDeadline(top, deadline, () => new DeadlineError('Lurkology top emotes', deadline))
+		: top;
+
+	return task.catch((err) => {
+		if (!(err instanceof DeadlineError)) {
+			log.warn('Search', 'Lurkology is unavailable, showing provider trends only', err);
+		} else if (late) {
+			const counts = top.then(usageOf);
+			for (const name of late.providers) {
+				late.usage.add(
+					name,
+					counts.then((all) => usesOf(all, name))
+				);
+			}
+		}
 		return null;
 	});
 }
 
+function withoutUses(emote: SearchEmote): SearchEmote {
+	if (emote.uses === undefined) return emote;
+	const copy = { ...emote };
+	delete copy.uses;
+	return copy;
+}
+
+/** The entries of `provider`'s emotes in `counts` */
+function usesOf(counts: UsageCounts | null, provider: string): UsageCounts | null {
+	if (!counts) return null;
+	const prefix = `${provider}:`;
+	return Object.fromEntries(Object.entries(counts).filter(([key]) => key.startsWith(prefix)));
+}
+
+/** Uses by `provider:id` from Lurkology's top lists */
+function usageOf(top: TopEmotes | null): UsageCounts | null {
+	if (!top) return null;
+
+	const counts: UsageCounts = {};
+	for (const emote of [...top.trending, ...Object.values(top.byProvider).flat()]) {
+		if (emote.uses) counts[keyOf(emote)] = emote.uses;
+	}
+
+	return counts;
+}
+
 async function emotesById(options: EmoteSearchOptions): Promise<SearchEmote[]> {
 	const candidates = emoteIdCandidates(options.query).filter(({ provider }) =>
-		options.providers.includes(provider as SearchProvider)
+		options.providers.includes(provider)
 	);
 
 	const found = await Promise.allSettled(
@@ -225,9 +227,11 @@ async function emotesById(options: EmoteSearchOptions): Promise<SearchEmote[]> {
 	});
 }
 
+/** With `late`, uses that miss their deadline are streamed to the page */
 export async function searchEmotes(
 	search: Partial<EmoteSearchOptions> = {},
-	after: string | null = null
+	after: string | null = null,
+	late?: LateUsage
 ): Promise<EmoteSearchResult> {
 	const options = normalize(search);
 	const trending = !options.query;
@@ -243,26 +247,30 @@ export async function searchEmotes(
 
 	const count = firstPage ? options.limit : Math.ceil(PAGE_SIZE / Math.max(1, providers.length));
 
-	const [top, byId, results] = await Promise.all([
-		firstPage && trending && !options.personal ? topEmotes() : null,
+	const listsTop = firstPage && trending && !options.personal;
+
+	const [top, dates, byId, results] = await Promise.all([
+		providers.length
+			? topEmotes(listsTop ? undefined : USAGE_DEADLINE, late && { usage: late, providers })
+			: null,
+		globalDates('globalEmotes', providers),
 		firstPage && !trending ? emotesById(options) : [],
 		Promise.allSettled(
 			providers.map((name) => {
 				const page: PageRequest = { cursor: cursor[name] || null, count };
-				const profile = trending ? profiles.trending : profiles.list;
+				const search = getServerProvider(name)?.searchEmotes;
 
 				return withinBudget(
 					name,
-					cached(cacheKey(name, options, page), profile, () =>
-						searchers[name](options, page)
-					)
+					search ? search(options, page) : Promise.resolve({ emotes: [], next: null })
 				);
 			})
 		)
 	]);
 
-	const failed: SearchProvider[] = [];
+	const failed: ProviderId[] = [];
 	const next: Cursor = {};
+	const usage = usageOf(top);
 
 	const lists = results.map((result, i) => {
 		const name = providers[i];
@@ -280,11 +288,23 @@ export async function searchEmotes(
 		}
 
 		const found = result.status === 'fulfilled' ? result.value.emotes : [];
-		const extra = top
-			? [...top.trending.filter((emote) => emote.provider === name), ...top.byProvider[name]]
-			: [];
+		const extra =
+			top && listsTop
+				? [
+						...top.trending.filter((emote) => emote.provider === name),
+						...(top.byProvider[name] ?? [])
+					]
+				: [];
 
-		return combine([...extra, ...found]).filter((emote) => accepts(emote, options));
+		const list = withEmoteDates(combine([...extra, ...found]), dates).filter((emote) =>
+			accepts(emote, options)
+		);
+
+		late?.show(name, list.map(keyOf));
+
+		// Counts show only when one of this provider's results was used, as in the other grids
+		const counts = countsFor(list.map(keyOf), usage);
+		return counts ? withUses(list, counts, keyOf) : list.map(withoutUses);
 	});
 
 	const listed = arrange(lists, options);

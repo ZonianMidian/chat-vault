@@ -1,7 +1,8 @@
-import { defineConfig, createLogger, type LogOptions } from 'vite';
-import { existsSync, readFileSync } from 'node:fs';
+import { type LogOptions, createLogger } from 'vite';
+import { readFileSync, existsSync } from 'node:fs';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { execSync } from 'node:child_process';
+import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-node';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -40,7 +41,9 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
-			adapter: adapter()
+			adapter: adapter(),
+			// For src/lib/translate.remote.ts
+			experimental: { remoteFunctions: true }
 		})
 	],
 	define: {
@@ -56,5 +59,9 @@ export default defineConfig({
 	server: {
 		port,
 		strictPort: false
+	},
+	test: {
+		include: ['src/**/*.test.ts'],
+		environment: 'node'
 	}
 });

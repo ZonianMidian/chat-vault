@@ -1,44 +1,36 @@
-import type { Translator } from '#lib/server/i18n.ts';
+import type { ProviderId } from '#lib/providers/index.ts';
 import type { ChannelData } from '#lib/types/common.ts';
+import type { Translator } from '#lib/server/i18n.ts';
 
-import { resolveProvider, type Provider } from '#lib/providers.ts';
-import { getYouTubeChannel, resolveYouTubeChannelId } from '#lib/server/providers/youtube.ts';
-import { getTwitchChannel } from '#lib/server/providers/twitch.ts';
-import { getKickChannel } from '#lib/server/providers/kick.ts';
-import { cached, profiles } from '#lib/server/cache.ts';
+import { withContentUsage, type LateUsage } from '../metadata/usage';
+import { resolveProvider } from '#lib/providers/index.ts';
 import { RequestError } from '#lib/server/http.ts';
-
-type ChannelFetcher = (login: string, i18n: Translator) => Promise<ChannelData>;
-
-const fetchers: Partial<Record<Provider, ChannelFetcher>> = {
-	twitch: getTwitchChannel,
-	kick: getKickChannel,
-	youtube: getYouTubeChannel
-};
+import { getServerProvider } from '../providers';
 
 export interface ChannelRef {
-	provider: Provider;
+	provider: ProviderId;
 	login: string;
 }
 
 export async function resolveChannel(platform: string, login: string): Promise<ChannelRef> {
 	const canonical = resolveProvider(platform);
-	if (!canonical || !fetchers[canonical]) throw new RequestError(400, 'error.provider');
+	const entry = canonical ? getServerProvider(canonical) : null;
+	if (!canonical || !entry?.channel) throw new RequestError(400, 'error.provider');
 
 	return {
 		provider: canonical,
-		login: canonical === 'youtube' ? await resolveYouTubeChannelId(login) : login.toLowerCase()
+		login: entry.resolveChannel ? await entry.resolveChannel(login) : login.toLowerCase()
 	};
 }
 
-export function fetchChannel(
+/** With `late`, counts that miss their deadline are streamed to the page */
+export async function fetchChannel(
 	{ provider, login }: ChannelRef,
-	i18n: Translator
+	i18n: Translator,
+	late?: LateUsage
 ): Promise<ChannelData> {
-	const fetcher = fetchers[provider];
-	if (!fetcher) return Promise.reject(new RequestError(400, 'error.provider'));
+	const fetcher = getServerProvider(provider)?.channel;
+	if (!fetcher) throw new RequestError(400, 'error.provider');
 
-	return cached(`channel:${provider}:${login}:${i18n.locale}`, profiles.live, () =>
-		fetcher(login, i18n)
-	);
+	return withContentUsage(await fetcher(login, i18n), undefined, late);
 }

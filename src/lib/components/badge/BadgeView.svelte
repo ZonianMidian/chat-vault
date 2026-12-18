@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { typeLabels, type Badge, type Extras } from '#lib/types/common.ts';
+	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
-	import { badgeSchema, largestImage } from '#lib/seo.ts';
+	import { type Extras, typeLabels, type Badge } from '#lib/types/common.ts';
+	import { largestImage, badgeSchema } from '#lib/seo.ts';
+	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { resizeImageUrl } from '#lib/utils/index.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
@@ -13,10 +15,12 @@
 
 	let {
 		badge,
-		extras: extrasSource
+		extras: extrasSource,
+		fileSizes = null
 	}: {
 		badge: Badge;
 		extras: Promise<Extras | null> | Extras | null;
+		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
 	const extras = pending<Extras | null>(() => extrasSource, null);
@@ -33,9 +37,9 @@
 
 	const description = $derived(
 		badge.global
-			? `🌍 [${$_(`provider.${badge.provider}`)}] · ${badge.description}`
+			? `🌍 [${providerName(badge.provider)}] · ${badge.description}`
 			: [
-					`[${$_(`provider.${badge.provider}`)}]`,
+					`[${providerName(badge.provider)}]`,
 					`👤 ${badge.owner?.username}`,
 					`🏷️ ${badge.type == null ? $_('emote.info.status.deleted') : $_(typeLabels[badge.type] ?? 'emote.info.status.deleted')}`,
 					badge.cost ? `💰 ${$_('badge.bits', { values: { cost: badge.cost } })}` : null,
@@ -49,7 +53,7 @@
 	const schema = $derived(
 		badgeSchema(badge, {
 			origin: page.url.origin,
-			credit: $_(`provider.${badge.provider}`),
+			credit: providerName(badge.provider),
 			description,
 			createdAt,
 			url
@@ -85,4 +89,5 @@
 	related={badge.related.list}
 	origins={extras.value?.origin ?? []}
 	originLoading={extras.loading}
+	{fileSizes}
 />

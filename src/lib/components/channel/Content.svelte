@@ -1,12 +1,16 @@
 <script lang="ts">
-	import type { ChannelContent, EmoteBadge, SubTier, UserData } from '#lib/types/common.ts';
+	import type { ChannelContent, EmoteBadge, UserData, SubTier } from '#lib/types/common.ts';
 
 	import { UUID } from '#lib/utils/index.ts';
 	import { _ } from 'svelte-i18n';
 
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 
-	let { content, userData }: { content: ChannelContent; userData: UserData } = $props();
+	let {
+		content,
+		userData,
+		provider
+	}: { content: ChannelContent; userData: UserData; provider: string } = $props();
 
 	interface Section {
 		key: string;
@@ -38,19 +42,24 @@
 	}
 </script>
 
-<div class="channel-content">
+<div class="channel-content space-y-6">
 	{#each sections as section (section.key)}
 		{@const { value, tier } = section}
 
 		{#if value}
-			<div class="content-section mb-4">
+			<section class="space-y-1">
 				<h2 class="text-xl font-semibold">{getTitle(section)}</h2>
 
-				<div class="space-y-2">
+				<div class="space-y-4">
 					{#if value.emotes.length > 0}
 						<div>
-							<h3 class="text-md mb-2 font-medium text-gray-500">
-								{$_('navbar.emotes')}
+							<h3
+								class="text-muted mb-2 flex items-center gap-2 text-base font-medium"
+							>
+								<span>{$_('navbar.emotes')}</span>
+								<span class="text-ink-secondary text-sm font-medium tabular-nums">
+									{value.emotes.length}
+								</span>
 							</h3>
 							<ImageGrid items={value.emotes} linkPrefix="emote" />
 						</div>
@@ -58,8 +67,13 @@
 
 					{#if value.badges.length > 0}
 						<div class="space-y-4">
-							<h3 class="text-md mb-2 font-medium text-gray-500">
-								{$_('navbar.badges')}
+							<h3
+								class="text-muted mb-2 flex items-center gap-2 text-base font-medium"
+							>
+								<span>{$_('navbar.badges')}</span>
+								<span class="text-ink-secondary text-sm font-medium tabular-nums">
+									{value.badges.length}
+								</span>
 							</h3>
 							{#if 'flair' in value && value.flair}
 								<ImageGrid
@@ -70,7 +84,7 @@
 											name: $_('common.flair'),
 											owner: null,
 											version: `${Number(tier) * 1000}/${userData.id}`,
-											provider: 'twitch'
+											provider
 										}
 									]}
 									versionKey="version"
@@ -88,28 +102,26 @@
 						</div>
 					{/if}
 				</div>
-			</div>
+			</section>
 		{/if}
 	{/each}
 
 	{#if showPoints && content.points}
-		<div class="content-section mb-4">
-			<h2 class="mb-2 text-xl font-semibold">{$_('channel.points')}</h2>
+		<section class="space-y-1">
+			<h2 class="text-xl font-semibold">{$_('channel.points')}</h2>
 
-			<div class="space-y-2">
-				<ImageGrid
-					items={[
-						{
-							id: 'points',
-							image: content.points.image,
-							name: content.points.name,
-							owner: null,
-							version: `${content.points.image.match(UUID)}/${userData.id}`,
-							provider: 'twitch'
-						}
-					]}
-				/>
-			</div>
-		</div>
+			<ImageGrid
+				items={[
+					{
+						id: 'points',
+						image: content.points.image,
+						name: content.points.name,
+						owner: null,
+						version: `${content.points.image.match(UUID)}/${userData.id}`,
+						provider
+					}
+				]}
+			/>
+		</section>
 	{/if}
 </div>

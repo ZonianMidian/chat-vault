@@ -1,6 +1,6 @@
-import { loadLocale, supportedLocales } from '#lib/i18n/index.ts';
+import { supportedLocales, loadLocale } from '#lib/i18n/index.ts';
 import { getStoredTheme, parseTheme, setTheme } from './theme';
-import { readCookie, writeCookie } from './cookies';
+import { writeCookie, readCookie } from './cookies';
 import { refreshAll } from '$app/navigation';
 import { locale } from 'svelte-i18n';
 
@@ -44,6 +44,6 @@ export function migrateLegacyStorage(currentLocale: string): void {
 			void setLocale(legacyLocale);
 		}
 	} catch {
-		// ignore
+		// localStorage throws in some private or sandboxed contexts
 	}
 }

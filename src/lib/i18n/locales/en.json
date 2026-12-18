@@ -1,8 +1,22 @@
 {
 	"language": "English",
+	"seo": {
+		"home": {
+			"title": "Streaming emotes, badges and channels"
+		},
+		"emotes": {
+			"description": "Browse global emotes or search for an emote by name or link. See its artwork, creator and the channels that use it."
+		},
+		"emoteResults": "Find emotes matching “{query}” across streaming platforms and chat extensions. Open an emote to view its images and creator.",
+		"channelResults": "Find channels matching “{query}” on Twitch, YouTube and Kick. Explore each channel’s emotes, badges and subscription perks.",
+		"api": {
+			"title": "API documentation",
+			"description": "Explore the Chat Vault API, try requests for emotes, badges, sets and channels, and download the OpenAPI specification."
+		}
+	},
 	"common": {
-		"select_language": "Select Language",
-		"no_results": "No Results",
+		"select_language": "Select language",
+		"no_results": "No results",
 		"zero_width": "Overlay",
 		"platform": "Platform",
 		"unknown": "Unknown",
@@ -10,12 +24,30 @@
 		"flair": "Flair",
 		"yes": "Yes",
 		"no": "No",
+		"close": "Close",
+		"loading": "Loading",
+		"back_home": "Back to home",
+		"skip_to_content": "Skip to content",
+		"navigation": "Main navigation",
+		"pagination": "Pagination",
+		"previous_page": "Previous page",
+		"next_page": "Next page",
+		"toggle_background": "Change background",
 		"info": {
 			"label": "Information",
 			"created": "Created on",
 			"removed": "Removed on",
 			"related": "Related"
-		}
+		},
+		"count": {
+			"emotes": "{count, plural, one {# emote} other {# emotes}}",
+			"badges": "{count, plural, one {# badge} other {# badges}}",
+			"uses": "{count, plural, one {{amount} use} other {{amount} uses}}",
+			"users": "{count, plural, one {{amount} user} other {{amount} users}}",
+			"channels": "{count, plural, one {{amount} channel} other {{amount} channels}}"
+		},
+		"more": "Show more",
+		"less": "Show less"
 	},
 	"theme": {
 		"label": "Theme",
@@ -37,56 +69,24 @@
 	},
 	"global": {
 		"label": "Global",
-		"emote": "Global Emotes",
-		"badge": "Global Badges"
+		"emote": "Global emotes",
+		"badge": "Global badges"
 	},
 	"search": {
 		"label": "Search",
-		"set": "Search sets...",
-		"emote": "Search emotes...",
-		"badge": "Search badges...",
-		"channel": "Search channels...",
-		"placeholder": "Search...",
-		"message": "You can search using a name or by entering a direct link.",
+		"set": "Search sets",
+		"emote": "Search emotes",
+		"badge": "Search badges",
+		"channel": "Search channels",
+		"placeholder": "Search",
+		"message": "Search by name or paste a link",
 		"trending": "Trending",
 		"results": "{count, plural, one {# result} other {# results}}",
-		"failed": "Could not get results from: {providers}.",
-		"skipped": "Not available with these filters: {providers}.",
+		"failed": "Could not get results from: {providers}",
+		"skipped": "Not available with these filters: {providers}",
 		"load_more": "Load more",
-		"end": "There are no more results.",
-		"filters": {
-			"label": "Filters",
-			"providers": "Providers",
-			"format": "Format",
-			"all": "All",
-			"animated": "Animated",
-			"static": "Static",
-			"zero_width": "Overlay",
-			"personal": "Personal use",
-			"exact": "Exact match",
-			"reset": "Reset",
-			"platforms": "Platforms"
-		},
-		"sort": {
-			"label": "Sort by",
-			"relevance": "Relevance",
-			"name-asc": "Name (A-Z)",
-			"name-desc": "Name (Z-A)",
-			"owner-asc": "Owner (A-Z)",
-			"owner-desc": "Owner (Z-A)",
-			"date-desc": "Newest",
-			"date-asc": "Oldest",
-			"followers-desc": "Most followers",
-			"followers-asc": "Fewest followers"
-		}
-	},
-	"provider": {
-		"twitch": "Twitch",
-		"youtube": "YouTube",
-		"kick": "Kick",
-		"bttv": "BetterTTV",
-		"ffz": "FrankerFaceZ",
-		"7tv": "7TV"
+		"end": "No more results",
+		"clear": "Clear search"
 	},
 	"navbar": {
 		"menu": "Menu",
@@ -95,13 +95,9 @@
 		"badges": "Badges",
 		"channels": "Channels"
 	},
-	"construction": {
-		"title": "Under Construction!",
-		"description": "This section is still under development. Come back soon to see the updates."
-	},
 	"emote": {
 		"label": "Emote",
-		"search": "Search Emotes",
+		"search": "Search emotes",
 		"search_description": "Search emotes from 7TV, BetterTTV, FrankerFaceZ and Twitch at once, or browse the ones trending right now.",
 		"info": {
 			"artist": "Artist",
@@ -134,14 +130,15 @@
 			"translate": "Translate",
 			"undo": "Undo",
 			"source": "Source",
-			"author": "Author"
+			"author": "Author",
+			"translate_failed": "Could not translate"
 		}
 	},
 	"channel": {
 		"label": "Channel",
-		"search": "Search Channels",
-		"emotes": "Channel Emotes",
-		"badges": "Channel Badges",
+		"search": "Search channels",
+		"emotes": "Channel emotes",
+		"badges": "Channel badges",
 		"followers": "{count, plural, one {# follower} other {# followers}}",
 		"viewers": "{count, plural, one {# viewer} other {# viewers}}",
 		"category": "Category",
@@ -153,17 +150,18 @@
 		"subscriber": "Subscriber",
 		"month": "{count, plural, =0 {} =1 {} other {#-months}}",
 		"year": "{count, plural, one {#-year} other {#-years}}",
-		"points": "Channel Points"
+		"points": "Channel points"
 	},
 	"set": {
 		"label": "Set",
-		"title": "{user}'s Emotes",
+		"select": "Select set",
+		"title": "{user}'s emotes",
 		"follower": "Follower",
 		"sub": "Subscriber",
 		"bits": "Bits",
 		"tier": "Tier {tier}",
 		"global": "Globals",
-		"special_events": "Special Events",
+		"special_events": "Special events",
 		"campaign": "Campaigns"
 	},
 	"badge": {
@@ -209,80 +207,80 @@
 	},
 	"landing": {
 		"hero": {
-			"subtitle": "Your unified hub for chat elements across streaming platforms.",
-			"description": "Discover emotes, badges, and channels from Twitch, YouTube, Kick, and popular third-party extensions in one organized place.",
+			"subtitle": "Emotes, badges and channels across streaming platforms",
+			"description": "Browse and inspect chat assets from Twitch, YouTube, Kick, 7TV, BetterTTV and FrankerFaceZ in one place.",
 			"cta": {
-				"primary": "Explore Emotes"
+				"primary": "Explore emotes"
 			}
 		},
 		"platforms": {
-			"title": "Supported Platforms",
-			"subtitle": "We support major streaming platforms and popular third-party extensions.",
-			"main": "Main Platforms",
-			"thirdparty": "Third-Party"
+			"title": "Supported platforms",
+			"subtitle": "Streaming platforms and third-party chat extensions",
+			"main": "Streaming platforms",
+			"thirdparty": "Third-party extensions"
 		},
 		"providers": {
-			"title": "Comprehensive Data Sources",
-			"subtitle": "We collect and organize data from reliable sources to provide you with information about channels, emotes, badges, and more.",
-			"community_title": "Community-Powered Data",
-			"community_description": "Some of our information comes from community-driven providers who maintain comprehensive databases on chat items, their origins, and how to obtain them.",
-			"contribute_message": "These platforms are powered by community contributions, so we encourage you to contribute to their respective websites to help keep the data accurate and up-to-date.",
-			"our_partners": "Our Data Partners",
-			"visit_website": "Visit Website",
+			"title": "Data sources",
+			"subtitle": "Where channel, emote, badge and origin records come from",
+			"community_title": "Community databases",
+			"community_description": "Part of the archive comes from community-maintained databases that document chat items, their origins and how to obtain them.",
+			"contribute_message": "These databases rely on community edits, so contributing on their websites helps keep records accurate.",
+			"our_partners": "Community providers",
+			"visit_website": "Visit website",
 			"apis": {
-				"title": "Additional Data Sources",
-				"description": "We also utilize native APIs from streaming platforms and their third-party add-ons, along with additional APIs such as:",
-				"conclusion": "This allows us to guarantee the highest quality of data and information available from different sources."
+				"title": "Additional APIs",
+				"description": "We also query native platform and extension APIs alongside services such as:",
+				"conclusion": "Together they fill in missing metadata, usage counts and history."
 			}
 		},
 		"features": {
-			"title": "Everything You Need",
-			"subtitle": "Comprehensive tools for chat element discovery and organization.",
+			"title": "What you can browse",
+			"subtitle": "Search emotes, inspect global badges and open channel libraries",
 			"explore": "Explore",
 			"emotes": {
-				"title": "Emotes Collection",
-				"description": "Browse thousands of emotes including exclusive limited editions like Hype Train, global emotes, subscription tiers, deleted emotes, and special event collections."
+				"title": "Emotes",
+				"description": "Browse global emotes, Hype Train and special event sets, subscription tiers, and archived or deleted emotes."
 			},
 			"badges": {
-				"title": "Badge Directory",
-				"description": "View global badges from different platforms, including third-party badges, subscription tiers, special achievements, and event commemoratives."
+				"title": "Badges",
+				"description": "Inspect global and third-party badges, subscription tiers, achievements, and event commemoratives."
 			},
 			"channels": {
-				"title": "Channel Search",
-				"description": "Find channels and their specific chat elements, subscription perks, and available emotes across all supported platforms."
+				"title": "Channels",
+				"description": "Look up channels across Twitch, YouTube and Kick to see their emotes, badges and subscription perks."
 			}
 		},
 		"why": {
-			"title": "Why Choose Chat Vault?",
+			"title": "Built for looking up chat assets",
 			"fast": {
-				"title": "Lightning Fast",
-				"description": "Quick search and instant results."
+				"title": "Fast lookup",
+				"description": "Search by name or paste a direct emote or channel link"
 			},
 			"organized": {
-				"title": "Well Organized",
-				"description": "Everything categorized and easy to find."
+				"title": "Organized by provider",
+				"description": "Grouped by platform, set, tier and format with filters"
 			},
 			"updated": {
-				"title": "Always Updated",
-				"description": "Latest emotes and badges available."
+				"title": "Live data",
+				"description": "Fetched directly from platform and extension APIs"
 			},
 			"free": {
-				"title": "Completely Free",
-				"description": "No hidden costs or subscriptions. All without ads."
+				"title": "Free and ad-free",
+				"description": "No account, no subscription and no ads"
 			}
 		},
 		"contribute": {
-			"title": "Contribute to Chat Vault",
-			"subtitle": "Help us improve and expand Chat Vault for the entire streaming community.",
+			"title": "Contribute",
+			"subtitle": "Help improve the site or translate it into more languages",
 			"opensource": {
-				"title": "We're Open Source",
-				"description": "You can submit suggestions, report issues, or contribute code to the website through our GitHub repository. Your contributions help make Chat Vault better for everyone.",
+				"title": "Open source",
+				"description": "Report issues, suggest changes or submit code through our GitHub repository.",
 				"cta": "View on GitHub"
 			},
 			"translate": {
-				"title": "Translate the Web",
-				"description": "Help us reach a global audience by contributing translations for new languages or improving existing ones through our Crowdin project.",
-				"cta": "Help Translate"
+				"title": "Translate the site",
+				"description": "Add a new language or refine existing translations on Crowdin.",
+				"cta": "Help translate"
 			}
 		},
 		"footer": {
@@ -290,5 +288,56 @@
 			"translated_by": "Translated by",
 			"translator_username": "ZonianMidian"
 		}
+	},
+	"sort": {
+		"label": "Sort by",
+		"relevance": "Relevance",
+		"name-asc": "Name (A-Z)",
+		"name-desc": "Name (Z-A)",
+		"owner-asc": "Owner (A-Z)",
+		"owner-desc": "Owner (Z-A)",
+		"date-desc": "Newest",
+		"date-asc": "Oldest",
+		"followers-desc": "Most followers",
+		"followers-asc": "Fewest followers",
+		"default": "Default",
+		"uses-desc": "Most used",
+		"uses-asc": "Least used",
+		"channels-desc": "Most added",
+		"channels-asc": "Least added"
+	},
+	"filters": {
+		"label": "Filters",
+		"providers": "Providers",
+		"format": "Format",
+		"all": "All",
+		"animated": "Animated",
+		"static": "Static",
+		"personal": "Personal use",
+		"exact": "Exact match",
+		"reset": "Reset",
+		"platforms": "Platforms",
+		"unapproved": "Not approved",
+		"empty": "No items match these filters",
+		"shown": "{shown, number} of {total}",
+		"options": "Sort and filters",
+		"regular": "Regular"
+	},
+	"settings": {
+		"label": "Settings",
+		"animations": "Animations",
+		"animations_hint": "Transitions and moving text. System follows your device setting.",
+		"on": "On",
+		"off": "Off",
+		"counts": "Usage counts",
+		"counts_hint": "Show how often each emote is used in chat and how many people wear each badge.",
+		"logos": "Provider logos",
+		"logos_hint": "Show the provider logo on each emote in mixed lists.",
+		"blur": "Blur unapproved",
+		"blur_hint": "Blur emotes the provider has not approved yet until you hover them."
+	},
+	"construction": {
+		"title": "Under Construction!",
+		"description": "This section is still under development. Come back soon to see the updates."
 	}
 }

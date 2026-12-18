@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="%lang%" %theme%>
+<html lang="%lang%" %theme% %motion%>
 	<head>
 		<meta charset="UTF-8" />
 		<link
@@ -18,12 +18,8 @@
 		<meta name="apple-mobile-web-app-title" content="Chat Vault" />
 		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<script
-			defer
-			src="https://intel.supa.sh/script.js"
-			data-website-id="7c39eae3-171b-4105-88c5-0ec018ee5a34"
-		></script>
-		%sveltekit.head%
+		<meta name="color-scheme" content="light dark" />
+		%analytics% %sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

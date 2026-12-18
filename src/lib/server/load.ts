@@ -1,5 +1,4 @@
-import { error, isHttpError, isRedirect, type RequestEvent } from '@sveltejs/kit';
-
+import { type RequestEvent, isHttpError, isRedirect, error } from '@sveltejs/kit';
 import { ProviderError, RequestError } from './http';
 import { log } from './logger';
 
@@ -22,6 +21,9 @@ export function toHttpError(err: unknown): never {
 
 type Settled<T> = { [K in keyof T]: T[K] | Awaited<T[K]> };
 
+/**
+ * Awaited on full page loads, so crawlers get the content, streamed on client navigation
+ */
 export async function critical<T extends Record<string, Promise<unknown>>>(
 	event: Pick<RequestEvent, 'isDataRequest'>,
 	work: T

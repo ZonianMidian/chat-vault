@@ -1,7 +1,11 @@
 <script lang="ts">
-	import type { ChannelData, ChannelProvider } from '#lib/types/common.ts';
+	import type { ChannelProvider, ChannelData } from '#lib/types/common.ts';
+	import type { LateCounts } from '#lib/utils/usage.ts';
 
+	import { withProviderCounts, withContentCounts } from '#lib/utils/usage.ts';
+	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { appear } from '#lib/tools/motion.ts';
 	import { channelSchema } from '#lib/seo.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
@@ -11,28 +15,35 @@
 	import Seo from '#lib/components/Seo.svelte';
 
 	let {
-		channel,
-		providers: providersSource
+		channel: loaded,
+		providers: providersSource,
+		usage: usageSource = {}
 	}: {
 		channel: ChannelData;
 		providers: Promise<ChannelProvider[]> | ChannelProvider[];
+		/** Counts that missed the server's deadline */
+		usage?: Promise<LateCounts> | LateCounts;
 	} = $props();
 
 	const providers = pending<ChannelProvider[]>(() => providersSource, []);
+	const late = pending<LateCounts>(() => usageSource, {});
+
+	const channel = $derived(withContentCounts(loaded, late.value[loaded.provider]));
+	const providerList = $derived(
+		providers.value.map((entry) => withProviderCounts(entry, late.value[entry.provider]))
+	);
 
 	const user = $derived(channel.user);
 
-	const description = $derived(
-		(() => {
-			const text = [
-				`[${$_(`provider.${channel.provider}`)}]`,
-				$_('channel.followers', { values: { count: user.followers } }),
-				String(user.bio ?? '')
-			].join(' · ');
+	const description = $derived.by(() => {
+		const text = [
+			`[${providerName(channel.provider)}]`,
+			$_('channel.followers', { values: { count: user.followers } }),
+			String(user.bio ?? '')
+		].join(' · ');
 
-			return text.length > 160 ? `${text.slice(0, 157)}...` : text;
-		})()
-	);
+		return text.length > 160 ? `${text.slice(0, 157)}...` : text;
+	});
 
 	const schema = $derived(
 		channelSchema(
@@ -60,9 +71,11 @@
 	{schema}
 />
 
-<div class="container-general">
-	<div class="bg-neutral mx-auto w-full max-w-7xl space-y-6 rounded-xl p-6 shadow-md">
+<div in:appear class="container-general">
+	<div
+		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-6 rounded-xl border p-4 shadow-xs sm:p-6"
+	>
 		<Profile {channel} />
-		<Providers {channel} providers={providers.value} isLoading={providers.loading} />
+		<Providers {channel} providers={providerList} isLoading={providers.loading} />
 	</div>
 </div>

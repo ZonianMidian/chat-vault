@@ -1,0 +1,129 @@
+import type {
+	ChannelProvider,
+	ChannelData,
+	Channels,
+	Variant,
+	Badges,
+	Emotes,
+	Origin,
+	Badge,
+	Emote,
+	User,
+	Set
+} from '#lib/types/common.ts';
+import type { EmoteSearchOptions } from '#lib/emotes/search.ts';
+import type { PageRequest, SearchPage } from '../emotes/pages';
+import type { BadgeContext, EmoteContext } from './context';
+import type { Translator } from '../i18n';
+
+/** Upload dates by emote ID, or by `setId/version` for badges */
+export type DateIndex = Record<string, string>;
+
+/** Times used, by emote ID, or by `setId/version` for badges */
+export type UsageCounts = Record<string, number>;
+
+/** Bundled dates by ID, for items the upstream does not date */
+export type LocalDates = Record<string, { addedAt: string | null; removedAt: string | null }>;
+
+/** Dates and history of one emote or badge from an outside source */
+export interface ExtraInfo {
+	createdAt: Date | null;
+	deletedAt: Date | null;
+	origin: Origin | null;
+}
+
+export interface LivePage<C> {
+	channels: User[];
+	next: C | null;
+}
+
+export interface LiveChannels<C = unknown> {
+	page(cursor: C | null, count: number): Promise<LivePage<C>>;
+	/** Validates a cursor read back from a search URL */
+	isCursor(value: unknown): value is C;
+	/** Where the next page starts when the first one fails. Omit if it can't be retried */
+	retry?: C;
+}
+
+/** Server-only capabilities of a provider */
+export interface ServerProvider {
+	emote(id: string, context: EmoteContext): Promise<Emote>;
+	globalEmotes(): Promise<Emotes[]>;
+	set?(id: string): Promise<Set>;
+	searchEmotes?(options: EmoteSearchOptions, page: PageRequest): Promise<SearchPage>;
+	emoteChannels?(id: string, page: number, before: string | null): Promise<Channels>;
+	/** The provider's emotes on a channel, by the channel's platform ID */
+	channelEmotes?: Record<string, (channelId: string) => Promise<ChannelProvider>>;
+	/** Other versions of an emote, e.g. Twitch modifiers */
+	variants?(emote: Emote): Promise<Variant[]>;
+
+	badge?(id: string, context: BadgeContext): Promise<Badge>;
+	/** Turns an alternative badge ID into the canonical one. Not cached: it makes no upstream requests */
+	resolveBadge?(id: string, globals: Badges[]): Promise<string>;
+	globalBadges?(i18n: Translator): Promise<Badges[]>;
+
+	channel?(login: string, i18n: Translator): Promise<ChannelData>;
+	/** Turns a login, handle or ID into the canonical login. Default: lowercase */
+	resolveChannel?(login: string): Promise<string>;
+	searchChannels?(query: string): Promise<User[]>;
+	/** Channels live now, for channel search without a query */
+	liveChannels?: LiveChannels;
+
+	/** Extra dates and history shown on emote and badge pages */
+	extras?: {
+		emote?(emote: Emote, baseId: string): Promise<ExtraInfo | null>;
+		badge?(badge: Badge, badgeId: string): Promise<ExtraInfo | null>;
+	};
+	dates?: {
+		local?: { emotes?: LocalDates; badges?: LocalDates };
+		globalEmotes?(): Promise<DateIndex>;
+		globalBadges?(): Promise<DateIndex>;
+		/** Set that holds the global emotes, it gets the `globalEmotes` dates */
+		globalSet?: string;
+	};
+	usage?: {
+		/** How often each of the provider's emotes was used in a channel's chat */
+		channel?(channelId: string): Promise<UsageCounts>;
+		globalBadges?(): Promise<UsageCounts>;
+		/** The usage source reads this platform channel's chat */
+		tracksChat?(channelId: string): boolean;
+	};
+	/** How Supibot origins apply. By default they match by emote ID, then by name */
+	origins?: {
+		/** Pass them to `emote()` in `context.origins` */
+		context?: boolean;
+		/** Match by emote ID only */
+		exact?: boolean;
+		/** Their authors are users of this platform and become the emote's artist */
+		artists?: boolean;
+	};
+	/**
+	 * Every capability is cached automatically (see `capabilityPolicies`). Override one's fresh
+	 * TTL in seconds, or turn caching off with `false` when it needs no network
+	 */
+	cache?: Partial<Record<CachedCapability, number | false>>;
+}
+
+/** Capabilities the registry caches,nested hooks are named `group.hook` */
+export type CachedCapability =
+	| 'emote'
+	| 'globalEmotes'
+	| 'set'
+	| 'searchEmotes'
+	| 'emoteChannels'
+	| 'channelEmotes'
+	| 'variants'
+	| 'badge'
+	| 'globalBadges'
+	| 'channel'
+	| 'resolveChannel'
+	| 'searchChannels'
+	| 'liveChannels'
+	| 'extras.emote'
+	| 'extras.badge'
+	| 'dates.globalEmotes'
+	| 'dates.globalBadges'
+	| 'usage.channel'
+	| 'usage.globalBadges';
+
+export const defineServerProvider = <const T extends ServerProvider>(provider: T): T => provider;

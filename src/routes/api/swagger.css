@@ -1,0 +1,73 @@
+html.dark-mode {
+	background: var(--color-base-100);
+}
+
+html.dark-mode .swagger-ui {
+	background: none;
+}
+
+.swagger-ui,
+.swagger-ui .opblock-tag,
+.swagger-ui .opblock .opblock-summary-description,
+.swagger-ui .opblock .opblock-section-header h4,
+.swagger-ui .btn,
+.swagger-ui table thead tr th,
+.swagger-ui .parameter__name,
+.swagger-ui .response-col_status,
+.swagger-ui .tab li,
+.swagger-ui .renderedMarkdown p,
+.swagger-ui section.models h4 {
+	font-family: inherit;
+}
+
+.swagger-ui .wrapper {
+	max-width: none;
+	padding: 0;
+}
+
+.swagger-ui .information-container,
+.swagger-ui .scheme-container {
+	display: none;
+}
+
+.swagger-ui .opblock-tag {
+	padding-inline: 0;
+	border-color: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+}
+
+.swagger-ui,
+.swagger-ui .opblock-tag,
+.swagger-ui .opblock .opblock-summary-path,
+.swagger-ui .opblock .opblock-summary-description,
+.swagger-ui section.models h4 {
+	color: var(--color-base-content);
+}
+
+.swagger-ui .opblock,
+.swagger-ui .opblock .opblock-summary-method,
+.swagger-ui .btn,
+.swagger-ui input,
+.swagger-ui select,
+.swagger-ui textarea,
+.swagger-ui section.models {
+	border-radius: var(--radius-field);
+}
+
+.swagger-ui .opblock {
+	box-shadow: none;
+}
+
+.swagger-ui .highlight-code > .microlight,
+.swagger-ui .highlight-code pre {
+	max-height: 30rem;
+}
+
+@media (max-width: 640px) {
+	.swagger-ui .opblock .opblock-summary-description {
+		display: none;
+	}
+
+	.swagger-ui .parameters-col_name {
+		width: 7rem;
+	}
+}

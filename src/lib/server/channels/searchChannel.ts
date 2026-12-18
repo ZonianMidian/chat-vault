@@ -1,56 +1,23 @@
-import type { YouTubeLiveCursor } from '#lib/server/providers/youtube.ts';
+import type { ChannelSearchOptions, ChannelSearchResult } from '#lib/channels/search.ts';
+import type { ProviderId } from '#lib/providers/index.ts';
+import type { LivePage } from '../providers/types';
 import type { User } from '#lib/types/common.ts';
-import type {
-	ChannelSearchOptions,
-	ChannelSearchResult,
-	ChannelPlatform
-} from '#lib/channels/search.ts';
 
-import { getYouTubeLiveChannels, searchYouTubeChannel } from '#lib/server/providers/youtube.ts';
-import { getLiveChannels, getTopChannels } from '#lib/server/providers/lurkology.ts';
-import { CHANNEL_PAGE_SIZE, defaultChannelSearch } from '#lib/channels/search.ts';
-import { searchTwitchChannel } from '#lib/server/providers/twitch.ts';
-import { searchKickChannel } from '#lib/server/providers/kick.ts';
-import { calculateSimilarity } from '#lib/utils/index.ts';
-import { cached, profiles } from '#lib/server/cache.ts';
+import { encodeCursor, interleave, readCursor, relevance, collator } from '../search';
+import { defaultChannelSearch, CHANNEL_PAGE_SIZE } from '#lib/channels/search.ts';
+import { getTopChannels } from '../sources/lurkology';
 import { RequestError } from '#lib/server/http.ts';
+import { getServerProvider } from '../providers';
 import { log } from '#lib/server/logger.ts';
 
-const searchers: Record<ChannelPlatform, (search: string) => Promise<User[]>> = {
-	twitch: searchTwitchChannel,
-	kick: searchKickChannel,
-	youtube: searchYouTubeChannel
-};
-
-interface TrendingCursor {
-	twitch?: number;
-	kick?: number;
-	youtube?: YouTubeLiveCursor;
-}
-
-interface TrendingPage {
-	channels: User[];
-	next: TrendingCursor[ChannelPlatform] | null;
-}
+/** Each platform's `liveChannels` cursor */
+type TrendingCursor = Record<ProviderId, unknown>;
 
 const FIRST_PAGE = 50;
 const TOP_LIMIT = 50;
 
-const POSITION_WEIGHT = 0.6;
-const SIMILARITY_WEIGHT = 0.4;
+/** Only a platform's top results get a rank bonus */
 const POSITION_SPAN = 20;
-
-const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
-
-function score(term: string, channel: User, position: number): number {
-	const name = (channel.username ?? '').toLowerCase();
-
-	if (name === term) return 1 + 1 / (position + 1);
-
-	const relevance = Math.max(0, 1 - position / POSITION_SPAN);
-
-	return POSITION_WEIGHT * relevance + SIMILARITY_WEIGHT * calculateSimilarity(term, name);
-}
 
 function sortChannels(channels: User[], sort: ChannelSearchOptions['sort']): User[] {
 	if (sort === 'relevance') return channels;
@@ -82,54 +49,29 @@ function unique(channels: User[]): User[] {
 
 const byViewers = (a: User, b: User) => (b.viewers ?? 0) - (a.viewers ?? 0);
 
-function interleave(lists: User[][]): User[] {
-	const longest = Math.max(0, ...lists.map((list) => list.length));
-
-	return Array.from({ length: longest }, (_, i) => lists.flatMap((list) => list[i] ?? [])).flat();
-}
-
-const encodeCursor = (cursor: TrendingCursor): string | null =>
-	Object.keys(cursor).length ? Buffer.from(JSON.stringify(cursor)).toString('base64url') : null;
-
+/** Keeps the cursors their platform accepts and drops the rest */
 function decodeCursor(value: string): TrendingCursor {
+	let parsed: Record<string, unknown> | null;
 	try {
-		const parsed = JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
-		const cursor: TrendingCursor = {};
-
-		if (Number.isInteger(parsed?.twitch)) cursor.twitch = parsed.twitch;
-		if (Number.isInteger(parsed?.kick)) cursor.kick = parsed.kick;
-		if (
-			typeof parsed?.youtube?.token === 'string' &&
-			typeof parsed.youtube.visitor === 'string'
-		) {
-			cursor.youtube = { token: parsed.youtube.token, visitor: parsed.youtube.visitor };
-		}
-
-		return cursor;
+		parsed = readCursor(value) as Record<string, unknown> | null;
 	} catch {
 		throw new RequestError(400, 'status.400');
 	}
+
+	return Object.fromEntries(
+		Object.entries(parsed ?? {}).filter(([platform, position]) =>
+			getServerProvider(platform)?.liveChannels?.isCursor(position)
+		)
+	);
 }
 
 function livePage(
-	platform: ChannelPlatform,
-	position: TrendingCursor[ChannelPlatform] | null,
+	platform: ProviderId,
+	position: unknown,
 	count: number
-): Promise<TrendingPage> {
-	if (platform === 'youtube') {
-		const cursor = (position as YouTubeLiveCursor | null) ?? null;
-
-		return cursor
-			? getYouTubeLiveChannels(cursor, count)
-			: cached('channel-live:youtube', profiles.live, () => getYouTubeLiveChannels());
-	}
-
-	const offset = (position as number | null) ?? 0;
-
-	return cached(`channel-live:${platform}:${offset}:${count}`, profiles.live, async () => {
-		const page = await getLiveChannels(platform, count, offset);
-		return { channels: page.channels, next: page.next };
-	});
+): Promise<LivePage<unknown>> {
+	const live = getServerProvider(platform)?.liveChannels;
+	return live ? live.page(position, count) : Promise.resolve({ channels: [], next: null });
 }
 
 async function trending(
@@ -149,16 +91,14 @@ async function trending(
 	const [results, top] = await Promise.all([
 		Promise.allSettled(platforms.map((name) => livePage(name, cursor[name] ?? null, count))),
 		firstPage
-			? cached('channel-top:week', profiles.trending, () => getTopChannels(TOP_LIMIT)).catch(
-					(err) => {
-						log.warn('Search', 'The weekly channel ranking is unavailable', err);
-						return [] as User[];
-					}
-				)
+			? getTopChannels(TOP_LIMIT).catch((err) => {
+					log.warn('Search', 'The weekly channel ranking is unavailable', err);
+					return [] as User[];
+				})
 			: []
 	]);
 
-	const failed: ChannelPlatform[] = [];
+	const failed: ProviderId[] = [];
 	const next: TrendingCursor = {};
 
 	const lists = results.map((result, i) => {
@@ -167,12 +107,12 @@ async function trending(
 		if (result.status === 'rejected') {
 			log.error('Search', `${name} live channels are unavailable`, result.reason);
 			failed.push(name);
-			const retry = firstPage ? (name === 'youtube' ? undefined : 0) : cursor[name];
-			if (retry !== undefined) (next as Record<string, unknown>)[name] = retry;
+			const retry = firstPage ? getServerProvider(name)?.liveChannels?.retry : cursor[name];
+			if (retry !== undefined) next[name] = retry;
 			return [];
 		}
 
-		if (result.value.next != null) (next as Record<string, unknown>)[name] = result.value.next;
+		if (result.value.next != null) next[name] = result.value.next;
 
 		const weekly = top.filter((channel) => channel.platform === name);
 		return unique([...result.value.channels, ...weekly]).sort(byViewers);
@@ -197,20 +137,24 @@ export async function searchChannels(
 	if (!term) return trending(options, after);
 
 	const results = await Promise.allSettled(
-		options.platforms.map((platform) =>
-			cached(`channel-search:${platform}:${term}`, profiles.live, () =>
-				searchers[platform](term)
-			)
-		)
+		options.platforms.map(async (platform) => {
+			const search = getServerProvider(platform)?.searchChannels;
+			return search ? search(term) : [];
+		})
 	);
 
-	const failed: ChannelPlatform[] = [];
+	const failed: ProviderId[] = [];
 	const ranked = results
 		.flatMap((result, i) => {
 			if (result.status === 'fulfilled') {
 				return result.value.map((channel, position) => ({
 					channel,
-					score: score(term, channel, position)
+					score: relevance(
+						term,
+						(channel.username ?? '').toLowerCase(),
+						position,
+						POSITION_SPAN
+					)
 				}));
 			}
 

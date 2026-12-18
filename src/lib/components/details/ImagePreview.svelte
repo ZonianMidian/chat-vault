@@ -1,10 +1,18 @@
 <script lang="ts">
 	import type { Sizes } from '#lib/types/common.ts';
 
-	import { displayImage, getImageInfo } from '#lib/utils/index.ts';
-	import { inlineSvg } from '@svelte-put/inline-svg';
+	import {
+		formatFileSize,
+		getImageInfo,
+		displayImage,
+		prefersCdn,
+		cdnImage
+	} from '#lib/utils/index.ts';
+	import { appear } from '#lib/tools/motion.ts';
 	import { untrack } from 'svelte';
 	import { _ } from 'svelte-i18n';
+
+	import MediaImage from '#lib/components/MediaImage.svelte';
 
 	let {
 		image,
@@ -12,7 +20,10 @@
 		fallbackSize,
 		keepSize = false,
 		proxy = false,
-		dark = null
+		dark = null,
+		blurred = false,
+		bytes = null,
+		bytesLoading = false
 	}: {
 		image: string;
 		name: string;
@@ -20,18 +31,24 @@
 		keepSize?: boolean;
 		proxy?: boolean;
 		dark?: boolean | null;
+		/** Stays blurred until hovered or focused */
+		blurred?: boolean;
+		/** File size from the server, `null` to measure it here */
+		bytes?: number | null;
+		bytesLoading?: boolean;
 	} = $props();
 
-	let element = $state<HTMLImageElement>();
 	let info = $state<Sizes | null>(null);
 	let loaded = $state(false);
 	let directFailed = $state(false);
 	let blobFailed = $state(false);
 
 	const blob = $derived(info?.objectUrl.startsWith('blob:') ? info.objectUrl : null);
+	const waitingFallback = $derived(directFailed && info === null);
 	const failed = $derived(blobFailed || (directFailed && info !== null && !blob));
 
-	const shown = $derived(displayImage(image));
+	// Slow CDNs load through wsrv.nl (the original stays the link and the source of the file size)
+	const shown = $derived(prefersCdn(image) ? cdnImage(image) : displayImage(image));
 	const source = $derived(directFailed && blob ? blob : shown);
 
 	function handleError() {
@@ -39,12 +56,15 @@
 		else blobFailed = true;
 	}
 
+	// The size waits for its source, so it never flashes "unknown" before it arrives
+	const size = $derived(bytes ? formatFileSize(bytes) : info?.size);
+	const sizing = $derived(bytesLoading || (info === null && !failed));
+
 	const width = $derived(keepSize ? fallbackSize.width : (info?.width ?? fallbackSize.width));
 	const height = $derived(keepSize ? fallbackSize.height : (info?.height ?? fallbackSize.height));
 
 	$effect(() => {
 		const url = image;
-		const visible = shown;
 		let objectUrl: string | null = null;
 		let active = true;
 
@@ -56,11 +76,7 @@
 			info = null;
 			directFailed = false;
 			blobFailed = false;
-			loaded = !!element?.complete && element.naturalWidth > 0;
-
-			if (!loaded && element?.complete) {
-				element.src = visible;
-			}
+			loaded = false;
 		});
 
 		getImageInfo(url, proxy).then((result) => {
@@ -77,49 +93,61 @@
 	});
 </script>
 
-<div class="flex h-auto flex-col items-center justify-center">
+<div class="flex h-auto flex-col items-center justify-center gap-1">
 	<div style="width: {width}px; height: {height}px;" class="flex items-center justify-center">
-		<div class="relative flex h-full w-full items-center justify-center">
-			{#if !loaded && !failed}
-				<div class="skeleton absolute inset-0 z-0 h-full w-full rounded"></div>
+		<a
+			href={image}
+			target="_blank"
+			rel="external noopener noreferrer"
+			class="group still:transition-none relative flex h-full w-full items-center justify-center transition-[opacity,transform] duration-150 hover:scale-[1.02] hover:opacity-90 active:scale-[0.98]"
+			aria-label={`${name} (${width} × ${height})`}
+		>
+			{#if waitingFallback}
+				<span class="skeleton size-full rounded-none" aria-hidden="true"></span>
+			{:else}
+				<MediaImage
+					src={failed ? null : source}
+					proxy={false}
+					alt=""
+					{width}
+					{height}
+					loading="eager"
+					class="size-full {dark === false ? 'shadow' : ''}"
+					imgClass={blurred
+						? 'blur-md group-hover:blur-none group-focus-visible:blur-none'
+						: ''}
+					fallbackClass={dark === true
+						? 'text-[#eff1f5]'
+						: dark === false
+							? 'text-[#4c4f69]'
+							: 'text-base-content'}
+					onload={() => (loaded = true)}
+					onerror={handleError}
+				/>
 			{/if}
-			<a
-				href={image}
-				target="_blank"
-				rel="external noopener noreferrer"
-				class="relative z-10 transition-opacity hover:opacity-80"
-				aria-label={name}
-			>
-				{#if failed}
-					<svg
-						{width}
-						{height}
-						use:inlineSvg={'/assets/error.svg'}
-						class:text-base-content={dark === null}
-						class:text-[#0c0c16]={dark === false}
-						class:text-[#eff1f5]={dark === true}
-					/>
-				{:else}
-					<img
-						bind:this={element}
-						src={source}
-						class:shadow={dark === false}
-						alt={name}
-						{width}
-						{height}
-						onload={() => (loaded = true)}
-						onerror={handleError}
-					/>
-				{/if}
-			</a>
-		</div>
+		</a>
 	</div>
-	<div class="text-center text-gray-600">
-		<small class="text-[12px] font-bold">{width} x {height}</small>
-		{#if !loaded && !failed}
-			<div class="skeleton mt-1 h-3 w-10"></div>
+	<div class="space-y-0.5 text-center leading-tight font-medium tabular-nums">
+		<div
+			class="text-sm"
+			class:text-base-content={dark === null}
+			class:text-[#4c4f69]={dark === false}
+			class:text-[#cdd6f4]={dark === true}
+		>
+			{width} × {height}
+		</div>
+		{#if (!loaded && !failed) || sizing}
+			<div class="skeleton mx-auto mt-0.5 h-3 w-9"></div>
 		{:else}
-			<div class="text-[8px] font-bold">{info?.size ?? $_('common.unknown')}</div>
+			<div
+				in:appear
+				class="text-xs"
+				class:text-muted={dark === null}
+				class:text-[#5c5f77]={dark === false}
+				class:text-[#a6adc8]={dark === true}
+			>
+				{size ?? $_('common.unknown')}
+			</div>
 		{/if}
 	</div>
 </div>

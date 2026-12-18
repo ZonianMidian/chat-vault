@@ -1,7 +1,6 @@
+import { ProviderError, requestJson } from '#lib/server/http.ts';
+import { policies, cached } from '#lib/server/cache.ts';
 import { createHash } from 'node:crypto';
-
-import { cached, profiles } from '#lib/server/cache.ts';
-import { requestJson } from '#lib/server/http.ts';
 
 export const MAX_TRANSLATION_LENGTH = 5000;
 
@@ -13,7 +12,7 @@ export function translateText(text: string, target: string): Promise<string> {
 	const language = target.split('-')[0];
 	const hash = createHash('sha256').update(text).digest('hex');
 
-	return cached(`translation:${language}:${hash}`, profiles.static, async () => {
+	return cached(`translation:${language}:${hash}`, policies.static, async () => {
 		const url = new URL('https://translate.googleapis.com/translate_a/single');
 		url.search = new URLSearchParams({
 			client: 'gtx',
@@ -23,8 +22,14 @@ export function translateText(text: string, target: string): Promise<string> {
 			q: text
 		}).toString();
 
-		const data = await requestJson<TranslateResponse>('[Translate]', url);
+		const source = '[Translate]';
+		const data = await requestJson<TranslateResponse>(source, url);
+		const parts = Array.isArray(data) ? data[0] : undefined;
 
-		return (data[0] ?? []).map(([translated]) => translated).join('');
+		// Otherwise a malformed answer is cached as an empty translation for days
+		if (!Array.isArray(parts) || parts.some((part) => typeof part?.[0] !== 'string'))
+			throw new ProviderError(source, 502);
+
+		return parts.map(([translated]) => translated).join('');
 	});
 }

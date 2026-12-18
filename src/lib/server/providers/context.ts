@@ -1,6 +1,6 @@
 import type { Badges, Emotes } from '#lib/types/common.ts';
 import type { Translator } from '#lib/server/i18n.ts';
-import type { Data } from '#lib/types/supibot.ts';
+import type { Data } from '../sources/supibot/types';
 
 export interface EmoteContext {
 	global: Emotes | null;

@@ -1,6 +1,22 @@
 <script lang="ts">
-	import { Zap, Target, RotateCcw, Gem, GitPullRequest, Languages } from '@lucide/svelte';
-	import { _, locale } from 'svelte-i18n';
+	import {
+		GitPullRequest,
+		ExternalLink,
+		ArrowRight,
+		RotateCcw,
+		Languages,
+		Target,
+		Smile,
+		Award,
+		Users,
+		Zap,
+		Gem
+	} from '@lucide/svelte';
+	import { providerLogo, providers } from '#lib/providers/index.ts';
+	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { animated } from '#lib/tools/motion.ts';
+	import { SvelteSet } from 'svelte/reactivity';
+	import { locale, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 
@@ -8,23 +24,17 @@
 
 	const repository = 'https://github.com/ZonianMidian/chat-vault';
 
-	let contributeVisible = $state(false);
-	let platformsVisible = $state(false);
-	let providersVisible = $state(false);
-	let featuresVisible = $state(false);
-	let whyVisible = $state(false);
+	const revealIds = ['platforms', 'features', 'why', 'providers', 'contribute'] as const;
+	const hiddenSections = new SvelteSet<string>();
+	const revealedSections = new SvelteSet<string>();
 
-	const platforms = [
-		{ name: 'Twitch', logo: '/logos/twitch.svg', url: 'https://twitch.tv' },
-		{ name: 'YouTube', logo: '/logos/youtube.svg', url: 'https://youtube.com' },
-		{ name: 'Kick', logo: '/logos/kick.svg', url: 'https://kick.com' }
-	];
+	const listOf = (kind: 'platform' | 'extension') =>
+		providers
+			.filter((meta) => meta.kind === kind)
+			.map((meta) => ({ name: meta.name, logo: providerLogo(meta.id), url: meta.website }));
 
-	const thirdParty = [
-		{ name: 'BetterTTV', logo: '/logos/bttv.svg', url: 'https://betterttv.com' },
-		{ name: 'FrankerFaceZ', logo: '/logos/ffz.svg', url: 'https://frankerfacez.com' },
-		{ name: '7TV', logo: '/logos/7tv.svg', url: 'https://7tv.app' }
-	];
+	const platforms = listOf('platform');
+	const thirdParty = listOf('extension');
 
 	const dataProviders = [
 		{
@@ -36,7 +46,6 @@
 	];
 
 	const additionalApis = [
-		{ name: 'SpanixTeam', url: 'https://api.spanix.team' },
 		{ name: 'PotatBotat', url: 'https://potat.app/api/docs' },
 		{ name: 'Lurkology', url: 'https://lurkology.com' },
 		{ name: 'IVR', url: 'https://api.ivr.fi/v2/docs' }
@@ -47,19 +56,28 @@
 			titleKey: 'landing.features.emotes.title',
 			descKey: 'landing.features.emotes.description',
 			href: resolve('/emote'),
-			gradient: 'from-purple-500 to-pink-500'
+			icon: Smile,
+			badge: 'bg-info/15 text-ink-info',
+			border: 'hover:border-info/35',
+			cta: 'text-ink-info'
 		},
 		{
 			titleKey: 'landing.features.badges.title',
 			descKey: 'landing.features.badges.description',
 			href: resolve('/badge/global'),
-			gradient: 'from-blue-500 to-cyan-500'
+			icon: Award,
+			badge: 'bg-primary/15 text-ink-primary',
+			border: 'hover:border-primary/35',
+			cta: 'text-ink-primary'
 		},
 		{
 			titleKey: 'landing.features.channels.title',
 			descKey: 'landing.features.channels.description',
 			href: resolve('/channel/search'),
-			gradient: 'from-green-500 to-emerald-500'
+			icon: Users,
+			badge: 'bg-accent/15 text-ink-accent',
+			border: 'hover:border-accent/35',
+			cta: 'text-ink-accent'
 		}
 	];
 
@@ -68,25 +86,29 @@
 			titleKey: 'landing.why.fast.title',
 			descKey: 'landing.why.fast.description',
 			icon: Zap,
-			gradient: 'from-orange-400 to-red-500'
+			badge: 'bg-peach/15 text-ink-peach',
+			border: 'hover:border-peach/35'
 		},
 		{
 			titleKey: 'landing.why.organized.title',
 			descKey: 'landing.why.organized.description',
 			icon: Target,
-			gradient: 'from-blue-400 to-purple-500'
+			badge: 'bg-accent/15 text-ink-accent',
+			border: 'hover:border-accent/35'
 		},
 		{
 			titleKey: 'landing.why.updated.title',
 			descKey: 'landing.why.updated.description',
 			icon: RotateCcw,
-			gradient: 'from-green-400 to-emerald-500'
+			badge: 'bg-success/15 text-ink-success',
+			border: 'hover:border-success/35'
 		},
 		{
 			titleKey: 'landing.why.free.title',
 			descKey: 'landing.why.free.description',
 			icon: Gem,
-			gradient: 'from-purple-400 to-pink-500'
+			badge: 'bg-pink/15 text-ink-pink',
+			border: 'hover:border-pink/35'
 		}
 	];
 
@@ -97,7 +119,9 @@
 			icon: GitPullRequest,
 			url: repository,
 			ctaKey: 'landing.contribute.opensource.cta',
-			gradient: 'from-gray-700 to-gray-900'
+			badge: 'bg-accent/15 text-ink-accent',
+			border: 'hover:border-accent/35',
+			button: 'btn-accent'
 		},
 		{
 			titleKey: 'landing.contribute.translate.title',
@@ -105,193 +129,187 @@
 			icon: Languages,
 			url: 'https://crowdin.com/project/chat-vault',
 			ctaKey: 'landing.contribute.translate.cta',
-			gradient: 'from-green-500 to-blue-500'
+			badge: 'bg-primary/15 text-ink-primary',
+			border: 'hover:border-primary/35',
+			button: 'btn-primary'
 		}
 	];
 
+	const translators = $derived(
+		$locale && !$locale.startsWith('en')
+			? $_('landing.footer.translator_username').split(';')
+			: []
+	);
+
 	onMount(() => {
-		const observerOptions = {
-			threshold: 0.1,
-			rootMargin: '0px 0px -50px 0px'
-		};
+		if (!animated() || typeof IntersectionObserver === 'undefined') return;
 
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach((entry) => {
-				if (entry.target.id === 'features' && entry.isIntersecting) {
-					featuresVisible = true;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					const id = entry.target.id;
+					hiddenSections.delete(id);
+					revealedSections.add(id);
+					observer.unobserve(entry.target);
 				}
-				if (entry.target.id === 'platforms' && entry.isIntersecting) {
-					platformsVisible = true;
-				}
-				if (entry.target.id === 'why' && entry.isIntersecting) {
-					whyVisible = true;
-				}
-				if (entry.target.id === 'providers' && entry.isIntersecting) {
-					providersVisible = true;
-				}
-				if (entry.target.id === 'contribute' && entry.isIntersecting) {
-					contributeVisible = true;
-				}
-			});
-		}, observerOptions);
+			},
+			{ threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+		);
 
-		const featuresSection = document.getElementById('features');
-		const platformsSection = document.getElementById('platforms');
-		const whySection = document.getElementById('why');
-		const providersSection = document.getElementById('providers');
-		const contributeSection = document.getElementById('contribute');
+		for (const id of revealIds) {
+			const el = document.getElementById(id);
+			if (!el) continue;
 
-		if (featuresSection) observer.observe(featuresSection);
-		if (platformsSection) observer.observe(platformsSection);
-		if (whySection) observer.observe(whySection);
-		if (providersSection) observer.observe(providersSection);
-		if (contributeSection) observer.observe(contributeSection);
+			if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+				hiddenSections.add(id);
+				observer.observe(el);
+			}
+		}
 
 		return () => observer.disconnect();
 	});
 </script>
 
-<Seo path="/" description={$_('landing.hero.subtitle')} />
+<Seo path="/" title={$_('seo.home.title')} description={$_('landing.hero.subtitle')} />
 
 <section
 	id="hero"
-	class="from-base-200 via-base-100 to-base-200 relative flex min-h-screen flex-col justify-center overflow-hidden bg-linear-to-br lg:min-h-[calc(100vh-72px)]"
+	class="from-base-200 via-base-100 to-base-200 border-base-content/10 relative isolate flex min-h-[calc(100vh-4rem)] flex-col justify-center border-b bg-linear-to-br py-16"
 >
-	<div class="absolute inset-0 opacity-20">
+	<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
 		<div
-			class="absolute top-20 left-20 h-32 w-32 animate-pulse rounded-full bg-purple-500 blur-3xl"
+			class="bg-info/20 animate-drift absolute top-[12%] left-[8%] size-72 rounded-full blur-3xl"
 		></div>
 		<div
-			class="absolute right-32 bottom-32 h-40 w-40 animate-pulse rounded-full bg-blue-500 blur-3xl"
-			style="animation-delay: 2s;"
+			class="bg-primary/15 animate-drift absolute right-[6%] bottom-[10%] size-80 rounded-full blur-3xl [--drift-duration:22s] [--drift-x:-32px] [--drift-y:20px]"
 		></div>
 		<div
-			class="absolute top-1/2 left-1/3 h-24 w-24 animate-pulse rounded-full bg-green-500 blur-3xl"
-			style="animation-delay: 4s;"
+			class="bg-accent/10 animate-drift absolute top-[45%] left-[38%] size-56 rounded-full blur-3xl [--drift-duration:26s] [--drift-x:20px] [--drift-y:24px]"
 		></div>
 	</div>
 
-	<div
-		class="relative z-10 container mx-auto flex flex-1 items-center justify-center px-6 text-center"
-	>
-		<div class="animate-fade-in-up w-full">
-			<div class="mb-8 flex justify-center">
-				<img
-					src="/favicon.svg"
-					alt="Chat Vault"
-					class="h-32 w-32 drop-shadow-2xl transition-transform duration-500 ease-out hover:scale-110"
-				/>
-			</div>
+	<div class="animate-hero-in relative z-10 container mx-auto px-6 text-center">
+		<div class="mb-6 flex justify-center">
+			<img
+				src="/favicon.svg"
+				alt=""
+				width="112"
+				height="112"
+				draggable="false"
+				class="size-28"
+			/>
+		</div>
 
-			<h1
-				class="from-primary via-secondary to-accent animate-gradient-shift mb-6 bg-linear-to-r bg-clip-text text-5xl font-black text-transparent md:text-7xl"
+		<h1
+			class="animate-gradient-shift mb-4 bg-[linear-gradient(90deg,var(--ink-accent),var(--ink-info),var(--ink-pink),var(--ink-primary),var(--ink-accent))] bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl"
+		>
+			Chat Vault
+		</h1>
+
+		<p class="text-base-content mx-auto mb-3 max-w-2xl text-xl leading-relaxed md:text-2xl">
+			{$_('landing.hero.subtitle')}
+		</p>
+
+		<p class="text-muted mx-auto mb-8 max-w-xl text-base leading-relaxed md:text-lg">
+			{$_('landing.hero.description')}
+		</p>
+
+		<div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+			<a
+				href={resolve('/emote')}
+				class="btn btn-primary btn-lg still:transition-none gap-2 px-6 text-base font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
 			>
-				Chat Vault
-			</h1>
-
-			<p
-				class="text-base-content/80 mx-auto mb-8 max-w-3xl text-xl leading-relaxed md:text-2xl"
+				<span>{$_('landing.hero.cta.primary')}</span>
+				<ArrowRight class="h-4 w-4" aria-hidden="true" />
+			</a>
+			<a
+				href={resolve('/channel/search')}
+				class="btn btn-surface btn-lg still:transition-none px-6 text-base font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
 			>
-				{$_('landing.hero.subtitle')}
-			</p>
-
-			<p class="text-base-content/60 mx-auto mb-12 max-w-2xl text-lg">
-				{$_('landing.hero.description')}
-			</p>
-
-			<div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-				<a
-					href={resolve('/emote')}
-					class="btn btn-primary btn-lg hover:shadow-primary/50 px-8 text-lg shadow-2xl transition-all duration-300 hover:scale-105"
-				>
-					{$_('landing.hero.cta.primary')}
-				</a>
-				<a
-					href={resolve('/channel/search')}
-					class="btn btn-outline btn-lg px-8 text-lg transition-all duration-300 hover:scale-105"
-				>
-					{$_('channel.search')}
-				</a>
-			</div>
+				{$_('channel.search')}
+			</a>
 		</div>
 	</div>
-
-	<div
-		class="absolute bottom-2 left-1/2 hidden -translate-x-1/2 transform animate-bounce md:bottom-4 md:block lg:bottom-8 lg:block"
-	>
-		<div class="border-base-content/30 flex h-10 w-6 justify-center rounded-full border-2">
-			<div class="bg-base-content/30 mt-2 h-3 w-1 animate-pulse rounded-full"></div>
-		</div>
-	</div>
-
-	<div class="h-5 md:h-20 lg:h-30"></div>
 </section>
 
-<section id="platforms" class="bg-base-100 py-20">
+<section id="platforms" class="bg-base-100 py-16">
 	<div class="container mx-auto px-6">
-		<div class="mb-16 text-center">
-			<h2 class="mb-6 text-4xl font-bold md:text-5xl">
+		<div class="mb-12 text-center">
+			<h2 class="mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
 				{$_('landing.platforms.title')}
 			</h2>
-			<p class="text-base-content/70 mx-auto max-w-2xl text-xl">
+			<p class="text-muted mx-auto max-w-2xl text-base md:text-lg">
 				{$_('landing.platforms.subtitle')}
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 items-center gap-16 md:grid-cols-2">
-			<div class="space-y-8">
-				<h3 class="mb-8 text-center text-2xl font-bold">{$_('landing.platforms.main')}</h3>
-				<div class="grid grid-cols-3 gap-8">
+		<div class="grid grid-cols-1 items-start gap-12 md:grid-cols-2">
+			<div class="space-y-4">
+				<h3 class="text-base-content text-center text-lg font-medium">
+					{$_('landing.platforms.main')}
+				</h3>
+				<div class="grid grid-cols-3 gap-4 sm:gap-6">
 					{#each platforms as platform, i (platform.name)}
 						<a
 							target="_blank"
 							href={platform.url}
 							rel="external noopener noreferrer"
-							class:animate-slide-up={platformsVisible}
-							class="bg-base-200 hover:bg-base-300 group flex cursor-pointer flex-col items-center rounded-2xl px-2 py-5 transition-all duration-500 hover:scale-110 hover:shadow-xl"
+							class:reveal-hidden={hiddenSections.has('platforms')}
+							class:reveal-visible={revealedSections.has('platforms')}
+							style={revealedSections.has('platforms')
+								? `transition-delay: ${i * 50}ms;`
+								: undefined}
+							class="group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-accent/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
 						>
-							<button
-								class="flex cursor-pointer flex-col items-center justify-center"
-								style="animation-delay: {i * 200}ms;"
-							>
-								<img
-									src={platform.logo}
-									alt={platform.name}
-									class="mb-4 h-16 w-16 transition-transform duration-300 group-hover:scale-110"
-								/>
-								<span class="text-lg font-semibold break-all">{platform.name}</span>
-							</button>
+							<img
+								src={platform.logo}
+								alt=""
+								width="48"
+								height="48"
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+								class="still:transition-none mb-3 size-12 object-contain transition-transform duration-180 group-hover:-translate-y-0.5"
+							/>
+							<span class="text-center text-sm font-medium wrap-break-word">
+								{platform.name}
+							</span>
 						</a>
 					{/each}
 				</div>
 			</div>
 
-			<div class="space-y-8">
-				<h3 class="mb-8 text-center text-2xl font-bold">
+			<div class="space-y-4">
+				<h3 class="text-base-content text-center text-lg font-medium">
 					{$_('landing.platforms.thirdparty')}
 				</h3>
-				<div class="grid grid-cols-3 gap-8">
+				<div class="grid grid-cols-3 gap-4 sm:gap-6">
 					{#each thirdParty as tp, i (tp.name)}
 						<a
 							href={tp.url}
 							target="_blank"
 							rel="external noopener noreferrer"
-							class:animate-slide-up={platformsVisible}
-							class="bg-base-200 hover:bg-base-300 group flex cursor-pointer flex-col items-center rounded-2xl px-2 py-5 transition-all duration-500 hover:scale-110 hover:shadow-xl"
+							class:reveal-hidden={hiddenSections.has('platforms')}
+							class:reveal-visible={revealedSections.has('platforms')}
+							style={revealedSections.has('platforms')
+								? `transition-delay: ${(i + 3) * 50}ms;`
+								: undefined}
+							class="group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-info/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
 						>
-							<button
-								class="flex cursor-pointer flex-col items-center justify-center"
-								style="animation-delay: {(i + 3) * 200}ms;"
-							>
-								<img
-									src={tp.logo}
-									alt={tp.name}
-									class="mb-4 h-16 w-16 transition-transform duration-300 group-hover:scale-110"
-								/>
-								<span class="text-center text-sm font-semibold break-all">
-									{tp.name}
-								</span>
-							</button>
+							<img
+								src={tp.logo}
+								alt=""
+								width="48"
+								height="48"
+								loading="lazy"
+								decoding="async"
+								draggable="false"
+								class="still:transition-none mb-3 size-12 object-contain transition-transform duration-180 group-hover:-translate-y-0.5"
+							/>
+							<span class="text-center text-sm font-medium wrap-break-word">
+								{tp.name}
+							</span>
 						</a>
 					{/each}
 				</div>
@@ -300,179 +318,160 @@
 	</div>
 </section>
 
-<section id="features" class="from-base-200 to-base-300 bg-linear-to-br py-20">
+<section id="features" class="bg-base-200 border-base-content/10 border-t py-16">
 	<div class="container mx-auto px-6">
-		<div class="mb-16 text-center">
-			<h2 class="mb-6 text-4xl font-bold md:text-5xl">
+		<div class="mb-12 text-center">
+			<h2 class="mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
 				{$_('landing.features.title')}
 			</h2>
-			<p class="text-base-content/70 mx-auto max-w-2xl text-xl">
+			<p class="text-muted mx-auto max-w-2xl text-base md:text-lg">
 				{$_('landing.features.subtitle')}
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 			{#each features as feature, i (feature.href)}
+				{@const Icon = feature.icon}
 				<a
 					href={feature.href}
-					class="group block"
-					class:animate-slide-up={featuresVisible}
-					style="animation-delay: {i * 200}ms;"
+					class:reveal-hidden={hiddenSections.has('features')}
+					class:reveal-visible={revealedSections.has('features')}
+					style={revealedSections.has('features')
+						? `transition-delay: ${i * 60}ms;`
+						: undefined}
+					class="group bg-base-100 hover:bg-base-100/80 border-base-content/10 still:transition-none flex h-full flex-col rounded-xl border p-6 transition-[background-color,border-color,transform] duration-150 active:scale-[0.99] {feature.border}"
 				>
 					<div
-						class="bg-base-100 border-base-300 hover:border-primary/50 h-full rounded-3xl border p-8 shadow-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+						class="still:transition-none mb-4 flex size-12 items-center justify-center rounded-lg transition-transform duration-180 group-hover:-translate-y-0.5 {feature.badge}"
 					>
-						<div class="mb-6">
-							<div
-								class="h-16 w-16 rounded-2xl bg-linear-to-br {feature.gradient} mb-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-							>
-								<div class="h-8 w-8 rounded-lg bg-white opacity-90"></div>
-							</div>
-						</div>
-
-						<h3
-							class="group-hover:text-primary mb-4 text-2xl font-bold transition-colors duration-300"
-						>
-							{$_(feature.titleKey)}
-						</h3>
-
-						<p class="text-base-content/70 leading-relaxed">
-							{$_(feature.descKey)}
-						</p>
-
-						<div
-							class="text-primary mt-6 flex items-center font-semibold transition-all duration-300 group-hover:gap-3"
-						>
-							<span>{$_('landing.features.explore')}</span>
-							<svg
-								class="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M17 8l4 4m0 0l-4 4m4-4H3"
-								></path>
-							</svg>
-						</div>
+						<Icon class="size-6" aria-hidden="true" />
 					</div>
+
+					<h3 class="text-base-content mb-2 text-xl font-semibold">
+						{$_(feature.titleKey)}
+					</h3>
+
+					<p class="text-muted flex-1 text-sm leading-relaxed md:text-base">
+						{$_(feature.descKey)}
+					</p>
+
+					<span
+						class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium {feature.cta}"
+					>
+						<span>{$_('landing.features.explore')}</span>
+						<ArrowRight
+							class="still:transition-none h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+							aria-hidden="true"
+						/>
+					</span>
 				</a>
 			{/each}
 		</div>
 	</div>
 </section>
 
-<section id="why" class="bg-base-100 py-20">
+<section id="why" class="bg-base-100 border-base-content/10 border-t py-16">
 	<div class="container mx-auto px-6">
-		<div class="mb-16 text-center">
-			<h2 class="mb-6 text-4xl font-bold md:text-5xl">
+		<div class="mb-12 text-center">
+			<h2 class="text-3xl font-semibold tracking-tight md:text-4xl">
 				{$_('landing.why.title')}
 			</h2>
 		</div>
 
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
 			{#each whyFeatures as feature, i (feature.titleKey)}
 				{@const Icon = feature.icon}
 				<div
-					class="hover:bg-base-200 group rounded-2xl p-6 text-center transition-all duration-300"
-					class:animate-slide-up={whyVisible}
-					style="animation-delay: {i * 150}ms;"
+					class:reveal-hidden={hiddenSections.has('why')}
+					class:reveal-visible={revealedSections.has('why')}
+					style={revealedSections.has('why')
+						? `transition-delay: ${i * 50}ms;`
+						: undefined}
+					class="group bg-base-200 border-base-content/10 still:transition-none rounded-xl border p-6 text-center transition-colors duration-180 {feature.border}"
 				>
 					<div class="mb-4 flex justify-center">
 						<div
-							class="rounded-full bg-linear-to-br {feature.gradient} p-4 transition-transform duration-300 group-hover:scale-110"
+							class="still:transition-none flex size-12 items-center justify-center rounded-lg transition-transform duration-180 group-hover:-translate-y-0.5 {feature.badge}"
 						>
-							<Icon class="h-8 w-8 text-white" />
+							<Icon class="size-6" aria-hidden="true" />
 						</div>
 					</div>
-					<h3 class="mb-2 text-xl font-bold">{$_(feature.titleKey)}</h3>
-					<p class="text-base-content/70">{$_(feature.descKey)}</p>
+					<h3 class="text-base-content mb-2 text-lg font-semibold">
+						{$_(feature.titleKey)}
+					</h3>
+					<p class="text-muted text-sm leading-relaxed">{$_(feature.descKey)}</p>
 				</div>
 			{/each}
 		</div>
 	</div>
 </section>
 
-<section id="providers" class="from-base-200 to-base-300 bg-linear-to-br py-20">
+<section id="providers" class="bg-base-200 border-base-content/10 border-t py-16">
 	<div class="container mx-auto px-6">
-		<div class="mb-16 text-center">
-			<h2 class="mb-6 text-4xl font-bold md:text-5xl">
+		<div class="mb-12 text-center">
+			<h2 class="mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
 				{$_('landing.providers.title')}
 			</h2>
-			<p class="text-base-content/70 mx-auto max-w-3xl text-xl leading-relaxed">
+			<p class="text-muted mx-auto max-w-3xl text-base leading-relaxed md:text-lg">
 				{$_('landing.providers.subtitle')}
 			</p>
 		</div>
 
-		<div class="mx-auto max-w-6xl space-y-8">
+		<div class="mx-auto max-w-6xl space-y-6">
 			<div
-				class="bg-base-100 rounded-3xl p-8 shadow-xl md:p-12"
-				class:animate-slide-up={providersVisible}
+				class:reveal-hidden={hiddenSections.has('providers')}
+				class:reveal-visible={revealedSections.has('providers')}
+				class="bg-base-100 border-base-content/10 rounded-xl border p-6 md:p-8"
 			>
 				<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
-					<div class="space-y-6">
-						<h3 class="mb-4 text-2xl font-bold md:text-3xl">
+					<div class="space-y-3">
+						<h3 class="text-base-content text-xl font-semibold md:text-2xl">
 							{$_('landing.providers.community_title')}
 						</h3>
-						<p class="text-base-content/70 leading-relaxed">
+						<p class="text-muted leading-relaxed">
 							{$_('landing.providers.community_description')}
 						</p>
-						<p class="text-base-content/60 text-sm leading-relaxed">
+						<p class="text-muted text-sm leading-relaxed">
 							{$_('landing.providers.contribute_message')}
 						</p>
 					</div>
 
-					<div class="space-y-6">
-						<h4 class="mb-6 text-center text-xl font-bold">
+					<div class="space-y-3">
+						<h4 class="text-base-content text-center text-base font-medium">
 							{$_('landing.providers.our_partners')}
 						</h4>
-						<div class="grid grid-cols-1 gap-4">
-							{#each dataProviders as provider, i (provider.name)}
+						<div class="grid grid-cols-1 gap-3">
+							{#each dataProviders as provider (provider.name)}
 								<a
 									target="_blank"
 									href={provider.url}
 									rel="external noopener noreferrer"
-									class:animate-slide-up={providersVisible}
-									class="group bg-base-200 hover:bg-base-300 flex cursor-pointer justify-center rounded-2xl p-6 shadow-lg transition-all duration-500 hover:scale-105 hover:shadow-2xl"
+									class="group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-accent/35 still:transition-none flex items-center justify-between gap-4 rounded-lg border px-4 py-4 transition-[background-color,border-color,transform] duration-150 active:scale-[0.99]"
 								>
-									<button
-										class="cursor-pointer"
-										style="animation-delay: {i * 300}ms;"
-									>
-										<div class="flex items-center justify-center gap-4">
-											<img
-												src={provider.logo}
-												alt={provider.name}
-												class="h-12 w-12 rounded-sm transition-transform duration-300 group-hover:scale-110"
-											/>
-											<div class="text-center">
-												<h5
-													class="group-hover:text-primary text-lg font-bold transition-colors duration-300"
-												>
-													{provider.name}
-												</h5>
-												<p class="text-base-content/60 text-sm">
-													{$_('landing.providers.visit_website')}
-												</p>
-											</div>
-											<svg
-												class="text-base-content/40 group-hover:text-primary h-5 w-5 transition-all duration-300 group-hover:translate-x-1"
-												fill="none"
-												stroke="currentColor"
-												viewBox="0 0 24 24"
-											>
-												<path
-													stroke-linecap="round"
-													stroke-linejoin="round"
-													stroke-width="2"
-													d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-												></path>
-											</svg>
+									<div class="flex items-center gap-4">
+										<img
+											src={provider.logo}
+											alt=""
+											width="40"
+											height="40"
+											loading="lazy"
+											decoding="async"
+											draggable="false"
+											class="size-10 shrink-0 rounded-sm object-contain"
+										/>
+										<div>
+											<h5 class="text-base-content text-base font-medium">
+												{provider.name}
+											</h5>
+											<p class="text-muted text-sm">
+												{$_('landing.providers.visit_website')}
+											</p>
 										</div>
-									</button>
+									</div>
+									<ExternalLink
+										class="text-muted group-hover:text-ink-accent still:transition-none h-4 w-4 shrink-0 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+										aria-hidden="true"
+									/>
 								</a>
 							{/each}
 						</div>
@@ -481,176 +480,118 @@
 			</div>
 
 			<div
-				class="bg-base-100 rounded-3xl p-8 shadow-xl md:p-12"
-				class:animate-slide-up={providersVisible}
-				style="animation-delay: 400ms;"
+				class:reveal-hidden={hiddenSections.has('providers')}
+				class:reveal-visible={revealedSections.has('providers')}
+				style={revealedSections.has('providers') ? 'transition-delay: 80ms;' : undefined}
+				class="bg-base-100 border-base-content/10 space-y-3 rounded-xl border p-6 text-center md:p-8"
 			>
-				<div class="space-y-6 text-center">
-					<h3 class="text-2xl font-bold md:text-3xl">
-						{$_('landing.providers.apis.title')}
-					</h3>
-					<p class="text-base-content/70 leading-relaxed">
-						{$_('landing.providers.apis.description')}
-						{#each additionalApis as api, i (api.url)}
-							<a
-								href={api.url}
-								target="_blank"
-								rel="external noopener noreferrer"
-								class="link hover:text-primary font-semibold transition-colors duration-300"
-							>
-								{api.name}
-							</a>{i < additionalApis.length - 2
-								? ', '
-								: i === additionalApis.length - 2
-									? ' & '
-									: ''}{/each}. {$_('landing.providers.apis.conclusion')}
-					</p>
-				</div>
+				<h3 class="text-base-content text-xl font-semibold md:text-2xl">
+					{$_('landing.providers.apis.title')}
+				</h3>
+				<p class="text-muted mx-auto max-w-3xl leading-relaxed">
+					{$_('landing.providers.apis.description')}
+					{#each additionalApis as api, i (api.url)}
+						<a
+							href={api.url}
+							target="_blank"
+							rel="external noopener noreferrer"
+							class="link text-ink-accent hover:text-ink-primary font-medium transition-colors"
+						>
+							{api.name}
+						</a>{i < additionalApis.length - 2
+							? ', '
+							: i === additionalApis.length - 2
+								? ' & '
+								: ''}{/each}. {$_('landing.providers.apis.conclusion')}
+				</p>
 			</div>
 		</div>
 	</div>
 </section>
 
-<section id="contribute" class="bg-base-100 py-20">
+<section id="contribute" class="bg-base-100 border-base-content/10 border-t py-16">
 	<div class="container mx-auto px-6">
-		<div class="mb-16 text-center">
-			<h2 class="mb-6 text-4xl font-bold md:text-5xl">
+		<div class="mb-12 text-center">
+			<h2 class="mb-3 text-3xl font-semibold tracking-tight md:text-4xl">
 				{$_('landing.contribute.title')}
 			</h2>
-			<p class="text-base-content/70 mx-auto max-w-3xl text-xl leading-relaxed">
+			<p class="text-muted mx-auto max-w-3xl text-base leading-relaxed md:text-lg">
 				{$_('landing.contribute.subtitle')}
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			{#each contributeOptions as option, i (option.url)}
 				{@const Icon = option.icon}
 				<div
-					class="bg-base-200 group rounded-3xl p-8 shadow-xl transition-all duration-500 hover:shadow-2xl"
-					class:animate-slide-up={contributeVisible}
-					style="animation-delay: {i * 300}ms;"
+					class:reveal-hidden={hiddenSections.has('contribute')}
+					class:reveal-visible={revealedSections.has('contribute')}
+					style={revealedSections.has('contribute')
+						? `transition-delay: ${i * 60}ms;`
+						: undefined}
+					class="group bg-base-200 border-base-content/10 still:transition-none flex flex-col items-center rounded-xl border p-6 text-center transition-colors duration-180 {option.border}"
 				>
-					<div class="mb-6 text-center">
-						<div
-							class="mx-auto mb-4 h-20 w-20 rounded-full bg-linear-to-br {option.gradient} flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-						>
-							<Icon class="h-10 w-10 text-white" />
-						</div>
-						<h3 class="mb-4 text-2xl font-bold">
-							{$_(option.titleKey)}
-						</h3>
+					<div
+						class="still:transition-none mb-4 flex size-12 items-center justify-center rounded-lg transition-transform duration-180 group-hover:-translate-y-0.5 {option.badge}"
+					>
+						<Icon class="size-6" aria-hidden="true" />
 					</div>
-
-					<p class="text-base-content/70 mb-8 text-center leading-relaxed">
+					<h3 class="text-base-content mb-2 text-xl font-semibold">
+						{$_(option.titleKey)}
+					</h3>
+					<p class="text-muted mb-6 max-w-md flex-1 text-sm leading-relaxed md:text-base">
 						{$_(option.descKey)}
 					</p>
-
-					<div class="text-center">
-						<a
-							href={option.url}
-							target="_blank"
-							rel="external noopener noreferrer"
-							class="btn btn-primary btn-lg hover:shadow-primary/50 px-8 shadow-lg transition-all duration-300 hover:scale-105"
-						>
-							{$_(option.ctaKey)}
-						</a>
-					</div>
+					<a
+						href={option.url}
+						target="_blank"
+						rel="external noopener noreferrer"
+						class="btn still:transition-none px-6 font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] {option.button}"
+					>
+						{$_(option.ctaKey)}
+					</a>
 				</div>
 			{/each}
 		</div>
 	</div>
 </section>
 
-<footer class="from-base-200 to-base-300 bg-linear-to-br py-8">
-	<div class="container mx-auto px-6">
-		<div class="space-y-3 text-center">
-			<p class="text-base-content/60 mx-auto max-w-2xl text-sm leading-relaxed">
-				{$_('landing.footer.disclaimer')}
-			</p>
+<footer class="bg-base-200 border-base-content/10 border-t py-8">
+	<div class="container mx-auto space-y-3 px-6 text-center">
+		<p class="text-muted mx-auto max-w-2xl text-sm leading-relaxed">
+			{$_('landing.footer.disclaimer')}
+		</p>
 
-			<div
-				class="text-base-content/40 flex flex-col items-center justify-center gap-4 text-xs sm:flex-row"
+		<div class="text-muted flex flex-col items-center justify-center gap-4 text-xs sm:flex-row">
+			<a
+				href={__COMMIT__ ? `${repository}/commit/${__COMMIT__}` : `${repository}/commits`}
+				target="_blank"
+				rel="external noopener noreferrer"
+				class="link link-hover"
+				{@attach tooltip(() => (__COMMIT__ ? { title: __COMMIT__.slice(0, 7) } : null))}
 			>
-				<a
-					href={__COMMIT__
-						? `${repository}/commit/${__COMMIT__}`
-						: `${repository}/commits`}
-					target="_blank"
-					rel="external noopener noreferrer"
-					class="link link-hover"
-					title={__COMMIT__?.slice(0, 7)}
-				>
-					v{__VERSION__}
-				</a>
-				{#if $locale && !$locale.startsWith('en')}
-					{@const translators = $_('landing.footer.translator_username').split(';')}
-					<span class="hidden sm:block">•</span>
-					<span>
-						{$_('landing.footer.translated_by')}:
-						{#each translators as translator, i (translator)}
-							<a
-								href={`https://twitch.tv/${translator}`}
-								target="_blank"
-								rel="external noopener noreferrer"
-								class="link"
-							>
-								{translator}
-							</a>{i < translators.length - 2
-								? ', '
-								: i === translators.length - 2
-									? ' & '
-									: ''}
-						{/each}
-					</span>
-				{/if}
-			</div>
+				v{__VERSION__}
+			</a>
+			{#if translators.length > 0}
+				<span class="hidden sm:block" aria-hidden="true">•</span>
+				<span>
+					{$_('landing.footer.translated_by')}:
+					{#each translators as translator, i (translator)}
+						<a
+							href={`https://twitch.tv/${translator}`}
+							target="_blank"
+							rel="external noopener noreferrer"
+							class="link text-ink-accent hover:text-ink-primary transition-colors"
+						>
+							{translator}
+						</a>{i < translators.length - 2
+							? ', '
+							: i === translators.length - 2
+								? ' & '
+								: ''}
+					{/each}
+				</span>
+			{/if}
 		</div>
 	</div>
 </footer>
-
-<style>
-	@keyframes fade-in-up {
-		from {
-			opacity: 0;
-			transform: translateY(30px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes slide-up {
-		from {
-			opacity: 0;
-			transform: translateY(50px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes gradient-shift {
-		0%,
-		100% {
-			background-position: 0% 50%;
-		}
-		50% {
-			background-position: 100% 50%;
-		}
-	}
-
-	.animate-fade-in-up {
-		animation: fade-in-up 1s ease-out;
-	}
-
-	.animate-slide-up {
-		animation: slide-up 0.8s ease-out both;
-	}
-
-	.animate-gradient-shift {
-		background-size: 200% 200%;
-		animation: gradient-shift 4s ease infinite;
-	}
-</style>

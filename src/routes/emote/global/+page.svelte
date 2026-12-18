@@ -48,7 +48,7 @@
 	{#if emotes.length}
 		{@render list(emotes)}
 	{:else}
-		<LoadError error={{ message: 'No global emotes', status: 503 }} />
+		<LoadError error={{ message: $_('status.503'), status: 503 }} />
 	{/if}
 {:catch error}
 	<LoadError {error} />

@@ -1,8 +1,22 @@
 {
 	"language": "Español",
+	"seo": {
+		"home": {
+			"title": "Emotes, insignias y canales de streaming"
+		},
+		"emotes": {
+			"description": "Explora los emotes globales o busca un emote por nombre o enlace. Consulta sus imágenes, quién lo creó y qué canales lo usan."
+		},
+		"emoteResults": "Busca emotes que coincidan con «{query}» en plataformas de streaming y extensiones de chat. Abre un emote para ver sus imágenes y quién lo creó.",
+		"channelResults": "Busca canales que coincidan con «{query}» en Twitch, YouTube y Kick. Explora sus emotes, insignias y ventajas de suscripción.",
+		"api": {
+			"title": "Documentación de la API",
+			"description": "Explora la API de Chat Vault, prueba consultas de emotes, insignias, conjuntos y canales, y descarga la especificación OpenAPI."
+		}
+	},
 	"common": {
-		"select_language": "Seleccionar Idioma",
-		"no_results": "Sin Resultados",
+		"select_language": "Seleccionar idioma",
+		"no_results": "Sin resultados",
 		"zero_width": "Superposición",
 		"platform": "Plataforma",
 		"unknown": "Desconocido",
@@ -10,12 +24,30 @@
 		"flair": "Adorno",
 		"yes": "Sí",
 		"no": "No",
+		"close": "Cerrar",
+		"loading": "Cargando",
+		"back_home": "Volver al inicio",
+		"skip_to_content": "Saltar al contenido",
+		"navigation": "Navegación principal",
+		"pagination": "Paginación",
+		"previous_page": "Página anterior",
+		"next_page": "Página siguiente",
+		"toggle_background": "Cambiar fondo",
 		"info": {
 			"label": "Información",
 			"created": "Creado el",
 			"removed": "Removido el",
 			"related": "Relacionado"
-		}
+		},
+		"count": {
+			"emotes": "{count, plural, one {# emote} other {# emotes}}",
+			"badges": "{count, plural, one {# insignia} other {# insignias}}",
+			"uses": "{count, plural, one {{amount} uso} other {{amount} usos}}",
+			"users": "{count, plural, one {{amount} usuario} other {{amount} usuarios}}",
+			"channels": "{count, plural, one {{amount} canal} other {{amount} canales}}"
+		},
+		"more": "Mostrar más",
+		"less": "Mostrar menos"
 	},
 	"theme": {
 		"label": "Tema",
@@ -37,56 +69,24 @@
 	},
 	"global": {
 		"label": "Global",
-		"emote": "Emotes Globales",
-		"badge": "Insignias Globales"
+		"emote": "Emotes globales",
+		"badge": "Insignias globales"
 	},
 	"search": {
 		"label": "Buscar",
-		"set": "Buscar conjuntos...",
-		"emote": "Buscar emotes...",
-		"badge": "Buscar insignias...",
-		"channel": "Buscar canales...",
-		"placeholder": "Buscar...",
-		"message": "Puedes buscar usando un nombre o colocando un enlace directo.",
+		"set": "Buscar conjuntos",
+		"emote": "Buscar emotes",
+		"badge": "Buscar insignias",
+		"channel": "Buscar canales",
+		"placeholder": "Buscar",
+		"message": "Busca por nombre o pega un enlace",
 		"trending": "En tendencia",
 		"results": "{count, plural, one {# resultado} other {# resultados}}",
-		"failed": "No se pudieron obtener resultados de: {providers}.",
-		"skipped": "No disponible con estos filtros: {providers}.",
+		"failed": "No se pudieron obtener resultados de: {providers}",
+		"skipped": "No disponible con estos filtros: {providers}",
 		"load_more": "Cargar más",
-		"end": "No hay más resultados.",
-		"filters": {
-			"label": "Filtros",
-			"providers": "Proveedores",
-			"format": "Formato",
-			"all": "Todos",
-			"animated": "Animado",
-			"static": "Estático",
-			"zero_width": "Superpuesto",
-			"personal": "Uso personal",
-			"exact": "Coincidencia exacta",
-			"reset": "Restablecer",
-			"platforms": "Plataformas"
-		},
-		"sort": {
-			"label": "Ordenar por",
-			"relevance": "Relevancia",
-			"name-asc": "Nombre (A-Z)",
-			"name-desc": "Nombre (Z-A)",
-			"owner-asc": "Propietario (A-Z)",
-			"owner-desc": "Propietario (Z-A)",
-			"date-desc": "Más recientes",
-			"date-asc": "Más antiguos",
-			"followers-desc": "Más seguidores",
-			"followers-asc": "Menos seguidores"
-		}
-	},
-	"provider": {
-		"twitch": "Twitch",
-		"youtube": "YouTube",
-		"kick": "Kick",
-		"bttv": "BetterTTV",
-		"ffz": "FrankerFaceZ",
-		"7tv": "7TV"
+		"end": "No hay más resultados",
+		"clear": "Limpiar búsqueda"
 	},
 	"navbar": {
 		"menu": "Menú",
@@ -95,13 +95,9 @@
 		"badges": "Insignias",
 		"channels": "Canales"
 	},
-	"construction": {
-		"title": "¡En Construcción!",
-		"description": "Esta sección aún está en desarrollo. Vuelve pronto para ver las novedades."
-	},
 	"emote": {
 		"label": "Emote",
-		"search": "Buscar Emotes",
+		"search": "Buscar emotes",
 		"search_description": "Busca emotes de 7TV, BetterTTV, FrankerFaceZ y Twitch a la vez, o explora los que están en tendencia.",
 		"info": {
 			"artist": "Artista",
@@ -134,14 +130,15 @@
 			"translate": "Traducir",
 			"undo": "Deshacer",
 			"source": "Fuente",
-			"author": "Autor"
+			"author": "Autor",
+			"translate_failed": "No se pudo traducir"
 		}
 	},
 	"channel": {
 		"label": "Canal",
-		"search": "Buscar Canales",
-		"emotes": "Emotes del Canal",
-		"badges": "Insignias del Canal",
+		"search": "Buscar canales",
+		"emotes": "Emotes del canal",
+		"badges": "Insignias del canal",
 		"followers": "{count, plural, one {# seguidor} other {# seguidores}}",
 		"viewers": "{count, plural, one {# espectador} other {# espectadores}}",
 		"category": "Categoría",
@@ -153,17 +150,18 @@
 		"subscriber": "Suscriptor",
 		"month": "{count, plural, =0 {} =1 {} other {# meses}}",
 		"year": "{count, plural, one {# año} other {# años}}",
-		"points": "Puntos del Canal"
+		"points": "Puntos del canal"
 	},
 	"set": {
 		"label": "Conjunto",
+		"select": "Seleccionar conjunto",
 		"title": "Emotes de {user}",
 		"follower": "Seguidor",
 		"sub": "Suscriptor",
 		"bits": "Bits",
 		"tier": "Nivel {tier}",
 		"global": "Globales",
-		"special_events": "Eventos Especiales",
+		"special_events": "Eventos especiales",
 		"campaign": "Campañas"
 	},
 	"badge": {
@@ -204,85 +202,85 @@
 		},
 		"youtube": {
 			"member": "Miembro",
-			"membership": "{count, plural, =0 {Nuevo Miembro} =1 {Miembro: #-month} other {Miembro: #-months}}"
+			"membership": "{count, plural, =0 {Nuevo miembro} =1 {Miembro: # mes} other {Miembro: # meses}}"
 		}
 	},
 	"landing": {
 		"hero": {
-			"subtitle": "Tu hub unificado para elementos de chat en plataformas de streaming.",
-			"description": "Descubre emotes, insignias y canales de Twitch, YouTube, Kick y extensiones de terceros populares organizado en un único lugar.",
+			"subtitle": "Emotes, insignias y canales de plataformas de streaming",
+			"description": "Explora y consulta elementos de chat de Twitch, YouTube, Kick, 7TV, BetterTTV y FrankerFaceZ en un solo lugar.",
 			"cta": {
-				"primary": "Explorar Emotes"
+				"primary": "Explorar emotes"
 			}
 		},
 		"platforms": {
-			"title": "Plataformas Compatibles",
-			"subtitle": "Soportamos las principales plataformas de streaming y extensiones de terceros populares.",
-			"main": "Plataformas Principales",
-			"thirdparty": "Terceros"
+			"title": "Plataformas compatibles",
+			"subtitle": "Plataformas de streaming y extensiones de chat de terceros",
+			"main": "Plataformas de streaming",
+			"thirdparty": "Extensiones de terceros"
 		},
 		"providers": {
-			"title": "Fuentes de Datos Completas",
-			"subtitle": "Recopilamos y organizamos datos de fuentes fiables para proporcionarte información sobre canales, emotes, insignias y mucho más.",
-			"community_title": "Datos Contribuidos por la Comunidad",
-			"community_description": "Parte de nuestra información proviene de proveedores impulsados por la comunidad que mantienen bases de datos exhaustivas sobre artículos del chat, su origen y cómo obtenerlos.",
-			"contribute_message": "Estas plataformas funcionan gracias a las contribuciones de la comunidad, por lo que te animamos a contribuir en sus respectivos sitios web para ayudar a mantener los datos precisos y actualizados.",
-			"our_partners": "Nuestros Socios de Datos",
-			"visit_website": "Visitar el sitio web",
+			"title": "Fuentes de datos",
+			"subtitle": "De dónde provienen los datos de canales, emotes, insignias y orígenes",
+			"community_title": "Bases de datos comunitarias",
+			"community_description": "Parte del archivo proviene de bases de datos mantenidas por la comunidad que documentan elementos de chat, su origen y cómo obtenerlos.",
+			"contribute_message": "Estas bases de datos dependen de aportes de la comunidad, así que colaborar en sus sitios ayuda a mantener la información precisa.",
+			"our_partners": "Proveedores comunitarios",
+			"visit_website": "Visitar sitio web",
 			"apis": {
-				"title": "Fuentes de Datos Adicionales",
-				"description": "También hacemos uso de las APIs propias de las plataformas de streaming y sus aditivos de terceros, en conjunto con APIs adicionales tales como:",
-				"conclusion": "Esto nos permite garantizar la mayor calidad de datos e información disponible de diferentes fuentes."
+				"title": "APIs adicionales",
+				"description": "También consultamos las APIs nativas de cada plataforma y extensión junto con servicios como:",
+				"conclusion": "En conjunto permiten completar metadatos, recuentos de uso e historial."
 			}
 		},
 		"features": {
-			"title": "Todo Lo Que Necesitas",
-			"subtitle": "Herramientas completas para el descubrimiento y la organización de elementos de chat.",
+			"title": "Qué puedes explorar",
+			"subtitle": "Busca emotes, consulta insignias globales y explora bibliotecas de canales",
 			"explore": "Explorar",
 			"emotes": {
-				"title": "Colección de Emotes",
-				"description": "Explora miles de emotes, incluidas ediciones limitadas exclusivas como Hype Train, emotes globales, niveles de suscripción, emotes eliminados y colecciones de eventos especiales."
+				"title": "Emotes",
+				"description": "Explora emotes globales, colecciones de Hype Train y eventos especiales, niveles de suscripción y emotes archivados o eliminados."
 			},
 			"badges": {
-				"title": "Directorio de Insignias",
-				"description": "Consulta insignias globales de distintas plataformas, incluidas insignias de terceros, niveles de suscripción, logros especiales y conmemorativos de eventos."
+				"title": "Insignias",
+				"description": "Consulta insignias globales y de terceros, niveles de suscripción, logros y conmemorativos de eventos."
 			},
 			"channels": {
-				"title": "Búsqueda de Canales",
-				"description": "Encuentra canales y sus elementos de chat específicos, ventajas de suscripción y emotes disponibles en todas las plataformas compatibles."
+				"title": "Canales",
+				"description": "Busca canales en Twitch, YouTube y Kick para ver sus emotes, insignias y ventajas de suscripción."
 			}
 		},
 		"why": {
-			"title": "¿Por qué elegir Chat Vault?",
+			"title": "Diseñado para consultar elementos de chat",
 			"fast": {
-				"title": "Extremadamente Rápido",
-				"description": "Búsqueda rápida y resultados instantáneos."
+				"title": "Búsqueda rápida",
+				"description": "Busca por nombre o pega un enlace directo de emote o canal"
 			},
 			"organized": {
-				"title": "Bien Organizado",
-				"description": "Todo categorizado y fácil de encontrar."
+				"title": "Organizado por proveedor",
+				"description": "Agrupado por plataforma, conjunto, nivel y formato con filtros"
 			},
 			"updated": {
-				"title": "Siempre Actualizado",
-				"description": "Últimos emotes e insignias disponibles."
+				"title": "Datos al día",
+				"description": "Obtenido directamente de las APIs de cada plataforma y extensión"
 			},
 			"free": {
-				"title": "Completamente Gratis",
-				"description": "Sin costos ocultos ni suscripciones. Todo sin anuncios."
+				"title": "Gratis y sin anuncios",
+				"description": "Sin cuenta, sin suscripciones y sin anuncios"
 			}
 		},
 		"contribute": {
-			"title": "Contribuye a Chat Vault",
-			"subtitle": "Ayúdanos a mejorar y expandir Chat Vault para toda la comunidad de streaming.",
+			"title": "Contribuir",
+			"subtitle": "Ayuda a mejorar el sitio o a traducirlo a más idiomas",
 			"opensource": {
-				"title": "Somos de Código Abierto",
-				"description": "Puedes enviar sugerencias, reportar problemas o contribuir mediante código al sitio web desde nuestro repositorio de GitHub. Tus contribuciones ayudan a mejorar Chat Vault para todos.",
+				"title": "Código abierto",
+				"description": "Reporta errores, sugiere mejoras o envía código desde nuestro repositorio en GitHub.",
 				"cta": "Ver en GitHub"
 			},
 			"translate": {
-				"title": "Traduce la Web",
-				"description": "Ayúdanos a llegar a una audiencia global contribuyendo con traducciones para nuevos idiomas o mejorando las existentes a través de nuestro proyecto en Crowdin.",
-				"cta": "Ayudar a Traducir"
+				"title": "Traducir el sitio",
+				"description": "Añade un nuevo idioma o mejora las traducciones existentes en Crowdin.",
+				"cta": "Ayudar a traducir"
 			}
 		},
 		"footer": {
@@ -290,5 +288,56 @@
 			"translated_by": "Traducido por",
 			"translator_username": "ZonianMidian"
 		}
+	},
+	"sort": {
+		"label": "Ordenar por",
+		"relevance": "Relevancia",
+		"name-asc": "Nombre (A-Z)",
+		"name-desc": "Nombre (Z-A)",
+		"owner-asc": "Propietario (A-Z)",
+		"owner-desc": "Propietario (Z-A)",
+		"date-desc": "Más recientes",
+		"date-asc": "Más antiguos",
+		"followers-desc": "Más seguidores",
+		"followers-asc": "Menos seguidores",
+		"default": "Por defecto",
+		"uses-desc": "Más usados",
+		"uses-asc": "Menos usados",
+		"channels-desc": "Más añadidos",
+		"channels-asc": "Menos añadidos"
+	},
+	"filters": {
+		"label": "Filtros",
+		"providers": "Proveedores",
+		"format": "Formato",
+		"all": "Todos",
+		"animated": "Animados",
+		"static": "Estáticos",
+		"personal": "Uso personal",
+		"exact": "Coincidencia exacta",
+		"reset": "Restablecer",
+		"platforms": "Plataformas",
+		"unapproved": "No aprobados",
+		"empty": "Ningún elemento coincide con estos filtros",
+		"shown": "{shown, number} de {total}",
+		"options": "Orden y filtros",
+		"regular": "Normales"
+	},
+	"settings": {
+		"label": "Ajustes",
+		"animations": "Animaciones",
+		"animations_hint": "Transiciones y texto en movimiento. Sistema sigue la configuración de tu dispositivo.",
+		"on": "Activadas",
+		"off": "Desactivadas",
+		"counts": "Número de usos",
+		"counts_hint": "Muestra cuántas veces se usa cada emote en el chat y cuántas personas llevan cada insignia.",
+		"logos": "Logos de proveedores",
+		"logos_hint": "Muestra el logo del proveedor en cada emote de las listas mixtas.",
+		"blur": "Difuminar no aprobados",
+		"blur_hint": "Difumina los emotes que el proveedor aún no aprobó hasta que pases el cursor sobre ellos."
+	},
+	"construction": {
+		"title": "¡En Construcción!",
+		"description": "Esta sección aún está en desarrollo. Vuelve pronto para ver las novedades."
 	}
 }

@@ -1,6 +1,6 @@
 import type { Theme } from '#lib/types/common.ts';
 
-import { deleteCookie, readCookie, writeCookie } from './cookies';
+import { deleteCookie, writeCookie, readCookie } from './cookies';
 import { readable } from 'svelte/store';
 
 const themeEvent = 'storedThemeChange';

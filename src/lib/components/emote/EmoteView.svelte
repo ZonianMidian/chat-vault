@@ -1,10 +1,12 @@
 <script lang="ts">
-	import { typeLabels, type Emote, type Extras, type Variant } from '#lib/types/common.ts';
+	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
-	import { emoteSchema, largestImage } from '#lib/seo.ts';
+	import { type Variant, type Extras, typeLabels, type Emote } from '#lib/types/common.ts';
+	import { largestImage, emoteSchema } from '#lib/seo.ts';
+	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
-	import { _, number } from 'svelte-i18n';
+	import { number, _ } from 'svelte-i18n';
 	import { page } from '$app/state';
 
 	import Details from '#lib/components/Details.svelte';
@@ -13,11 +15,13 @@
 	let {
 		emote,
 		extras: extrasSource,
-		variants: variantsSource
+		variants: variantsSource,
+		fileSizes = null
 	}: {
 		emote: Emote;
 		extras: Promise<Extras | null> | Extras | null;
 		variants: Promise<Variant[]> | Variant[];
+		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
 	const extras = pending<Extras | null>(() => extrasSource, null);
@@ -42,10 +46,14 @@
 	const deletedAt = $derived(extras.value?.deletedAt ?? null);
 
 	const image = $derived(emote.images[2] ?? emote.images[1] ?? emote.images[0]);
+	const preview = $derived.by(() => {
+		const largest = largestImage(page.url.origin, 'emote', emote);
+		return largest && emote.approved === false ? { ...largest, blur: true } : largest;
+	});
 
 	const description = $derived(
 		[
-			`${emote.global ? '🌍 ' : ''}[${$_(`provider.${emote.provider}`)}]`,
+			`${emote.global ? '🌍 ' : ''}[${providerName(emote.provider)}]`,
 			`👤 ${emote.owner?.username}`,
 			`🏷️ ${emote.type == null ? $_('emote.info.status.deleted') : $_(typeLabels[emote.type] ?? 'emote.info.status.deleted')}`,
 			emote.cost ? `💰 ${$_('badge.bits', { values: { cost: emote.cost } })}` : null,
@@ -75,7 +83,7 @@
 	const schema = $derived(
 		emoteSchema(item, {
 			origin: page.url.origin,
-			credit: $_(`provider.${emote.provider}`),
+			credit: providerName(emote.provider),
 			setName,
 			usageName: `${$number(emote.channels.total)} ${$_('navbar.channels')}`,
 			description,
@@ -100,7 +108,7 @@
 	].filter((crumb) => crumb !== null)}
 	datePublished={createdAt}
 	source={emote.source}
-	primaryImage={largestImage(page.url.origin, 'emote', emote)}
+	primaryImage={preview}
 	{description}
 	{schema}
 	{image}
@@ -118,4 +126,5 @@
 	relatedLoading={extras.loading}
 	originLoading={extras.loading}
 	variantsLoading={variants.loading}
+	{fileSizes}
 />

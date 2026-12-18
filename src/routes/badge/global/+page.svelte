@@ -1,4 +1,8 @@
 <script lang="ts">
+	import type { LateCounts } from '#lib/utils/usage.ts';
+
+	import { withLateUses, badgeKey } from '#lib/utils/usage.ts';
+	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { filterBadges } from '#lib/utils/index.ts';
 	import { collectionSchema } from '#lib/seo.ts';
 	import { page } from '$app/state';
@@ -9,6 +13,9 @@
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
+
+	// Counts that missed the server's deadline
+	const late = pending<LateCounts>(() => data.usage, {});
 	const schema = $derived(
 		Array.isArray(data.badges)
 			? collectionSchema(data.badges, {
@@ -47,7 +54,7 @@
 	{@render list(null)}
 {:then badges}
 	{#if badges.length}
-		{@render list(badges)}
+		{@render list(withLateUses(badges, late.value, badgeKey))}
 	{:else}
 		<LoadError error={{ message: $_('status.503'), status: 503 }} />
 	{/if}

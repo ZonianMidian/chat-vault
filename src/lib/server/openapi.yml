@@ -1,0 +1,1387 @@
+openapi: 3.1.0
+info:
+    title: Chat Vault
+    version: '__VERSION__'
+    description: |-
+        Browse streaming emotes, badges, channels and sets without an API key. Examples show shortened results.
+
+        - GET responses allow cross-origin reads. Use `Accept: application/json` at the API root.
+        - Provider IDs are case-insensitive. Aliases include __ALIASES__.
+        - Each IPv4 address or IPv6 /64 shares 120 JSON requests per fixed minute by default. Searches share an additional 60 per minute. Channel details and both emote channel lists share another 60. These limits are configurable. The YAML document is exempt.
+        - Public GETs include Cache-Control and an ETag. Repeat a tag with If-None-Match to receive 304 when unchanged. Large responses can use gzip. Cached upstream data may be served during refreshes or outages.
+        - Errors use `{"error":{"status":404,"message":"Resource not found"}}`. Unknown API paths return 404. After a 429 wait the number of seconds in Retry-After.
+    license:
+        name: AGPL-3.0
+        url: https://github.com/ZonianMidian/chat-vault/blob/main/LICENSE
+servers:
+    - url: /
+tags:
+    - name: Emotes
+    - name: Badges
+    - name: Channels
+    - name: Sets
+    - name: Documentation
+
+paths:
+    /api:
+        get:
+            tags: [Documentation]
+            operationId: getApi
+            summary: Get API links and version
+            description: 'Send `Accept: application/json` for JSON. Browsers requesting HTML get the interactive documentation.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Get API links and version
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Index' }
+                            examples:
+                                discovery:
+                                    value:
+                                        name: Chat Vault
+                                        version: __VERSION__
+                                        docs: https://chatvau.lt/api
+                                        openapi: https://chatvau.lt/api/openapi.yml
+                '304': { $ref: '#/components/responses/NotModified' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+
+    /api/providers:
+        get:
+            tags: [Documentation]
+            operationId: listProviders
+            summary: List providers and supported operations
+            description: 'All providers offer emotes and global emote lists.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List providers and supported operations
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache3600' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Providers' }
+                            examples:
+                                twitch:
+                                    value:
+                                        providers:
+                                            - id: twitch
+                                              name: Twitch
+                                              website: https://twitch.tv
+                                              supports:
+                                                  badge: true
+                                                  globalBadges: true
+                                                  channel: true
+                                                  emoteChannels: false
+                                                  set: true
+                                                  searchEmotes: true
+                                                  searchChannels: true
+                '304': { $ref: '#/components/responses/NotModified' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+
+    /api/emote/global:
+        get:
+            tags: [Emotes]
+            operationId: listGlobalEmotes
+            summary: List global emotes
+            description: 'Combines all available providers and omits failed catalogs.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List global emotes
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalEmotes' }
+                            examples:
+                                globals:
+                                    value:
+                                        emotes:
+                                            - id: '25'
+                                              name: Kappa
+                                              image: https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0
+                                              owner: null
+                                              animated: false
+                                              provider: twitch
+                                            - id: 01FHPDFPMG000DWASEV07BSCYM
+                                              name: SteerR
+                                              image: https://cdn.7tv.app/emote/01FHPDFPMG000DWASEV07BSCYM/4x.webp
+                                              owner: JustRogan
+                                              zero_width: true
+                                              animated: true
+                                              approved: true
+                                              createdAt: '2021-10-11T00:54:18.000Z'
+                                              provider: 7tv
+                '304': { $ref: '#/components/responses/NotModified' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/global/{provider}:
+        get:
+            tags: [Emotes]
+            operationId: listProviderEmotes
+            summary: List global emotes from one provider
+            description: 'Use any provider returned by `/api/providers`.'
+            parameters:
+                - $ref: '#/components/parameters/provider'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List global emotes from one provider
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalEmotes' }
+                            examples:
+                                twitch:
+                                    value:
+                                        emotes:
+                                            - id: '25'
+                                              name: Kappa
+                                              image: https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0
+                                              owner: null
+                                              provider: twitch
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/search:
+        get:
+            tags: [Emotes]
+            operationId: searchEmotes
+            summary: Search emotes or browse trends
+            description: 'Omit q for trending emotes. Repeat the original filters and pass next as cursor. The failed and skipped arrays identify unavailable providers and unsupported filters respectively.'
+            parameters:
+                - $ref: '#/components/parameters/emoteQuery'
+                - $ref: '#/components/parameters/providers'
+                - $ref: '#/components/parameters/format'
+                - $ref: '#/components/parameters/zeroWidth'
+                - $ref: '#/components/parameters/personal'
+                - $ref: '#/components/parameters/exact'
+                - $ref: '#/components/parameters/emoteSort'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/cursor'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Search emotes or browse trends
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/EmoteSearch' }
+                            examples:
+                                exactMatch:
+                                    value:
+                                        emotes:
+                                            - id: '25'
+                                              name: Kappa
+                                              image: https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0
+                                              owner: null
+                                              provider: twitch
+                                              animated: false
+                                        failed: []
+                                        skipped: []
+                                        next: null
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+
+    /api/emote/{provider}/{id}:
+        get:
+            tags: [Emotes]
+            operationId: getEmote
+            summary: Look up an emote
+            description: 'Includes origin notes, related emotes and variants when available. Kick accepts `id/channel`.'
+            parameters:
+                - $ref: '#/components/parameters/provider'
+                - $ref: '#/components/parameters/emoteId'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Look up an emote
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/EmoteDetail' }
+                            examples:
+                                kappa:
+                                    value:
+                                        provider: twitch
+                                        id: '25'
+                                        emote:
+                                            id: '25'
+                                            name: Kappa
+                                            provider: twitch
+                                            owner:
+                                                id: '12826'
+                                                username: Twitch
+                                                source: https://twitch.tv/Twitch
+                                                platform: twitch
+                                            source: https://twitch.tv/Twitch
+                                            images:
+                                                - https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0
+                                            setId: '0'
+                                            tags: []
+                                            artist: null
+                                            channels:
+                                                total: 0
+                                                list: []
+                                            createdAt: null
+                                            type: SMILIES
+                                            approved: true
+                                            public: true
+                                            animated: false
+                                            global: true
+                                            deleted: false
+                                        extras:
+                                            createdAt: null
+                                            deletedAt: null
+                                            related:
+                                                total: 0
+                                                list: []
+                                            origin: []
+                                        variants: []
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/{provider}/{id}/channels:
+        get:
+            tags: [Emotes]
+            operationId: listEmoteChannels
+            summary: List channels using an emote
+            description: 'Use page for __PAGED_PROVIDERS__. For __CURSOR_PROVIDERS__ pass the last posId as before.'
+            parameters:
+                - $ref: '#/components/parameters/sharingProvider'
+                - $ref: '#/components/parameters/sharedId'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/before'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List channels using an emote
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                betterTTV:
+                                    value:
+                                        total: 1
+                                        list:
+                                            - id: '12826'
+                                              username: Twitch
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/jtv_user_pictures/af7f1cbd-d1a8-4688-bc45-b0758e932e18-profile_image-150x150.png
+                                              posId: 5849c9a4f52be01a7ee5f79d
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/channels:
+        get:
+            tags: [Emotes]
+            operationId: queryEmoteChannels
+            summary: List channels by query parameters
+            description: 'Equivalent to `/api/emote/{provider}/{id}/channels`. Used by the site for pagination.'
+            parameters:
+                - $ref: '#/components/parameters/queryProvider'
+                - $ref: '#/components/parameters/queryId'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/before'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List channels by query parameters
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                betterTTV:
+                                    value:
+                                        total: 1
+                                        list:
+                                            - id: '12826'
+                                              username: Twitch
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/jtv_user_pictures/af7f1cbd-d1a8-4688-bc45-b0758e932e18-profile_image-150x150.png
+                                              posId: 5849c9a4f52be01a7ee5f79d
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/badge/global:
+        get:
+            tags: [Badges]
+            operationId: listGlobalBadges
+            summary: List global badges
+            description: 'Includes __GLOBAL_BADGE_PROVIDERS__ when available.'
+            parameters:
+                - $ref: '#/components/parameters/lang'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List global badges
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalBadges' }
+                            examples:
+                                globals:
+                                    value:
+                                        badges:
+                                            - id: Flyby
+                                              title: Flyby
+                                              version: '1'
+                                              description: null
+                                              image: /images/badge/kick/Flyby.png
+                                              provider: kick
+                                              type: GLOBALS
+                                              createdAt: '2026-07-01T00:21:44.000Z'
+                                            - id: arcane-season-2-premiere
+                                              title: Arcane Season 2 Premiere
+                                              version: '1'
+                                              description: null
+                                              image: https://static-cdn.jtvnw.net/badges/v1/1d833bde-edc7-4d23-b7b6-ad5a13296675/3
+                                              provider: twitch
+                                              type: GLOBALS
+                                              createdAt: '2024-11-07T21:36:20.704Z'
+                                              uses: 939946
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/badge/{provider}/{id}:
+        get:
+            tags: [Badges]
+            operationId: getBadge
+            summary: Look up a badge
+            description: 'Use a Twitch badge UUID or a slash-separated badge ID, version and optional channel. Kick also accepts numeric IDs. YouTube uses an image ID.'
+            parameters:
+                - $ref: '#/components/parameters/platform'
+                - $ref: '#/components/parameters/badgeId'
+                - $ref: '#/components/parameters/lang'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Look up a badge
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/BadgeDetail' }
+                            examples:
+                                flyby:
+                                    value:
+                                        provider: kick
+                                        id: Flyby/1
+                                        badge:
+                                            id: Flyby
+                                            name: Flyby
+                                            provider: kick
+                                            owner:
+                                                id: '6843639'
+                                                username: Kick
+                                                source: https://kick.com/Kick
+                                                platform: kick
+                                            images:
+                                                - /images/badge/kick/Flyby.png
+                                                - /images/badge/kick/Flyby.png
+                                                - /images/badge/kick/Flyby.png
+                                            description: Flyby
+                                            version: '1'
+                                            related:
+                                                total: 0
+                                                list: []
+                                            setId: null
+                                            type: GLOBALS
+                                            global: true
+                                            source: null
+                                            createdAt: null
+                                        extras:
+                                            createdAt: 2026-07-01T00:21:44.000Z
+                                            deletedAt: null
+                                            related:
+                                                total: 0
+                                                list: []
+                                            origin: []
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/channel/search:
+        get:
+            tags: [Channels]
+            operationId: searchChannels
+            summary: Search channels or browse live channels
+            description: 'Omit q to browse live channels and weekly rankings. Only browsing supports pagination. A named search always returns null for next.'
+            parameters:
+                - $ref: '#/components/parameters/channelQuery'
+                - $ref: '#/components/parameters/platforms'
+                - $ref: '#/components/parameters/channelSort'
+                - $ref: '#/components/parameters/cursor'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Search channels or browse live channels
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache30' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/ChannelSearch' }
+                            examples:
+                                byName:
+                                    value:
+                                        channels:
+                                            - id: '12826'
+                                              username: Twitch
+                                              source: https://twitch.tv/Twitch
+                                              platform: twitch
+                                        failed: []
+                                        next: null
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+
+    /api/channel/{provider}/{login}:
+        get:
+            tags: [Channels]
+            operationId: getChannel
+            summary: Look up a channel
+            description: 'Includes native emotes, badges and available third-party sets. Live data may be cached.'
+            parameters:
+                - $ref: '#/components/parameters/platform'
+                - $ref: '#/components/parameters/login'
+                - $ref: '#/components/parameters/lang'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Look up a channel
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache30' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/ChannelDetail' }
+                            examples:
+                                kick:
+                                    value:
+                                        provider: kick
+                                        login: kick
+                                        channel:
+                                            provider: kick
+                                            source: https://kick.com/Kick
+                                            user:
+                                                id: '6843639'
+                                                username: Kick
+                                                slug: kick
+                                                color: null
+                                                backgroundColor: '#000000'
+                                                createdAt: null
+                                                bio: null
+                                                roles:
+                                                    isAffiliate: false
+                                                    isPartner: true
+                                                    isStaff: null
+                                                followers: 100000
+                                                socials: []
+                                                badge: null
+                                                images:
+                                                    avatar: https://kick.com/img/default-profile-pictures/default-avatar-1.webp
+                                                    banner: null
+                                                stream: null
+                                                offline: null
+                                            content:
+                                                follower:
+                                                    badges: []
+                                                    emotes: []
+                                                sub: null
+                                                subT2: null
+                                                subT3: null
+                                                bits:
+                                                    badges: []
+                                                    emotes: []
+                                                special:
+                                                    badges: []
+                                                    emotes: []
+                                                campaign:
+                                                    badges: []
+                                                    emotes: []
+                                        providers: []
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/set/{provider}/{id}:
+        get:
+            tags: [Sets]
+            operationId: getSet
+            summary: Look up an emote set
+            description: 'Use a Twitch set ID, BetterTTV user ID, FrankerFaceZ collection ID or 7TV set ID.'
+            parameters:
+                - $ref: '#/components/parameters/setProvider'
+                - $ref: '#/components/parameters/setId'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Look up an emote set
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/SetDetail' }
+                            examples:
+                                twitchGlobals:
+                                    value:
+                                        provider: twitch
+                                        id: '0'
+                                        set:
+                                            id: '0'
+                                            name: null
+                                            subtitle: set.global
+                                            tags: []
+                                            source: https://twitch.tv/Twitch
+                                            provider: twitch
+                                            owner:
+                                                id: '12826'
+                                                username: Twitch
+                                                source: https://twitch.tv/Twitch
+                                                platform: twitch
+                                            emotes:
+                                                - id: '25'
+                                                  name: Kappa
+                                                  image: https://static-cdn.jtvnw.net/emoticons/v2/25/default/dark/3.0
+                                                  owner: null
+                                                  provider: twitch
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/openapi.yml:
+        get:
+            tags: [Documentation]
+            operationId: getOpenApi
+            summary: Download this OpenAPI document
+            description: 'The version matches the running release.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Download this OpenAPI document
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/yaml:
+                            schema: { $ref: '#/components/schemas/Document' }
+                            examples:
+                                excerpt:
+                                    value: "openapi: 3.1.0
+
+                                        info:
+
+                                        \  title: Chat Vault
+
+                                        \  version: __VERSION__
+
+                                        paths: {}"
+                '304': { $ref: '#/components/responses/NotModified' }
+components:
+    parameters:
+        ifNoneMatch:
+            name: If-None-Match
+            in: header
+            description: Validator from a previous GET. Lists, weak tags and * are accepted.
+            schema: { type: string }
+        lang:
+            name: lang
+            in: query
+            description: Language for localized fields. Unsupported languages fall back to English.
+            schema: { type: string, pattern: '^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$', default: en }
+            example: 'es'
+        provider:
+            name: provider
+            in: path
+            required: true
+            description: Any provider ID or alias.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'twitch'
+        platform:
+            name: provider
+            in: path
+            required: true
+            description: __CHANNEL_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'kick'
+        setProvider:
+            name: provider
+            in: path
+            required: true
+            description: __SET_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'twitch'
+        sharingProvider:
+            name: provider
+            in: path
+            required: true
+            description: __EMOTE_CHANNEL_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'bttv'
+        queryProvider:
+            name: provider
+            in: query
+            required: true
+            description: __EMOTE_CHANNEL_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'bttv'
+        emoteId:
+            name: id
+            in: path
+            required: true
+            description: Emote ID, optionally followed by a Kick channel slug.
+            schema: { type: string, maxLength: 200, pattern: '^[\w-]+(/[\w-]+)?$' }
+            example: '25'
+        badgeId:
+            name: id
+            in: path
+            required: true
+            description: Badge ID with up to two additional path segments.
+            schema: { type: string, maxLength: 200, pattern: '^[\w-]+(/[\w-]+){0,2}$' }
+            example: 'Flyby/1'
+        setId:
+            name: id
+            in: path
+            required: true
+            description: Set ID. Use 0 for global Twitch emotes.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: '0'
+        sharedId:
+            name: id
+            in: path
+            required: true
+            description: Shared emote ID.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: '567b5b520e984428652809b6'
+        queryId:
+            name: id
+            in: query
+            required: true
+            description: Shared emote ID.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: '567b5b520e984428652809b6'
+        login:
+            name: login
+            in: path
+            required: true
+            description: Channel login, YouTube handle or YouTube channel ID.
+            schema: { type: string, minLength: 1, maxLength: 200 }
+            example: 'kick'
+        page:
+            name: page
+            in: query
+            description: One-based page for __PAGED_PROVIDERS__.
+            schema: { type: integer, minimum: 1, maximum: 999999, default: 1 }
+            example: 1
+        before:
+            name: before
+            in: query
+            description: Last __CURSOR_PROVIDERS__ posId from the previous page.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+        cursor:
+            name: cursor
+            in: query
+            description: Opaque next value from a previous search. Omit for the first page.
+            schema: { type: string, pattern: '^[\w-]+$', maxLength: 2000 }
+        emoteQuery:
+            name: q
+            in: query
+            description: Name or emote ID. Omit to browse trends.
+            schema: { type: string, maxLength: 100 }
+            example: 'Kappa'
+        channelQuery:
+            name: q
+            in: query
+            description: Channel name. Omit for live channels.
+            schema: { type: string, maxLength: 200 }
+            example: 'Twitch'
+        platforms:
+            name: platforms
+            in: query
+            description: Comma-separated platform IDs or aliases. Defaults to __CHANNEL_SEARCH_PROVIDERS__.
+            schema: { type: string, maxLength: 200 }
+            example: 'twitch,kick'
+        providers:
+            name: providers
+            in: query
+            description: Comma-separated provider IDs or aliases. Defaults to __EMOTE_SEARCH_PROVIDERS__.
+            schema: { type: string, maxLength: 200 }
+            example: 'tw,ffz'
+        format:
+            name: format
+            in: query
+            description: Filter by animation.
+            schema: { type: string, enum: [all, animated, static], default: all }
+        emoteSort:
+            name: sort
+            in: query
+            description: Order within each page.
+            schema:
+                {
+                    type: string,
+                    enum:
+                        [
+                            relevance,
+                            name-asc,
+                            name-desc,
+                            owner-asc,
+                            owner-desc,
+                            date-desc,
+                            date-asc
+                        ],
+                    default: relevance
+                }
+        channelSort:
+            name: sort
+            in: query
+            description: Order within each page.
+            schema:
+                {
+                    type: string,
+                    enum: [relevance, name-asc, name-desc, followers-desc, followers-asc],
+                    default: relevance
+                }
+        limit:
+            name: limit
+            in: query
+            description: Initial page size requested per provider. Trending and direct ID matches can add results.
+            schema: { type: integer, minimum: 1, maximum: 50, default: 25 }
+        zeroWidth:
+            name: zero_width
+            in: query
+            description: Only zero-width emotes. Accepts 1 or 0 as well.
+            schema: { type: boolean, default: false }
+        personal:
+            name: personal
+            in: query
+            description: Only personal emotes. Accepts 1 or 0 as well.
+            schema: { type: boolean, default: false }
+        exact:
+            name: exact
+            in: query
+            description: Require an exact name match ignoring case. Accepts 1 or 0 as well.
+            schema: { type: boolean, default: false }
+
+    headers:
+        Cache0:
+            schema: { type: string, const: 'no-store' }
+        Cache30:
+            schema: { type: string, const: 'public, max-age=30' }
+        Cache60:
+            schema: { type: string, const: 'public, max-age=60' }
+        Cache300:
+            schema: { type: string, const: 'public, max-age=300' }
+        Cache3600:
+            schema: { type: string, const: 'public, max-age=3600' }
+        ETag:
+            description: Validator for this representation and encoding.
+            schema: { type: string }
+        Seconds:
+            description: Seconds until the next fixed minute.
+            schema: { type: integer, minimum: 1, maximum: 60 }
+        Limit:
+            description: Requests allowed per minute for the exhausted budget.
+            schema: { type: integer, minimum: 0 }
+        Remaining:
+            description: Requests remaining in the exhausted budget.
+            schema: { type: integer, const: 0 }
+
+    responses:
+        NotModified:
+            description: The cached representation is current. No response body.
+            headers:
+                ETag: { $ref: '#/components/headers/ETag' }
+        BadRequest:
+            description: Invalid request
+            headers:
+                Cache-Control: { $ref: '#/components/headers/Cache0' }
+            content:
+                application/json:
+                    schema: { $ref: '#/components/schemas/Error' }
+                    examples:
+                        invalidInput:
+                            value:
+                                error:
+                                    status: 400
+                                    message: Invalid request
+                        unsupportedProvider:
+                            value:
+                                error:
+                                    status: 400
+                                    message: Unsupported provider for this operation
+                        invalidId:
+                            value:
+                                error:
+                                    status: 400
+                                    message: Invalid identifier
+        NotFound:
+            description: Resource not found
+            headers:
+                Cache-Control: { $ref: '#/components/headers/Cache0' }
+            content:
+                application/json:
+                    schema: { $ref: '#/components/schemas/Error' }
+                    examples:
+                        missingResource:
+                            value:
+                                error:
+                                    status: 404
+                                    message: Resource not found
+                        unknownPath:
+                            value:
+                                error:
+                                    status: 404
+                                    message: Unknown endpoint. See /api for documentation.
+        RateLimited:
+            description: Too many requests, try again later
+            headers:
+                Cache-Control: { $ref: '#/components/headers/Cache0' }
+                Retry-After: { $ref: '#/components/headers/Seconds' }
+                RateLimit-Limit: { $ref: '#/components/headers/Limit' }
+                RateLimit-Remaining: { $ref: '#/components/headers/Remaining' }
+                RateLimit-Reset: { $ref: '#/components/headers/Seconds' }
+            content:
+                application/json:
+                    schema: { $ref: '#/components/schemas/Error' }
+                    examples:
+                        tryLater:
+                            value:
+                                error:
+                                    status: 429
+                                    message: Too many requests, try again later
+        InternalError:
+            description: Internal error
+            headers:
+                Cache-Control: { $ref: '#/components/headers/Cache0' }
+            content:
+                application/json:
+                    schema: { $ref: '#/components/schemas/Error' }
+                    examples:
+                        unexpected:
+                            value:
+                                error:
+                                    status: 500
+                                    message: Internal error
+        Unavailable:
+            description: Provider unavailable
+            headers:
+                Cache-Control: { $ref: '#/components/headers/Cache0' }
+            content:
+                application/json:
+                    schema: { $ref: '#/components/schemas/Error' }
+                    examples:
+                        upstream:
+                            value:
+                                error:
+                                    status: 503
+                                    message: Provider unavailable
+
+    schemas:
+        Document:
+            type: string
+            description: OpenAPI 3.1 YAML source.
+        ProviderId:
+            type: string
+            enum: [__PROVIDER_IDS__]
+        ErrorStatus:
+            type: integer
+            enum: [400, 404, 429, 500, 503]
+        RelatedItem:
+            anyOf:
+                - $ref: '#/components/schemas/EmoteSummary'
+                - $ref: '#/components/schemas/BadgeSummary'
+        Index:
+            type: object
+            required: [name, version, docs, openapi]
+            properties:
+                name: { type: string }
+                version: { type: string }
+                docs: { type: string }
+                openapi: { type: string }
+        Providers:
+            type: object
+            required: [providers]
+            properties:
+                providers: { type: array, items: { $ref: '#/components/schemas/Provider' } }
+        Provider:
+            type: object
+            required: [id, name, website, supports]
+            properties:
+                id: { $ref: '#/components/schemas/ProviderId' }
+                name: { type: string }
+                website: { type: string }
+                supports: { $ref: '#/components/schemas/Capabilities' }
+        Capabilities:
+            type: object
+            required:
+                [badge, globalBadges, channel, emoteChannels, set, searchEmotes, searchChannels]
+            properties:
+                badge: { type: boolean }
+                globalBadges: { type: boolean }
+                channel: { type: boolean }
+                emoteChannels: { type: boolean }
+                set: { type: boolean }
+                searchEmotes: { type: boolean }
+                searchChannels: { type: boolean }
+        GlobalEmotes:
+            type: object
+            required: [emotes]
+            properties:
+                emotes: { type: array, items: { $ref: '#/components/schemas/EmoteSummary' } }
+        GlobalBadges:
+            type: object
+            required: [badges]
+            properties:
+                badges: { type: array, items: { $ref: '#/components/schemas/BadgeSummary' } }
+        EmoteSearch:
+            type: object
+            required: [emotes, failed, skipped, next]
+            properties:
+                emotes: { type: array, items: { $ref: '#/components/schemas/EmoteSummary' } }
+                failed: { type: array, items: { $ref: '#/components/schemas/ProviderId' } }
+                skipped: { type: array, items: { $ref: '#/components/schemas/ProviderId' } }
+                next: { anyOf: [{ type: string }, { type: 'null' }] }
+        ChannelSearch:
+            type: object
+            required: [channels, failed, next]
+            properties:
+                channels: { type: array, items: { $ref: '#/components/schemas/User' } }
+                failed: { type: array, items: { $ref: '#/components/schemas/ProviderId' } }
+                next: { anyOf: [{ type: string }, { type: 'null' }] }
+        EmoteSummary:
+            type: object
+            required: [id, name, image, owner, provider]
+            properties:
+                id: { type: string }
+                name: { type: string }
+                image: { type: string }
+                owner: { anyOf: [{ type: string }, { type: 'null' }] }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                zero_width: { type: boolean }
+                value:
+                    type: string
+                type: { anyOf: [{ type: string }, { type: 'null' }] }
+                description: { anyOf: [{ type: string }, { type: 'null' }] }
+                animated: { type: boolean }
+                approved:
+                    type: boolean
+                    description: 'False while the provider has not approved the emote, e.g. an unlisted 7TV emote or an FFZ emote awaiting review.'
+                createdAt:
+                    anyOf: [{ type: string, format: date-time }, { type: 'null' }]
+                    description: 'Upload date from the provider or its ID, the bundled date list or StreamDatabase.'
+                uses:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'Times PotatBotat saw it in chat. In a Twitch channel or a set owned by one, counts that chat only. Missing when unknown.'
+                channelCount:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'Channels that added it, its popularity. Only FrankerFaceZ sets and emote search results have it; channel and global lists never do.'
+        BadgeSummary:
+            type: object
+            required: [id, title, version, description, image, provider]
+            properties:
+                id: { type: string }
+                title: { type: string }
+                version: { type: string }
+                description: { anyOf: [{ type: string }, { type: 'null' }] }
+                image: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                value:
+                    type: string
+                type: { anyOf: [{ type: string }, { type: 'null' }] }
+                tier: { anyOf: [{ type: number }, { type: 'null' }] }
+                clickAction: { anyOf: [{ type: string }, { type: 'null' }] }
+                clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
+                createdAt:
+                    anyOf: [{ type: string, format: date-time }, { type: 'null' }]
+                    description: 'Date the badge was added, from the bundled date list or StreamDatabase.'
+                uses:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'Twitch global badges only: chatters PotatBotat saw wearing it.'
+        User:
+            type: object
+            required: [username, source, platform]
+            properties:
+                id: { type: string }
+                username: { anyOf: [{ type: string }, { type: 'null' }] }
+                source: { type: string }
+                platform: { type: string }
+                avatar: { type: string }
+                followers: { anyOf: [{ type: number }, { type: 'null' }] }
+                viewers: { anyOf: [{ type: number }, { type: 'null' }] }
+        Channels:
+            type: object
+            required: [total, list]
+            properties:
+                total: { type: integer }
+                list: { type: array, items: { $ref: '#/components/schemas/ChannelSummary' } }
+        ChannelSummary:
+            type: object
+            required: [id, username, avatar, platform]
+            properties:
+                id: { type: string }
+                username: { type: string }
+                avatar: { type: string }
+                platform: { type: string }
+                posId: { type: string }
+        EmoteDetail:
+            type: object
+            required: [provider, id, emote, extras, variants]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                id: { type: string }
+                emote: { $ref: '#/components/schemas/Emote' }
+                extras: { $ref: '#/components/schemas/Extras' }
+                variants: { type: array, items: { $ref: '#/components/schemas/Variant' } }
+        Emote:
+            type: object
+            required:
+                [
+                    id,
+                    name,
+                    provider,
+                    source,
+                    owner,
+                    images,
+                    tags,
+                    artist,
+                    channels,
+                    createdAt,
+                    type,
+                    approved,
+                    public,
+                    animated,
+                    global,
+                    deleted
+                ]
+            properties:
+                id: { type: string }
+                name: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                source: { anyOf: [{ type: string }, { type: 'null' }] }
+                owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                images: { type: array, items: { type: string } }
+                altImage: { anyOf: [{ type: string }, { type: 'null' }] }
+                setId: { type: string }
+                tags: { type: array, items: { type: string } }
+                artist: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                channels: { $ref: '#/components/schemas/Channels' }
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                deletedAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                type: { anyOf: [{ type: string }, { type: 'null' }] }
+                approved: { type: boolean }
+                public: { type: boolean }
+                animated: { type: boolean }
+                zero_width: { type: boolean }
+                tier: { anyOf: [{ type: number }, { type: 'null' }] }
+                cost: { anyOf: [{ type: number }, { type: 'null' }] }
+                global: { type: boolean }
+                deleted: { type: boolean }
+        Variant:
+            type: object
+            required: [id, image, name, variant, provider]
+            properties:
+                id: { type: string }
+                image: { type: string }
+                name: { type: string }
+                variant: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+        Extras:
+            type: object
+            required: [createdAt, deletedAt, related, origin]
+            properties:
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                deletedAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                artist: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                image: { anyOf: [{ type: string }, { type: 'null' }] }
+                tier: { anyOf: [{ type: number }, { type: 'null' }] }
+                cost: { anyOf: [{ type: number }, { type: 'null' }] }
+                type: { anyOf: [{ type: string }, { type: 'null' }] }
+                related: { $ref: '#/components/schemas/Related' }
+                origin: { type: array, items: { $ref: '#/components/schemas/Origin' } }
+        Related:
+            type: object
+            required: [total, list]
+            properties:
+                total: { type: integer }
+                list: { type: array, items: { $ref: '#/components/schemas/RelatedItem' } }
+        Origin:
+            type: object
+            required: [source, provider, text, artist]
+            properties:
+                source: { type: string }
+                provider: { type: string }
+                text: { type: string }
+                notes: { anyOf: [{ type: string }, { type: 'null' }] }
+                artist: { anyOf: [{ type: string }, { type: 'null' }] }
+        BadgeDetail:
+            type: object
+            required: [provider, id, badge, extras]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                id: { type: string }
+                badge: { $ref: '#/components/schemas/Badge' }
+                extras: { anyOf: [{ $ref: '#/components/schemas/Extras' }, { type: 'null' }] }
+        Badge:
+            type: object
+            required:
+                [
+                    id,
+                    name,
+                    provider,
+                    owner,
+                    images,
+                    setId,
+                    version,
+                    description,
+                    related,
+                    source,
+                    global,
+                    createdAt
+                ]
+            properties:
+                id: { type: string }
+                name: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                images: { type: array, items: { type: string } }
+                setId: { anyOf: [{ type: string }, { type: 'null' }] }
+                version: { type: string }
+                description: { anyOf: [{ type: string }, { type: 'null' }] }
+                clickAction: { anyOf: [{ type: string }, { type: 'null' }] }
+                clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
+                related: { $ref: '#/components/schemas/Related' }
+                cost: { type: number }
+                tier: { type: number }
+                source: { anyOf: [{ type: string }, { type: 'null' }] }
+                type: { anyOf: [{ type: string }, { type: 'null' }] }
+                global: { type: boolean }
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+        SetDetail:
+            type: object
+            required: [provider, id, set]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                id: { type: string }
+                set: { $ref: '#/components/schemas/EmoteSet' }
+        EmoteSet:
+            type: object
+            required: [id, name, subtitle, tags, owner, emotes, source, provider]
+            properties:
+                id: { type: string }
+                name: { anyOf: [{ type: string }, { type: 'null' }] }
+                subtitle: { anyOf: [{ type: string }, { type: 'null' }] }
+                mainSet: { type: boolean }
+                tags: { type: array, items: { type: string } }
+                owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                emotes: { type: array, items: { $ref: '#/components/schemas/EmoteSummary' } }
+                tier: { anyOf: [{ type: string }, { type: 'null' }] }
+                source: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+        ChannelDetail:
+            type: object
+            required: [provider, login, channel, providers]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                login: { type: string }
+                channel: { $ref: '#/components/schemas/Channel' }
+                providers: { type: array, items: { $ref: '#/components/schemas/ChannelProvider' } }
+        ChannelProvider:
+            type: object
+            required: [provider, bots, sets]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                bots: { type: array, items: { type: string } }
+                sets: { type: array, items: { $ref: '#/components/schemas/EmoteSet' } }
+        Channel:
+            type: object
+            required: [provider, source, user, content]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                source: { type: string }
+                user: { $ref: '#/components/schemas/Profile' }
+                content: { $ref: '#/components/schemas/Content' }
+        Profile:
+            type: object
+            required:
+                [
+                    id,
+                    color,
+                    backgroundColor,
+                    createdAt,
+                    bio,
+                    username,
+                    slug,
+                    roles,
+                    followers,
+                    socials,
+                    badge,
+                    images,
+                    stream,
+                    offline
+                ]
+            properties:
+                id: { type: string }
+                color: { anyOf: [{ type: string }, { type: 'null' }] }
+                backgroundColor: { type: string }
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                bio: { anyOf: [{ type: string }, { type: 'null' }] }
+                username: { type: string }
+                slug: { type: string }
+                roles: { $ref: '#/components/schemas/Roles' }
+                followers: { type: number }
+                socials: { type: array, items: { $ref: '#/components/schemas/Social' } }
+                badge: { anyOf: [{ $ref: '#/components/schemas/ProfileBadge' }, { type: 'null' }] }
+                images: { $ref: '#/components/schemas/Images' }
+                stream: { anyOf: [{ $ref: '#/components/schemas/Stream' }, { type: 'null' }] }
+                offline: { anyOf: [{ $ref: '#/components/schemas/Offline' }, { type: 'null' }] }
+        Roles:
+            type: object
+            required: [isAffiliate, isPartner, isStaff]
+            properties:
+                isAffiliate: { type: boolean }
+                isPartner: { type: boolean }
+                isStaff: { anyOf: [{ type: boolean }, { type: 'null' }] }
+        Social:
+            type: object
+            required: [url, name, title, icon]
+            properties:
+                url: { type: string }
+                name: { type: string }
+                title: { type: string }
+                icon: { type: string }
+        ProfileBadge:
+            type: object
+            required: [id, title, version, image]
+            properties:
+                id: { type: string }
+                title: { type: string }
+                version: { type: string }
+                image: { type: string }
+        Images:
+            type: object
+            required: [avatar, banner]
+            properties:
+                avatar: { type: string }
+                banner: { anyOf: [{ type: string }, { type: 'null' }] }
+        Stream:
+            type: object
+            required: [title, language, isMature, createdAt, viewers, preview, category]
+            properties:
+                title: { type: string }
+                language: { type: string }
+                isMature: { type: boolean }
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                viewers: { type: number }
+                preview: { type: string }
+                category: { anyOf: [{ $ref: '#/components/schemas/Category' }, { type: 'null' }] }
+        Category:
+            type: object
+            required: [url, name, boxArt]
+            properties:
+                url: { type: string }
+                name: { type: string }
+                boxArt: { anyOf: [{ type: string }, { type: 'null' }] }
+        Offline:
+            type: object
+            required: [title, image]
+            properties:
+                title: { anyOf: [{ type: string }, { type: 'null' }] }
+                image: { anyOf: [{ type: string }, { type: 'null' }] }
+        Content:
+            type: object
+            required: [follower, sub, subT2, subT3, bits, special, campaign]
+            properties:
+                follower: { $ref: '#/components/schemas/Group' }
+                sub: { anyOf: [{ $ref: '#/components/schemas/Group' }, { type: 'null' }] }
+                subT2: { anyOf: [{ $ref: '#/components/schemas/Group' }, { type: 'null' }] }
+                subT3: { anyOf: [{ $ref: '#/components/schemas/Group' }, { type: 'null' }] }
+                bits: { $ref: '#/components/schemas/Group' }
+                special: { $ref: '#/components/schemas/Group' }
+                campaign: { $ref: '#/components/schemas/Group' }
+                points: { $ref: '#/components/schemas/Points' }
+        Group:
+            type: object
+            required: [emotes, badges]
+            properties:
+                emotes: { type: array, items: { $ref: '#/components/schemas/EmoteSummary' } }
+                badges: { type: array, items: { $ref: '#/components/schemas/BadgeSummary' } }
+                title: { anyOf: [{ type: string }, { type: 'null' }] }
+                flair: { type: string }
+        Points:
+            type: object
+            required: [name, image]
+            properties:
+                name: { type: string }
+                image: { type: string }
+        Error:
+            type: object
+            required: [error]
+            properties:
+                error: { $ref: '#/components/schemas/Failure' }
+        Failure:
+            type: object
+            required: [status, message]
+            properties:
+                status: { $ref: '#/components/schemas/ErrorStatus' }
+                message: { type: string }

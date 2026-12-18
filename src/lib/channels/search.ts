@@ -1,6 +1,13 @@
+import type { ProviderId } from '#lib/providers/index.ts';
 import type { User } from '#lib/types/common.ts';
 
-export const channelPlatforms = ['twitch', 'kick', 'youtube'] as const;
+import { providers, sortedBy } from '#lib/providers/index.ts';
+
+/** Providers with `channel.searchOrder`, in that order */
+export const channelPlatforms: readonly ProviderId[] = sortedBy(
+	providers,
+	(meta) => meta.channel?.searchOrder
+).map((meta) => meta.id);
 export const channelSorts = [
 	'relevance',
 	'name-asc',
@@ -9,18 +16,17 @@ export const channelSorts = [
 	'followers-asc'
 ] as const;
 
-export type ChannelPlatform = (typeof channelPlatforms)[number];
 export type ChannelSort = (typeof channelSorts)[number];
 
 export interface ChannelSearchOptions {
 	query: string;
-	platforms: ChannelPlatform[];
+	platforms: ProviderId[];
 	sort: ChannelSort;
 }
 
 export interface ChannelSearchResult {
 	channels: User[];
-	failed: ChannelPlatform[];
+	failed: ProviderId[];
 	next: string | null;
 }
 
@@ -37,9 +43,7 @@ export const defaultChannelSearch: ChannelSearchOptions = {
 export function parseChannelSearch(params: URLSearchParams): ChannelSearchOptions {
 	const platforms = (params.get('platforms') ?? '')
 		.split(',')
-		.filter((name): name is ChannelPlatform =>
-			channelPlatforms.includes(name as ChannelPlatform)
-		);
+		.filter((name) => channelPlatforms.includes(name));
 	const sort = params.get('sort') as ChannelSort;
 
 	return {

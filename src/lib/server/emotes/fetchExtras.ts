@@ -1,25 +1,13 @@
-import type { Emote, Emotes, Extras } from '#lib/types/common.ts';
-import type { Data } from '#lib/types/supibot.ts';
+import type { Emotes, Extras, Emote } from '#lib/types/common.ts';
+import type { Data } from '../sources/supibot/types';
 
-import DateData from '#lib/server/emotes/data/dates.json';
-import { cached, profiles } from '#lib/server/cache.ts';
-import { fetchStreamDatabase } from '#lib/server/streamdatabase.ts';
+import { getProvider, baseEmoteId } from '#lib/providers/index.ts';
+import { localEmoteDates } from '../metadata/dates';
+import { getServerProvider } from '../providers';
+import { getOrigins } from '../sources/supibot';
 import { log } from '#lib/server/logger.ts';
-import { getOrigins } from './origins';
-
-interface Dates {
-	emoteName: string;
-	addedAt: string | null;
-	removedAt: string | null;
-}
 
 const referencePattern = /\[([^\]]+)\]\(([^)]+)\)/g;
-
-export function getBaseEmoteId(emote: Pick<Emote, 'id' | 'provider'>): string {
-	return emote.provider === 'twitch' && /_[A-Z]{2}$/.test(emote.id)
-		? emote.id.slice(0, -3)
-		: emote.id;
-}
 
 export function emptyExtras(): Extras {
 	return {
@@ -35,17 +23,7 @@ export function emptyExtras(): Extras {
 	};
 }
 
-async function applyStreamDatabase(result: Extras, emoteId: string): Promise<void> {
-	const info = await fetchStreamDatabase('global-emotes', encodeURIComponent(emoteId));
-	if (!info) return;
-
-	result.createdAt ??= info.createdAt;
-	result.deletedAt ??= info.deletedAt;
-
-	if (info.origin) result.origin.push(info.origin);
-}
-
-function applyOrigin(result: Extras, origins: Data[], item: Data, provider: string): void {
+function applyOrigin(result: Extras, origins: Data[], item: Data, artists: string | null): void {
 	if (item.emoteAdded && !result.createdAt) {
 		result.createdAt = new Date(item.emoteAdded);
 	}
@@ -61,12 +39,9 @@ function applyOrigin(result: Extras, origins: Data[], item: Data, provider: stri
 		result.tier = item.tier;
 	}
 
-	if (provider === 'twitch' && item.artist) {
-		result.artist = {
-			username: item.artist,
-			source: `https://twitch.tv/${item.artist}`,
-			platform: 'twitch'
-		};
+	const profile = artists && getProvider(artists)?.channel?.url;
+	if (profile && item.artist) {
+		result.artist = { username: item.artist, source: profile(item.artist), platform: artists };
 	}
 
 	result.image = item.url;
@@ -121,27 +96,32 @@ function applyOrigin(result: Extras, origins: Data[], item: Data, provider: stri
 async function buildExtras(emote: Emote): Promise<Extras> {
 	const result = emptyExtras();
 	const { provider, name } = emote;
-	const emoteId = getBaseEmoteId(emote);
+	const entry = getServerProvider(provider);
+	const emoteId = baseEmoteId(provider, emote.id);
 
-	const dateInfo = (DateData as Record<string, Record<string, Dates>>)[provider]?.[emoteId];
-	if (dateInfo?.addedAt) result.createdAt = new Date(dateInfo.addedAt);
-	if (dateInfo?.removedAt) result.deletedAt = new Date(dateInfo.removedAt);
+	const local = localEmoteDates(provider, emoteId);
+	result.createdAt = local.createdAt;
+	result.deletedAt = local.deletedAt;
 
-	const isTwitchGlobal = provider === 'twitch' && (!emote.owner || emote.owner.id === '12826');
-
-	const [origins] = await Promise.all([
+	const [origins, info] = await Promise.all([
 		getOrigins(),
-		isTwitchGlobal ? applyStreamDatabase(result, emoteId) : null
+		entry?.extras?.emote?.(emote, emoteId) ?? null
 	]);
+
+	if (info) {
+		result.createdAt ??= info.createdAt;
+		result.deletedAt ??= info.deletedAt;
+		if (info.origin) result.origin.push(info.origin);
+	}
 
 	let matchedItem = origins.find((item) => item.emoteID === emoteId && item.type === provider);
 
-	if (!matchedItem && provider !== 'twitch') {
+	if (!matchedItem && !entry?.origins?.exact) {
 		matchedItem = origins.find((item) => item.name?.toLowerCase() === name?.toLowerCase());
 	}
 
 	if (matchedItem) {
-		applyOrigin(result, origins, matchedItem, provider);
+		applyOrigin(result, origins, matchedItem, entry?.origins?.artists ? provider : null);
 	}
 
 	return result;
@@ -149,9 +129,7 @@ async function buildExtras(emote: Emote): Promise<Extras> {
 
 export async function fetchExtras(emote: Emote): Promise<Extras> {
 	try {
-		return await cached(`emote-extras:${emote.provider}:${emote.id}`, profiles.extras, () =>
-			buildExtras(emote)
-		);
+		return await buildExtras(emote);
 	} catch (err) {
 		log.error('Emote', `Could not get the extras of ${emote.provider}/${emote.id}`, err);
 		return emptyExtras();
