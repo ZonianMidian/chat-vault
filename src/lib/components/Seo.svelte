@@ -78,7 +78,7 @@
 		if (api) return $_('seo.api.description');
 		const content =
 			source || primaryImage
-				? `${name} · ${description ?? siteDescription}`
+				? `${description ?? siteDescription}`
 				: (description ?? siteDescription);
 		const text = content.replace(/\s+/g, ' ').trim();
 		return text.length > 200 ? `${text.slice(0, 197)}...` : text;
