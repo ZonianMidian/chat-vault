@@ -4,6 +4,7 @@ import { resolveBadge, fetchBadge } from '#lib/server/badges/fetchBadge.ts';
 import { getBTTVGlobalBadges } from '#lib/providers/bttv/badges.server.ts';
 import { getKickGlobalBadges } from '#lib/providers/kick/badges.server.ts';
 import { getImageSizes, imageRules, cdnImage } from '#lib/utils/images.ts';
+import { defaultEmoteSearch, supportsSearch } from '#lib/emotes/search.ts';
 import { availableDimensions, applyFilters } from '#lib/utils/filters.ts';
 import { getFFZGlobalBadges } from '#lib/providers/ffz/badges.server.ts';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +14,9 @@ import { largestImage, badgeSchema, itemPath } from '#lib/seo.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { USAGE_DEADLINE, LateUsage } from '../metadata/usage';
 import { createTranslator, loadAllLocales } from '../i18n';
+import jiltv from '#lib/providers/jiltv/index.server.ts';
+import { emoteSearch } from '#lib/server/api/search.ts';
+import { searchEmotes } from '../emotes/searchEmotes';
 import { globalBadgeById } from './globalBadge';
 import { getServerProvider } from './index';
 
@@ -212,6 +216,432 @@ describe('7TV GraphQL', () => {
 		responses({ '7tv.io': [{ body: { data: null, errors: [{ message: 'not found' }] } }] });
 
 		await expect(get7TVChannels('missing')).rejects.toMatchObject({ status: 404 });
+	});
+});
+
+describe('JilTV', () => {
+	const id = '01M9TVMJ13F7RRWEWBBK65G930';
+	const host = `https://cdn.jiltv.app/emotes/${id}/2`;
+	const createdAt = '2026-12-14T18:04:32.596Z';
+	const owner = {
+		id: 'owner',
+		username: 'user',
+		displayName: 'User',
+		avatarUrl: null,
+		connections: [
+			{
+				primary: true,
+				platform: 'TWITCH',
+				platformId: '123',
+				login: 'user',
+				displayName: 'User'
+			}
+		]
+	};
+	const entry = {
+		id,
+		name: 'Wave',
+		host,
+		nsfw: false,
+		animated: true,
+		zeroWidth: true,
+		emote: { owner, listed: true, createdAt }
+	};
+	const set = { id: 'set', name: "User's Emotes", owner, tags: [], emotes: [entry] };
+	const reply = (data: unknown) => ({ body: { data } });
+	const variables = (index = 0) => {
+		const body = vi.mocked(globalThis.fetch).mock.calls[index][1]?.body;
+		return JSON.parse(String(body)).variables;
+	};
+
+	it('uses the published badge image and owner count and only credits an explicit creator', async () => {
+		const i18n = createTranslator('en');
+		const badge = {
+			id,
+			name: 'Badge',
+			imageUrl: 'https://cdn.jiltv.app/badges/abc-128.png',
+			description: null,
+			ownerCount: 0,
+			createdAt,
+			creator: null
+		};
+		responses({
+			'api.jiltv.app': [
+				reply({
+					badges: [badge, { ...badge, id: 'other', creator: owner, ownerCount: 34 }]
+				})
+			]
+		});
+		const globals = await jiltv.globalBadges();
+		expect(globals[0]).toMatchObject({
+			id,
+			provider: 'jiltv',
+			title: 'Badge',
+			version: '',
+			image: badge.imageUrl,
+			animated: false,
+			uses: 0,
+			createdAt
+		});
+		expect(getImageSizes('badge', 'jiltv')).toEqual([{ width: 128, height: 128 }]);
+		await expect(jiltv.badge(id, { globals, i18n })).resolves.toMatchObject({
+			owner: null,
+			images: [badge.imageUrl],
+			uses: 0
+		});
+		await expect(jiltv.badge('other', { globals, i18n })).resolves.toMatchObject({
+			owner: { platform: 'twitch', id: '123' },
+			uses: 34
+		});
+		await expect(jiltv.badge('missing', { globals, i18n })).rejects.toMatchObject({
+			status: 404
+		});
+	});
+
+	it('flattens global sets and loads the current version at all four scales', async () => {
+		responses({
+			'api.jiltv.app': [
+				reply({ globalEmoteSets: [{ emotes: [] }, set] }),
+				reply({
+					emote: {
+						...entry,
+						...entry.emote,
+						animated: false,
+						tags: ['hello'],
+						private: false,
+						channelCount: 3,
+						attributions: [{ role: 'ARTIST', user: owner }]
+					}
+				})
+			]
+		});
+		const globals = await jiltv.globalEmotes();
+		expect(globals).toMatchObject([
+			{
+				id,
+				name: 'Wave',
+				owner: 'User',
+				zero_width: true,
+				animated: true,
+				approved: true,
+				image: `${host}/4x.webp`,
+				createdAt
+			}
+		]);
+		const emote = await jiltv.emote(id, { ...context, global: globals[0] });
+		expect(emote).toMatchObject({
+			global: true,
+			type: 'GLOBALS',
+			approved: true,
+			animated: false,
+			artist: { username: 'User' },
+			channels: { total: 3 },
+			images: [1, 2, 3, 4].map((scale) => `${host}/${scale}x.webp`)
+		});
+	});
+
+	it('shares all profile sets with usage and selects the active Twitch set by ID', async () => {
+		const fetch = responses({
+			'api.jiltv.app': [
+				reply({
+					channelByPlatform: {
+						activeSet: { id: set.id },
+						owner: {
+							emoteSets: [
+								{ ...set, id: 'empty', name: 'Empty', emotes: [] },
+								{ ...set, emotes: [{ ...entry, nsfw: true }] }
+							]
+						}
+					}
+				}),
+				reply({ emoteSetUsage: { entries: [{ emoteId: id, count: 12 }] } })
+			]
+		});
+		const [channel, usage] = await Promise.all([
+			jiltv.channelEmotes.twitch('123'),
+			jiltv.usage.channel('123')
+		]);
+		expect(fetch).toHaveBeenCalledTimes(2);
+		expect(variables()).toEqual({ platform: 'TWITCH', id: '123' });
+		expect(variables(1)).toEqual({ id: 'set' });
+		expect(channel.sets).toMatchObject([
+			{ id: 'empty', name: 'Empty', mainSet: false, emotes: [] },
+			{
+				id: 'set',
+				mainSet: true,
+				name: null,
+				owner: { id: '123' },
+				emotes: [{ name: 'Wave', zero_width: true, approved: false }]
+			}
+		]);
+		expect(usage).toEqual({ [id]: 12 });
+	});
+
+	it('keeps inactive sets and includes an active set missing from the profile', async () => {
+		const profile = { emoteSets: [set] };
+		responses({
+			'api.jiltv.app': [
+				reply({ channelByPlatform: { activeSet: null, owner: profile } }),
+				reply({ channelByPlatform: { activeSet: { id: 'other' }, owner: profile } }),
+				reply({ emoteSet: { ...set, id: 'other' } })
+			]
+		});
+		await expect(jiltv.channelEmotes.kick('123')).resolves.toMatchObject({
+			sets: [{ id: 'set', mainSet: false }]
+		});
+		await expect(jiltv.channelEmotes.youtube('UCabc')).resolves.toMatchObject({
+			sets: [
+				{ id: 'set', mainSet: false },
+				{ id: 'other', mainSet: true }
+			]
+		});
+	});
+
+	it('flags listed NSFW emotes for blur in sets, globals, details and direct ID searches', async () => {
+		const sensitive = { ...entry, nsfw: true };
+		const data = reply({
+			emoteSet: { ...set, emotes: [sensitive] },
+			globalEmoteSets: [{ emotes: [sensitive] }],
+			searchEmotes: { nodes: [], total: 0 },
+			emote: {
+				...sensitive,
+				...entry.emote,
+				tags: [],
+				private: false,
+				channelCount: 1,
+				attributions: []
+			}
+		});
+		responses({
+			'api.jiltv.app': Array(6).fill(data),
+			'api.lurkology.com': [{ body: { trending: [] } }]
+		});
+		const hidden = { id, approved: false, image: `${host}/4x.webp` };
+		await expect(jiltv.set(set.id)).resolves.toMatchObject({ emotes: [hidden] });
+		await expect(jiltv.globalEmotes()).resolves.toMatchObject([hidden]);
+		await expect(jiltv.emote(id, context)).resolves.toMatchObject({ approved: false });
+		await expect(searchEmotes({ query: id, providers: ['jiltv'] })).resolves.toMatchObject({
+			emotes: [hidden]
+		});
+	});
+
+	it('slices channel prefixes into pages of 18 without skipping entries after unsupported platforms', async () => {
+		const channels = Array.from({ length: 19 }, (_, index) => ({
+			platformId: String(index),
+			displayName: 'User',
+			platform: index === 0 ? 'TIKTOK' : 'TWITCH',
+			owner
+		}));
+		responses({
+			'api.jiltv.app': [
+				reply({ emote: { channelCount: 19, channels: channels.slice(0, 18) } }),
+				reply({ emote: { channelCount: 19, channels } })
+			]
+		});
+		const page1 = await jiltv.emoteChannels(id, 1);
+		expect(page1.total).toBe(19);
+		expect(page1.list).toHaveLength(17);
+		expect(page1.list[0]).toMatchObject({ id: '1', platform: 'twitch', username: 'User' });
+		await expect(jiltv.emoteChannels(id, 2)).resolves.toMatchObject({
+			total: 19,
+			list: [{ id: '18', platform: 'twitch', username: 'User' }]
+		});
+	});
+
+	it('applies search filters and advances offsets when the upstream total is unknown', async () => {
+		responses({
+			'api.jiltv.app': [
+				reply({
+					searchEmotes: {
+						total: -1,
+						nodes: [
+							{ ...entry, nsfw: true, emote: { ...entry.emote, channelCount: 5 } }
+						]
+					}
+				}),
+				reply({ searchEmotes: { total: 2, nodes: [entry] } })
+			]
+		});
+		const { options } = emoteSearch(
+			new URL(
+				'https://example.com/api/emote/search?q=Wave&providers=jiltv&format=animated&zero_width=1&exact=1&sort=date-desc'
+			)
+		);
+		expect(supportsSearch('jiltv', options)).toBe(true);
+		expect(supportsSearch('jiltv', { ...options, personal: true })).toBe(false);
+		const page = await jiltv.searchEmotes(options, { cursor: null, count: 1 });
+		expect(page).toMatchObject({
+			next: '1',
+			emotes: [{ provider: 'jiltv', channelCount: 5, animated: true, approved: false }]
+		});
+		expect(variables()).toEqual({
+			query: 'Wave',
+			page: 1,
+			perPage: 1,
+			sort: 'NEWEST',
+			filter: { exactMatch: true, animated: true, zeroWidth: true }
+		});
+		await expect(
+			jiltv.searchEmotes(options, { cursor: page.next, count: 1 })
+		).resolves.toMatchObject({ next: null });
+		expect(variables(1)).toMatchObject({ page: 2 });
+	});
+
+	it('skips personal searches even when a JilTV ID is pasted directly', async () => {
+		const fetch = responses({});
+		await expect(
+			searchEmotes({ query: id, providers: ['jiltv'], personal: true })
+		).resolves.toMatchObject({
+			emotes: [],
+			skipped: ['jiltv'],
+			failed: [],
+			next: null
+		});
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('respects the 100-page search ceiling and keeps animated emotes WebP', async () => {
+		const pageItems = Array.from({ length: 10 }, (_, index) => ({
+			...entry,
+			id: `01M9TVMJ13F7RRWEWBBK65G93${index}`,
+			animated: true
+		}));
+		const fetch = responses({
+			'api.jiltv.app': [
+				reply({ searchEmotes: { total: 5000, page: 100, nodes: pageItems } }),
+				reply({ searchEmotes: { total: 5000, page: 100, nodes: pageItems } }),
+				reply({ searchEmotes: { total: 10, page: 1, nodes: [entry] } })
+			]
+		});
+		const atCap = await jiltv.searchEmotes(defaultEmoteSearch, { cursor: '990', count: 10 });
+		expect(atCap.next).toBeNull();
+		expect(atCap.emotes[0].image).toBe(`${host}/4x.webp`);
+
+		// A range straddling page 100 and 101 must not fetch page 101 (which JilTV clamps to 100).
+		const straddle = await jiltv.searchEmotes(defaultEmoteSearch, { cursor: '996', count: 10 });
+		expect(straddle.next).toBeNull();
+		expect(straddle.emotes).toHaveLength(4);
+		expect(fetch).toHaveBeenCalledTimes(2);
+
+		// Cursors past page 100 short-circuit with no upstream call.
+		await expect(
+			jiltv.searchEmotes(defaultEmoteSearch, { cursor: '1000', count: 10 })
+		).resolves.toEqual({ emotes: [], next: null });
+		expect(fetch).toHaveBeenCalledTimes(2);
+
+		// name-desc falls back to relevance/trending because JilTV NAME sort is ascending only.
+		await jiltv.searchEmotes(
+			{ ...defaultEmoteSearch, query: 'Wave', sort: 'name-desc' },
+			{ cursor: null, count: 10 }
+		);
+		expect(variables(2)).toMatchObject({ sort: 'RELEVANCE' });
+
+		const proxy = new URL(cdnImage(atCap.emotes[0].image));
+		expect(proxy.searchParams.get('output')).toBe('webp');
+	});
+
+	it('filters unsupported channel platforms and falls back across user connections', async () => {
+		const ytOwner = {
+			id: 'yt-owner',
+			username: 'jiltvname',
+			displayName: 'JilTV Name',
+			avatarUrl: null,
+			connections: [
+				{
+					primary: true,
+					platform: 'TIKTOK',
+					platformId: 'tt-1',
+					login: 'tt',
+					displayName: 'TT'
+				},
+				{
+					primary: false,
+					platform: 'YOUTUBE',
+					platformId: 'UCabc',
+					login: '',
+					displayName: 'YouTube Channel'
+				}
+			]
+		};
+		responses({
+			'api.jiltv.app': [
+				reply({
+					emote: {
+						channelCount: 2,
+						channels: [
+							{ platform: 'TIKTOK', platformId: 'tt-1', displayName: 'TT', owner },
+							{
+								platform: 'YOUTUBE',
+								platformId: 'UCabc',
+								displayName: 'YouTube Channel',
+								owner: ytOwner
+							}
+						]
+					}
+				}),
+				reply({
+					emote: {
+						...entry,
+						...entry.emote,
+						owner: ytOwner,
+						tags: [],
+						private: false,
+						channelCount: 0,
+						attributions: []
+					}
+				})
+			]
+		});
+		await expect(jiltv.emoteChannels(id, 1)).resolves.toMatchObject({
+			total: 2,
+			list: [{ id: 'UCabc', platform: 'youtube', username: 'YouTube Channel' }]
+		});
+		await expect(jiltv.emote(id, context)).resolves.toMatchObject({
+			owner: { id: 'UCabc', platform: 'youtube', username: 'YouTube Channel' }
+		});
+	});
+
+	it('distinguishes missing channels, missing emotes, malformed data and rate limits', async () => {
+		responses({
+			'api.jiltv.app': [
+				reply({ channelByPlatform: null }),
+				reply({ emote: null }),
+				{
+					body: {
+						errors: [{ extensions: { code: 'invalid_id' } }],
+						data: { emote: null }
+					}
+				},
+				{ body: { errors: [{ extensions: { code: 'COMPLEXITY_LIMIT_EXCEEDED' } }] } },
+				reply({
+					globalEmoteSets: [{ emotes: [{ ...entry, host: 'https://example.org' }] }]
+				}),
+				reply({
+					badges: [
+						{
+							id,
+							name: 'Invalid',
+							imageUrl: 'https://example.org/badge.webp',
+							ownerCount: 10
+						}
+					]
+				}),
+				reply({ searchEmotes: { nodes: null, total: 0 } }),
+				{ body: { errors: [{ extensions: { code: 'rate_limited' } }] } },
+				{ status: 429 }
+			]
+		});
+		await expect(jiltv.channelEmotes.youtube('UCabc')).rejects.toMatchObject({ status: 404 });
+		await expect(jiltv.emote(id, context)).rejects.toMatchObject({ status: 404 });
+		await expect(jiltv.emote('bad', context)).rejects.toMatchObject({ status: 404 });
+		await expect(jiltv.globalEmotes()).rejects.toMatchObject({ status: 502 });
+		await expect(jiltv.globalEmotes()).rejects.toMatchObject({ status: 502 });
+		await expect(jiltv.globalBadges()).rejects.toMatchObject({ status: 502 });
+		await expect(
+			jiltv.searchEmotes(defaultEmoteSearch, { cursor: null, count: 25 })
+		).rejects.toMatchObject({ status: 502 });
+		await expect(jiltv.globalEmotes()).rejects.toMatchObject({ status: 503 });
+		await expect(jiltv.globalEmotes()).rejects.toMatchObject({ status: 503 });
 	});
 });
 

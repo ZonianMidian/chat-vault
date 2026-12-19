@@ -1,7 +1,11 @@
 import type { RequestEvent } from '@sveltejs/kit';
 
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import { load as loadChannels } from '../channel/search/+page.server';
 import { ProviderError, RequestError } from '#lib/server/http.ts';
+import { load as loadEmotes } from '../emote/search/+page.server';
+import { GET as channelSearch } from './channel/search/+server';
+import { GET as emoteSearch } from './emote/search/+server';
 import { config } from '#lib/server/config.ts';
 import { fallback } from './[...path]/+server';
 import { endpoint } from './endpoint';
@@ -13,9 +17,13 @@ vi.mock('#lib/server/logger.ts', () => ({
 
 let address = 0;
 
-function eventFor(method = 'GET', headers: Record<string, string> = {}): RequestEvent {
+function eventFor(
+	method = 'GET',
+	headers: Record<string, string> = {},
+	path = '/api/test'
+): RequestEvent {
 	const ip = `198.51.100.${++address}`;
-	const url = new URL('http://localhost/api/test');
+	const url = new URL(path, 'http://localhost');
 
 	return {
 		url,
@@ -33,6 +41,49 @@ beforeEach(() => {
 
 afterEach(() => {
 	vi.useRealTimers();
+});
+
+describe('canonical search URLs', () => {
+	it.each([
+		['/api/emote/search', emoteSearch],
+		['/api/channel/search', channelSearch]
+	] as const)('redirects query to q on %s and preserves other parameters', async (path, get) => {
+		const event = eventFor('GET', {}, `${path}?query=A%2BB+%26+C&tag=a&tag=b`);
+		const response = await get(event);
+		expect(response.status).toBe(308);
+		expect(response.headers.get('Location')).toBe(`${path}?tag=a&tag=b&q=A%2BB+%26+C`);
+		expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+
+		const empty = await get(eventFor('GET', {}, `${path}?query=&sort=name-asc`));
+		expect(empty.status).toBe(308);
+		expect(empty.headers.get('Location')).toBe(`${path}?sort=name-asc&q=`);
+
+		const repeated = await get(
+			eventFor('GET', {}, `/vault${path}?query=first&query=second&tag=a&tag=b`)
+		);
+		expect(repeated.status).toBe(308);
+		expect(repeated.headers.get('Location')).toBe(`/vault${path}?tag=a&tag=b&q=first`);
+	});
+
+	it.each(['/emote/search', '/channel/search'])(
+		'redirects query to q on %s and gives an existing q priority',
+		async (path) => {
+			const url = new URL(`http://localhost${path}?query=Wave&sort=name-asc`);
+			const load = () =>
+				path === '/emote/search'
+					? loadEmotes({ url } as Parameters<typeof loadEmotes>[0])
+					: loadChannels({ url } as Parameters<typeof loadChannels>[0]);
+			await expect(load()).rejects.toMatchObject({
+				status: 308,
+				location: `${path}?sort=name-asc&q=Wave`
+			});
+			url.searchParams.set('q', 'Existing');
+			await expect(load()).rejects.toMatchObject({
+				status: 308,
+				location: `${path}?sort=name-asc&q=Existing`
+			});
+		}
+	);
 });
 
 describe('endpoint', () => {

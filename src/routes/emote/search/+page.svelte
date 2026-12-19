@@ -35,7 +35,7 @@
 		searchProviders,
 		supportsSearch
 	} from '#lib/emotes/search.ts';
-	import { providerName, providerLogo } from '#lib/providers/index.ts';
+	import { formatProviders, providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getEmoteByLink } from '#lib/emotes/getEmoteByLink.ts';
 	import { describeError, debounce } from '#lib/utils/index.ts';
 	import { isLink } from '#lib/channels/getChannelByLink.ts';
@@ -73,13 +73,19 @@
 		`${$_('emote.search')}${data.options.query ? `: ${data.options.query}` : ''}`
 	);
 
+	const searchDescription = $derived(
+		$_('emote.search_description', {
+			values: { providers: formatProviders(page.data.locale, searchProviders) }
+		})
+	);
+
 	const schema = $derived(
 		resolved?.emotes.length
 			? collectionSchema(resolved.emotes, {
 					origin: page.url.origin,
 					url: `${page.url.origin}/emote/search${params ? `?${params}` : ''}`,
 					name: data.options.query ? title : $_('search.trending'),
-					description: $_('emote.search_description'),
+					description: searchDescription,
 					section: 'emote'
 				})
 			: null
@@ -275,7 +281,7 @@
 	pageType={data.options.query ? 'SearchResultsPage' : 'CollectionPage'}
 	description={data.options.query
 		? $_('seo.emoteResults', { values: { query: data.options.query } })
-		: $_('emote.search_description')}
+		: searchDescription}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('emote.search') }]}
 	noindex={!!params}
 	{schema}
@@ -327,7 +333,7 @@
 
 			<div class="flex flex-wrap items-center gap-2">
 				<div
-					class="grid w-full grid-cols-4 gap-2 sm:flex sm:w-auto"
+					class="grid w-full auto-cols-fr grid-flow-col gap-2 sm:flex sm:w-auto"
 					role="group"
 					aria-label={$_('filters.providers')}
 				>

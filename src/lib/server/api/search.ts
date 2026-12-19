@@ -12,7 +12,7 @@ import {
 	channelPlatforms,
 	channelSorts
 } from '#lib/channels/search.ts';
-import { requireParam } from '#lib/server/params.ts';
+import { requireParam, searchParams } from '#lib/server/params.ts';
 import { RequestError } from '#lib/server/http.ts';
 import { provider } from './params';
 
@@ -27,7 +27,7 @@ function checkedParams(
 	sorts: readonly string[],
 	length: number
 ) {
-	const params = new URLSearchParams(url.searchParams);
+	const params = searchParams(url);
 	const q = params.get('q');
 	if (q) validate(requireParam(q).length <= length);
 	const sort = params.get('sort');

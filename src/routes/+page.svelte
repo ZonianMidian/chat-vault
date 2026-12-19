@@ -12,12 +12,19 @@
 		Zap,
 		Gem
 	} from '@lucide/svelte';
-	import { providerLogo, providers } from '#lib/providers/index.ts';
+	import {
+		formatProviders,
+		providerKinds,
+		providerLogo,
+		providers
+	} from '#lib/providers/index.ts';
+	import { channelPlatforms } from '#lib/channels/search.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { animated } from '#lib/tools/motion.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { locale, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 
 	import Seo from '#lib/components/Seo.svelte';
@@ -35,6 +42,9 @@
 
 	const platforms = listOf('platform');
 	const thirdParty = listOf('extension');
+	const providerListClass =
+		'grid grid-cols-6 gap-4 sm:gap-6 [&>a]:col-span-2 [&>a:nth-child(3n+1):last-child]:col-start-3 [&>a:nth-child(3n+1):nth-last-child(2)]:col-start-2';
+	const channelNames = $derived(formatProviders(page.data.locale, channelPlatforms));
 
 	const dataProviders = [
 		{
@@ -171,7 +181,7 @@
 	});
 </script>
 
-<Seo path="/" title={$_('seo.home.title')} description={$_('landing.hero.subtitle')} />
+<Seo path="/" title="Chat Vault" description={$_('landing.hero.subtitle')} />
 
 <section
 	id="hero"
@@ -212,7 +222,9 @@
 		</p>
 
 		<p class="text-muted mx-auto mb-8 max-w-xl text-base leading-relaxed md:text-lg">
-			{$_('landing.hero.description')}
+			{$_('landing.hero.description', {
+				values: providerKinds(page.data.locale)
+			})}
 		</p>
 
 		<div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -249,7 +261,7 @@
 				<h3 class="text-base-content text-center text-lg font-medium">
 					{$_('landing.platforms.main')}
 				</h3>
-				<div class="grid grid-cols-3 gap-4 sm:gap-6">
+				<div class={providerListClass}>
 					{#each platforms as platform, i (platform.name)}
 						<a
 							target="_blank"
@@ -284,7 +296,7 @@
 				<h3 class="text-base-content text-center text-lg font-medium">
 					{$_('landing.platforms.thirdparty')}
 				</h3>
-				<div class="grid grid-cols-3 gap-4 sm:gap-6">
+				<div class={providerListClass}>
 					{#each thirdParty as tp, i (tp.name)}
 						<a
 							href={tp.url}
@@ -352,7 +364,7 @@
 					</h3>
 
 					<p class="text-muted flex-1 text-sm leading-relaxed md:text-base">
-						{$_(feature.descKey)}
+						{$_(feature.descKey, { values: { providers: channelNames } })}
 					</p>
 
 					<span

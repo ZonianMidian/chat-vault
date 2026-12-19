@@ -26,7 +26,8 @@ describe('discovery', () => {
 			'kick',
 			'bttv',
 			'ffz',
-			'7tv'
+			'7tv',
+			'jiltv'
 		]);
 	});
 
@@ -95,7 +96,8 @@ describe('provider links', () => {
 			'566ca04265dbbdab32ec054a'
 		],
 		['https://www.frankerfacez.com/emoticon/128054-OMEGALUL', 'ffz', '128054'],
-		[`https://cdn.7tv.app/emote/${ulid}/4x.webp`, '7tv', ulid]
+		[`https://cdn.7tv.app/emote/${ulid}/4x.webp`, '7tv', ulid],
+		[`https://cdn.jiltv.app/emotes/${ulid}/2/4x.webp`, 'jiltv', ulid]
 	])('reads the emote in %s', (link, provider, id) => {
 		expect(getEmoteByLink(link)).toEqual({ provider, id });
 	});

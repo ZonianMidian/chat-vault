@@ -27,3 +27,14 @@ export function redirectToCanonical(url: URL, current: string[], canonical: stri
 	const prefix = url.pathname.split('/')[1];
 	redirect(308, encodeURI(`/${prefix}/${canonical.join('/')}`) + url.search);
 }
+
+export function searchParams(url: URL): URLSearchParams {
+	const params = new URLSearchParams(url.searchParams);
+	const query = params.get('query');
+	if (query !== null) {
+		params.delete('query');
+		if (!params.has('q')) params.set('q', query);
+		redirect(308, `${url.pathname}?${params}`);
+	}
+	return params;
+}

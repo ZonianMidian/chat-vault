@@ -53,7 +53,7 @@ const channel = {
 describe('server registry', () => {
 	it('pairs each provider with its server module', () => {
 		expect(providers.map(({ id, meta }) => [id, meta.id])).toEqual(
-			['twitch', 'youtube', 'kick', 'bttv', 'ffz', '7tv'].map((id) => [id, id])
+			['twitch', 'youtube', 'kick', 'bttv', 'ffz', '7tv', 'jiltv'].map((id) => [id, id])
 		);
 	});
 
@@ -157,6 +157,16 @@ describe('server registry', () => {
 				searchEmotes: true,
 				searchChannels: false
 			},
+			jiltv: {
+				badge: true,
+				badgeUsers: false,
+				globalBadges: true,
+				channel: false,
+				emoteChannels: true,
+				set: true,
+				searchEmotes: true,
+				searchChannels: false
+			},
 			'7tv': {
 				badge: true,
 				badgeUsers: true,
@@ -178,7 +188,8 @@ describe('automatic cache', () => {
 
 	it('keeps the extension badge catalogs warm', () => {
 		const jobs = globalJobs(providers, 3_600_000).map(({ name }) => name);
-		for (const provider of ['7tv', 'ffz', 'bttv']) {
+		for (const provider of ['7tv', 'ffz', 'bttv', 'jiltv']) {
+			expect(jobs).toContain(`${provider}:globalEmotes`);
 			expect(jobs).toContain(`${provider}:globalBadges:en`);
 		}
 	});

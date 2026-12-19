@@ -5,6 +5,7 @@ import { ProviderError, RequestError } from '#lib/server/http.ts';
 import { limitVisitor, LimitError } from '#lib/server/limit.ts';
 import { publicText } from '#lib/server/response.ts';
 import { log } from '#lib/server/logger.ts';
+import { isRedirect } from '@sveltejs/kit';
 
 const messages = new Map([
 	['error.provider', 'Unsupported provider for this operation'],
@@ -49,6 +50,10 @@ export function endpoint<T extends RequestEvent>(
 				return await publicText(request, JSON.stringify(body), 'application/json', maxAge);
 			return Response.json(body, { headers });
 		} catch (err) {
+			if (isRedirect(err)) {
+				headers.set('Location', err.location);
+				return new Response(null, { status: err.status, headers });
+			}
 			const error = describe(event, err);
 			if (err instanceof LimitError) {
 				headers.set('Retry-After', String(err.retryAfter));

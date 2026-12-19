@@ -30,6 +30,20 @@ export const baseEmoteId = (provider: string, id: string): string =>
 
 export const providerName = (id: string): string => byId.get(id)?.name ?? id;
 
+export function formatProviders(locale: string, ids?: readonly ProviderId[]): string {
+	const names = ids ? ids.map(providerName) : providers.map(({ name }) => name);
+	return new Intl.ListFormat(locale).format(names);
+}
+
+/** Values for strings that name streaming platforms and chat extensions separately */
+export const providerKinds = (locale: string) => ({
+	platforms: formatProviders(locale, idsOf('platform')),
+	extensions: formatProviders(locale, idsOf('extension'))
+});
+
+const idsOf = (kind: 'platform' | 'extension') =>
+	providers.filter((meta) => meta.kind === kind).map(({ id }) => id);
+
 export const providerLogo = (id: string): string => byId.get(id)?.logo ?? `/logos/${id}.svg`;
 
 export const sortedBy = <T>(list: readonly T[], key: (item: T) => number | undefined): T[] =>

@@ -40,6 +40,7 @@ describe('ids', () => {
 describe('providers', () => {
 	it.each([
 		['7TV', '7tv'],
+		['JilTV', 'jiltv'],
 		['seventv', '7tv'],
 		['BetterTTV', 'bttv'],
 		['frankerfacez', 'ffz'],
@@ -68,6 +69,7 @@ describe('emote links', () => {
 
 	it.each([
 		[`https://7tv.app/emotes/${ulid}`, { provider: '7tv', id: ulid }],
+		[`https://jiltv.app/emotes/${ulid.toLowerCase()}`, { provider: 'jiltv', id: ulid }],
 		[`7tv.app/emotes/${OBJECT_ID}`, { provider: '7tv', id: ulid }],
 		[`https://betterttv.com/emotes/${OBJECT_ID}`, { provider: 'bttv', id: OBJECT_ID }],
 		[
@@ -89,7 +91,7 @@ describe('emote links', () => {
 	});
 
 	it('guesses providers from a bare id', () => {
-		expect(emoteIdCandidates(ulid).map(({ provider }) => provider)).toEqual(['7tv']);
+		expect(emoteIdCandidates(ulid).map(({ provider }) => provider)).toEqual(['7tv', 'jiltv']);
 		expect(emoteIdCandidates(OBJECT_ID).map(({ provider }) => provider)).toEqual([
 			'bttv',
 			'7tv'

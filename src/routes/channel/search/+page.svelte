@@ -25,8 +25,8 @@
 		channelSearchParams,
 		channelPlatforms
 	} from '#lib/channels/search.ts';
+	import { formatProviders, providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getChannelInfo, isLink } from '#lib/channels/getChannelByLink.ts';
-	import { providerName, providerLogo } from '#lib/providers/index.ts';
 	import { describeError, debounce } from '#lib/utils/index.ts';
 	import { appear } from '#lib/tools/motion.ts';
 	import { goto } from '$app/navigation';
@@ -51,6 +51,7 @@
 	let requested = channelSearchParams(data.options).toString();
 
 	const params = $derived(channelSearchParams(data.options).toString());
+	const providers = $derived(formatProviders(page.data.locale, channelPlatforms));
 	const resolved = $derived(data.result instanceof Promise ? null : data.result);
 	const customized = $derived(channelSearchParams({ ...options, query: '' }).toString() !== '');
 
@@ -233,8 +234,8 @@
 	path="/channel/search"
 	pageType={data.options.query ? 'SearchResultsPage' : 'CollectionPage'}
 	description={data.options.query
-		? $_('seo.channelResults', { values: { query: data.options.query } })
-		: $_('landing.features.channels.description')}
+		? $_('seo.channelResults', { values: { query: data.options.query, providers } })
+		: $_('landing.features.channels.description', { values: { providers } })}
 	breadcrumbs={[{ name: $_('navbar.channels') }]}
 	noindex={!!params}
 	channels={resolved?.channels.length ? resolved.channels : null}

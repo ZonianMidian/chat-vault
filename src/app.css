@@ -300,6 +300,16 @@ html {
 	}
 }
 
+[data-theme='light'] img[src$='jiltv.svg'] {
+	filter: brightness(25%);
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme='dark']) img[src$='jiltv.svg'] {
+		filter: brightness(25%);
+	}
+}
+
 [data-theme='dark'] img[src$='ffz.svg'] {
 	filter: brightness(1000%);
 }

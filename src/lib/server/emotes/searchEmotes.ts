@@ -220,6 +220,7 @@ async function emotesById(options: EmoteSearchOptions): Promise<SearchEmote[]> {
 				owner: emote.owner?.username ?? null,
 				zero_width: emote.zero_width,
 				animated: emote.animated,
+				approved: emote.approved,
 				createdAt: emote.createdAt ? new Date(emote.createdAt).toISOString() : null,
 				provider: emote.provider
 			}
@@ -254,7 +255,7 @@ export async function searchEmotes(
 			? topEmotes(listsTop ? undefined : USAGE_DEADLINE, late && { usage: late, providers })
 			: null,
 		globalDates('globalEmotes', providers),
-		firstPage && !trending ? emotesById(options) : [],
+		firstPage && !trending ? emotesById({ ...options, providers: supported }) : [],
 		Promise.allSettled(
 			providers.map((name) => {
 				const page: PageRequest = { cursor: cursor[name] || null, count };

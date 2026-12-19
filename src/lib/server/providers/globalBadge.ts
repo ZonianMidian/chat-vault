@@ -18,7 +18,7 @@ export function globalBadgeById(provider: string, twitchOwnerId?: string) {
 			? await cached(`source:twitch:user:id:${twitchOwnerId}`, policies.static, () =>
 					getTwitchUser(twitchOwnerId, true)
 				).catch(() => null)
-			: null;
+			: (badge.creator ?? null);
 
 		return {
 			id,

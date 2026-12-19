@@ -39,9 +39,9 @@ export interface Emotes {
 	approved?: boolean;
 	/** ISO date: provider data, bundled dates or StreamDatabase */
 	createdAt?: string | null;
-	/** Times used in chat, from PotatBotat */
+	/** Times observed in chat */
 	uses?: number | null;
-	/** Channels that added it (FrankerFaceZ only) */
+	/** Channels that added it */
 	channelCount?: number | null;
 }
 
@@ -173,6 +173,7 @@ interface BadgeMetadata {
 export interface Badges extends BadgeMetadata {
 	id: string;
 	title: string;
+	creator?: User;
 	/** Short name for tiles, where `value` carries the rest of `title` */
 	label?: string;
 	value?: string;

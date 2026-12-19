@@ -17,6 +17,7 @@
 		absolute,
 		toJsonLd
 	} from '#lib/seo.ts';
+	import { providerKinds } from '#lib/providers/index.ts';
 	import { describeError } from '#lib/utils/errors.ts';
 	import { isDarkMode } from '#lib/tools/theme.ts';
 	import { page } from '$app/state';
@@ -65,7 +66,9 @@
 	const origin = $derived(page.url.origin);
 	const locale = $derived(page.data.locale);
 	const alternates = $derived(page.data.locales.filter(({ code }) => code !== locale));
-	const siteDescription = $derived($_('landing.hero.description'));
+	const siteDescription = $derived(
+		$_('landing.hero.description', { values: providerKinds(locale) })
+	);
 	const failed = $derived(!!page.error || (noindex && path === undefined));
 	const api = $derived(!failed && page.url.pathname === '/api');
 	const name = $derived(api ? $_('seo.api.title') : (title ?? SITE_NAME));

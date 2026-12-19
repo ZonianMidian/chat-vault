@@ -399,8 +399,8 @@ paths:
             description: >-
                 Use a Twitch badge UUID or a slash-separated badge ID, version and optional channel.
                 Kick also accepts numeric IDs. YouTube uses an image ID.
-                Use the badge ULID for 7TV, the numeric badge ID for FrankerFaceZ and the numeric
-                badge type or Pro badge UUID for BetterTTV. These three providers need no version.
+                Use the badge ULID for 7TV or JilTV, the numeric badge ID for FrankerFaceZ and the numeric
+                badge type or Pro badge UUID for BetterTTV. These four providers need no version.
             parameters:
                 - $ref: '#/components/parameters/badgeProvider'
                 - $ref: '#/components/parameters/badgeId'
@@ -666,7 +666,7 @@ paths:
             tags: [Sets]
             operationId: getSet
             summary: Look up an emote set
-            description: 'Use a Twitch set ID, BetterTTV user ID, FrankerFaceZ collection ID or 7TV set ID.'
+            description: 'Use a Twitch set ID, BetterTTV user ID, FrankerFaceZ collection ID, 7TV set ID or JilTV set ID.'
             parameters:
                 - $ref: '#/components/parameters/setProvider'
                 - $ref: '#/components/parameters/setId'
@@ -1144,22 +1144,23 @@ components:
                 animated: { type: boolean }
                 approved:
                     type: boolean
-                    description: 'False while the provider has not approved the emote, e.g. an unlisted 7TV emote or an FFZ emote awaiting review.'
+                    description: 'False for unapproved emotes and for JilTV emotes marked NSFW, even when listed.'
                 createdAt:
                     anyOf: [{ type: string, format: date-time }, { type: 'null' }]
                     description: 'Upload date from the provider or its ID, the bundled date list or StreamDatabase.'
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Times PotatBotat saw it in chat. In a Twitch channel or a set owned by one, counts that chat only. Missing when unknown.'
+                    description: 'Times observed in chat. JilTV reports the last 30 days of observed Twitch chat, which may have gaps. Other providers use PotatBotat. Missing when unknown.'
                 channelCount:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Channels that added it, its popularity. Only FrankerFaceZ sets and emote search results have it; channel and global lists never do.'
+                    description: 'Channels that added it. Available in FrankerFaceZ sets and in FrankerFaceZ and JilTV search results.'
         BadgeSummary:
             type: object
             required: [id, title, version, description, image, provider]
             properties:
                 id: { type: string }
                 title: { type: string }
+                creator: { $ref: '#/components/schemas/User' }
                 version: { type: string, description: 'Empty for unversioned badges.' }
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 image: { type: string }
@@ -1184,10 +1185,10 @@ components:
                 clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
                 createdAt:
                     anyOf: [{ type: string, format: date-time }, { type: 'null' }]
-                    description: 'Date from the badge ULID, the bundled date list or StreamDatabase.'
+                    description: 'Date from the provider, the badge ULID, the bundled date list or StreamDatabase.'
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Users listed by BetterTTV or FrankerFaceZ, 7TV owners counted by LilB, or Twitch chatters observed by PotatBotat.'
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners, 7TV owners counted by LilB, or Twitch chatters observed by PotatBotat.'
         User:
             type: object
             required: [username, source, platform]
@@ -1259,7 +1260,9 @@ components:
                 createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
                 deletedAt: { anyOf: [{ type: string }, { type: 'null' }] }
                 type: { anyOf: [{ type: string }, { type: 'null' }] }
-                approved: { type: boolean }
+                approved:
+                    type: boolean
+                    description: 'False for unapproved emotes and for JilTV emotes marked NSFW, even when listed.'
                 public: { type: boolean }
                 animated: { type: boolean }
                 zero_width: { type: boolean }
@@ -1342,7 +1345,7 @@ components:
                 color: { type: string, description: 'Badge background color in hexadecimal.' }
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Users listed by BetterTTV or FrankerFaceZ, or 7TV owners counted by LilB.'
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners or 7TV owners counted by LilB.'
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickAction: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
