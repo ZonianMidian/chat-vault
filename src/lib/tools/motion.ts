@@ -12,7 +12,7 @@ const STAGGER_MS = 30;
 /** Matches the `stagger` CSS utility: the delay stops growing after six items */
 const MAX_STAGGER = 6;
 
-/** Evaluates cubic-bezier(0.22, 1, 0.36, 1) via Newton-Raphson. */
+/** Evaluates cubic-bezier(0.22, 1, 0.36, 1) via Newton-Raphson */
 export function easeOut(t: number): number {
 	if (t <= 0 || t >= 1) return t;
 	const x1 = 0.22;

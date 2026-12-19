@@ -162,22 +162,31 @@ export interface CategoryInfo {
 	boxArt: string | null;
 }
 
-export interface Badges {
+interface BadgeMetadata {
+	animated?: boolean;
+	color?: string;
+	tags?: string[];
+	/** Users listed by the provider or counted by an external source */
+	uses?: number | null;
+}
+
+export interface Badges extends BadgeMetadata {
 	id: string;
 	title: string;
+	/** Short name for tiles, where `value` carries the rest of `title` */
+	label?: string;
 	value?: string;
 	version: string;
 	description: string | null;
 	clickAction?: string | null;
 	clickURL?: string | null;
 	image: string;
+	images?: string[];
 	tier?: number | null;
 	type?: string | null;
 	provider: string;
 	/** ISO date: provider data, bundled dates or StreamDatabase */
 	createdAt?: string | null;
-	/** Times used in chat, from PotatBotat */
-	uses?: number | null;
 }
 
 export interface Extras {
@@ -211,6 +220,8 @@ export interface Variant {
 	provider: string;
 }
 
+export const CHANNELS_PER_PAGE = 18;
+
 export interface Channels {
 	total: number;
 	list: Channel[];
@@ -229,7 +240,7 @@ export interface ChannelProvider {
 	sets: Set[];
 }
 
-export interface Badge {
+export interface Badge extends BadgeMetadata {
 	id: string;
 	name: string;
 	provider: string;

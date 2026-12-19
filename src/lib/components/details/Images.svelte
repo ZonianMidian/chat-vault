@@ -19,6 +19,7 @@
 		type,
 		provider,
 		images = [],
+		color,
 		name = '',
 		zero_width = false,
 		global = false,
@@ -29,6 +30,7 @@
 		type: 'emote' | 'badge';
 		provider: string;
 		images?: string[];
+		color?: string;
 		name?: string;
 		zero_width?: boolean;
 		global?: boolean;
@@ -146,12 +148,13 @@
 				</div>
 			{/each}
 		{:else}
-			{#each images as image, i (i)}
+			{#each images as image, i (`${i}:${image}`)}
 				<ImagePreview
 					{image}
+					{color}
 					{name}
 					fallbackSize={sizes[i] ?? sizes[sizes.length - 1]}
-					keepSize={!!rules.fixedSize}
+					keepSize={rules.fixedSize?.includes(type)}
 					proxy={proxied}
 					bytes={files.value?.[i] ?? null}
 					bytesLoading={proxied && files.loading}

@@ -5,6 +5,7 @@ import type { Translator } from '../i18n';
 
 import { loadServerProviders, capabilities, providers } from './index';
 import { describe, expect, it, vi } from 'vitest';
+import { globalJobs } from './refresh';
 
 vi.mock('#lib/server/logger.ts', () => ({
 	log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }
@@ -108,6 +109,7 @@ describe('server registry', () => {
 		).toEqual({
 			twitch: {
 				badge: true,
+				badgeUsers: false,
 				globalBadges: true,
 				channel: true,
 				emoteChannels: false,
@@ -117,6 +119,7 @@ describe('server registry', () => {
 			},
 			youtube: {
 				badge: true,
+				badgeUsers: false,
 				globalBadges: false,
 				channel: true,
 				emoteChannels: false,
@@ -126,6 +129,7 @@ describe('server registry', () => {
 			},
 			kick: {
 				badge: true,
+				badgeUsers: false,
 				globalBadges: true,
 				channel: true,
 				emoteChannels: false,
@@ -134,8 +138,9 @@ describe('server registry', () => {
 				searchChannels: true
 			},
 			bttv: {
-				badge: false,
-				globalBadges: false,
+				badge: true,
+				badgeUsers: true,
+				globalBadges: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -143,8 +148,9 @@ describe('server registry', () => {
 				searchChannels: false
 			},
 			ffz: {
-				badge: false,
-				globalBadges: false,
+				badge: true,
+				badgeUsers: true,
+				globalBadges: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -152,8 +158,9 @@ describe('server registry', () => {
 				searchChannels: false
 			},
 			'7tv': {
-				badge: false,
-				globalBadges: false,
+				badge: true,
+				badgeUsers: true,
+				globalBadges: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -168,6 +175,13 @@ describe('automatic cache', () => {
 	const context = { global: null, origins: [] };
 	const i18n = { locale: 'en' } as Translator;
 	const badge = (id: string) => ({ id }) as Badge;
+
+	it('keeps the extension badge catalogs warm', () => {
+		const jobs = globalJobs(providers, 3_600_000).map(({ name }) => name);
+		for (const provider of ['7tv', 'ffz', 'bttv']) {
+			expect(jobs).toContain(`${provider}:globalBadges:en`);
+		}
+	});
 
 	it('caches a capability that has no cache code of its own', async () => {
 		const emote = vi.fn(async (id: string) => ({ id }) as Emote);

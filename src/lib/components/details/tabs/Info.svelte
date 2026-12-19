@@ -6,17 +6,20 @@
 		TextInitial,
 		CalendarX2,
 		Shredder,
+		Palette,
 		CircleX,
 		Folder,
+		Users,
 		Brush,
 		Coins,
+		Film,
 		Lock,
 		Tags,
 		Eye
 	} from '@lucide/svelte';
 	import { typeLabels, type Badge, type Emote } from '#lib/types/common.ts';
 	import { channelLogin } from '#lib/utils/index.ts';
-	import { date, _ } from 'svelte-i18n';
+	import { number, date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 
 	import MenuContent from '#lib/components/MenuContent.svelte';
@@ -26,12 +29,14 @@
 		item,
 		type,
 		isActive,
+		showUserCount,
 		createdAt = null,
 		deletedAt = null
 	}: {
 		item: Emote | Badge | null;
 		type: 'emote' | 'badge';
 		isActive: boolean;
+		showUserCount: boolean;
 		createdAt?: Date | string | null;
 		deletedAt?: Date | string | null;
 	} = $props();
@@ -135,7 +140,34 @@
 				/>
 			{/if}
 
-			{#if badge?.description}
+			{#if badge?.animated != null}
+				<MenuContent
+					icon={Film}
+					label="badge.info.animated"
+					valueClass={value}
+					content={badge.animated ? $_('common.yes') : $_('common.no')}
+				/>
+			{/if}
+
+			{#if badge?.color}
+				<MenuContent
+					icon={Palette}
+					label="badge.info.color"
+					valueClass={value}
+					content={badge.color}
+				/>
+			{/if}
+
+			{#if showUserCount && badge?.uses != null}
+				<MenuContent
+					icon={Users}
+					label="badge.info.users"
+					valueClass="text-ink-info"
+					content={$number(badge.uses)}
+				/>
+			{/if}
+
+			{#if badge?.description && badge.description !== badge.name}
 				<MenuContent
 					icon={TextInitial}
 					label="badge.info.description"

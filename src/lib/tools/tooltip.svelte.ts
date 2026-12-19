@@ -18,6 +18,7 @@ export interface TooltipContent {
 	note?: string;
 	noteParts?: TooltipPart[];
 	image?: string;
+	color?: string;
 	fallback?: 'image' | 'avatar';
 	/** Load through the wsrv.nl cache */
 	cdn?: boolean;

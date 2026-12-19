@@ -5,6 +5,29 @@ const badgeImages = `
 	image_url_2x: imageURL(size: DOUBLE)
 	image_url_4x: imageURL(size: QUADRUPLE)`;
 
+export const usersQuery = (
+	key: 'ids' | 'logins'
+) => `query Users($values: [${key === 'ids' ? 'ID' : 'String'}!]!) {
+	users(${key}: $values) {
+		id
+		login
+		displayName
+		profileImageURL(width: 150)
+	}
+}`;
+
+/** `users` skips deleted and suspended accounts, `user` with `lookupType: ALL` still returns them */
+export const userLookupQuery = (key: 'ids' | 'logins', count: number) => {
+	const [field, type] = key === 'ids' ? ['id', 'ID'] : ['login', 'String'];
+	const params = Array.from({ length: count }, (_, i) => `$v${i}: ${type}!`).join(', ');
+	const fields = Array.from(
+		{ length: count },
+		(_, i) =>
+			`u${i}: user(${field}: $v${i}, lookupType: ALL) { id login displayName profileImageURL(width: 150) }`
+	).join('\n\t');
+	return `query UserLookup(${params}) {\n\t${fields}\n}`;
+};
+
 export const CHANNEL = `query User($login: String!) {
 	user(login: $login, lookupType: ALL) {
 		id

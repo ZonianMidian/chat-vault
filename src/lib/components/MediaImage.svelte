@@ -10,6 +10,7 @@
 
 	let {
 		src,
+		color,
 		alt = '',
 		width = undefined,
 		height = undefined,
@@ -25,6 +26,7 @@
 		onerror = undefined
 	}: {
 		src?: string | null;
+		color?: string;
 		alt?: string;
 		width?: number;
 		height?: number;
@@ -85,8 +87,10 @@
 			{loading}
 			decoding="async"
 			draggable="false"
-			class="still:transition-none relative size-full rounded-[inherit] transition-opacity duration-200 {fit ===
-			'cover'
+			style:background-color={color}
+			class="still:transition-none relative size-full transition-opacity duration-200 {color
+				? 'rounded-[12%] inset-ring inset-ring-black/15'
+				: 'rounded-[inherit]'} {fit === 'cover'
 				? 'object-cover'
 				: 'object-contain'} {imgClass}"
 			class:opacity-0={loaded !== shown}

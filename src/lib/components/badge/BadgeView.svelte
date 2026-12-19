@@ -5,6 +5,7 @@
 	import { largestImage, badgeSchema } from '#lib/seo.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { badgeUserDisplay } from '#lib/utils/usage.ts';
 	import { resizeImageUrl } from '#lib/utils/index.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
 	import { page } from '$app/state';
@@ -14,22 +15,30 @@
 	import Seo from '#lib/components/Seo.svelte';
 
 	let {
-		badge,
+		badge: initialBadge,
+		canListUsers,
+		usage = null,
 		extras: extrasSource,
 		fileSizes = null
 	}: {
 		badge: Badge;
+		canListUsers: boolean;
+		usage?: Promise<number | null> | number | null;
 		extras: Promise<Extras | null> | Extras | null;
 		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
 	const extras = pending<Extras | null>(() => extrasSource, null);
+	const late = pending<number | null>(() => usage, null);
+	const badge = $derived(
+		late.value == null ? initialBadge : { ...initialBadge, uses: late.value }
+	);
 
 	const createdAt = $derived(badge.createdAt ?? extras.value?.createdAt ?? null);
 	const deletedAt = $derived(extras.value?.deletedAt ?? null);
 
 	const image = $derived.by(() => {
-		const source = badge.images[2] ?? badge.images[1] ?? badge.images[0];
+		const source = badge.images.at(-1);
 		if (!source) return null;
 
 		return resizeImageUrl(source.startsWith('/') ? `${page.url.origin}${source}` : source, 72);
@@ -37,7 +46,7 @@
 
 	const description = $derived(
 		badge.global
-			? `🌍 [${providerName(badge.provider)}] · ${badge.description}`
+			? `🌍 [${providerName(badge.provider)}] · ${badge.description || badge.name}`
 			: [
 					`[${providerName(badge.provider)}]`,
 					`👤 ${badge.owner?.username}`,
@@ -53,7 +62,7 @@
 	const schema = $derived(
 		badgeSchema(badge, {
 			origin: page.url.origin,
-			credit: providerName(badge.provider),
+			credit: (badge.global && badge.owner?.username) || providerName(badge.provider),
 			description,
 			createdAt,
 			url
@@ -84,6 +93,7 @@
 	type="badge"
 	provider={badge.provider}
 	item={badge}
+	userDisplay={badgeUserDisplay(badge.uses, canListUsers)}
 	{createdAt}
 	{deletedAt}
 	related={badge.related.list}

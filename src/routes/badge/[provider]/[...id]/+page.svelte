@@ -14,7 +14,13 @@
 		<Seo title={$_('badge.label')} pageType="ItemPage" />
 		<Details type="badge" provider={data.provider} />
 	{:then badge}
-		<BadgeView {badge} extras={data.extras} fileSizes={data.fileSizes} />
+		<BadgeView
+			{badge}
+			canListUsers={data.canListUsers}
+			extras={data.extras}
+			fileSizes={data.fileSizes}
+			usage={data.usage}
+		/>
 	{:catch error}
 		<LoadError {error} />
 	{/await}

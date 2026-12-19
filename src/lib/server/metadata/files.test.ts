@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { imageFileSizes } from './files';
+import { imageFileSizes, webpAnimated } from './files';
 
 vi.mock('../redis', () => ({ getRedis: () => null }));
 vi.mock('../logger', () => ({
@@ -70,7 +70,53 @@ describe('image file sizes', () => {
 		vi.stubGlobal('fetch', fetch);
 
 		expect(await imageFileSizes('ffz', 'emote', [url()])).toBeNull();
-		expect(await imageFileSizes('bttv', 'badge', [url()])).toBeNull();
+		expect(await imageFileSizes('ffz', 'badge', [url()])).toBeNull();
 		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it.each(['developer.svg', 'pro/test.webp'])(
+		'measures all previews of %s in one request',
+		async (file) => {
+			const fetch = vi.fn(
+				async () => new Response(null, { headers: { 'content-length': '1054' } })
+			);
+			vi.stubGlobal('fetch', fetch);
+			const image = `https://cdn.betterttv.net/badges/${file}`;
+			expect(await imageFileSizes('bttv', 'badge', [image, image, image])).toEqual([
+				1054, 1054, 1054
+			]);
+			expect(fetch).toHaveBeenCalledTimes(1);
+		}
+	);
+});
+
+describe('WebP animation', () => {
+	it.each([
+		['VP8X', 2, true],
+		['VP8X', 16, false],
+		['VP8L', 2, false],
+		['VP8 ', 2, false]
+	] as const)('reads %s flags %i once', async (chunk, flags, animated) => {
+		const bytes = Buffer.alloc(21);
+		bytes.write('RIFF');
+		bytes.write('WEBP' + chunk, 8);
+		bytes[20] = flags;
+		const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+			expect(new Headers(init.headers).get('range')).toBe('bytes=0-20');
+			return new Response(bytes, { status: 206 });
+		});
+		vi.stubGlobal('fetch', fetch);
+		const image = url();
+		expect(await webpAnimated(image)).toBe(animated);
+		expect(await webpAnimated(image)).toBe(animated);
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
+
+	it('leaves motion unknown on missing or malformed files', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('invalid'))
+		);
+		expect(await webpAnimated(url())).toBeUndefined();
 	});
 });

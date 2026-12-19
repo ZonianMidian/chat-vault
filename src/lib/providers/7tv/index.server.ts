@@ -1,13 +1,21 @@
 import { get7TVGlobalEmotes, get7TVChannels, get7TVEmotes, get7TVEmote } from './emotes.server';
+import { get7TVBadgeOwners, get7TVBadgeLogins } from '#lib/server/sources/lilb/index.ts';
+import { globalBadgeById } from '#lib/server/providers/globalBadge.ts';
 import { potatChannelUsage } from '#lib/server/sources/potat/index.ts';
+import { twitchUserPage } from '#lib/providers/twitch/users.server.ts';
 import { defineServerProvider } from '#lib/server/providers/types.ts';
 import { get7TVYouTubeEmotes } from './legacy.server';
+import { get7TVGlobalBadges } from './badges.server';
 import { search7TVEmotes } from './search.server';
 import { get7TVSet } from './sets.server';
 
 export default defineServerProvider({
 	emote: get7TVEmote,
 	globalEmotes: get7TVGlobalEmotes,
+	globalBadges: get7TVGlobalBadges,
+	badge: globalBadgeById('7tv', '503012119'),
+	badgeUsers: async (id, page) => twitchUserPage('logins', await get7TVBadgeLogins(id), page),
+	cache: { badge: false },
 	set: get7TVSet,
 	searchEmotes: search7TVEmotes,
 	emoteChannels: get7TVChannels,
@@ -16,5 +24,5 @@ export default defineServerProvider({
 		kick: (id) => get7TVEmotes(id, 'kick'),
 		youtube: get7TVYouTubeEmotes
 	},
-	usage: { channel: potatChannelUsage('STV') }
+	usage: { channel: potatChannelUsage('STV'), globalBadges: get7TVBadgeOwners }
 });

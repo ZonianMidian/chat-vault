@@ -8,6 +8,35 @@ import { log } from '../logger';
 /** ms per request, sizes are a detail, not worth the full upstream timeout */
 const SIZE_TIMEOUT = 5000;
 
+/** Pro badge catalogs omit motion. In extended WebP, bit 1 of the VP8X flags marks animation */
+async function readWebpMotion(url: string): Promise<boolean> {
+	const response = await request(url, { headers: { range: 'bytes=0-20' }, timeout: 1500 });
+	if (!response.ok) {
+		await response.body?.cancel();
+		throw new Error(`${url} answered ${response.status}`);
+	}
+	const header = Buffer.from(await response.arrayBuffer());
+	const chunk = header.toString('ascii', 12, 16);
+	if (
+		header.length >= 21 &&
+		header.toString('ascii', 0, 4) === 'RIFF' &&
+		header.toString('ascii', 8, 12) === 'WEBP'
+	) {
+		if (chunk === 'VP8X') return (header[20] & 2) !== 0;
+		if (chunk === 'VP8 ' || chunk === 'VP8L') return false;
+	}
+	throw new Error(`Invalid WebP header at ${url}`);
+}
+
+export function webpAnimated(url: string): Promise<boolean | undefined> {
+	return cached(`file-motion:${url}`, policies.files, () => readWebpMotion(url)).catch(
+		(err: unknown) => {
+			log.debug('Files', `No animation data for ${url}`, err);
+			return undefined;
+		}
+	);
+}
+
 const bytes = (value: null | string | undefined): null | number => {
 	const count = Number(value);
 	return value && Number.isSafeInteger(count) && count > 0 ? count : null;

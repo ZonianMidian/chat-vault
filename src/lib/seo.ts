@@ -1,7 +1,7 @@
 import type { ChannelData, Badges, Emotes, Badge, Emote, User, Set } from '#lib/types/common.ts';
 
 import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
-import { getImageSizes } from '#lib/utils/images.ts';
+import { getImageSizes, imageRules } from '#lib/utils/images.ts';
 import { getChannelPath } from '#lib/utils/text.ts';
 
 export type Schema = Record<string, unknown>;
@@ -316,8 +316,18 @@ export function emoteSchema(emote: Emote, details: EmoteDetails): Schema {
 
 export function badgeSchema(badge: Badge, details: ImageDetails): Schema {
 	const owner = person(details.origin, badge.owner);
+	const sizes = getImageSizes('badge', badge.provider);
+	const thumbnail = imageRules(badge.provider).fixedSize?.includes('badge')
+		? badge.images
+				.slice(0, -1)
+				.map((url, index) => imageObject(details.origin, { url, ...sizes[index] }))
+		: undefined;
 
-	return imageEntity('badge', badge, details, { creator: owner, copyrightHolder: owner });
+	return imageEntity('badge', badge, details, {
+		creator: owner,
+		copyrightHolder: owner,
+		thumbnail
+	});
 }
 
 export function channelSchema(

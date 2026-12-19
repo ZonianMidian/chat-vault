@@ -1,3 +1,4 @@
+import type { ProviderMeta } from '#lib/providers/types.ts';
 import type { Badges } from '#lib/types/common.ts';
 import type { Translator } from '../i18n';
 
@@ -6,9 +7,20 @@ import { withBadgeDates, globalDates } from '../metadata/dates';
 import { collectGlobals } from '../providers/globals';
 
 /** With `late`, counts that miss their deadline are streamed to the page */
-export function fetchAllGlobalBadges(i18n: Translator, late?: LateUsage): Promise<Badges[]> {
-	return collectGlobals('Global Badges', ({ id, globalBadges }) => {
+export function fetchAllGlobalBadges(
+	i18n: Translator,
+	late?: LateUsage,
+	forProvider?: ProviderMeta
+): Promise<Badges[]> {
+	return collectGlobals('Global Badges', ({ id, meta, globalBadges }) => {
 		if (!globalBadges) return;
+		// Platforms share related badge sets, while extension IDs are local to each catalog
+		if (
+			forProvider &&
+			forProvider.id !== id &&
+			(forProvider.kind === 'extension' || meta.kind === 'extension')
+		)
+			return;
 
 		return Promise.all([
 			globalBadges(i18n),

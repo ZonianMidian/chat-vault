@@ -89,6 +89,7 @@ List the image kinds whose CDN sends no CORS headers in `images.noCors`. Preview
 | `channelEmotes[platform](channelId)` | The provider's tab on a channel of `platform`, e.g. `{ twitch: … }`            |
 | `variants(emote)`                    | The Variants tab                                                               |
 | `badge(id, context)`                 | `/badge/<id>/<badge>`                                                          |
+| `badgeUsers(id, page)`               | The Users tab of a badge                                                       |
 | `resolveBadge(id, globals)`          | Turns an alternative badge ID into the canonical one                           |
 | `globalBadges(i18n)`                 | `/badge/global`                                                                |
 | `channel(login, i18n)`               | `/channel/<id>/<login>`                                                        |
@@ -110,6 +111,12 @@ Optional hooks add metadata from outside sources:
 | `cache`                                    | Per-capability cache overrides; see [Caching](#caching)                                 |
 
 Fill the `Emotes` fields list responses already carry (`animated`, `zero_width`, `approved`, `createdAt`) without extra requests. Leave `uses` and missing dates to these hooks.
+
+For unversioned global badges, use a stable provider ID, `version: ''` and `badge: globalBadgeById('example')` from [globalBadge.ts](../src/lib/server/providers/globalBadge.ts). The detail view reads the cached global list, so set `cache: { badge: false }`. Return the largest URL in `image` and all sizes in `images` (smallest first) when there are several. Set `animated` to enable the shared motion filter and leave it out when unknown. Include `color`, `tags` and the number of users in `uses` when the catalog provides them. Separate usage sources return counts keyed by `id/` for these badges.
+
+For badges with individual users, implement `badgeUsers(id, page)` alongside `badge` in `index.server.ts`. A positive `uses` count enables the Users tab. Omit `uses` for badges without data. Providers that only report counts can leave out `badgeUsers` to keep the count in Info.
+
+Return `Channels` with the number of available entries in `total` and one page in `list`. Pages start at 1 and contain up to `CHANNELS_PER_PAGE` entries (18). The registry caches each page by provider and badge ID. For Twitch IDs or logins, [twitchUserPage](../src/lib/providers/twitch/users.server.ts) slices the list before requesting profiles and skips missing accounts. The site loads the first page on demand through `/api/badge/users?provider=...&id=...&page=1`, also exposed at `/api/badge/{provider}/{id}/users?page=1`.
 
 ## Fetch and validate
 

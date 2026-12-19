@@ -123,6 +123,7 @@
 		const name = field(item, nameKey);
 
 		if (linkPrefix === 'badge') {
+			if ('label' in item && item.label) return item.label;
 			if (item.id === 'subscriber') return $_('channel.subscriber');
 			if (item.id === 'bits') return getCheerName(name);
 		}
@@ -189,6 +190,7 @@
 					? description
 					: undefined,
 			image: isHidden(item) ? undefined : field(item, imageKey) || undefined,
+			color: 'color' in item ? item.color : undefined,
 			cdn: linkPrefix === 'emote',
 			fallback: linkPrefix === 'channel' ? 'avatar' : 'image',
 			counts: getCounts(item),
@@ -202,6 +204,7 @@
 	{@const owner = getOwner(item)}
 	{@const value = getValue(item)}
 	{@const counts = preferences.counts ? getCounts(item) : []}
+	{@const color = 'color' in item ? item.color : undefined}
 
 	<div class="absolute top-2 right-2 z-10 flex flex-col items-center gap-0.5">
 		{#if showLogo && provider}
@@ -232,6 +235,7 @@
 
 	<MediaImage
 		src={field(item, imageKey)}
+		{color}
 		alt=""
 		width={64}
 		height={64}

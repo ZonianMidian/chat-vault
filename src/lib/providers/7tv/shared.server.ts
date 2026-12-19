@@ -10,7 +10,6 @@ export const GQL_V3 = 'https://7tv.io/v3/gql';
 
 export const NIL_ID = '00000000000000000000000000';
 
-export const CHANNELS_PER_PAGE = 18;
 export const SET_PAGE = 1000;
 
 export const emoteImage = (emoteId: string, scale = 4): string =>

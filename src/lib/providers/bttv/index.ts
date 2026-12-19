@@ -32,7 +32,8 @@ export default defineProvider({
 	emoteChannels: { paging: 'cursor' },
 
 	images: {
-		sizes: { emote: [28, 56, 112] },
-		noCors: ['emote']
+		sizes: { emote: [28, 56, 112], badge: [18, 36, 72] },
+		fixedSize: ['badge'],
+		noCors: ['emote', 'badge']
 	}
 });

@@ -1,6 +1,5 @@
 <script lang="ts">
-	import type { Channels, Channel } from '#lib/types/common.ts';
-
+	import { CHANNELS_PER_PAGE, type Channels, type Channel } from '#lib/types/common.ts';
 	import { providerName, getProvider } from '#lib/providers/index.ts';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
@@ -12,28 +11,33 @@
 	let {
 		isActive,
 		provider,
-		emoteId,
+		id,
 		initial
 	}: {
 		isActive: boolean;
 		provider: string;
-		emoteId: string;
-		initial: Channels;
+		id: string;
+		initial?: Channels;
 	} = $props();
 
-	const itemsPerPage = 18;
-	const pageLimit = $derived(getProvider(provider)?.emoteChannels?.pageLimit ?? Infinity);
+	const pageLimit = $derived(
+		initial ? (getProvider(provider)?.emoteChannels?.pageLimit ?? Infinity) : Infinity
+	);
 
 	// svelte-ignore state_referenced_locally
-	let channels = $state.raw<Channel[]>(initial.list);
+	let channels = $state.raw<Channel[]>(initial?.list ?? []);
+	let userPages = $state<Record<number, Channels>>({});
 	let isLoading = $state(false);
 	let currentPage = $state(1);
 
 	const requestedPages: Record<number, boolean> = {};
 
-	const maxPage = $derived(Math.min(pageLimit, Math.ceil(initial.total / itemsPerPage)));
+	const total = $derived(initial?.total ?? userPages[1]?.total ?? 0);
+	const maxPage = $derived(Math.min(pageLimit, Math.ceil(total / CHANNELS_PER_PAGE)));
 	const pageChannels = $derived(
-		channels.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
+		initial
+			? channels.slice((currentPage - 1) * CHANNELS_PER_PAGE, currentPage * CHANNELS_PER_PAGE)
+			: (userPages[currentPage]?.list ?? [])
 	);
 
 	let failed = $state(false);
@@ -46,23 +50,28 @@
 		failed = false;
 
 		try {
-			let query = `provider=${provider}&id=${encodeURIComponent(emoteId)}&page=${page}`;
+			let query = `provider=${provider}&id=${encodeURIComponent(id)}&page=${page}`;
 
 			const cursor = channels.at(-1)?.posId;
 			if (cursor) query += `&before=${encodeURIComponent(cursor)}`;
 
-			const res = await fetch(`/api/emote/channels?${query}`);
+			const path = initial ? 'emote/channels' : 'badge/users';
+			const res = await fetch(`/api/${path}?${query}`);
 			if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
-			const { list }: Channels = await res.json();
+			const result: Channels = await res.json();
+			if (!initial) {
+				userPages[page] = result;
+				return true;
+			}
 			const known = new Set(channels.map((channel) => channel.id));
 
-			channels = [...channels, ...list.filter((channel) => !known.has(channel.id))];
+			channels = [...channels, ...result.list.filter((channel) => !known.has(channel.id))];
 			return true;
 		} catch (err) {
 			requestedPages[page] = false;
 			failed = true;
-			console.error('[Emote] Channels:', err);
+			console.error(initial ? '[Emote] Channels:' : '[Badge] Users:', err);
 			return false;
 		} finally {
 			isLoading = false;
@@ -74,7 +83,7 @@
 		if (currentPage >= maxPage || isLoading) return;
 
 		const target = currentPage + 1;
-		const needed = Math.min(target * itemsPerPage, initial.total);
+		const needed = Math.min(target * CHANNELS_PER_PAGE, total);
 
 		if (channels.length < needed && !(await loadPage(target))) return;
 		currentPage = target;
@@ -86,9 +95,13 @@
 	}
 
 	onMount(() => {
-		if (initial.total > 0 && channels.length === 0) {
+		if (initial && initial.total > 0 && channels.length === 0) {
 			void loadPage(1);
 		}
+	});
+
+	$effect(() => {
+		if (!initial && isActive && !userPages[1]) void loadPage(1);
 	});
 </script>
 
@@ -98,6 +111,9 @@
 	{#if failed}
 		<p role="alert" class="text-ink-error mb-3 text-sm font-medium">
 			{$_('search.failed', { values: { providers: providerName(provider) } })}
+			{#if !initial && !userPages[1]}
+				<button class="link" onclick={() => loadPage(1)}>{$_('common.retry')}</button>
+			{/if}
 		</p>
 	{/if}
 

@@ -20,6 +20,7 @@
 		type,
 		provider,
 		item = null,
+		userDisplay = null,
 		createdAt = null,
 		deletedAt = null,
 		related = [],
@@ -33,6 +34,7 @@
 		type: 'emote' | 'badge';
 		provider: string;
 		item?: Emote | Badge | null;
+		userDisplay?: 'tab' | 'count' | null;
 		createdAt?: Date | string | null;
 		deletedAt?: Date | string | null;
 		related?: Emotes[] | Badges[];
@@ -48,6 +50,7 @@
 
 	const emote = $derived(type === 'emote' ? (item as Emote | null) : null);
 	const channelsTotal = $derived(emote?.channels?.total ?? 0);
+	const usersTotal = $derived(userDisplay === 'tab' && item && 'uses' in item ? item.uses : null);
 
 	const showChannels = $derived(channelsTotal > 0);
 	const showRelated = $derived(related.length > 0);
@@ -80,7 +83,7 @@
 						<div class="skeleton h-4 w-16"></div>
 					{/each}
 				{:else}
-					{#each emote?.tags ?? [] as tag, i (i)}
+					{#each item.tags ?? [] as tag, i (i)}
 						<div
 							in:rise={{ index: i }}
 							class="badge badge-sm bg-pink/12 text-ink-pink border-pink/20 font-medium"
@@ -97,6 +100,7 @@
 			global={item?.global ?? false}
 			unapproved={!!emote && emote.approved === false && !emote.deleted}
 			images={item?.images ?? []}
+			color={item && 'color' in item ? item.color : undefined}
 			name={item?.name ?? ''}
 			isLoading={!item}
 			{fileSizes}
@@ -121,6 +125,15 @@
 						icon={Users}
 						count={channelsTotal}
 						isActive={activeTab === 'channels'}
+						{changeTab}
+					/>
+				{:else if usersTotal}
+					<TabButton
+						id="users"
+						label={$_('badge.info.users')}
+						icon={Users}
+						count={usersTotal}
+						isActive={activeTab === 'users'}
 						{changeTab}
 					/>
 				{/if}
@@ -165,15 +178,24 @@
 			{/snippet}
 
 			{#snippet content()}
-				<InfoTab isActive={activeTab === 'info'} {item} {createdAt} {deletedAt} {type} />
+				<InfoTab
+					isActive={activeTab === 'info'}
+					showUserCount={userDisplay === 'count'}
+					{item}
+					{createdAt}
+					{deletedAt}
+					{type}
+				/>
 
 				{#if showChannels && emote}
 					<ChannelsTab
 						isActive={activeTab === 'channels'}
-						emoteId={emote.id}
+						id={emote.id}
 						initial={emote.channels}
 						{provider}
 					/>
+				{:else if usersTotal && item}
+					<ChannelsTab isActive={activeTab === 'users'} id={item.id} {provider} />
 				{/if}
 
 				{#if showRelated}

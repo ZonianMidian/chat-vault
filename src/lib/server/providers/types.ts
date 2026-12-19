@@ -57,6 +57,7 @@ export interface ServerProvider {
 	/** Other versions of an emote, e.g. Twitch modifiers */
 	variants?(emote: Emote): Promise<Variant[]>;
 
+	badgeUsers?(id: string, page: number): Promise<Channels>;
 	badge?(id: string, context: BadgeContext): Promise<Badge>;
 	/** Turns an alternative badge ID into the canonical one. Not cached: it makes no upstream requests */
 	resolveBadge?(id: string, globals: Badges[]): Promise<string>;
@@ -113,6 +114,7 @@ export type CachedCapability =
 	| 'emoteChannels'
 	| 'channelEmotes'
 	| 'variants'
+	| 'badgeUsers'
 	| 'badge'
 	| 'globalBadges'
 	| 'channel'

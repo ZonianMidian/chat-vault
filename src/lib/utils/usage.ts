@@ -6,7 +6,14 @@ export type UsageCounts = Record<string, number>;
 /** Counts that missed a page's deadline and were streamed after it, by provider */
 export type LateCounts = Record<string, UsageCounts>;
 
-export const badgeKey = (badge: Badges): string => `${badge.id}/${badge.version}`;
+export function badgeUserDisplay(uses: number | null | undefined, canList: boolean) {
+	if (uses == null) return null;
+	if (!canList) return 'count';
+	return uses > 0 ? 'tab' : null;
+}
+
+export const badgeKey = (badge: Pick<Badges, 'id' | 'version'>): string =>
+	`${badge.id}/${badge.version}`;
 
 /**
  * With `fill`, items missing from `counts` get 0: use it only when every item was counted,

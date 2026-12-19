@@ -32,6 +32,7 @@ function check(meta: ProviderMeta, server: ServerProvider | undefined): ServerEn
 			`${id}: "${metaKey}" in index.ts and "${serverKey}" in index.server.ts go together`
 		);
 	}
+	assert(!server.badgeUsers || server.badge, `${id}: "badgeUsers" needs "badge"`);
 	assert(
 		!server.liveChannels || server.searchChannels,
 		`${id}: "liveChannels" needs "searchChannels"`
@@ -83,6 +84,7 @@ export const getServerProvider = (id: string): ServerEntry | null => byId.get(id
 /** What `/api/providers` lists under `supports` */
 export const capabilities = (entry: ServerEntry) => ({
 	badge: !!entry.badge,
+	badgeUsers: !!entry.badgeUsers,
 	globalBadges: !!entry.globalBadges,
 	channel: !!entry.channel,
 	emoteChannels: !!entry.emoteChannels,

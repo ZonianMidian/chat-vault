@@ -9,13 +9,13 @@
 		cdnImage
 	} from '#lib/utils/index.ts';
 	import { appear } from '#lib/tools/motion.ts';
-	import { untrack } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
 	import MediaImage from '#lib/components/MediaImage.svelte';
 
 	let {
 		image,
+		color,
 		name,
 		fallbackSize,
 		keepSize = false,
@@ -26,6 +26,7 @@
 		bytesLoading = false
 	}: {
 		image: string;
+		color?: string;
 		name: string;
 		fallbackSize: { width: number; height: number };
 		keepSize?: boolean;
@@ -58,26 +59,22 @@
 
 	// The size waits for its source, so it never flashes "unknown" before it arrives
 	const size = $derived(bytes ? formatFileSize(bytes) : info?.size);
-	const sizing = $derived(bytesLoading || (info === null && !failed));
+	const measure = $derived(!keepSize || !proxy || (!bytesLoading && !bytes) || directFailed);
+	const sizing = $derived(bytesLoading || (measure && info === null && !failed));
 
 	const width = $derived(keepSize ? fallbackSize.width : (info?.width ?? fallbackSize.width));
 	const height = $derived(keepSize ? fallbackSize.height : (info?.height ?? fallbackSize.height));
 
 	$effect(() => {
 		const url = image;
+		info = null;
+		if (!measure) return;
 		let objectUrl: string | null = null;
 		let active = true;
 
 		const release = (target: string | null) => {
 			if (target?.startsWith('blob:')) URL.revokeObjectURL(target);
 		};
-
-		untrack(() => {
-			info = null;
-			directFailed = false;
-			blobFailed = false;
-			loaded = false;
-		});
 
 		getImageInfo(url, proxy).then((result) => {
 			if (!active) return release(result.objectUrl);
@@ -107,6 +104,7 @@
 			{:else}
 				<MediaImage
 					src={failed ? null : source}
+					{color}
 					proxy={false}
 					alt=""
 					{width}

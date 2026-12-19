@@ -1,5 +1,6 @@
 import type { ProviderId } from '#lib/providers/index.ts';
 import type { Translator } from '#lib/server/i18n.ts';
+import type { LateUsage } from '../metadata/usage';
 import type { Badge } from '#lib/types/common.ts';
 
 import { resolveProvider } from '#lib/providers/index.ts';
@@ -22,19 +23,33 @@ export function resolveBadge(provider: string, badgeId: string): BadgeRef {
 }
 
 export async function canonicalBadge(ref: BadgeRef, i18n: Translator): Promise<BadgeRef> {
-	const resolver = getServerProvider(ref.provider)?.resolveBadge;
-	if (!resolver) return ref;
+	const entry = getServerProvider(ref.provider);
+	if (!entry?.resolveBadge) return ref;
 
 	try {
-		return { ...ref, id: await resolver(ref.id, await fetchAllGlobalBadges(i18n)) };
+		const globals = await fetchAllGlobalBadges(i18n, undefined, entry.meta);
+		return { ...ref, id: await entry.resolveBadge(ref.id, globals) };
 	} catch {
 		return ref;
 	}
 }
 
-export async function fetchBadge({ provider, id }: BadgeRef, i18n: Translator): Promise<Badge> {
-	const fetcher = getServerProvider(provider)?.badge;
-	if (!fetcher) throw new RequestError(400, 'error.provider');
+export async function fetchBadge(
+	{ provider, id }: BadgeRef,
+	i18n: Translator,
+	late?: LateUsage
+): Promise<Badge> {
+	const entry = getServerProvider(provider);
+	if (!entry?.badge) throw new RequestError(400, 'error.provider');
 
-	return fetcher(id, { i18n, globals: await fetchAllGlobalBadges(i18n) });
+	const globals = await fetchAllGlobalBadges(i18n, late, entry.meta);
+	const badge = await entry.badge(id, { i18n, globals });
+	if (!badge.global || !entry.usage?.globalBadges) return badge;
+
+	// A cached detail can predate the usage counter's response
+	const uses = globals.find(
+		(item) =>
+			item.provider === provider && item.id === badge.id && item.version === badge.version
+	)?.uses;
+	return uses != null && badge.uses !== uses ? { ...badge, uses } : badge;
 }

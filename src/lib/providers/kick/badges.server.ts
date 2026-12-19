@@ -38,6 +38,7 @@ export function getKickGlobalBadges(i18n: Translator): Badges[] {
 				type: id === 'subscriber' ? 'SUBSCRIPTIONS' : 'GLOBALS',
 				version: version || '1',
 				description: null,
+				animated: false,
 				image: `/images/badge/kick/${file}`,
 				provider: 'kick'
 			};

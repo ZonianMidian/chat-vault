@@ -53,6 +53,20 @@ const tokens: [string, string][] = [
 	['__CURSOR_PROVIDERS__', names(paging('cursor'), 'and')],
 	['__EMOTE_SEARCH_PROVIDERS__', names(emoteSearch, 'and')],
 	[
+		'__BADGE_USER_PROVIDERS__',
+		names(
+			having((entry) => entry.badgeUsers),
+			'or'
+		)
+	],
+	[
+		'__BADGE_PROVIDERS__',
+		names(
+			having((entry) => entry.badge),
+			'or'
+		)
+	],
+	[
 		'__GLOBAL_BADGE_PROVIDERS__',
 		names(
 			having((entry) => entry.globalBadges),

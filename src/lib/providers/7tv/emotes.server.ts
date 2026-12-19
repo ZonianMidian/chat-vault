@@ -4,7 +4,6 @@ import type { EmoteContext } from '#lib/server/providers/context.ts';
 
 import {
 	transformSetEmotes,
-	CHANNELS_PER_PAGE,
 	setEmoteFields,
 	transformUser,
 	emoteImage,
@@ -14,6 +13,7 @@ import {
 	NIL_ID,
 	gql
 } from './shared.server';
+import { CHANNELS_PER_PAGE } from '#lib/types/common.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { ulidDate } from '#lib/utils/ids.ts';
 

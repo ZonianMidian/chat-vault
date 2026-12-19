@@ -52,11 +52,13 @@ export const imageRules = (provider: string): ImageInfo => getProvider(provider)
 export function cdnImage(url: string): string {
 	if (!/^https?:\/\//i.test(url) || /^https?:\/\/wsrv\.nl\//i.test(url)) return url;
 
-	return prefersCdn(url) ? `${proxyImage(url)}&output=webp` : proxyImage(url);
+	return prefersCdn(url) || url.endsWith('.webp')
+		? `${proxyImage(url)}&output=webp`
+		: proxyImage(url);
 }
 
 export function resizeImageUrl(url: string, size: number): string {
-	return `https://wsrv.nl/?url=${url}&w=${size}&h=${size}&n=-1`;
+	return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${size}&h=${size}&n=-1&output=webp`;
 }
 
 export function getFavicon(url: string): { url: string; icon: string } {
@@ -83,7 +85,7 @@ export async function getImageInfo(url: string, proxy: boolean): Promise<Sizes> 
 	}
 
 	try {
-		const response = await fetch(proxy ? proxyImage(url) : url);
+		const response = await fetch(proxy ? cdnImage(url) : url);
 		if (!response.ok) {
 			throw new Error(`Image request failed: ${response.status}`);
 		}

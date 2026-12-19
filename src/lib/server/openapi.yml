@@ -77,6 +77,7 @@ paths:
                                               website: https://twitch.tv
                                               supports:
                                                   badge: true
+                                                  badgeUsers: false
                                                   globalBadges: true
                                                   channel: true
                                                   emoteChannels: false
@@ -395,9 +396,13 @@ paths:
             tags: [Badges]
             operationId: getBadge
             summary: Look up a badge
-            description: 'Use a Twitch badge UUID or a slash-separated badge ID, version and optional channel. Kick also accepts numeric IDs. YouTube uses an image ID.'
+            description: >-
+                Use a Twitch badge UUID or a slash-separated badge ID, version and optional channel.
+                Kick also accepts numeric IDs. YouTube uses an image ID.
+                Use the badge ULID for 7TV, the numeric badge ID for FrankerFaceZ and the numeric
+                badge type or Pro badge UUID for BetterTTV. These three providers need no version.
             parameters:
-                - $ref: '#/components/parameters/platform'
+                - $ref: '#/components/parameters/badgeProvider'
                 - $ref: '#/components/parameters/badgeId'
                 - $ref: '#/components/parameters/lang'
                 - $ref: '#/components/parameters/ifNoneMatch'
@@ -445,6 +450,102 @@ paths:
                                                 total: 0
                                                 list: []
                                             origin: []
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/badge/{provider}/{id}/users:
+        get:
+            tags: [Badges]
+            operationId: listBadgeUsers
+            summary: List users of a badge
+            description: >-
+                Available for __BADGE_USER_PROVIDERS__. BetterTTV only lists member badges.
+                The total counts listed entries before missing Twitch accounts are omitted.
+                For 7TV this can be less than the full owner count.
+            parameters:
+                - name: provider
+                  in: path
+                  required: true
+                  description: __BADGE_USER_PROVIDERS__.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: 'ffz'
+                - name: id
+                  in: path
+                  required: true
+                  description: Unversioned badge ID.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '2'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Listed badge users, up to 18 per page
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                frankerFaceZ:
+                                    value:
+                                        total: 145
+                                        list:
+                                            - id: '73227142'
+                                              username: zenwan
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/user-default-pictures-uv/215b7342-def9-11e9-9a66-784f43822e80-profile_image-150x150.png
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/badge/users:
+        get:
+            tags: [Badges]
+            operationId: queryBadgeUsers
+            summary: List users of a badge by query parameters
+            description: >-
+                Equivalent to `/api/badge/{provider}/{id}/users`. Used by the site for pagination.
+            parameters:
+                - name: provider
+                  in: query
+                  required: true
+                  description: __BADGE_USER_PROVIDERS__.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: 'ffz'
+                - name: id
+                  in: query
+                  required: true
+                  description: Unversioned badge ID.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '2'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Listed badge users, up to 18 per page
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                frankerFaceZ:
+                                    value:
+                                        total: 145
+                                        list:
+                                            - id: '73227142'
+                                              username: zenwan
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/user-default-pictures-uv/215b7342-def9-11e9-9a66-784f43822e80-profile_image-150x150.png
                 '304': { $ref: '#/components/responses/NotModified' }
                 '400': { $ref: '#/components/responses/BadRequest' }
                 '404': { $ref: '#/components/responses/NotFound' }
@@ -665,6 +766,13 @@ components:
             description: __CHANNEL_PROVIDERS__.
             schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
             example: 'kick'
+        badgeProvider:
+            name: provider
+            in: path
+            required: true
+            description: __BADGE_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: 'kick'
         setProvider:
             name: provider
             in: path
@@ -731,7 +839,7 @@ components:
         page:
             name: page
             in: query
-            description: One-based page for __PAGED_PROVIDERS__.
+            description: One-based page number.
             schema: { type: integer, minimum: 1, maximum: 999999, default: 1 }
             example: 1
         before:
@@ -975,9 +1083,19 @@ components:
         Capabilities:
             type: object
             required:
-                [badge, globalBadges, channel, emoteChannels, set, searchEmotes, searchChannels]
+                [
+                    badge,
+                    badgeUsers,
+                    globalBadges,
+                    channel,
+                    emoteChannels,
+                    set,
+                    searchEmotes,
+                    searchChannels
+                ]
             properties:
                 badge: { type: boolean }
+                badgeUsers: { type: boolean }
                 globalBadges: { type: boolean }
                 channel: { type: boolean }
                 emoteChannels: { type: boolean }
@@ -1042,10 +1160,22 @@ components:
             properties:
                 id: { type: string }
                 title: { type: string }
-                version: { type: string }
+                version: { type: string, description: 'Empty for unversioned badges.' }
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 image: { type: string }
+                images:
+                    {
+                        type: array,
+                        items: { type: string },
+                        description: 'Available sizes, smallest first.'
+                    }
+                animated: { type: boolean }
+                tags: { type: array, items: { type: string } }
+                color: { type: string, description: 'Badge background color in hexadecimal.' }
                 provider: { $ref: '#/components/schemas/ProviderId' }
+                label:
+                    type: string
+                    description: 'Short name for compact lists; `value` holds the rest of `title`.'
                 value:
                     type: string
                 type: { anyOf: [{ type: string }, { type: 'null' }] }
@@ -1054,10 +1184,10 @@ components:
                 clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
                 createdAt:
                     anyOf: [{ type: string, format: date-time }, { type: 'null' }]
-                    description: 'Date the badge was added, from the bundled date list or StreamDatabase.'
+                    description: 'Date from the badge ULID, the bundled date list or StreamDatabase.'
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Twitch global badges only: chatters PotatBotat saw wearing it.'
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, 7TV owners counted by LilB, or Twitch chatters observed by PotatBotat.'
         User:
             type: object
             required: [username, source, platform]
@@ -1206,7 +1336,13 @@ components:
                 owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
                 images: { type: array, items: { type: string } }
                 setId: { anyOf: [{ type: string }, { type: 'null' }] }
-                version: { type: string }
+                version: { type: string, description: 'Empty for unversioned badges.' }
+                animated: { type: boolean }
+                tags: { type: array, items: { type: string } }
+                color: { type: string, description: 'Badge background color in hexadecimal.' }
+                uses:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, or 7TV owners counted by LilB.'
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickAction: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickURL: { anyOf: [{ type: string }, { type: 'null' }] }

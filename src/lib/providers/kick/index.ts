@@ -44,6 +44,6 @@ export default defineProvider({
 		sizes: { emote: [35, 70, 140], badge: [18, 36, 72] },
 		noCors: ['emote', 'badge'],
 		// Every size points to the same full-size file
-		fixedSize: true
+		fixedSize: ['emote', 'badge']
 	}
 });

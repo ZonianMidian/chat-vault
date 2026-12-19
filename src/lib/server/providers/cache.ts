@@ -22,6 +22,7 @@ export const capabilityPolicies: Record<CachedCapability, CachePolicy> = {
 	channelEmotes: policies.live,
 	variants: policies.static,
 	badge: policies.entity,
+	badgeUsers: policies.list,
 	globalBadges: policies.globals,
 	channel: policies.live,
 	resolveChannel: policies.static,
@@ -116,6 +117,7 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		variants: wrap('variants', server.variants, (emote) => `${emote.id}:${emote.name}`),
 
 		badge: wrap('badge', server.badge, (id, { i18n }) => `${id}:${i18n.locale}`),
+		badgeUsers: wrap('badgeUsers', server.badgeUsers, (id, page) => `${id}:${page}`),
 		globalBadges: wrap('globalBadges', server.globalBadges, (i18n) => i18n.locale),
 
 		channel: wrap('channel', server.channel, (login, i18n) => `${login}:${i18n.locale}`),

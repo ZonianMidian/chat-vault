@@ -70,6 +70,7 @@
 			{#if content.image}
 				<MediaImage
 					src={content.image}
+					color={content.color}
 					fallback={content.fallback ?? 'image'}
 					cdn={content.cdn}
 					width={56}

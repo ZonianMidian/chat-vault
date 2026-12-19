@@ -57,7 +57,7 @@ export interface ImageInfo {
 	/** Kinds the CDN serves without CORS headers,previews read them through wsrv.nl */
 	noCors?: ImageKind[];
 	/** Previews keep the listed size instead of the file's */
-	fixedSize?: boolean;
+	fixedSize?: ImageKind[];
 }
 
 /** Client-safe description of a provider: no network, no secrets */

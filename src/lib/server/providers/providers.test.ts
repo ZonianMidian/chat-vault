@@ -1,13 +1,27 @@
+import { get7TVGlobalBadges, badgeTitle, badgeText } from '#lib/providers/7tv/badges.server.ts';
+import { getTwitchGlobalBadges, getTwitchBadge } from '#lib/providers/twitch/badges.server.ts';
+import { resolveBadge, fetchBadge } from '#lib/server/badges/fetchBadge.ts';
+import { getBTTVGlobalBadges } from '#lib/providers/bttv/badges.server.ts';
+import { getKickGlobalBadges } from '#lib/providers/kick/badges.server.ts';
+import { getImageSizes, imageRules, cdnImage } from '#lib/utils/images.ts';
+import { availableDimensions, applyFilters } from '#lib/utils/filters.ts';
+import { getFFZGlobalBadges } from '#lib/providers/ffz/badges.server.ts';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { getTwitchEmote } from '#lib/providers/twitch/emotes.server.ts';
 import { get7TVChannels } from '#lib/providers/7tv/emotes.server.ts';
+import { largestImage, badgeSchema, itemPath } from '#lib/seo.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
+import { USAGE_DEADLINE, LateUsage } from '../metadata/usage';
+import { createTranslator, loadAllLocales } from '../i18n';
+import { globalBadgeById } from './globalBadge';
+import { getServerProvider } from './index';
 
 vi.mock('#lib/server/logger.ts', () => ({
 	log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
+vi.mock('#lib/server/redis.ts', () => ({ getRedis: () => null }));
 
-type Reply = { status?: number; body?: unknown } | Error;
+type Reply = { status?: number; body?: unknown } | Response | Error;
 
 /** Stubs fetch with one reply per host, in the order the requests arrive */
 function responses(replies: Record<string, Reply[]>) {
@@ -16,6 +30,7 @@ function responses(replies: Record<string, Reply[]>) {
 		const reply = replies[host]?.shift();
 		if (!reply) throw new Error(`Unexpected request to ${host}`);
 		if (reply instanceof Error) throw reply;
+		if (reply instanceof Response) return reply;
 
 		return new Response(JSON.stringify(reply.body ?? null), {
 			status: reply.status ?? 200,
@@ -197,5 +212,381 @@ describe('7TV GraphQL', () => {
 		responses({ '7tv.io': [{ body: { data: null, errors: [{ message: 'not found' }] } }] });
 
 		await expect(get7TVChannels('missing')).rejects.toMatchObject({ status: 404 });
+	});
+});
+
+describe('global badges', () => {
+	const i18n = createTranslator('es');
+	const id = '01H85D5AM800020G66EN3RFP9A';
+	const base = `https://cdn.7tv.app/badge/${id}/`;
+	const file = (scale: number, frameCount: number, suffix = '.webp') => ({
+		scale,
+		frameCount,
+		url: `${base}${scale}x${suffix}`
+	});
+	const moving = {
+		id,
+		name: 'Dino',
+		description: 'A dinosaur',
+		tags: ['dino'],
+		images: [
+			file(4, 1, '_static.webp'),
+			file(4, 10),
+			file(3, 10),
+			file(1, 10),
+			file(2, 10),
+			file(4, 10, '.avif')
+		]
+	};
+	const stv = (badges: unknown[]) => ({ body: { data: { badges: { badges } } } });
+	const svg = 'https://cdn.betterttv.net/badges/developer.svg';
+	const member = { providerId: '1', badge: { type: 1, description: 'NightDev Developer', svg } };
+
+	beforeEach(loadAllLocales);
+
+	it('preserves the wearer count for Twitch set/version and image UUID lookups', async () => {
+		const uuid = 'bca0f353-1293-4a9a-adac-8e17fdf9b5b3';
+		const global = {
+			id: 'proto-man',
+			version: '1',
+			title: 'Proto Man',
+			provider: 'twitch',
+			description: null,
+			image: `https://static-cdn.jtvnw.net/badges/v1/${uuid}/3`,
+			uses: 2037
+		};
+		responses({
+			'static-cdn.jtvnw.net': [new Response(null)],
+			'gql.twitch.tv': [
+				{ body: { data: { user: { profileImageURL: 'https://example.com/twitch.png' } } } }
+			]
+		});
+		for (const key of ['proto-man/1', uuid]) {
+			await expect(getTwitchBadge(key, { i18n, globals: [global] })).resolves.toMatchObject({
+				global: true,
+				uses: 2037
+			});
+		}
+	});
+
+	it('streams late Twitch usage and updates a cached detail on the next request', async () => {
+		vi.useFakeTimers();
+		try {
+			const entry = getServerProvider('twitch')!;
+			const counts = Promise.withResolvers<Record<string, number>>();
+			vi.spyOn(entry.usage!, 'globalBadges').mockReturnValue(counts.promise);
+			vi.spyOn(entry.dates!, 'globalBadges').mockResolvedValue({});
+			vi.spyOn(entry, 'globalBadges').mockResolvedValue([
+				{
+					id: 'late',
+					version: '1',
+					title: 'Late',
+					provider: 'twitch',
+					description: null,
+					image: 'https://static-cdn.jtvnw.net/badges/v1/bca0f353-1293-4a9a-adac-8e17fdf9b5b3/3'
+				}
+			]);
+			responses({ 'gql.twitch.tv': [{ body: { data: { user: null } } }] });
+			const late = new LateUsage();
+			const ref = resolveBadge('twitch', 'late/1');
+			const first = fetchBadge(ref, i18n, late);
+			await vi.advanceTimersByTimeAsync(USAGE_DEADLINE);
+			expect((await first).uses).toBeUndefined();
+			counts.resolve({ 'late/1': 0, 'other/2': 5 });
+			await expect(late.collect()).resolves.toEqual({ twitch: { 'late/1': 0 } });
+			expect((await fetchBadge(ref, i18n)).uses).toBe(0);
+		} finally {
+			vi.useRealTimers();
+			vi.restoreAllMocks();
+		}
+	});
+
+	it.each([
+		['7TV Subscriber - 2 Years', 'Suscriptor de 7TV - 2 años'],
+		['7TV Subscriber - 1 Year, V2', 'Suscriptor de 7TV - 1 año, V2'],
+		['Subscriber - Founder, V2', 'Subscriber - Founder, V2'],
+		['7TV Subscriber - 6 Months', 'Suscriptor de 7TV - 6 meses'],
+		['7TV Subscriber - 1 Year, 9 Months', 'Suscriptor de 7TV - 1 año y 9 meses'],
+		['7TV Subscriber - 1 Month', 'Suscriptor de 7TV - 1 mes'],
+		['Dino', 'Dino'],
+		['7TV Subscriber - Special', '7TV Subscriber - Special']
+	])('localizes only subscriber durations in %s and preserves English titles', (name, es) => {
+		expect(badgeTitle(name, i18n)).toBe(es);
+		expect(badgeTitle(name, createTranslator('en'))).toBe(name);
+	});
+
+	it.each([
+		[
+			'es',
+			{
+				title: 'Suscriptor de 7TV - 1 año y 9 meses',
+				label: 'Suscriptor de 7TV',
+				value: '1 año y 9 meses'
+			}
+		],
+		[
+			'en',
+			{
+				title: '7TV Subscriber - 1 Year, 9 Months',
+				label: '7TV Subscriber',
+				value: '1 Year, 9 Months'
+			}
+		]
+	] as const)('splits 7TV subscriber titles for tiles in %s', (locale, expected) => {
+		expect(badgeText('7TV Subscriber - 1 Year, 9 Months', createTranslator(locale))).toEqual(
+			expected
+		);
+	});
+
+	it('moves the 7TV version into the tile label', () => {
+		expect(badgeText('7TV Subscriber - 6 Months, V2', i18n)).toEqual({
+			title: 'Suscriptor de 7TV - 6 meses, V2',
+			label: 'Suscriptor de 7TV, V2',
+			value: '6 meses'
+		});
+		expect(badgeText('7TV Subscriber - 6 Months, V2', createTranslator('en'))).toEqual({
+			title: '7TV Subscriber - 6 Months, V2',
+			label: '7TV Subscriber, V2',
+			value: '6 Months'
+		});
+	});
+
+	it('keeps other 7TV titles whole', () => {
+		expect(badgeText('Dino', i18n)).toEqual({ title: 'Dino' });
+	});
+
+	it('formats years and months without Intl.DurationFormat', () => {
+		vi.stubGlobal('Intl', Object.create(Intl, { DurationFormat: { value: undefined } }));
+		expect(badgeTitle('7TV Subscriber - 2 Years, 1 Month', i18n)).toBe(
+			'Suscriptor de 7TV - 2 años y 1 mes'
+		);
+	});
+
+	it.each([
+		['ffz', '46622312', 'FrankerFaceZ'],
+		['bttv', '99257753', 'BetterTTV']
+	])('resolves the %s owner once by Twitch ID', async (provider, id, username) => {
+		const avatar = 'https://example.com/avatar.png';
+		const user = {
+			id,
+			login: username.toLowerCase(),
+			displayName: username,
+			profileImageURL: avatar
+		};
+		const fetch = responses({ 'gql.twitch.tv': [{ body: { data: { user } } }] });
+		const lookup = getServerProvider(provider)!.badge!;
+		const globals = ['1', '2'].map((id) => ({
+			id,
+			provider,
+			title: 'Badge',
+			image: svg,
+			version: '',
+			description: null
+		}));
+		for (const badge of globals) {
+			await expect(lookup(badge.id, { i18n, globals })).resolves.toMatchObject({
+				owner: {
+					id,
+					username,
+					avatar,
+					source: `https://twitch.tv/${username}`,
+					platform: 'twitch'
+				}
+			});
+		}
+		expect(fetch).toHaveBeenCalledTimes(1);
+		expect(fetch).toHaveBeenCalledWith(
+			'https://gql.twitch.tv/gql',
+			expect.objectContaining({
+				body: expect.stringContaining(JSON.stringify({ user: id }))
+			})
+		);
+	});
+
+	it('keeps the badge available when the owner cannot be fetched', async () => {
+		responses({ 'gql.twitch.tv': [{ status: 503 }] });
+		const globals = [
+			{ id: '1', provider: 'ffz', title: 'Badge', image: svg, version: '', description: null }
+		];
+		await expect(globalBadgeById('ffz', '999')('1', { i18n, globals })).resolves.toMatchObject({
+			name: 'Badge',
+			owner: null
+		});
+	});
+
+	it('looks up 7TV by ULID, keeps all WebP scales and joins owner counts by ID', async () => {
+		const fetch = responses({
+			'gql.twitch.tv': [
+				{
+					body: {
+						data: {
+							user: {
+								id: '503012119',
+								login: '7tvapp',
+								displayName: '7TVApp',
+								profileImageURL: 'https://example.com/avatar.png'
+							}
+						}
+					}
+				}
+			],
+			'7tv.io': [stv([moving])],
+			'api.lilb.dev': [{ body: { badges: [{ id, count: 14 }] } }]
+		});
+		const ref = resolveBadge('stv', id);
+		const badge = await fetchBadge(ref, i18n);
+		expect(badge).toMatchObject({
+			id,
+			provider: '7tv',
+			name: 'Dino',
+			owner: { id: '503012119', username: '7TVApp' },
+			description: 'A dinosaur',
+			tags: ['dino'],
+			uses: 14,
+			animated: true,
+			version: '',
+			global: true,
+			images: [1, 2, 3, 4].map((scale) => `${base}${scale}x.webp`)
+		});
+		const proxy = new URL(cdnImage(badge.images[3]));
+		expect(proxy.host).toBe('wsrv.nl');
+		expect(proxy.searchParams.get('n')).toBe('-1');
+		expect(proxy.searchParams.get('output')).toBe('webp');
+		await expect(fetchBadge({ ...ref, id: 'missing' }, i18n)).rejects.toMatchObject({
+			status: 404
+		});
+		expect(fetch).toHaveBeenCalledTimes(3);
+		expect(fetch).toHaveBeenCalledWith(
+			'https://gql.twitch.tv/gql',
+			expect.objectContaining({
+				body: expect.stringContaining(JSON.stringify({ user: '503012119' }))
+			})
+		);
+	});
+
+	it('filters across providers, including Twitch and Kick in static results', async () => {
+		responses({
+			'7tv.io': [stv([moving, { ...moving, id: 'still', images: [file(1, 1)] }])],
+			'gql.twitch.tv': [
+				{
+					body: {
+						data: {
+							badges: [
+								{
+									setID: 'vip',
+									version: '1',
+									title: 'VIP',
+									image_url_4x: 'https://example.com/vip'
+								}
+							]
+						}
+					}
+				}
+			]
+		});
+		const badges = [
+			...(await get7TVGlobalBadges(i18n)),
+			...getKickGlobalBadges(i18n),
+			...(await getTwitchGlobalBadges(i18n))
+		];
+		expect(availableDimensions(badges)).toEqual(['motion']);
+		expect(applyFilters(badges, ['animated']).map((b) => b.id)).toEqual([id]);
+		expect(applyFilters(badges, ['static'])).toEqual(badges.slice(1));
+		expect(itemPath('badge', badges[0])).toBe(`/badge/7tv/${id}`);
+	});
+
+	it('counts listed FFZ users once and keeps the color and available sizes', async () => {
+		const urls = {
+			4: 'https://cdn.frankerfacez.com/badge/1/4',
+			1: 'https://cdn.frankerfacez.com/badge/1/1'
+		};
+		responses({
+			'api.frankerfacez.com': [
+				{
+					body: {
+						badges: [{ id: 1, title: 'FFZ Developer', color: '#FAAF19', urls }],
+						users: { 1: [11, 12, 12] }
+					}
+				}
+			]
+		});
+		const globals = await getFFZGlobalBadges();
+		expect(globals[0]).toMatchObject({ id: '1', image: urls[4], uses: 2, animated: false });
+		expect(globals[0]).not.toHaveProperty('users');
+		globals.unshift({ ...globals[0], provider: 'bttv', title: 'Other' });
+		await expect(globalBadgeById('ffz')('1', { globals, i18n })).resolves.toMatchObject({
+			name: 'FFZ Developer',
+			color: '#FAAF19',
+			images: [urls[1], urls[4]],
+			uses: 2
+		});
+	});
+
+	it('groups BetterTTV members by type and resolves Pro by UUID, independent of tier', async () => {
+		const uuid = '446bb303-b9dd-4479-928c-5c02b02272c3';
+		const url = `https://cdn.betterttv.net/badges/pro/${uuid}.webp`;
+		const bytes = Buffer.alloc(21);
+		bytes.write('RIFF');
+		bytes.write('WEBPVP8X', 8);
+		bytes[20] = 2;
+		responses({
+			'api.betterttv.net': [{ body: [member, member, { ...member, providerId: '2' }] }],
+			'streamnook.app': [{ body: { badges: [{ id: uuid, url, tier: 25 }] } }],
+			'cdn.betterttv.net': [new Response(bytes, { status: 206 })]
+		});
+		const globals = await getBTTVGlobalBadges(i18n);
+		expect(globals).toMatchObject([
+			{ id: '1', title: 'NightDev Developer', image: svg, uses: 2, animated: false },
+			{ id: uuid, title: 'BetterTTV Pro (25 meses)', image: url, animated: true }
+		]);
+		const lookup = globalBadgeById('bttv');
+		expect(imageRules('bttv').fixedSize).toEqual(['badge']);
+		expect(getImageSizes('badge', 'bttv')).toEqual(
+			[18, 36, 72].map((size) => ({ width: size, height: size }))
+		);
+		for (const item of globals) {
+			const badge = await lookup(item.id, { globals, i18n });
+			expect(badge.images).toEqual([item.image, item.image, item.image]);
+			expect(badge.animated).toBe(item.animated);
+			const origin = 'https://example.com';
+			expect(largestImage(origin, 'badge', badge)).toMatchObject({ width: 72, height: 72 });
+			expect(
+				badgeSchema(badge, { origin, url: origin, description: '', credit: 'BetterTTV' })
+			).toMatchObject({
+				thumbnail: [18, 36].map((size) => ({
+					width: { value: size },
+					height: { value: size }
+				}))
+			});
+		}
+		await expect(lookup('25', { globals, i18n })).rejects.toMatchObject({ status: 404 });
+	});
+
+	it('keeps BetterTTV member badges when the optional Pro list is offline', async () => {
+		vi.resetModules();
+		const { getBTTVGlobalBadges } = await import('#lib/providers/bttv/badges.server.ts');
+		responses({
+			'api.betterttv.net': [{ body: [member] }],
+			'streamnook.app': [{ status: 503 }]
+		});
+		await expect(getBTTVGlobalBadges(i18n)).resolves.toMatchObject([{ id: '1', uses: 1 }]);
+	});
+
+	it('rejects malformed catalogs and distinguishes unavailable providers from missing IDs', async () => {
+		vi.resetModules();
+		const { getBTTVGlobalBadges } = await import('#lib/providers/bttv/badges.server.ts');
+		const { getFFZGlobalBadges } = await import('#lib/providers/ffz/badges.server.ts');
+		responses({
+			'7tv.io': [stv([{ ...moving, images: [file(4, 1, '.avif')] }])],
+			'api.frankerfacez.com': [{ body: { badges: [{}] } }],
+			'api.betterttv.net': [{ body: {} }],
+			'streamnook.app': [{ body: { badges: [] } }]
+		});
+		await expect(get7TVGlobalBadges(i18n)).rejects.toMatchObject({ status: 502 });
+		await expect(getFFZGlobalBadges()).rejects.toMatchObject({ status: 502 });
+		await expect(getBTTVGlobalBadges(i18n)).rejects.toMatchObject({ status: 502 });
+		await expect(globalBadgeById('ffz')('1', { globals: [], i18n })).rejects.toMatchObject({
+			status: 503
+		});
 	});
 });

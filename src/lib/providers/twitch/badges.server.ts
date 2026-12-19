@@ -128,6 +128,7 @@ export async function getTwitchGlobalBadges(i18n: Translator): Promise<Badges[]>
 					? badge.description
 					: null,
 			image: badge.image_url_4x,
+			animated: false,
 			clickAction: badge.onClickAction,
 			clickURL: badge.clickURL,
 			provider: 'twitch'
@@ -319,6 +320,7 @@ export async function getTwitchBadge(idCode: string, ctx: BadgeContext): Promise
 			(scale) => `https://static-cdn.jtvnw.net/badges/v1/${badgeId}/${scale}`
 		),
 		description: badge.description,
+		uses: badge.uses,
 		cost: badge.id === 'bits' ? versionNum : undefined,
 		version: badge.version ?? '1',
 		clickAction: badge.clickAction,
