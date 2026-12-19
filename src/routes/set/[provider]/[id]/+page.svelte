@@ -6,6 +6,7 @@
 
 	import LoadError from '#lib/components/LoadError.svelte';
 	import SetView from '#lib/components/set/SetView.svelte';
+	import Streamed from '#lib/components/Streamed.svelte';
 
 	let { data } = $props();
 
@@ -14,11 +15,15 @@
 </script>
 
 {#key `${data.provider}/${data.id}`}
-	{#await data.set}
-		<SetView provider={data.provider} />
-	{:then set}
-		<SetView provider={data.provider} set={withSetCounts(set, late.value)} />
-	{:catch error}
-		<LoadError {error} />
-	{/await}
+	<Streamed value={data.set}>
+		{#snippet pending()}
+			<SetView provider={data.provider} />
+		{/snippet}
+		{#snippet ready(set)}
+			<SetView provider={data.provider} set={withSetCounts(set, late.value)} />
+		{/snippet}
+		{#snippet failed(error)}
+			<LoadError {error} />
+		{/snippet}
+	</Streamed>
 {/key}

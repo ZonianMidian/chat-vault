@@ -55,6 +55,7 @@
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import TextField from '#lib/components/TextField.svelte';
 	import ErrorBanner from '#lib/components/Error.svelte';
+	import Streamed from '#lib/components/Streamed.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -182,24 +183,38 @@
 	let failedMore = $state.raw<ProviderId[]>([]);
 	let sentinel = $state<HTMLElement>();
 	let generation = 0;
+	let shownSearch: string | undefined;
 
 	$effect(() => {
 		const current = data.result;
-		const id = ++generation;
+		const search = page.url.search;
 
-		first = [];
-		more = [];
-		cursor = null;
-		stalled = false;
-		failedMore = [];
+		// A refresh of the same search (e.g. a locale change) keeps the pages already loaded
+		if (search !== shownSearch) {
+			shownSearch = search;
+			generation++;
+			first = [];
+			more = [];
+			cursor = null;
+			loading = false;
+			stalled = false;
+			failedMore = [];
+		}
+
+		const id = generation;
+		let active = true;
 
 		Promise.resolve(current)
 			.then((result) => {
-				if (id !== generation) return;
+				if (!active || id !== generation) return;
 				first = result.emotes;
-				cursor = result.next;
+				if (!more.length) cursor = result.next;
 			})
 			.catch(() => {});
+
+		return () => {
+			active = false;
+		};
 	});
 
 	async function loadMore() {
@@ -391,66 +406,70 @@
 			</div>
 		</form>
 
-		{#await data.result}
-			<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
-			{@render heading()}
-			{@render results(true)}
-		{:then result}
-			{@const total = result.emotes.length + more.length}
-			{@render heading(total)}
+		<Streamed value={data.result} key={page.url.search}>
+			{#snippet pending()}
+				<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
+				{@render heading()}
+				{@render results(true)}
+			{/snippet}
+			{#snippet ready(result)}
+				{@const total = result.emotes.length + more.length}
+				{@render heading(total)}
 
-			<p class="sr-only" role="status" aria-live="polite">
-				{$_('search.results', { values: { count: total } })}
-			</p>
+				<p class="sr-only" role="status" aria-live="polite">
+					{$_('search.results', { values: { count: total } })}
+				</p>
 
-			{#if result.failed.length}
-				{@render failure(result.failed)}
-			{/if}
-			{#if result.skipped.length}
-				<div role="status" class="alert alert-info alert-soft text-sm">
-					<Info class="h-5 w-5 shrink-0" aria-hidden="true" />
-					<span>
-						{$_('search.skipped', {
-							values: { providers: providerList(result.skipped) }
-						})}
-					</span>
-				</div>
-			{/if}
+				{#if result.failed.length}
+					{@render failure(result.failed)}
+				{/if}
+				{#if result.skipped.length}
+					<div role="status" class="alert alert-info alert-soft text-sm">
+						<Info class="h-5 w-5 shrink-0" aria-hidden="true" />
+						<span>
+							{$_('search.skipped', {
+								values: { providers: providerList(result.skipped) }
+							})}
+						</span>
+					</div>
+				{/if}
 
-			{#if result.emotes.length}
-				{@render results(
-					false,
-					withLateUses([...result.emotes, ...more], late.value, keyOf, true)
-				)}
+				{#if result.emotes.length}
+					{@render results(
+						false,
+						withLateUses([...result.emotes, ...more], late.value, keyOf, true)
+					)}
 
-				<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
-					{#if loading}
-						<span
-							role="status"
-							aria-label={$_('common.loading')}
-							class="loading loading-dots loading-md text-secondary"
-						></span>
-					{:else if stalled}
-						{#if failedMore.length}
-							{@render failure(failedMore)}
+					<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
+						{#if loading}
+							<span
+								role="status"
+								aria-label={$_('common.loading')}
+								class="loading loading-dots loading-md text-secondary"
+							></span>
+						{:else if stalled}
+							{#if failedMore.length}
+								{@render failure(failedMore)}
+							{/if}
+							<button
+								type="button"
+								class="btn btn-sm btn-primary btn-soft"
+								onclick={() => ((stalled = false), loadMore())}
+							>
+								{$_('search.load_more')}
+							</button>
+						{:else if !cursor && more.length}
+							<span class="text-muted text-sm">{$_('search.end')}</span>
 						{/if}
-						<button
-							type="button"
-							class="btn btn-sm btn-primary btn-soft"
-							onclick={() => ((stalled = false), loadMore())}
-						>
-							{$_('search.load_more')}
-						</button>
-					{:else if !cursor && more.length}
-						<span class="text-muted text-sm">{$_('search.end')}</span>
-					{/if}
-				</div>
-			{:else}
-				<SearchError search={data.options.query} onclear={clearQuery} />
-			{/if}
-		{:catch error}
-			<ErrorBanner error={describeError(error, $_)} heading="h2" />
-		{/await}
+					</div>
+				{:else}
+					<SearchError search={data.options.query} onclear={clearQuery} />
+				{/if}
+			{/snippet}
+			{#snippet failed(error)}
+				<ErrorBanner error={describeError(error, $_)} heading="h2" />
+			{/snippet}
+		</Streamed>
 	</div>
 </div>
 

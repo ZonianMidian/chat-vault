@@ -85,7 +85,7 @@
 					<p class="text-xs leading-snug font-medium wrap-break-word">
 						{#each content.subtitleParts as part, i (`${part.text}-${i}`)}
 							{#if i > 0}
-								<span class="text-muted" aria-hidden="true"> · </span>
+								<span class="text-muted mx-1" aria-hidden="true">·</span>
 							{/if}
 							<span class={part.tone ? toneClasses[part.tone] : undefined}>
 								{part.text}
@@ -113,7 +113,7 @@
 					<p class="text-muted text-xs font-medium wrap-break-word">
 						{#each content.noteParts as part, i (`${part.text}-${i}`)}
 							{#if i > 0}
-								<span aria-hidden="true"> · </span>
+								<span class="mx-1" aria-hidden="true">·</span>
 							{/if}
 							<span class={part.tone ? toneClasses[part.tone] : undefined}>
 								{part.text}
@@ -122,6 +122,9 @@
 					</p>
 				{:else if content.note}
 					<p class="text-muted text-xs font-medium">{content.note}</p>
+				{/if}
+				{#if content.provider}
+					<p class="text-muted text-xs font-medium wrap-break-word">{content.provider}</p>
 				{/if}
 			</div>
 		</div>

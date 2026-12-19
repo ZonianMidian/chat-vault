@@ -170,7 +170,6 @@
 		const subtitleParts: TooltipPart[] = [];
 		if (owner) subtitleParts.push({ text: owner, tone: 'info' });
 		if (value) subtitleParts.push({ text: value, tone: 'value' });
-		if (logo && provider) subtitleParts.push({ text: providerName(provider) });
 
 		const created = getCreated(item);
 		const noteParts: TooltipPart[] = [];
@@ -194,7 +193,8 @@
 			cdn: linkPrefix === 'emote',
 			fallback: linkPrefix === 'channel' ? 'avatar' : 'image',
 			counts: getCounts(item),
-			noteParts: noteParts.length ? noteParts : undefined
+			noteParts: noteParts.length ? noteParts : undefined,
+			provider: provider ? providerName(provider) : undefined
 		};
 	}
 </script>

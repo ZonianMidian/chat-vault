@@ -1,16 +1,37 @@
-/** Full title of a badge listed as a short label plus a value, as in "7TV Subscriber - 6 Months" */
 export const labeledTitle = (label: string, value: string) => `${label} - ${value}`;
 
-const unit = (value: number, unit: 'year' | 'month', locale: string) =>
-	new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+type Part = { type: string; value: string };
 
-/** "1 año y 9 meses"; `Intl.DurationFormat` is missing on older runtimes */
-export function durationText(years: number, months: number, locale: string): string {
+const joinParts = (parts: Part[], locale: string, capitalized: boolean) =>
+	parts
+		.map(({ type, value }) =>
+			capitalized && type === 'unit'
+				? value.charAt(0).toLocaleUpperCase(locale) + value.slice(1)
+				: value
+		)
+		.join('');
+
+const unit = (value: number, unit: 'year' | 'month', locale: string, capitalized: boolean) =>
+	joinParts(
+		new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'long' }).formatToParts(
+			value
+		),
+		locale,
+		capitalized
+	);
+
+export function durationText(
+	years: number,
+	months: number,
+	locale: string,
+	capitalized = false
+): string {
 	if (typeof Intl.DurationFormat === 'function') {
-		return new Intl.DurationFormat(locale, { style: 'long' }).format({ years, months });
+		const format = new Intl.DurationFormat(locale, { style: 'long' });
+		return joinParts(format.formatToParts({ years, months }), locale, capitalized);
 	}
 	return new Intl.ListFormat(locale, { type: 'unit', style: 'long' }).format([
-		...(years ? [unit(years, 'year', locale)] : []),
-		...(months ? [unit(months, 'month', locale)] : [])
+		...(years ? [unit(years, 'year', locale, capitalized)] : []),
+		...(months ? [unit(months, 'month', locale, capitalized)] : [])
 	]);
 }

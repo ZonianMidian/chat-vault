@@ -6,6 +6,7 @@
 
 	import ProviderGroups from '#lib/components/ProviderGroups.svelte';
 	import LoadError from '#lib/components/LoadError.svelte';
+	import Streamed from '#lib/components/Streamed.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -42,14 +43,18 @@
 	/>
 {/snippet}
 
-{#await data.emotes}
-	{@render list(null)}
-{:then emotes}
-	{#if emotes.length}
-		{@render list(emotes)}
-	{:else}
-		<LoadError error={{ message: $_('status.503'), status: 503 }} />
-	{/if}
-{:catch error}
-	<LoadError {error} />
-{/await}
+<Streamed value={data.emotes}>
+	{#snippet pending()}
+		{@render list(null)}
+	{/snippet}
+	{#snippet ready(emotes)}
+		{#if emotes.length}
+			{@render list(emotes)}
+		{:else}
+			<LoadError error={{ message: $_('status.503'), status: 503 }} />
+		{/if}
+	{/snippet}
+	{#snippet failed(error)}
+		<LoadError {error} />
+	{/snippet}
+</Streamed>

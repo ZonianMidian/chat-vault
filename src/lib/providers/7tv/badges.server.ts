@@ -40,7 +40,7 @@ export function badgeText(name: string, i18n: Translator): BadgeText {
 	const value =
 		i18n.locale === defaultLocale
 			? name.slice(SUBSCRIBER_PREFIX.length, name.length - version.length)
-			: durationText(years, months, i18n.locale);
+			: durationText(years, months, i18n.locale, true);
 	return { title: labeledTitle(label, value) + version, label: label + version, value };
 }
 

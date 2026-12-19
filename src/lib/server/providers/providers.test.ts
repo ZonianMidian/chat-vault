@@ -302,12 +302,12 @@ describe('global badges', () => {
 	});
 
 	it.each([
-		['7TV Subscriber - 2 Years', 'Suscriptor de 7TV - 2 años'],
-		['7TV Subscriber - 1 Year, V2', 'Suscriptor de 7TV - 1 año, V2'],
+		['7TV Subscriber - 2 Years', 'Suscriptor de 7TV - 2 Años'],
+		['7TV Subscriber - 1 Year, V2', 'Suscriptor de 7TV - 1 Año, V2'],
 		['Subscriber - Founder, V2', 'Subscriber - Founder, V2'],
-		['7TV Subscriber - 6 Months', 'Suscriptor de 7TV - 6 meses'],
-		['7TV Subscriber - 1 Year, 9 Months', 'Suscriptor de 7TV - 1 año y 9 meses'],
-		['7TV Subscriber - 1 Month', 'Suscriptor de 7TV - 1 mes'],
+		['7TV Subscriber - 6 Months', 'Suscriptor de 7TV - 6 Meses'],
+		['7TV Subscriber - 1 Year, 9 Months', 'Suscriptor de 7TV - 1 Año y 9 Meses'],
+		['7TV Subscriber - 1 Month', 'Suscriptor de 7TV - 1 Mes'],
 		['Dino', 'Dino'],
 		['7TV Subscriber - Special', '7TV Subscriber - Special']
 	])('localizes only subscriber durations in %s and preserves English titles', (name, es) => {
@@ -319,9 +319,9 @@ describe('global badges', () => {
 		[
 			'es',
 			{
-				title: 'Suscriptor de 7TV - 1 año y 9 meses',
+				title: 'Suscriptor de 7TV - 1 Año y 9 Meses',
 				label: 'Suscriptor de 7TV',
-				value: '1 año y 9 meses'
+				value: '1 Año y 9 Meses'
 			}
 		],
 		[
@@ -340,9 +340,9 @@ describe('global badges', () => {
 
 	it('moves the 7TV version into the tile label', () => {
 		expect(badgeText('7TV Subscriber - 6 Months, V2', i18n)).toEqual({
-			title: 'Suscriptor de 7TV - 6 meses, V2',
+			title: 'Suscriptor de 7TV - 6 Meses, V2',
 			label: 'Suscriptor de 7TV, V2',
-			value: '6 meses'
+			value: '6 Meses'
 		});
 		expect(badgeText('7TV Subscriber - 6 Months, V2', createTranslator('en'))).toEqual({
 			title: '7TV Subscriber - 6 Months, V2',
@@ -358,7 +358,7 @@ describe('global badges', () => {
 	it('formats years and months without Intl.DurationFormat', () => {
 		vi.stubGlobal('Intl', Object.create(Intl, { DurationFormat: { value: undefined } }));
 		expect(badgeTitle('7TV Subscriber - 2 Years, 1 Month', i18n)).toBe(
-			'Suscriptor de 7TV - 2 años y 1 mes'
+			'Suscriptor de 7TV - 2 Años y 1 Mes'
 		);
 	});
 

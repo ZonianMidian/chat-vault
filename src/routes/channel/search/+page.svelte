@@ -31,6 +31,7 @@
 	import { appear } from '#lib/tools/motion.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
@@ -39,6 +40,7 @@
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 	import TextField from '#lib/components/TextField.svelte';
 	import ErrorBanner from '#lib/components/Error.svelte';
+	import Streamed from '#lib/components/Streamed.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 
 	let { data } = $props();
@@ -83,23 +85,37 @@
 	let stalled = $state(false);
 	let sentinel = $state<HTMLElement>();
 	let generation = 0;
+	let shownSearch: string | undefined;
 
 	$effect(() => {
 		const current = data.result;
-		const id = ++generation;
+		const search = page.url.search;
 
-		first = [];
-		more = [];
-		cursor = null;
-		stalled = false;
+		// A refresh of the same search (e.g. a locale change) keeps the pages already loaded
+		if (search !== shownSearch) {
+			shownSearch = search;
+			generation++;
+			first = [];
+			more = [];
+			cursor = null;
+			loading = false;
+			stalled = false;
+		}
+
+		const id = generation;
+		let active = true;
 
 		Promise.resolve(current)
 			.then((result) => {
-				if (id !== generation) return;
+				if (!active || id !== generation) return;
 				first = result.channels;
-				cursor = result.next;
+				if (!more.length) cursor = result.next;
 			})
 			.catch(() => {});
+
+		return () => {
+			active = false;
+		};
 	});
 
 	async function loadMore() {
@@ -306,59 +322,63 @@
 			</div>
 		</form>
 
-		{#await data.result}
-			<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
-			{@render section(true)}
-		{:then result}
-			{@const total = result.channels.length + more.length}
+		<Streamed value={data.result} key={page.url.search}>
+			{#snippet pending()}
+				<p class="sr-only" role="status" aria-live="polite">{$_('common.loading')}</p>
+				{@render section(true)}
+			{/snippet}
+			{#snippet ready(result)}
+				{@const total = result.channels.length + more.length}
 
-			<p class="sr-only" role="status" aria-live="polite">
-				{$_('search.results', { values: { count: total } })}
-			</p>
+				<p class="sr-only" role="status" aria-live="polite">
+					{$_('search.results', { values: { count: total } })}
+				</p>
 
-			{#if result.failed.length}
-				<div role="alert" class="alert alert-warning alert-soft text-sm">
-					<TriangleAlert class="h-5 w-5 shrink-0" aria-hidden="true" />
-					<span>
-						{$_('search.failed', {
-							values: {
-								providers: result.failed.map((p) => providerName(p)).join(', ')
-							}
-						})}
-					</span>
-				</div>
-			{/if}
-
-			{#if result.channels.length}
-				{@render section(false, [...result.channels, ...more])}
-
-				{#if !data.options.query}
-					<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
-						{#if loading}
-							<span
-								role="status"
-								aria-label={$_('common.loading')}
-								class="loading loading-dots loading-md text-secondary"
-							></span>
-						{:else if stalled}
-							<button
-								type="button"
-								class="btn btn-sm btn-primary btn-soft"
-								onclick={() => ((stalled = false), loadMore())}
-							>
-								{$_('search.load_more')}
-							</button>
-						{:else if !cursor && more.length}
-							<span class="text-muted text-sm">{$_('search.end')}</span>
-						{/if}
+				{#if result.failed.length}
+					<div role="alert" class="alert alert-warning alert-soft text-sm">
+						<TriangleAlert class="h-5 w-5 shrink-0" aria-hidden="true" />
+						<span>
+							{$_('search.failed', {
+								values: {
+									providers: result.failed.map((p) => providerName(p)).join(', ')
+								}
+							})}
+						</span>
 					</div>
 				{/if}
-			{:else}
-				<SearchError search={data.options.query} onclear={clearQuery} />
-			{/if}
-		{:catch error}
-			<ErrorBanner error={describeError(error, $_)} heading="h2" />
-		{/await}
+
+				{#if result.channels.length}
+					{@render section(false, [...result.channels, ...more])}
+
+					{#if !data.options.query}
+						<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
+							{#if loading}
+								<span
+									role="status"
+									aria-label={$_('common.loading')}
+									class="loading loading-dots loading-md text-secondary"
+								></span>
+							{:else if stalled}
+								<button
+									type="button"
+									class="btn btn-sm btn-primary btn-soft"
+									onclick={() => ((stalled = false), loadMore())}
+								>
+									{$_('search.load_more')}
+								</button>
+							{:else if !cursor && more.length}
+								<span class="text-muted text-sm">{$_('search.end')}</span>
+							{/if}
+						</div>
+					{/if}
+				{:else}
+					<SearchError search={data.options.query} onclear={clearQuery} />
+				{/if}
+			{/snippet}
+			{#snippet failed(error)}
+				<ErrorBanner error={describeError(error, $_)} heading="h2" />
+			{/snippet}
+		</Streamed>
 	</div>
 </div>
 

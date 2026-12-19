@@ -17,6 +17,7 @@ export interface TooltipContent {
 	description?: string;
 	note?: string;
 	noteParts?: TooltipPart[];
+	provider?: string;
 	image?: string;
 	color?: string;
 	fallback?: 'image' | 'avatar';
