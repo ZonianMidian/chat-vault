@@ -24,6 +24,9 @@ config.json
 
 # Package Managers
 **/pnpm-lock.yaml
+**/pnpm-workspace.yaml
 **/package-lock.json
 **/yarn.lock
+**/.yarnrc.yml
 **/bun.lockb
+**/bunfig.toml
