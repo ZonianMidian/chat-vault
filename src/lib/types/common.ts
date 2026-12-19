@@ -163,6 +163,7 @@ export interface CategoryInfo {
 }
 
 interface BadgeMetadata {
+	artists?: User[];
 	animated?: boolean;
 	color?: string;
 	tags?: string[];

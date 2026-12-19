@@ -1,9 +1,10 @@
 import type { EmoteContext } from '#lib/server/providers/context.ts';
-import type { JilTVEntry, JilTVEmote } from './types';
+import type { JilTVEntry, JilTVEmote, JilTVUser } from './types';
 
 import {
 	SUPPORTED_PLATFORMS,
 	transformEntries,
+	connectionName,
 	transformUser,
 	entryFields,
 	imageFields,
@@ -80,7 +81,7 @@ interface JilTVChannels {
 		platform: string;
 		platformId: string;
 		displayName: string;
-		owner: { username: string; avatarUrl: string | null };
+		owner: JilTVUser;
 	}[];
 }
 
@@ -93,7 +94,7 @@ export async function getJilTVChannels(id: string, page = 1): Promise<Channels> 
 		`query EmoteChannels($id: ID!, $first: Int!) {
 			emote(id: $id) {
 				channelCount
-				channels(first: $first) { platform platformId displayName owner { username avatarUrl } }
+				channels(first: $first) { platform platformId displayName owner { ${userFields} } }
 			}
 		}`,
 		{ id, first }
@@ -106,14 +107,21 @@ export async function getJilTVChannels(id: string, page = 1): Promise<Channels> 
 		list: emote.channels
 			.slice((page - 1) * CHANNELS_PER_PAGE, page * CHANNELS_PER_PAGE)
 			.filter(({ platform }) => (SUPPORTED_PLATFORMS as readonly string[]).includes(platform))
-			.map(({ platform, platformId, displayName, owner }) => ({
-				id: platformId,
-				platform: platform.toLowerCase(),
-				username:
-					platform === 'TWITCH'
-						? compareName(owner.username, displayName) || displayName || owner.username
-						: displayName || owner.username,
-				avatar: owner.avatarUrl ?? ''
-			}))
+			.map(({ platform, platformId, displayName, owner }) => {
+				const linked = owner.connections.find(
+					(connection) =>
+						connection.platform === platform && connection.platformId === platformId
+				);
+				return {
+					id: platformId,
+					platform: platform.toLowerCase(),
+					username:
+						(linked && connectionName(linked)) ||
+						(platform === 'TWITCH' && compareName(owner.username, displayName)) ||
+						displayName ||
+						owner.username,
+					avatar: linked?.avatarUrl || owner.avatarUrl || ''
+				};
+			})
 	};
 }

@@ -1161,6 +1161,10 @@ components:
                 id: { type: string }
                 title: { type: string }
                 creator: { $ref: '#/components/schemas/User' }
+                artists:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+                    description: 'Additional badge designers, excluding the creator.'
                 version: { type: string, description: 'Empty for unversioned badges.' }
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 image: { type: string }
@@ -1337,6 +1341,10 @@ components:
                 name: { type: string }
                 provider: { $ref: '#/components/schemas/ProviderId' }
                 owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                artists:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+                    description: 'Additional badge designers, excluding the owner.'
                 images: { type: array, items: { type: string } }
                 setId: { anyOf: [{ type: string }, { type: 'null' }] }
                 version: { type: string, description: 'Empty for unversioned badges.' }

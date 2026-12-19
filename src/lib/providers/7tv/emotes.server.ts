@@ -40,6 +40,10 @@ export async function get7TVEmote(emoteId: string, ctx: EmoteContext): Promise<E
 						}
 						owner {${userFields}
 						}
+						attribution {
+							user {${userFields}
+							}
+						}
 					}
 				}
 			}`,
@@ -61,7 +65,7 @@ export async function get7TVEmote(emoteId: string, ctx: EmoteContext): Promise<E
 		provider: '7tv',
 		tags: data.tags ?? [],
 		owner: transformUser(data.owner),
-		artist: null,
+		artist: emoteArtist(data),
 		images: [1, 2, 3, 4].map((scale) => emoteImage(emoteId, scale)),
 		source: `https://7tv.app/emotes/${emoteId}`,
 		createdAt: created ? new Date(created) : null,
@@ -206,4 +210,10 @@ export async function get7TVEmotes(
 			emotes: transformSetEmotes(set.emotes?.items)
 		}))
 	};
+}
+
+/** 7TV credits artists through `attribution`; the owner is not repeated as one */
+function emoteArtist({ attribution, owner }: STVEmote) {
+	const credited = attribution?.find(({ user }) => user && user.id !== owner?.id);
+	return credited ? transformUser(credited.user) : null;
 }

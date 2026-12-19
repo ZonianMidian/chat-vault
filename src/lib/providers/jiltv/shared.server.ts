@@ -39,7 +39,7 @@ export async function gql<T>(
 
 export const userFields = `
 	id username displayName avatarUrl
-	connections { platform platformId login displayName primary }`;
+	connections { platform platformId login displayName avatarUrl primary }`;
 
 export const imageFields = 'id name host nsfw animated zeroWidth';
 
@@ -48,6 +48,11 @@ export const entryFields = `
 	emote { owner { username displayName } createdAt listed }`;
 
 export const SUPPORTED_PLATFORMS = ['TWITCH', 'KICK', 'YOUTUBE'] as const;
+
+export function connectionName(connection: JilTVUser['connections'][number]): string {
+	const { login, displayName } = connection;
+	return compareName(login, displayName) || displayName || login;
+}
 
 export function transformUser(source: string, user: JilTVUser): User {
 	if (!user?.id || !user.username || !Array.isArray(user.connections))
@@ -61,17 +66,15 @@ export function transformUser(source: string, user: JilTVUser): User {
 		SUPPORTED_PLATFORMS.map((platform) =>
 			user.connections.find((connection) => connection.platform === platform)
 		).find(Boolean);
-	const username = linked
-		? linked.login
-			? compareName(linked.login, linked.displayName) || linked.displayName || linked.login
-			: linked.displayName || compareName(user.username, user.displayName) || user.username
-		: compareName(user.username, user.displayName) || user.username;
 	return {
 		id: linked?.platformId ?? user.id,
-		username,
+		username:
+			(linked && connectionName(linked)) ||
+			compareName(user.username, user.displayName) ||
+			user.username,
 		platform: linked?.platform.toLowerCase() ?? 'jiltv',
 		source: `https://jiltv.app/users/${user.id}`,
-		avatar: user.avatarUrl ?? undefined
+		avatar: linked?.avatarUrl || user.avatarUrl || undefined
 	};
 }
 

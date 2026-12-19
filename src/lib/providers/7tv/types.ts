@@ -30,6 +30,7 @@ export interface STVEmote {
 	deleted?: boolean;
 	flags: STVEmoteFlags;
 	owner: STVUser | null;
+	attribution?: { user: STVUser | null }[];
 }
 
 export interface STVSetEmote {

@@ -8,6 +8,7 @@ export interface JilTVUser {
 		platformId: string;
 		login: string;
 		displayName: string;
+		avatarUrl: string | null;
 		primary: boolean;
 	}[];
 }
@@ -56,4 +57,5 @@ export interface JilTVBadge {
 	ownerCount: number;
 	createdAt: string;
 	creator: JilTVUser | null;
+	designers: JilTVUser[];
 }

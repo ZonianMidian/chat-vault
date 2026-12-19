@@ -17,7 +17,8 @@
 		Tags,
 		Eye
 	} from '@lucide/svelte';
-	import { typeLabels, type Badge, type Emote } from '#lib/types/common.ts';
+	import { typeLabels, type Badge, type Emote, type User } from '#lib/types/common.ts';
+	import { getProvider } from '#lib/providers/index.ts';
 	import { channelLogin } from '#lib/utils/index.ts';
 	import { number, date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
@@ -45,13 +46,15 @@
 
 	const emote = $derived(type === 'emote' ? (item as Emote | null) : null);
 	const badge = $derived(type === 'badge' ? (item as Badge | null) : null);
+	const artists = $derived(emote?.artist ? [emote.artist] : (badge?.artists ?? []));
 
 	const isDeleted = $derived(!!emote?.deleted || !!deletedAt);
 
 	const value = 'text-ink-sky';
 	const linkValue = 'text-ink-sky link hover:decoration-2';
 
-	function artistHref(artist: NonNullable<Emote['artist']>): ReturnType<typeof resolve> {
+	function artistHref(artist: User): ReturnType<typeof resolve> | null {
+		if (!getProvider(artist.platform)?.channel) return null;
 		const login = channelLogin(artist);
 
 		return login
@@ -103,15 +106,15 @@
 				/>
 			{/if}
 
-			{#if emote?.artist}
+			{#each artists as artist (artist.source)}
 				<MenuContent
 					icon={Brush}
 					label="emote.info.artist"
-					internalHref={artistHref(emote.artist)}
+					internalHref={artistHref(artist)}
 					valueClass={linkValue}
-					content={emote.artist.username}
+					content={artist.username}
 				/>
-			{/if}
+			{/each}
 
 			{#if item.type}
 				<MenuContent

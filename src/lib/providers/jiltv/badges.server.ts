@@ -19,7 +19,11 @@ export async function getJilTVGlobalBadges(): Promise<Badges[]> {
 	const { badges } = await gql<{ badges: JilTVBadge[] }>(
 		source,
 		`query GlobalBadges {
-			badges { id name description imageUrl ownerCount createdAt creator { ${userFields} } }
+			badges {
+				id name description imageUrl ownerCount createdAt
+				creator { ${userFields} }
+				designers { ${userFields} }
+			}
 		}`
 	);
 	if (!Array.isArray(badges) || !badges.length) throw new ProviderError(source, 502);
@@ -31,10 +35,15 @@ export async function getJilTVGlobalBadges(): Promise<Badges[]> {
 				!badge?.id ||
 				!badge.name ||
 				!Number.isInteger(badge.ownerCount) ||
+				!Array.isArray(badge.designers) ||
 				!/^https:\/\/cdn\.jiltv\.app\/badges\/[\w-]+\.(png|webp)$/.test(badge.imageUrl)
 			)
 				throw new ProviderError(source, 502);
-			const { id, name, description, imageUrl, ownerCount, createdAt, creator } = badge;
+			const { id, name, description, imageUrl, ownerCount, createdAt, designers } = badge;
+			const creator = badge.creator ?? designers[0];
+			const artists = designers
+				.filter((designer) => designer.id !== creator.id)
+				.map((designer) => transformUser(source, designer));
 			return {
 				id,
 				title: name,
@@ -48,7 +57,8 @@ export async function getJilTVGlobalBadges(): Promise<Badges[]> {
 				animated: imageUrl.endsWith('.webp') ? await webpAnimated(imageUrl) : false,
 				uses: ownerCount,
 				createdAt: toIsoDate(createdAt),
-				...(creator && { creator: transformUser(source, creator) })
+				...(creator && { creator: transformUser(source, creator) }),
+				artists
 			};
 		})
 	);

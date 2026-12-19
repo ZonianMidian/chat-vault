@@ -35,6 +35,7 @@ export function globalBadgeById(provider: string, twitchOwnerId?: string) {
 			global: true,
 			type: 'GLOBALS',
 			owner,
+			artists: badge.artists,
 			source: null,
 			setId: null,
 			related: { total: 0, list: [] }

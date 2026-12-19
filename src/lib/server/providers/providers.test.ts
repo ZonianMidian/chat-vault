@@ -223,18 +223,20 @@ describe('JilTV', () => {
 	const id = '01M9TVMJ13F7RRWEWBBK65G930';
 	const host = `https://cdn.jiltv.app/emotes/${id}/2`;
 	const createdAt = '2026-12-14T18:04:32.596Z';
+	const avatar = 'https://static-cdn.jtvnw.net/jtv_user_pictures/profile_image-300x300.png';
 	const owner = {
 		id: 'owner',
 		username: 'user',
 		displayName: 'User',
-		avatarUrl: null,
+		avatarUrl: 'https://cdn.jiltv.app/avatars/owner/card.webp',
 		connections: [
 			{
 				primary: true,
 				platform: 'TWITCH',
 				platformId: '123',
 				login: 'user',
-				displayName: 'User'
+				displayName: 'User',
+				avatarUrl: avatar
 			}
 		]
 	};
@@ -254,8 +256,29 @@ describe('JilTV', () => {
 		return JSON.parse(String(body)).variables;
 	};
 
-	it('uses the published badge image and owner count and only credits an explicit creator', async () => {
+	it('credits the creator or first designer and lists all other badge designers as artists', async () => {
 		const i18n = createTranslator('en');
+		const designer = {
+			...owner,
+			id: 'designer',
+			connections: [
+				{
+					...owner.connections[0],
+					platform: 'KICK',
+					platformId: '456',
+					login: 'art',
+					displayName: 'Art',
+					avatarUrl: 'https://files.kick.com/art.webp'
+				}
+			]
+		};
+		const twitch = { platform: 'twitch', id: '123', username: 'User', avatar };
+		const kick = {
+			platform: 'kick',
+			id: '456',
+			username: 'Art',
+			avatar: 'https://files.kick.com/art.webp'
+		};
 		const badge = {
 			id,
 			name: 'Badge',
@@ -263,16 +286,35 @@ describe('JilTV', () => {
 			description: null,
 			ownerCount: 0,
 			createdAt,
-			creator: null
+			creator: null,
+			designers: []
 		};
-		responses({
+		const fetch = responses({
 			'api.jiltv.app': [
 				reply({
-					badges: [badge, { ...badge, id: 'other', creator: owner, ownerCount: 34 }]
+					badges: [
+						badge,
+						{
+							...badge,
+							id: 'other',
+							creator: owner,
+							designers: [designer, { ...owner }],
+							ownerCount: 34
+						},
+						{ ...badge, id: 'fallback', designers: [designer, owner] },
+						{
+							...badge,
+							id: 'multiple',
+							creator: { ...owner, id: 'unlinked', connections: [] },
+							designers: [designer, owner]
+						}
+					]
 				})
 			]
 		});
 		const globals = await jiltv.globalBadges();
+		expect(fetch).toHaveBeenCalledTimes(1);
+		expect(String(vi.mocked(globalThis.fetch).mock.calls[0][1]?.body)).toContain('designers');
 		expect(globals[0]).toMatchObject({
 			id,
 			provider: 'jiltv',
@@ -288,12 +330,23 @@ describe('JilTV', () => {
 		]);
 		await expect(jiltv.badge(id, { globals, i18n })).resolves.toMatchObject({
 			owner: null,
+			artists: [],
 			images: Array(4).fill(badge.imageUrl),
 			uses: 0
 		});
 		await expect(jiltv.badge('other', { globals, i18n })).resolves.toMatchObject({
-			owner: { platform: 'twitch', id: '123' },
+			owner: twitch,
+			artists: [kick],
 			uses: 34
+		});
+		expect(globals[2]).toMatchObject({ creator: kick, artists: [twitch] });
+		await expect(jiltv.badge('fallback', { globals, i18n })).resolves.toMatchObject({
+			owner: kick,
+			artists: [twitch]
+		});
+		await expect(jiltv.badge('multiple', { globals, i18n })).resolves.toMatchObject({
+			owner: { platform: 'jiltv', id: 'unlinked', avatar: owner.avatarUrl },
+			artists: [kick, twitch]
 		});
 		await expect(jiltv.badge('missing', { globals, i18n })).rejects.toMatchObject({
 			status: 404
@@ -336,7 +389,8 @@ describe('JilTV', () => {
 			type: 'GLOBALS',
 			approved: true,
 			animated: false,
-			artist: { username: 'User' },
+			owner: { username: 'User', avatar },
+			artist: { username: 'User', avatar },
 			channels: { total: 3 },
 			images: [1, 2, 3, 4].map((scale) => `${host}/${scale}x.webp`)
 		});
@@ -372,7 +426,7 @@ describe('JilTV', () => {
 				id: 'set',
 				mainSet: true,
 				name: null,
-				owner: { id: '123' },
+				owner: { id: '123', avatar },
 				emotes: [{ name: 'Wave', zero_width: true, approved: false }]
 			}
 		]);
@@ -425,6 +479,53 @@ describe('JilTV', () => {
 		await expect(searchEmotes({ query: id, providers: ['jiltv'] })).resolves.toMatchObject({
 			emotes: [hidden]
 		});
+	});
+
+	it('uses the exact channel connection in one request, falling back only for missing avatars', async () => {
+		const twitch = owner.connections[0];
+		const youtube = {
+			...twitch,
+			platform: 'YOUTUBE',
+			platformId: 'UCabc',
+			login: '',
+			displayName: 'Video Channel',
+			avatarUrl: 'https://yt3.ggpht.com/video'
+		};
+		const profile = {
+			...owner,
+			username: 'custom',
+			connections: [
+				youtube,
+				{ ...twitch, platformId: '999', avatarUrl: null },
+				{ ...twitch, primary: false }
+			]
+		};
+		const channels = [twitch, youtube, { ...twitch, platformId: '999' }].map(
+			({ platform, platformId }) => ({
+				platform,
+				platformId,
+				displayName: 'Old',
+				owner: profile
+			})
+		);
+		const fetch = responses({
+			'api.jiltv.app': [reply({ emote: { channelCount: channels.length, channels } })]
+		});
+		await expect(jiltv.emoteChannels(id, 1)).resolves.toMatchObject({
+			list: [
+				{ platform: 'twitch', id: '123', username: 'User', avatar },
+				{
+					platform: 'youtube',
+					id: 'UCabc',
+					username: 'Video Channel',
+					avatar: youtube.avatarUrl
+				},
+				{ platform: 'twitch', id: '999', username: 'User', avatar: owner.avatarUrl }
+			]
+		});
+		expect(fetch).toHaveBeenCalledTimes(1);
+		const body = vi.mocked(globalThis.fetch).mock.calls[0][1]?.body;
+		expect(JSON.parse(String(body)).query).toMatch(/connections\s*\{[^}]*avatarUrl/);
 	});
 
 	it('slices channel prefixes into pages of 18 without skipping entries after unsupported platforms', async () => {
