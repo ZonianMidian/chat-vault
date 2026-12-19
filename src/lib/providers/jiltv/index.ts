@@ -24,6 +24,7 @@ export default defineProvider({
 	},
 	emoteChannels: { paging: 'page', pageLimit: 6 },
 	images: {
-		sizes: { emote: [32, 64, 96, 128], badge: [128] }
+		sizes: { emote: [32, 64, 96, 128], badge: [18, 36, 72, 128] },
+		fixedSize: ['badge']
 	}
 });

@@ -4,7 +4,9 @@ import type { Translator } from '../i18n';
 
 import { type LateUsage, badgeUsage, withUses, badgeKey } from '../metadata/usage';
 import { withBadgeDates, globalDates } from '../metadata/dates';
+import { translateDurations } from '#lib/utils/duration.ts';
 import { collectGlobals } from '../providers/globals';
+import { defaultLocale } from '#lib/i18n/index.ts';
 
 /** With `late`, counts that miss their deadline are streamed to the page */
 export function fetchAllGlobalBadges(
@@ -28,7 +30,20 @@ export function fetchAllGlobalBadges(
 			badgeUsage(id, undefined, late)
 		]).then(([badges, dates, usage]) => {
 			late?.show(id, badges.map(badgeKey));
-			return withUses(withBadgeDates(badges, dates), usage, badgeKey);
+			return withUses(
+				withBadgeDates(translated(badges, i18n.locale), dates),
+				usage,
+				badgeKey
+			);
 		});
 	});
 }
+
+const translated = (badges: Badges[], locale: string) =>
+	locale === defaultLocale
+		? badges
+		: badges.map((badge) => ({
+				...badge,
+				title: translateDurations(badge.title, locale),
+				...(badge.value && { value: translateDurations(badge.value, locale) })
+			}));

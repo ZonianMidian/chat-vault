@@ -283,10 +283,12 @@ describe('JilTV', () => {
 			uses: 0,
 			createdAt
 		});
-		expect(getImageSizes('badge', 'jiltv')).toEqual([{ width: 128, height: 128 }]);
+		expect(getImageSizes('badge', 'jiltv').map(({ width }) => width)).toEqual([
+			18, 36, 72, 128
+		]);
 		await expect(jiltv.badge(id, { globals, i18n })).resolves.toMatchObject({
 			owner: null,
-			images: [badge.imageUrl],
+			images: Array(4).fill(badge.imageUrl),
 			uses: 0
 		});
 		await expect(jiltv.badge('other', { globals, i18n })).resolves.toMatchObject({
