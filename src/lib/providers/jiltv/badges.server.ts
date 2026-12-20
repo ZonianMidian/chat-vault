@@ -2,7 +2,7 @@ import type { Badges } from '#lib/types/common.ts';
 import type { JilTVBadge } from './types';
 
 import { transformUser, userFields, gql } from './shared.server';
-import { webpAnimated } from '#lib/server/metadata/files.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { getImageSizes } from '#lib/utils/images.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { toIsoDate } from '#lib/utils/index.ts';
@@ -54,7 +54,7 @@ export async function getJilTVGlobalBadges(): Promise<Badges[]> {
 				type: 'GLOBALS',
 				image: imageUrl,
 				images: sizes.map(() => imageUrl),
-				animated: imageUrl.endsWith('.webp') ? await webpAnimated(imageUrl) : false,
+				animated: await imageAnimated(imageUrl),
 				uses: ownerCount,
 				createdAt: toIsoDate(createdAt),
 				...(creator && { creator: transformUser(source, creator) }),

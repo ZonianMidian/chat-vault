@@ -4,7 +4,7 @@ import type { Translator } from '#lib/server/i18n.ts';
 import { getProBadges } from '#lib/server/sources/streamnook/index.ts';
 import { twitchUserPage } from '#lib/providers/twitch/users.server.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
-import { webpAnimated } from '#lib/server/metadata/files.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { policies, cached } from '#lib/server/cache.ts';
 import { durationText } from '#lib/utils/duration.ts';
 import { getImageSizes } from '#lib/utils/images.ts';
@@ -81,7 +81,7 @@ async function proBadges(i18n: Translator): Promise<Badges[]> {
 				type: 'GLOBALS',
 				description: null,
 				image: url,
-				animated: await webpAnimated(url)
+				animated: await imageAnimated(url)
 			}))
 		);
 		result.push(...items);

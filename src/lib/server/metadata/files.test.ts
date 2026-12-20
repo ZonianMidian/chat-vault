@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { imageFileSizes, webpAnimated } from './files';
+import { imageFileSizes, imageAnimated } from './files';
 
 vi.mock('../redis', () => ({ getRedis: () => null }));
 vi.mock('../logger', () => ({
@@ -90,7 +90,7 @@ describe('image file sizes', () => {
 	);
 });
 
-describe('WebP animation', () => {
+describe('image animation', () => {
 	it.each([
 		['VP8X', 2, true],
 		['VP8X', 16, false],
@@ -102,21 +102,50 @@ describe('WebP animation', () => {
 		bytes.write('WEBP' + chunk, 8);
 		bytes[20] = flags;
 		const fetch = vi.fn(async (_url: string, init: RequestInit) => {
-			expect(new Headers(init.headers).get('range')).toBe('bytes=0-20');
+			expect(new Headers(init.headers).get('range')).toBe('bytes=0-4095');
 			return new Response(bytes, { status: 206 });
 		});
 		vi.stubGlobal('fetch', fetch);
 		const image = url();
-		expect(await webpAnimated(image)).toBe(animated);
-		expect(await webpAnimated(image)).toBe(animated);
+		expect(await imageAnimated(image)).toBe(animated);
+		expect(await imageAnimated(image)).toBe(animated);
 		expect(fetch).toHaveBeenCalledTimes(1);
 	});
+
+	const png = (...chunks: string[]) =>
+		Buffer.concat([
+			Buffer.from('89504e470d0a1a0a', 'hex'),
+			...chunks.map((type) => {
+				const chunk = Buffer.alloc(16);
+				chunk.writeUInt32BE(4);
+				chunk.write(type, 4);
+				return chunk;
+			})
+		]);
+
+	it.each([
+		['APNG', png('IHDR', 'acTL', 'IDAT'), true],
+		['PNG', png('IHDR', 'IDAT', 'acTL'), false],
+		['looping GIF', Buffer.from('GIF89a\0\0NETSCAPE2.0'), true],
+		['single frame GIF', Buffer.from('GIF89a\0\0\0\0'), false],
+		['JPEG', Buffer.from('ffd8ffe0', 'hex'), false]
+	])(
+		'reads %s from the file start, even when the range is ignored',
+		async (_, bytes, animated) => {
+			const body = Buffer.concat([bytes, Buffer.alloc(10_000)]);
+			vi.stubGlobal(
+				'fetch',
+				vi.fn(async () => new Response(body))
+			);
+			expect(await imageAnimated(url())).toBe(animated);
+		}
+	);
 
 	it('leaves motion unknown on missing or malformed files', async () => {
 		vi.stubGlobal(
 			'fetch',
 			vi.fn(async () => new Response('invalid'))
 		);
-		expect(await webpAnimated(url())).toBeUndefined();
+		expect(await imageAnimated(url())).toBeUndefined();
 	});
 });

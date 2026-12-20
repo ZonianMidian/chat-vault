@@ -310,10 +310,14 @@ describe('JilTV', () => {
 						}
 					]
 				})
-			]
+			],
+			'cdn.jiltv.app': [new Response(Buffer.from('89504e470d0a1a0a0000000049444154', 'hex'))]
 		});
 		const globals = await jiltv.globalBadges();
-		expect(fetch).toHaveBeenCalledTimes(1);
+		const queries = fetch.mock.calls.filter(
+			([input]) => new URL(input).host === 'api.jiltv.app'
+		);
+		expect(queries).toHaveLength(1);
 		expect(String(vi.mocked(globalThis.fetch).mock.calls[0][1]?.body)).toContain('designers');
 		expect(globals[0]).toMatchObject({
 			id,
@@ -353,6 +357,14 @@ describe('JilTV', () => {
 		});
 	});
 
+	const webp = (flags: number) => {
+		const bytes = Buffer.alloc(21);
+		bytes.write('RIFF');
+		bytes.write('WEBPVP8X', 8);
+		bytes[20] = flags;
+		return new Response(bytes, { status: 206 });
+	};
+
 	it('paints names with the texture, stroke and shadows and credits the designers', async () => {
 		const hash = 'a'.repeat(64);
 		const paint = {
@@ -381,10 +393,12 @@ describe('JilTV', () => {
 							...paint,
 							id: 'still',
 							data: { ...paint.data, texture: undefined, still: 0, stroke: null }
-						}
+						},
+						{ ...paint, id: 'static', data: { ...paint.data, texture: 'b'.repeat(64) } }
 					]
 				})
-			]
+			],
+			'cdn.jiltv.app': [webp(2), webp(0)]
 		});
 		const globals = await jiltv.globalPaints();
 		expect(globals[0]).toMatchObject({
@@ -406,6 +420,7 @@ describe('JilTV', () => {
 			animated: false,
 			style: { image: 'linear-gradient(#ff44a8ff, #ff44a8ff)', filter: expect.any(String) }
 		});
+		expect(globals[2]).toMatchObject({ id: 'static', animated: false });
 		await expect(jiltv.paint(id, { globals })).resolves.toMatchObject({
 			name: 'Paint',
 			owner: { platform: 'twitch', id: '123' },
