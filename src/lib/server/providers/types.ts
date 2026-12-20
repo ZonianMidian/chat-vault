@@ -3,17 +3,19 @@ import type {
 	ChannelData,
 	Channels,
 	Variant,
+	Paints,
 	Badges,
 	Emotes,
 	Origin,
+	Paint,
 	Badge,
 	Emote,
 	User,
 	Set
 } from '#lib/types/common.ts';
+import type { BadgeContext, EmoteContext, PaintContext } from './context';
 import type { EmoteSearchOptions } from '#lib/emotes/search.ts';
 import type { PageRequest, SearchPage } from '../emotes/pages';
-import type { BadgeContext, EmoteContext } from './context';
 import type { Translator } from '../i18n';
 
 /** Upload dates by emote ID, or by `setId/version` for badges */
@@ -63,6 +65,10 @@ export interface ServerProvider {
 	resolveBadge?(id: string, globals: Badges[]): Promise<string>;
 	globalBadges?(i18n: Translator): Promise<Badges[]>;
 
+	paint?(id: string, context: PaintContext): Promise<Paint>;
+	paintUsers?(id: string, page: number): Promise<Channels>;
+	globalPaints?(): Promise<Paints[]>;
+
 	channel?(login: string, i18n: Translator): Promise<ChannelData>;
 	/** Turns a login, handle or ID into the canonical login. Default: lowercase */
 	resolveChannel?(login: string): Promise<string>;
@@ -86,6 +92,8 @@ export interface ServerProvider {
 		/** How often each of the provider's emotes was used in a channel's chat */
 		channel?(channelId: string): Promise<UsageCounts>;
 		globalBadges?(): Promise<UsageCounts>;
+		/** Owners of each global paint, by paint ID */
+		globalPaints?(): Promise<UsageCounts>;
 		/** The usage source reads this platform channel's chat */
 		tracksChat?(channelId: string): boolean;
 	};
@@ -117,6 +125,9 @@ export type CachedCapability =
 	| 'badgeUsers'
 	| 'badge'
 	| 'globalBadges'
+	| 'paint'
+	| 'paintUsers'
+	| 'globalPaints'
 	| 'channel'
 	| 'resolveChannel'
 	| 'searchChannels'
@@ -126,6 +137,7 @@ export type CachedCapability =
 	| 'dates.globalEmotes'
 	| 'dates.globalBadges'
 	| 'usage.channel'
-	| 'usage.globalBadges';
+	| 'usage.globalBadges'
+	| 'usage.globalPaints';
 
 export const defineServerProvider = <const T extends ServerProvider>(provider: T): T => provider;

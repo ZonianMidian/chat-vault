@@ -2,8 +2,10 @@ import { getBTTVGlobalEmotes, getBTTVChannels, getBTTVEmotes, getBTTVEmote } fro
 import { getBTTVGlobalBadges, getBTTVBadgeUsers } from './badges.server';
 import { globalBadgeById } from '#lib/server/providers/globalBadge.ts';
 import { potatChannelUsage } from '#lib/server/sources/potat/index.ts';
+import { globalPaintById } from '#lib/server/providers/globalPaint.ts';
 import { defineServerProvider } from '#lib/server/providers/types.ts';
 import { searchBTTVEmotes } from './search.server';
+import { getBTTVPaints } from './paints.server';
 import { getBTTVSet } from './sets.server';
 
 export default defineServerProvider({
@@ -12,7 +14,9 @@ export default defineServerProvider({
 	globalBadges: getBTTVGlobalBadges,
 	badge: globalBadgeById('bttv', '99257753'),
 	badgeUsers: getBTTVBadgeUsers,
-	cache: { badge: false },
+	globalPaints: getBTTVPaints,
+	paint: globalPaintById('bttv', '99257753'),
+	cache: { badge: false, paint: false, globalPaints: false },
 	set: getBTTVSet,
 	searchEmotes: searchBTTVEmotes,
 	emoteChannels: (id, _page, before) => getBTTVChannels(id, before),

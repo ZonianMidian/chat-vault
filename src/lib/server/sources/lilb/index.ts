@@ -3,15 +3,19 @@ import type { UsageCounts } from '#lib/server/providers/types.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { policies, cached } from '#lib/server/cache.ts';
 
-export function get7TVBadgeLogins(id: string): Promise<string[]> {
-	return cached(`source:lilb:badge:${id}`, policies.list, async () => {
-		const source = '[LilB] 7TV Badge Users';
+type Cosmetic = 'badge' | 'paint';
+
+const label = (kind: Cosmetic) => (kind === 'badge' ? 'Badge' : 'Paint');
+
+function cosmeticLogins(kind: Cosmetic, id: string): Promise<string[]> {
+	return cached(`source:lilb:${kind}:${id}`, policies.list, async () => {
+		const source = `[LilB] 7TV ${label(kind)} Users`;
 		const data = await requestJson<{ users: string[] }>(
 			source,
-			`https://api.lilb.dev/cosmetic/badge/${encodeURIComponent(id)}`
+			`https://api.lilb.dev/cosmetic/${kind}/${encodeURIComponent(id)}`
 		);
 		if (!Array.isArray(data?.users)) throw new ProviderError(source, 502);
-		// Large badges list fewer logins than ownerCount. Only the listed users can be paged
+		// Large cosmetics list fewer logins than ownerCount. Only the listed users can be paged
 		return [
 			...new Set(
 				data.users
@@ -22,17 +26,26 @@ export function get7TVBadgeLogins(id: string): Promise<string[]> {
 	});
 }
 
-export async function get7TVBadgeOwners(): Promise<UsageCounts> {
-	const source = '[LilB] 7TV Badge Owners';
-	const data = await requestJson<{ badges: { id: string; count: number }[] }>(
+async function cosmeticOwners(kind: Cosmetic, keyOf: (id: string) => string): Promise<UsageCounts> {
+	const source = `[LilB] 7TV ${label(kind)} Owners`;
+	const data = await requestJson<Record<`${Cosmetic}s`, { id: string; count: number }[]>>(
 		source,
 		'https://api.lilb.dev/cosmetic/owners'
 	);
-	if (!Array.isArray(data?.badges)) throw new ProviderError(source, 502);
+	const list = data?.[`${kind}s`];
+	if (!Array.isArray(list)) throw new ProviderError(source, 502);
 
 	return Object.fromEntries(
-		data.badges
+		list
 			.filter((entry) => entry?.id && Number.isSafeInteger(entry.count) && entry.count >= 0)
-			.map(({ id, count }) => [`${id}/`, count])
+			.map(({ id, count }) => [keyOf(id), count])
 	);
 }
+
+export const get7TVBadgeLogins = (id: string) => cosmeticLogins('badge', id);
+
+export const get7TVPaintLogins = (id: string) => cosmeticLogins('paint', id);
+
+export const get7TVBadgeOwners = () => cosmeticOwners('badge', (id) => `${id}/`);
+
+export const get7TVPaintOwners = () => cosmeticOwners('paint', (id) => id);

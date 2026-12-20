@@ -48,6 +48,12 @@
 			width: 'w-32'
 		},
 		{
+			href: resolve('/paint/global'),
+			key: 'navbar.paints',
+			prefixes: ['/paint'],
+			width: 'w-32'
+		},
+		{
 			href: resolve('/channel/search'),
 			key: 'navbar.channels',
 			prefixes: ['/channel'],

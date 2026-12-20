@@ -353,6 +353,67 @@ describe('JilTV', () => {
 		});
 	});
 
+	it('paints names with the texture, stroke and shadows and credits the designers', async () => {
+		const hash = 'a'.repeat(64);
+		const paint = {
+			id,
+			name: 'Paint',
+			description: null,
+			assetBase: 'https://cdn.jiltv.app',
+			ownerCount: 2,
+			createdAt,
+			creator: null,
+			designers: [owner],
+			data: {
+				texture: hash,
+				fallback: '#ff44a8ff',
+				mapping: { mode: 'tile' },
+				stroke: { color: '#4a0028a0', width: 0.5 },
+				shadows: [{ x: 0, y: 0, blur: 4, color: '#ff1a8fd0' }]
+			}
+		};
+		responses({
+			'api.jiltv.app': [
+				reply({
+					paints: [
+						paint,
+						{
+							...paint,
+							id: 'still',
+							data: { ...paint.data, texture: undefined, still: 0, stroke: null }
+						}
+					]
+				})
+			]
+		});
+		const globals = await jiltv.globalPaints();
+		expect(globals[0]).toMatchObject({
+			provider: 'jiltv',
+			title: 'Paint',
+			animated: true,
+			uses: 2,
+			creator: { platform: 'twitch', id: '123' },
+			artists: [],
+			style: {
+				image: `url("https://cdn.jiltv.app/paints/${hash}.webp")`,
+				repeat: 'x',
+				filter: expect.stringMatching(
+					/^drop-shadow\(#4a0028a0 0\.5px 0px 0px\).* drop-shadow\(#ff1a8fd0 0px 0px 4px\)$/
+				)
+			}
+		});
+		expect(globals[1]).toMatchObject({
+			animated: false,
+			style: { image: 'linear-gradient(#ff44a8ff, #ff44a8ff)', filter: expect.any(String) }
+		});
+		await expect(jiltv.paint(id, { globals })).resolves.toMatchObject({
+			name: 'Paint',
+			owner: { platform: 'twitch', id: '123' },
+			uses: 2
+		});
+		await expect(jiltv.paint('missing', { globals })).rejects.toMatchObject({ status: 404 });
+	});
+
 	it('flattens global sets and loads the current version at all four scales', async () => {
 		responses({
 			'api.jiltv.app': [

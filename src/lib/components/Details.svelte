@@ -1,5 +1,13 @@
 <script lang="ts">
-	import type { Variant, Badges, Emotes, Origin, Badge, Emote } from '#lib/types/common.ts';
+	import type {
+		Variant,
+		Badges,
+		Emotes,
+		Origin,
+		Badge,
+		Emote,
+		Paint
+	} from '#lib/types/common.ts';
 	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
 	import { WandSparkles, BookText, Images, Users, Info } from '@lucide/svelte';
@@ -31,9 +39,9 @@
 		originLoading = false,
 		fileSizes = null
 	}: {
-		type: 'emote' | 'badge';
+		type: 'emote' | 'badge' | 'paint';
 		provider: string;
-		item?: Emote | Badge | null;
+		item?: Emote | Badge | Paint | null;
 		userDisplay?: 'tab' | 'count' | null;
 		createdAt?: Date | string | null;
 		deletedAt?: Date | string | null;
@@ -99,7 +107,8 @@
 			zero_width={emote?.zero_width ?? false}
 			global={item?.global ?? false}
 			unapproved={!!emote && emote.approved === false && !emote.deleted}
-			images={item?.images ?? []}
+			images={item && 'images' in item ? item.images : []}
+			paint={item && 'style' in item ? item.style : null}
 			color={item && 'color' in item ? item.color : undefined}
 			name={item?.name ?? ''}
 			isLoading={!item}
@@ -195,10 +204,15 @@
 						{provider}
 					/>
 				{:else if usersTotal && item}
-					<ChannelsTab isActive={activeTab === 'users'} id={item.id} {provider} />
+					<ChannelsTab
+						isActive={activeTab === 'users'}
+						id={item.id}
+						kind={type === 'paint' ? 'paint' : 'badge'}
+						{provider}
+					/>
 				{/if}
 
-				{#if showRelated}
+				{#if showRelated && type !== 'paint'}
 					<RelatedTab isActive={activeTab === 'related'} items={related} {type} />
 				{/if}
 

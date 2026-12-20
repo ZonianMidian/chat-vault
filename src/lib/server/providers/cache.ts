@@ -24,6 +24,9 @@ export const capabilityPolicies: Record<CachedCapability, CachePolicy> = {
 	badge: policies.entity,
 	badgeUsers: policies.list,
 	globalBadges: policies.globals,
+	paint: policies.entity,
+	paintUsers: policies.list,
+	globalPaints: policies.globals,
 	channel: policies.live,
 	resolveChannel: policies.static,
 	searchChannels: policies.live,
@@ -33,7 +36,8 @@ export const capabilityPolicies: Record<CachedCapability, CachePolicy> = {
 	'dates.globalEmotes': policies.dates,
 	'dates.globalBadges': policies.dates,
 	'usage.channel': policies.usage,
-	'usage.globalBadges': policies.usage
+	'usage.globalBadges': policies.usage,
+	'usage.globalPaints': policies.usage
 };
 
 type Capability = (...args: never[]) => Promise<unknown>;
@@ -120,6 +124,10 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		badgeUsers: wrap('badgeUsers', server.badgeUsers, (id, page) => `${id}:${page}`),
 		globalBadges: wrap('globalBadges', server.globalBadges, (i18n) => i18n.locale),
 
+		paint: wrap('paint', server.paint, (id) => id),
+		paintUsers: wrap('paintUsers', server.paintUsers, (id, page) => `${id}:${page}`),
+		globalPaints: wrap('globalPaints', server.globalPaints, () => 'all'),
+
 		channel: wrap('channel', server.channel, (login, i18n) => `${login}:${i18n.locale}`),
 		resolveChannel: wrap('resolveChannel', server.resolveChannel, (login) =>
 			login.toLowerCase()
@@ -148,7 +156,8 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		usage: usage && {
 			...usage,
 			channel: wrap('usage.channel', usage.channel, (channelId) => channelId),
-			globalBadges: wrap('usage.globalBadges', usage.globalBadges, () => 'all')
+			globalBadges: wrap('usage.globalBadges', usage.globalBadges, () => 'all'),
+			globalPaints: wrap('usage.globalPaints', usage.globalPaints, () => 'all')
 		}
 	};
 }

@@ -133,6 +133,18 @@ export function badgeUsage(
 		: Promise.resolve(null);
 }
 
+export function paintUsage(
+	provider: string,
+	deadline = USAGE_DEADLINE,
+	late?: LateUsage
+): Promise<null | UsageCounts> {
+	const counter = getServerProvider(provider)?.usage?.globalPaints;
+
+	return counter
+		? load(`paints:${provider}`, counter, deadline, { usage: late, key: provider })
+		: Promise.resolve(null);
+}
+
 export function withoutChannelCount<T extends Emotes>(emote: T): T {
 	if (emote.channelCount === undefined) return emote;
 	const copy = { ...emote };

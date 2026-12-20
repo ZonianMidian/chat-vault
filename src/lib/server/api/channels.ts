@@ -10,15 +10,21 @@ function pageNumber(query: URLSearchParams): number {
 	return Number(page);
 }
 
-export function badgeUsers(
-	name: string | null | undefined,
-	value: string | null | undefined,
-	query: URLSearchParams
-) {
-	const fetcher = getServerProvider(provider(name))?.badgeUsers;
-	if (!fetcher) throw new RequestError(400, 'error.provider');
-	return fetcher(identifier(value), pageNumber(query));
+function cosmeticUsers(kind: 'badgeUsers' | 'paintUsers') {
+	return (
+		name: string | null | undefined,
+		value: string | null | undefined,
+		query: URLSearchParams
+	) => {
+		const fetcher = getServerProvider(provider(name))?.[kind];
+		if (!fetcher) throw new RequestError(400, 'error.provider');
+		return fetcher(identifier(value), pageNumber(query));
+	};
 }
+
+export const badgeUsers = cosmeticUsers('badgeUsers');
+
+export const paintUsers = cosmeticUsers('paintUsers');
 
 export function emoteChannels(
 	name: string | null | undefined,

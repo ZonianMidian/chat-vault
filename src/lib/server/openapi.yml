@@ -18,6 +18,7 @@ servers:
 tags:
     - name: Emotes
     - name: Badges
+    - name: Paints
     - name: Channels
     - name: Sets
     - name: Documentation
@@ -79,6 +80,9 @@ paths:
                                                   badge: true
                                                   badgeUsers: false
                                                   globalBadges: true
+                                                  paint: false
+                                                  paintUsers: false
+                                                  globalPaints: false
                                                   channel: true
                                                   emoteChannels: false
                                                   set: true
@@ -553,6 +557,207 @@ paths:
                 '500': { $ref: '#/components/responses/InternalError' }
                 '503': { $ref: '#/components/responses/Unavailable' }
 
+    /api/paint/global:
+        get:
+            tags: [Paints]
+            operationId: listGlobalPaints
+            summary: List global paints
+            description: 'Includes __GLOBAL_PAINT_PROVIDERS__ when available.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List global paints
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalPaints' }
+                            examples:
+                                globals:
+                                    value:
+                                        paints:
+                                            - id: peach
+                                              title: Peach
+                                              provider: bttv
+                                              animated: true
+                                              style:
+                                                  image: url("https://raw.githubusercontent.com/night/BetterTTV/master/src/assets/username_effects/peach.png")
+                                                  filter: null
+                                                  opacity: null
+                                                  tile: 96
+                                                  animation: scroll
+                                                  outline: '#5c2a14'
+                                            - id: 01M90H8P86EWHBN83AQKD28K75
+                                              title: Fuchsia
+                                              provider: jiltv
+                                              description: null
+                                              animated: false
+                                              style:
+                                                  image: url("https://cdn.jiltv.app/paints/6bc66856e0ab81ed266ab9ab502039fcb2661d66b92a43f8dffeba92b51ff770-0.webp")
+                                                  filter: drop-shadow(#ff1a8fd0 0px 0px 4px) drop-shadow(#ff0a7a80 0px 0px 12px)
+                                                  opacity: null
+                                              uses: 2
+                                              createdAt: '2026-12-04T12:43:02.278Z'
+                                              creator:
+                                                  id: '884644063'
+                                                  username: Miheaa
+                                                  platform: twitch
+                                                  source: https://jiltv.app/users/01M6HJ78B3E4M8PSF8J37GEVJ7
+                                              artists: []
+                '304': { $ref: '#/components/responses/NotModified' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/paint/{provider}/{id}:
+        get:
+            tags: [Paints]
+            operationId: getPaint
+            summary: Look up a paint
+            description: >-
+                Use the paint ULID for 7TV or JilTV, or the lowercase effect name for BetterTTV.
+            parameters:
+                - $ref: '#/components/parameters/paintProvider'
+                - $ref: '#/components/parameters/paintId'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Look up a paint
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/PaintDetail' }
+                            examples:
+                                staffShine:
+                                    value:
+                                        provider: 7tv
+                                        id: 01FQB6K5T0000BDD0YMN21KEXX
+                                        paint:
+                                            id: 01FQB6K5T0000BDD0YMN21KEXX
+                                            provider: 7tv
+                                            name: Staff Shine
+                                            style:
+                                                image: url("https://wsrv.nl/?n=-1&url=https://cdn.7tv.app/paint/01FQB6K5T0000BDD0YMN21KEXX/layer/01JAMR1DWJ14HBYADTC6Q634WR/1x.webp")
+                                                filter: null
+                                                opacity: null
+                                            description: null
+                                            tags: []
+                                            animated: true
+                                            uses: 52
+                                            createdAt: '2021-12-20T05:56:24.000Z'
+                                            global: true
+                                            owner:
+                                                id: '503012119'
+                                                username: 7TVapp
+                                                source: https://twitch.tv/7TVapp
+                                                platform: twitch
+                                            source: null
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/paint/{provider}/{id}/users:
+        get:
+            tags: [Paints]
+            operationId: listPaintUsers
+            summary: List users of a paint
+            description: >-
+                Available for __PAINT_USER_PROVIDERS__. The total counts listed entries before missing
+                Twitch accounts are omitted, and can be less than the full owner count.
+            parameters:
+                - name: provider
+                  in: path
+                  required: true
+                  description: __PAINT_USER_PROVIDERS__.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '7tv'
+                - name: id
+                  in: path
+                  required: true
+                  description: Paint ID.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '01K3HG33JV0QFCZQWMGB4BCF4A'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Listed paint users, up to 18 per page
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                sevenTV:
+                                    value:
+                                        total: 5
+                                        list:
+                                            - id: '166427338'
+                                              username: ftk789
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/jtv_user_pictures/69bb4356-737c-4412-9d39-d7d1fa82772f-profile_image-150x150.png
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/paint/users:
+        get:
+            tags: [Paints]
+            operationId: queryPaintUsers
+            summary: List users of a paint by query parameters
+            description: >-
+                Equivalent to `/api/paint/{provider}/{id}/users`. Used by the site for pagination.
+            parameters:
+                - name: provider
+                  in: query
+                  required: true
+                  description: __PAINT_USER_PROVIDERS__.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '7tv'
+                - name: id
+                  in: query
+                  required: true
+                  description: Paint ID.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '01K3HG33JV0QFCZQWMGB4BCF4A'
+                - $ref: '#/components/parameters/page'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: Listed paint users, up to 18 per page
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache60' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/Channels' }
+                            examples:
+                                sevenTV:
+                                    value:
+                                        total: 5
+                                        list:
+                                            - id: '166427338'
+                                              username: ftk789
+                                              platform: twitch
+                                              avatar: https://static-cdn.jtvnw.net/jtv_user_pictures/69bb4356-737c-4412-9d39-d7d1fa82772f-profile_image-150x150.png
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '404': { $ref: '#/components/responses/NotFound' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
     /api/channel/search:
         get:
             tags: [Channels]
@@ -773,6 +978,13 @@ components:
             description: __BADGE_PROVIDERS__.
             schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
             example: 'kick'
+        paintProvider:
+            name: provider
+            in: path
+            required: true
+            description: __PAINT_PROVIDERS__.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: '7tv'
         setProvider:
             name: provider
             in: path
@@ -808,6 +1020,13 @@ components:
             description: Badge ID with up to two additional path segments.
             schema: { type: string, maxLength: 200, pattern: '^[\w-]+(/[\w-]+){0,2}$' }
             example: 'Flyby/1'
+        paintId:
+            name: id
+            in: path
+            required: true
+            description: Paint ID.
+            schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+            example: '01FQB6K5T0000BDD0YMN21KEXX'
         setId:
             name: id
             in: path
@@ -1087,6 +1306,9 @@ components:
                     badge,
                     badgeUsers,
                     globalBadges,
+                    paint,
+                    paintUsers,
+                    globalPaints,
                     channel,
                     emoteChannels,
                     set,
@@ -1097,6 +1319,9 @@ components:
                 badge: { type: boolean }
                 badgeUsers: { type: boolean }
                 globalBadges: { type: boolean }
+                paint: { type: boolean }
+                paintUsers: { type: boolean }
+                globalPaints: { type: boolean }
                 channel: { type: boolean }
                 emoteChannels: { type: boolean }
                 set: { type: boolean }
@@ -1364,6 +1589,83 @@ components:
                 type: { anyOf: [{ type: string }, { type: 'null' }] }
                 global: { type: boolean }
                 createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+        GlobalPaints:
+            type: object
+            required: [paints]
+            properties:
+                paints: { type: array, items: { $ref: '#/components/schemas/PaintSummary' } }
+        PaintStyle:
+            type: object
+            description: 'CSS for a name painted through `background-clip: text`.'
+            required: [image, filter, opacity]
+            properties:
+                image:
+                    type: string
+                    description: '`background-image` value. Empty for paints made only of filters.'
+                filter: { anyOf: [{ type: string }, { type: 'null' }] }
+                opacity: { anyOf: [{ type: number }, { type: 'null' }] }
+                tile:
+                    {
+                        type: integer,
+                        description: 'Square tile size in pixels, repeated and scrolled.'
+                    }
+                repeat:
+                    {
+                        type: string,
+                        enum: [x],
+                        description: 'Tiles horizontally at the text height.'
+                    }
+                animation: { type: string, enum: [scroll, shine] }
+                outline: { type: string, description: 'Color of a line around the letters.' }
+        PaintSummary:
+            type: object
+            required: [id, title, provider, style]
+            properties:
+                id: { type: string }
+                title: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                style: { $ref: '#/components/schemas/PaintStyle' }
+                description: { anyOf: [{ type: string }, { type: 'null' }] }
+                tags: { type: array, items: { type: string } }
+                animated: { type: boolean }
+                creator: { $ref: '#/components/schemas/User' }
+                artists:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+                    description: 'Additional paint designers, excluding the creator.'
+                createdAt: { anyOf: [{ type: string, format: date-time }, { type: 'null' }] }
+                uses:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'JilTV owners or 7TV owners counted by LilB. Missing when unknown.'
+        PaintDetail:
+            type: object
+            required: [provider, id, paint]
+            properties:
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                id: { type: string }
+                paint: { $ref: '#/components/schemas/Paint' }
+        Paint:
+            type: object
+            required: [id, name, provider, style, description, owner, createdAt, global, source]
+            properties:
+                id: { type: string }
+                name: { type: string }
+                provider: { $ref: '#/components/schemas/ProviderId' }
+                style: { $ref: '#/components/schemas/PaintStyle' }
+                description: { anyOf: [{ type: string }, { type: 'null' }] }
+                tags: { type: array, items: { type: string } }
+                animated: { type: boolean }
+                owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
+                artists:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+                    description: 'Additional paint designers, excluding the owner.'
+                uses:
+                    anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
+                    description: 'JilTV owners or 7TV owners counted by LilB.'
+                createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
+                global: { type: boolean }
+                source: { type: 'null' }
         SetDetail:
             type: object
             required: [provider, id, set]

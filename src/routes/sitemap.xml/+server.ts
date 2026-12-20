@@ -2,6 +2,7 @@ import type { RequestHandler } from './$types';
 
 import { fetchAllGlobalBadges } from '#lib/server/badges/fetchGlobals.ts';
 import { fetchAllGlobalEmotes } from '#lib/server/emotes/fetchGlobals.ts';
+import { fetchAllGlobalPaints } from '#lib/server/paints/fetchPaints.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
 import { publicText } from '#lib/server/response.ts';
 import { defaultLocale } from '#lib/i18n/index.ts';
@@ -20,6 +21,7 @@ const STATIC_PAGES = [
 	'/emote/global',
 	'/emote/search',
 	'/badge/global',
+	'/paint/global',
 	'/channel/search'
 ];
 
@@ -66,15 +68,19 @@ function render(origin: string, entries: Entry[]): string {
 }
 
 async function build(origin: string): Promise<string> {
-	const [emotes, badges] = await Promise.all([
+	const [emotes, badges, paints] = await Promise.all([
 		settle('Global emotes', fetchAllGlobalEmotes()),
-		settle('Global badges', fetchAllGlobalBadges(createTranslator(defaultLocale)))
+		settle('Global badges', fetchAllGlobalBadges(createTranslator(defaultLocale))),
+		settle('Global paints', fetchAllGlobalPaints())
 	]);
 
 	const entries: Entry[] = [
 		...STATIC_PAGES.map((path) => ({ path })),
 		...emotes.map((item) => ({ path: itemPath('emote', item), image: item.image })),
-		...badges.map((item) => ({ path: itemPath('badge', item), image: item.image }))
+		...badges.map((item) => ({ path: itemPath('badge', item), image: item.image })),
+		...paints.map(({ provider, id }) => ({
+			path: `/paint/${encodeURIComponent(provider)}/${encodeURIComponent(id)}`
+		}))
 	];
 
 	return render(origin, entries);

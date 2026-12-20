@@ -3,6 +3,9 @@ import type { ChannelProvider, ChannelData, Badges, Emotes, Set } from '#lib/typ
 /** Times used, by emote ID, or by `setId/version` for badges */
 export type UsageCounts = Record<string, number>;
 
+/** Anything with a usage counter */
+type Counted = Pick<Emotes, 'id' | 'provider' | 'uses'>;
+
 /** Counts that missed a page's deadline and were streamed after it, by provider */
 export type LateCounts = Record<string, UsageCounts>;
 
@@ -19,7 +22,7 @@ export const badgeKey = (badge: Pick<Badges, 'id' | 'version'>): string =>
  * With `fill`, items missing from `counts` get 0: use it only when every item was counted,
  * as in a channel's own chat
  */
-export function withUses<T extends Badges | Emotes>(
+export function withUses<T extends Counted>(
 	list: T[],
 	counts: null | UsageCounts | undefined,
 	keyOf: (item: T) => string = (item) => item.id,
@@ -108,7 +111,7 @@ export function withProviderCounts(
  * Streamed counts for a list that may mix providers; each item reads its provider's counts. With
  * `ifUsed`, a provider whose items were all unused gets no counters, as in `countsFor`
  */
-export function withLateUses<T extends Badges | Emotes>(
+export function withLateUses<T extends Counted>(
 	list: T[],
 	late: LateCounts,
 	keyOf: (item: T) => string = (item) => item.id,

@@ -111,6 +111,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: false,
 				globalBadges: true,
+				paint: false,
+				paintUsers: false,
+				globalPaints: false,
 				channel: true,
 				emoteChannels: false,
 				set: true,
@@ -121,6 +124,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: false,
 				globalBadges: false,
+				paint: false,
+				paintUsers: false,
+				globalPaints: false,
 				channel: true,
 				emoteChannels: false,
 				set: false,
@@ -131,6 +137,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: false,
 				globalBadges: true,
+				paint: false,
+				paintUsers: false,
+				globalPaints: false,
 				channel: true,
 				emoteChannels: false,
 				set: false,
@@ -141,6 +150,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: true,
 				globalBadges: true,
+				paint: true,
+				paintUsers: false,
+				globalPaints: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -151,6 +163,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: true,
 				globalBadges: true,
+				paint: false,
+				paintUsers: false,
+				globalPaints: false,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -161,6 +176,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: false,
 				globalBadges: true,
+				paint: true,
+				paintUsers: false,
+				globalPaints: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -171,6 +189,9 @@ describe('server registry', () => {
 				badge: true,
 				badgeUsers: true,
 				globalBadges: true,
+				paint: true,
+				paintUsers: true,
+				globalPaints: true,
 				channel: false,
 				emoteChannels: true,
 				set: true,
@@ -192,6 +213,9 @@ describe('automatic cache', () => {
 			expect(jobs).toContain(`${provider}:globalEmotes`);
 			expect(jobs).toContain(`${provider}:globalBadges:en`);
 		}
+		expect(jobs).toEqual(expect.arrayContaining(['7tv:globalPaints', 'jiltv:globalPaints']));
+		// Built in, with nothing to fetch
+		expect(jobs).not.toContain('bttv:globalPaints');
 	});
 
 	it('caches a capability that has no cache code of its own', async () => {

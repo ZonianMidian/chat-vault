@@ -1,4 +1,4 @@
-import type { Badges, Emotes } from '#lib/types/common.ts';
+import type { Paints, Badges, Emotes } from '#lib/types/common.ts';
 import type { Translator } from '#lib/server/i18n.ts';
 import type { Data } from '../sources/supibot/types';
 
@@ -10,6 +10,10 @@ export interface EmoteContext {
 export interface BadgeContext {
 	i18n: Translator;
 	globals: Badges[];
+}
+
+export interface PaintContext {
+	globals: Paints[];
 }
 
 export interface RelatedBadges {

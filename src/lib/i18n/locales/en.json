@@ -77,7 +77,7 @@
 		"pagination": "Pagination",
 		"previous_page": "Previous page",
 		"next_page": "Next page",
-		"toggle_background": "Change background",
+		"toggle_background": "Change Background",
 		"info": {
 			"label": "Information",
 			"created": "Created on",
@@ -87,6 +87,7 @@
 		"count": {
 			"emotes": "{count, plural, one {# emote} other {# emotes}}",
 			"badges": "{count, plural, one {# badge} other {# badges}}",
+			"paints": "{count, plural, one {# paint} other {# paints}}",
 			"uses": "{count, plural, one {{amount} use} other {{amount} uses}}",
 			"users": "{count, plural, one {{amount} user} other {{amount} users}}",
 			"channels": "{count, plural, one {{amount} channel} other {{amount} channels}}"
@@ -115,13 +116,15 @@
 	"global": {
 		"label": "Global",
 		"emote": "Global Emotes",
-		"badge": "Global Badges"
+		"badge": "Global Badges",
+		"paint": "Global Paints"
 	},
 	"search": {
 		"label": "Search",
 		"set": "Search sets...",
 		"emote": "Search emotes...",
 		"badge": "Search badges...",
+		"paint": "Search paints...",
 		"channel": "Search channels...",
 		"placeholder": "Search...",
 		"message": "You can search using a name or by entering a direct link.",
@@ -138,6 +141,7 @@
 		"sets": "Sets",
 		"emotes": "Emotes",
 		"badges": "Badges",
+		"paints": "Paints",
 		"channels": "Channels"
 	},
 	"construction": {
@@ -259,6 +263,19 @@
 			"membership": "{count, plural, =0 {New Member} =1 {Member: #-month} other {Member: #-months}}"
 		}
 	},
+	"paint": {
+		"label": "Paint",
+		"text": "Preview text",
+		"edit_text": "Click to change the text",
+		"color": {
+			"label": "Name Color",
+			"value": "Color value",
+			"area": "Saturation and brightness",
+			"area_value": "Saturation {saturation}%, brightness {brightness}%",
+			"hue": "Hue",
+			"format": "Color format"
+		}
+	},
 	"landing": {
 		"hero": {
 			"subtitle": "Your unified hub for chat elements across streaming platforms.",
@@ -298,6 +315,10 @@
 			"badges": {
 				"title": "Badge Directory",
 				"description": "View global badges from different platforms, including third-party badges, subscription tiers, special achievements, and event commemoratives."
+			},
+			"paints": {
+				"title": "Paint Directory",
+				"description": "Preview the username paints from BetterTTV, 7TV and JilTV, with their creators and how many users own each one."
 			},
 			"channels": {
 				"title": "Channel Search",

@@ -20,16 +20,19 @@ export interface RefreshJob {
 }
 
 /**
- * Global emotes, and global badges in each locale. Badge lists are keyed by locale: the default
+ * Global emotes and paints, and global badges in each locale. Badge lists are keyed by locale: the default
  * one is always kept warm, the others only once a visitor has cached them, so a locale nobody
  * reads costs no upstream requests
  */
 export function globalJobs(entries: readonly ServerEntry[], maxAge: number): RefreshJob[] {
-	return entries.flatMap(({ id, globalEmotes, globalBadges }) => {
+	return entries.flatMap(({ id, globalEmotes, globalBadges, globalPaints }) => {
 		const jobs: RefreshJob[] = [];
 
 		const emotes = revalidator(globalEmotes);
 		if (emotes) jobs.push({ name: `${id}:globalEmotes`, run: () => emotes({ maxAge }) });
+
+		const paints = revalidator(globalPaints);
+		if (paints) jobs.push({ name: `${id}:globalPaints`, run: () => paints({ maxAge }) });
 
 		const badges = revalidator(globalBadges);
 		if (badges) {

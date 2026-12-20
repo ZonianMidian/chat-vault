@@ -17,7 +17,13 @@
 		Tags,
 		Eye
 	} from '@lucide/svelte';
-	import { typeLabels, type Badge, type Emote, type User } from '#lib/types/common.ts';
+	import {
+		typeLabels,
+		type Badge,
+		type Emote,
+		type Paint,
+		type User
+	} from '#lib/types/common.ts';
 	import { getProvider } from '#lib/providers/index.ts';
 	import { channelLogin } from '#lib/utils/index.ts';
 	import { number, date, _ } from 'svelte-i18n';
@@ -34,8 +40,8 @@
 		createdAt = null,
 		deletedAt = null
 	}: {
-		item: Emote | Badge | null;
-		type: 'emote' | 'badge';
+		item: Emote | Badge | Paint | null;
+		type: 'emote' | 'badge' | 'paint';
 		isActive: boolean;
 		showUserCount: boolean;
 		createdAt?: Date | string | null;
@@ -46,7 +52,11 @@
 
 	const emote = $derived(type === 'emote' ? (item as Emote | null) : null);
 	const badge = $derived(type === 'badge' ? (item as Badge | null) : null);
-	const artists = $derived(emote?.artist ? [emote.artist] : (badge?.artists ?? []));
+	const paint = $derived(type === 'paint' ? (item as Paint | null) : null);
+
+	const cosmetic = $derived(badge ?? paint);
+	const listed = $derived(emote ?? badge);
+	const artists = $derived(emote?.artist ? [emote.artist] : (cosmetic?.artists ?? []));
 
 	const isDeleted = $derived(!!emote?.deleted || !!deletedAt);
 
@@ -116,39 +126,39 @@
 				/>
 			{/each}
 
-			{#if item.type}
+			{#if listed?.type}
 				<MenuContent
 					icon={Tags}
 					label="emote.info.type.label"
 					valueClass={value}
-					content={$_(typeLabels[item.type] ?? 'common.unknown')}
+					content={$_(typeLabels[listed.type] ?? 'common.unknown')}
 				/>
 			{/if}
 
-			{#if item.cost}
+			{#if listed?.cost}
 				<MenuContent
 					icon={Coins}
 					label="badge.info.cost"
 					valueClass={value}
-					content={$_('badge.bits', { values: { cost: item.cost } })}
+					content={$_('badge.bits', { values: { cost: listed.cost } })}
 				/>
 			{/if}
 
-			{#if item.tier}
+			{#if listed?.tier}
 				<MenuContent
 					icon={Coins}
 					label="emote.info.tier"
 					valueClass={value}
-					content={String(item.tier)}
+					content={String(listed.tier)}
 				/>
 			{/if}
 
-			{#if badge?.animated != null}
+			{#if cosmetic?.animated != null}
 				<MenuContent
 					icon={Film}
 					label="badge.info.animated"
 					valueClass={value}
-					content={badge.animated ? $_('common.yes') : $_('common.no')}
+					content={cosmetic.animated ? $_('common.yes') : $_('common.no')}
 				/>
 			{/if}
 
@@ -161,21 +171,21 @@
 				/>
 			{/if}
 
-			{#if showUserCount && badge?.uses != null}
+			{#if showUserCount && cosmetic?.uses != null}
 				<MenuContent
 					icon={Users}
 					label="badge.info.users"
 					valueClass="text-ink-info"
-					content={$number(badge.uses)}
+					content={$number(cosmetic.uses)}
 				/>
 			{/if}
 
-			{#if badge?.description && badge.description !== badge.name}
+			{#if cosmetic?.description && cosmetic.description !== cosmetic.name}
 				<MenuContent
 					icon={TextInitial}
 					label="badge.info.description"
 					valueClass={value}
-					content={badge.description}
+					content={cosmetic.description}
 				/>
 			{/if}
 
@@ -198,16 +208,16 @@
 				/>
 			{/if}
 
-			{#if item.setId}
+			{#if listed?.setId}
 				<MenuContent
 					icon={Folder}
 					label="emote.info.set"
 					internalHref={resolve('/set/[provider]/[id]', {
-						provider: item.provider,
-						id: item.setId
+						provider: listed.provider,
+						id: listed.setId
 					})}
 					valueClass={linkValue}
-					content={item.setId}
+					content={listed.setId}
 				/>
 			{/if}
 		{/if}

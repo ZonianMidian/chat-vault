@@ -44,7 +44,10 @@ export function filterEmotes(emotes: Emotes[], search: string): Emotes[] {
 	);
 }
 
-export function filterBadges(badges: Badges[], search: string): Badges[] {
+export function filterBadges<T extends Pick<Badges, 'id' | 'title' | 'provider'>>(
+	badges: T[],
+	search: string
+): T[] {
 	const term = normalizeText(search.trim());
 	if (!term) return badges;
 

@@ -33,6 +33,8 @@ function check(meta: ProviderMeta, server: ServerProvider | undefined): ServerEn
 		);
 	}
 	assert(!server.badgeUsers || server.badge, `${id}: "badgeUsers" needs "badge"`);
+	assert(!server.paint === !server.globalPaints, `${id}: "paint" and "globalPaints" go together`);
+	assert(!server.paintUsers || server.paint, `${id}: "paintUsers" needs "paint"`);
 	assert(
 		!server.liveChannels || server.searchChannels,
 		`${id}: "liveChannels" needs "searchChannels"`
@@ -86,6 +88,9 @@ export const capabilities = (entry: ServerEntry) => ({
 	badge: !!entry.badge,
 	badgeUsers: !!entry.badgeUsers,
 	globalBadges: !!entry.globalBadges,
+	paint: !!entry.paint,
+	paintUsers: !!entry.paintUsers,
+	globalPaints: !!entry.globalPaints,
 	channel: !!entry.channel,
 	emoteChannels: !!entry.emoteChannels,
 	set: !!entry.set,

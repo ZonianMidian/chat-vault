@@ -3,6 +3,7 @@
 		GitPullRequest,
 		ExternalLink,
 		ArrowRight,
+		Paintbrush,
 		RotateCcw,
 		Languages,
 		Target,
@@ -79,6 +80,15 @@
 			badge: 'bg-primary/15 text-ink-primary',
 			border: 'hover:border-primary/35',
 			cta: 'text-ink-primary'
+		},
+		{
+			titleKey: 'landing.features.paints.title',
+			descKey: 'landing.features.paints.description',
+			href: resolve('/paint/global'),
+			icon: Paintbrush,
+			badge: 'bg-peach/15 text-ink-peach',
+			border: 'hover:border-peach/35',
+			cta: 'text-ink-peach'
 		},
 		{
 			titleKey: 'landing.features.channels.title',
@@ -341,7 +351,7 @@
 			</p>
 		</div>
 
-		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
 			{#each features as feature, i (feature.href)}
 				{@const Icon = feature.icon}
 				<a

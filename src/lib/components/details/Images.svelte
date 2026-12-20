@@ -4,21 +4,29 @@
 </script>
 
 <script lang="ts">
+	import { DEFAULT_PAINT_TEXT, type PaintStyle, cleanPaintText } from '#lib/utils/paints.ts';
 	import { Layers2, EyeOff, Globe, Moon, Sun } from '@lucide/svelte';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { getImageSizes, imageRules } from '#lib/utils/images.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { debounce } from '#lib/utils/debounce.ts';
 	import { isDarkMode } from '#lib/tools/theme.ts';
+	import { parseColor } from '#lib/utils/color.ts';
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
 	import ImagePreview from '#lib/components/details/ImagePreview.svelte';
+	import ColorPicker from '#lib/components/paint/ColorPicker.svelte';
+	import PaintName from '#lib/components/paint/PaintName.svelte';
 
 	let {
 		type,
 		provider,
 		images = [],
+		paint = null,
 		color,
 		name = '',
 		zero_width = false,
@@ -27,9 +35,10 @@
 		isLoading = false,
 		fileSizes = null
 	}: {
-		type: 'emote' | 'badge';
+		type: 'emote' | 'badge' | 'paint';
 		provider: string;
 		images?: string[];
+		paint?: PaintStyle | null;
 		color?: string;
 		name?: string;
 		zero_width?: boolean;
@@ -43,18 +52,52 @@
 
 	const rules = $derived(imageRules(provider));
 
-	const sizes = $derived(getImageSizes(type, provider));
+	const sizes = $derived(type === 'paint' ? [] : getImageSizes(type, provider));
 
 	const files = pending<FileSizes>(() => fileSizes, null);
-	const proxied = $derived(!!rules.noCors?.includes(type));
+	const proxied = $derived(type !== 'paint' && !!rules.noCors?.includes(type));
 
 	let darkBackground = $state<boolean | null>(null);
 
-	onMount(() =>
-		isDarkMode.subscribe((value) => {
-			darkBackground = value;
-		})
+	let paintText = $state(cleanPaintText(page.url.searchParams.get('t')) || DEFAULT_PAINT_TEXT);
+	let customColor = $state(parseColor(page.url.searchParams.get('c')));
+	const themeColor = $derived(darkBackground === false ? '#4C4F69' : '#CDD6F4');
+	const paintColor = $derived(customColor ?? (darkBackground === null ? undefined : themeColor));
+
+	function shareParam(key: 't' | 'c', value: string | null) {
+		const url = new URL(location.href);
+		if (value) url.searchParams.set(key, value);
+		else url.searchParams.delete(key);
+		if (url.href === location.href) return;
+
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		replaceState(url, page.state);
+	}
+
+	function setText(text: string) {
+		paintText = text;
+		shareParam('t', text === DEFAULT_PAINT_TEXT ? null : text);
+	}
+
+	const shareColor = debounce(
+		(color: string | null) => shareParam('c', color?.slice(1) ?? null),
+		300
 	);
+
+	function setColor(color: string | null) {
+		customColor = color;
+		shareColor(color);
+	}
+
+	onMount(() => {
+		const unsubscribe = isDarkMode.subscribe((value) => {
+			darkBackground = value;
+		});
+		return () => {
+			unsubscribe();
+			shareColor.cancel();
+		};
+	});
 </script>
 
 <div
@@ -110,10 +153,17 @@
 			</div>
 		{/if}
 	</div>
-	<div class="absolute top-2 right-2">
+	<div class="absolute top-2 right-2 flex items-center gap-1">
 		{#if isLoading || darkBackground === null}
 			<div class="skeleton h-9 w-9 rounded-full"></div>
 		{:else}
+			{#if type === 'paint'}
+				<ColorPicker
+					color={customColor ?? themeColor}
+					isDefault={!customColor}
+					onchange={setColor}
+				/>
+			{/if}
 			<button
 				type="button"
 				class="still:transition-none hover:bg-base-content/10 flex size-11 cursor-pointer items-center justify-center rounded-full opacity-75 transition-[background-color,opacity,transform] duration-150 hover:opacity-100 focus-visible:opacity-100 active:scale-[0.97] sm:size-9"
@@ -137,7 +187,13 @@
 		{/if}
 	</div>
 	<div class="flex flex-wrap content-center items-baseline justify-center gap-x-10 gap-y-5 py-6">
-		{#if isLoading}
+		{#if type === 'paint'}
+			{#if isLoading || !paint}
+				<div class="skeleton h-10 w-56"></div>
+			{:else}
+				<PaintName {paint} text={paintText} color={paintColor} onchange={setText} />
+			{/if}
+		{:else if isLoading}
 			{#each sizes as { width, height }, i (i)}
 				<div class="flex h-auto flex-col items-center justify-center">
 					<div style="width: {width}px; height: {height}px;">

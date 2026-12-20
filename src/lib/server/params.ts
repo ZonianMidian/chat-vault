@@ -28,13 +28,19 @@ export function redirectToCanonical(url: URL, current: string[], canonical: stri
 	redirect(308, encodeURI(`/${prefix}/${canonical.join('/')}`) + url.search);
 }
 
-export function searchParams(url: URL): URLSearchParams {
+export function searchParams(
+	url: URL,
+	aliases: Record<string, string> = { query: 'q' }
+): URLSearchParams {
 	const params = new URLSearchParams(url.searchParams);
-	const query = params.get('query');
-	if (query !== null) {
-		params.delete('query');
-		if (!params.has('q')) params.set('q', query);
-		redirect(308, `${url.pathname}?${params}`);
+	let renamed = false;
+	for (const [long, short] of Object.entries(aliases)) {
+		const value = params.get(long);
+		if (value === null) continue;
+		params.delete(long);
+		if (!params.has(short)) params.set(short, value);
+		renamed = true;
 	}
+	if (renamed) redirect(308, `${url.pathname}?${params}`);
 	return params;
 }

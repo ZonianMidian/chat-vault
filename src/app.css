@@ -546,3 +546,35 @@ html {
 		transform: none;
 	}
 }
+
+.paint-text {
+	background-clip: text;
+	-webkit-background-clip: text;
+	background-size: 100% 100%;
+	background-position: center;
+	background-repeat: no-repeat;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+@keyframes paint-scroll {
+	to {
+		background-position: calc(var(--paint-tile) * -1) calc(var(--paint-tile) * -1);
+	}
+}
+
+@keyframes paint-shine {
+	0% {
+		background-position: 200% 0;
+	}
+	50%,
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:not([data-motion='on']) .paint-text {
+		animation: none;
+	}
+}

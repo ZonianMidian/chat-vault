@@ -1,5 +1,5 @@
-<script lang="ts" generics="T extends Emotes | Badges">
-	import type { Badges, Emotes } from '#lib/types/common.ts';
+<script lang="ts" generics="T extends Emotes | Badges | Paints">
+	import type { Paints, Badges, Emotes } from '#lib/types/common.ts';
 	import type { SortFields } from '#lib/utils/sort.ts';
 
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
@@ -10,6 +10,7 @@
 	import { locale, _ } from 'svelte-i18n';
 	import { page } from '$app/state';
 
+	import PaintGrid from '#lib/components/paint/PaintGrid.svelte';
 	import ListToolbar from '#lib/components/ListToolbar.svelte';
 	import SearchError from '#lib/components/SearchError.svelte';
 	import FilterEmpty from '#lib/components/FilterEmpty.svelte';
@@ -30,7 +31,7 @@
 		placeholder: string;
 		items?: T[] | null;
 		filter: (items: T[], search: string) => T[];
-		linkPrefix: 'emote' | 'badge';
+		linkPrefix: 'emote' | 'badge' | 'paint';
 		nameKey?: string;
 		versionKey?: string | null;
 		placeholderGroups?: number;
@@ -110,7 +111,11 @@
 			<div class="space-y-4">
 				{#each Array.from({ length: placeholderGroups }, (_, i) => i) as index (index)}
 					<Collapsible isLoading={true}>
-						<ImageGrid isLoading={true} placeholderCount={36} />
+						{#if linkPrefix === 'paint'}
+							<PaintGrid isLoading={true} />
+						{:else}
+							<ImageGrid isLoading={true} placeholderCount={36} />
+						{/if}
 					</Collapsible>
 				{/each}
 			</div>
@@ -129,7 +134,16 @@
 							counter={counter(list.length, total)}
 							onToggle={() => (closed[provider] = !closed[provider])}
 						>
-							<ImageGrid items={list} {linkPrefix} {nameKey} {versionKey} />
+							{#if linkPrefix === 'paint'}
+								<PaintGrid items={list as Paints[]} />
+							{:else}
+								<ImageGrid
+									items={list as (Emotes | Badges)[]}
+									{linkPrefix}
+									{nameKey}
+									{versionKey}
+								/>
+							{/if}
 						</Collapsible>
 					{/if}
 				{/each}

@@ -67,6 +67,27 @@ const tokens: [string, string][] = [
 		)
 	],
 	[
+		'__PAINT_PROVIDERS__',
+		names(
+			having((entry) => entry.paint),
+			'or'
+		)
+	],
+	[
+		'__PAINT_USER_PROVIDERS__',
+		names(
+			having((entry) => entry.paintUsers),
+			'or'
+		)
+	],
+	[
+		'__GLOBAL_PAINT_PROVIDERS__',
+		names(
+			having((entry) => entry.globalPaints),
+			'and'
+		)
+	],
+	[
 		'__GLOBAL_BADGE_PROVIDERS__',
 		names(
 			having((entry) => entry.globalBadges),

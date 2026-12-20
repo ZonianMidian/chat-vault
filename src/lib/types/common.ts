@@ -1,4 +1,5 @@
 import type { ProviderId } from '#lib/providers/index.ts';
+import type { PaintStyle } from '#lib/utils/paints.ts';
 
 export interface Emote {
 	id: string;
@@ -260,6 +261,37 @@ export interface Badge extends BadgeMetadata {
 	type?: string | null;
 	global: boolean;
 	createdAt: Date | null;
+}
+
+export interface Paints {
+	id: string;
+	title: string;
+	provider: string;
+	style: PaintStyle;
+	description?: string | null;
+	tags?: string[];
+	animated?: boolean;
+	creator?: User;
+	artists?: User[];
+	/** Users who own it, from the provider or an external source */
+	uses?: number | null;
+	createdAt?: string | null;
+}
+
+export interface Paint {
+	id: string;
+	name: string;
+	provider: string;
+	style: PaintStyle;
+	description: string | null;
+	tags?: string[];
+	animated?: boolean;
+	owner: User | null;
+	artists?: User[];
+	uses?: number | null;
+	createdAt: Date | null;
+	global: true;
+	source: null;
 }
 
 export interface LocaleInfo {

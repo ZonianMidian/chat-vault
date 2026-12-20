@@ -12,12 +12,14 @@
 		isActive,
 		provider,
 		id,
-		initial
+		initial,
+		kind = 'badge'
 	}: {
 		isActive: boolean;
 		provider: string;
 		id: string;
 		initial?: Channels;
+		kind?: 'badge' | 'paint';
 	} = $props();
 
 	const pageLimit = $derived(
@@ -55,7 +57,7 @@
 			const cursor = channels.at(-1)?.posId;
 			if (cursor) query += `&before=${encodeURIComponent(cursor)}`;
 
-			const path = initial ? 'emote/channels' : 'badge/users';
+			const path = initial ? 'emote/channels' : `${kind}/users`;
 			const res = await fetch(`/api/${path}?${query}`);
 			if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
@@ -71,7 +73,7 @@
 		} catch (err) {
 			requestedPages[page] = false;
 			failed = true;
-			console.error(initial ? '[Emote] Channels:' : '[Badge] Users:', err);
+			console.error(initial ? '[Emote] Channels:' : `[${kind}] Users:`, err);
 			return false;
 		} finally {
 			isLoading = false;
