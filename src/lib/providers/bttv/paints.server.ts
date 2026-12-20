@@ -1,75 +1,178 @@
+import type { PaintMotion, PaintStyle } from '#lib/utils/paints.ts';
 import type { Paints } from '#lib/types/common.ts';
 
+import {
+	type Declarations,
+	classDeclarations,
+	type Stylesheet,
+	parseStylesheet,
+	simpleClasses,
+	splitTopLevel,
+	resolveVars,
+	isSafeValue
+} from '#lib/server/css.ts';
+import { ProviderError, requestOk } from '#lib/server/http.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
 
-const TEXTURES =
-	'https://raw.githubusercontent.com/night/BetterTTV/master/src/assets/username_effects';
-
-/** Texture files and the color of the line around their letters */
-const textures: [file: string, outline: string][] = [
-	['peach.png', '#5c2a14'],
-	['glacier.png', '#166258'],
-	['arcane.png', '#2c1e84'],
-	['phoenix.png', '#52000e'],
-	['intergalactic.png', '#4e316c'],
-	['crimson.png', '#3a0610'],
-	['abyss.png', '#14247a'],
-	['supernova.png', '#702838'],
-	['evergreen.png', '#0e4a1e'],
-	['sakura.png', '#8c2a63'],
-	['midas.png', '#674911'],
-	['iridescence.png', '#2f395f'],
-	['onyx.png', '#050506']
-];
-
-const capitalized = (id: string) => id[0].toUpperCase() + id.slice(1);
-
 /**
- * BetterTTV Pro username effects. It has no API for them, the looks match
- * https://github.com/night/BetterTTV/tree/master/src/assets/username_effects
+ * BetterTTV Pro username effects have no API. They are read from the extension's source, so new
+ * effects show up without changes here
  */
-export const getBTTVPaints = async (): Promise<Paints[]> => [
-	{
-		id: 'flare',
-		title: 'Flare',
-		provider: 'bttv',
-		animated: false,
-		style: {
-			image: 'linear-gradient(75deg, transparent 40%, color-mix(in srgb, var(--user-color) 20%, white) 50%, transparent 60%)',
-			filter: null,
-			opacity: null,
-			animation: 'shine'
-		}
-	},
-	...(await Promise.all(
-		textures.map(async ([file, outline]): Promise<Paints> => {
-			const id = file.slice(0, file.lastIndexOf('.'));
-			const url = `${TEXTURES}/${file}`;
+const REPOSITORY = 'https://raw.githubusercontent.com/night/BetterTTV/master/src';
+const STYLES = `${REPOSITORY}/common/styles/UsernameEffects.module.css`;
+const FILTERS = `${REPOSITORY}/common/utils/username-effect-filters.jsx`;
+const CONSTANTS = `${REPOSITORY}/constants.js`;
+
+const SOURCE = '[BetterTTV] Username Effects';
+
+async function download(url: string): Promise<string> {
+	const response = await requestOk(SOURCE, url);
+	return response.text();
+}
+
+/** Values of `export const UsernameEffects = {...}`, the effects a user can pick */
+function effectIds(source: string): string[] {
+	const list = source.match(/\bUsernameEffects\s*=\s*\{([^}]*)\}/)?.[1] ?? '';
+	return [...list.matchAll(/:\s*['"]([\w-]+)['"]/g)].map(([, id]) => id);
+}
+
+/** `'filter-id': '#color'` pairs of the outline filters */
+function outlineColors(source: string): Map<string, string> {
+	const pairs = source.matchAll(/['"]([\w-]+)['"]\s*:\s*['"](#[\da-f]{3,8})['"]/gi);
+	return new Map([...pairs].map(([, id, color]) => [id, color]));
+}
+
+/** Asset paths are relative to `src`, as the extension's bundler resolves them */
+const assetUrl = (path: string): string | null =>
+	/^[\w-]+(\/[\w.-]+)*$/.test(path) && !path.includes('..') ? `${REPOSITORY}/${path}` : null;
+
+function backgroundImage(value: string): string | null {
+	let valid = true;
+	const image = value.replace(/url\(\s*['"]?([^'")]*)['"]?\s*\)/g, (_, path: string) => {
+		const url = /^https:\/\/[^\s"]+$/.test(path) ? path : assetUrl(path);
+		if (!url) valid = false;
+		return `url("${url}")`;
+	});
+	return valid ? image : null;
+}
+
+const toDropShadows = (shadows: string): string =>
+	splitTopLevel(shadows, ',')
+		.map((shadow) => `drop-shadow(${shadow})`)
+		.join(' ');
+
+const TIME = /^(-?[\d.]+)(m?s)$/;
+const EASING =
+	/^(linear|ease|ease-in|ease-out|ease-in-out|step-start|step-end|(cubic-bezier|steps)\([\d.,\s-]+\))$/;
+
+/** Endless `background-position` animations, the only kind the effects use */
+function motion(animation: string, sheet: Stylesheet, vars: Declarations): PaintMotion | null {
+	const tokens: string[] = animation.match(/[\w-]+\([^)]*\)|\S+/g) ?? [];
+	const name = tokens.find((token) => sheet.keyframes.has(token));
+	if (!name || !tokens.includes('infinite')) return null;
+
+	const time = tokens.map((token) => token.match(TIME)).find(Boolean);
+	const duration = time ? Number(time[1]) * (time[2] === 's' ? 1000 : 1) : 0;
+	if (!(duration > 0)) return null;
+
+	const frames = sheet.keyframes.get(name)!.flatMap(({ offsets, declarations }) => {
+		const value = declarations.get('background-position');
+		const position = value && resolveVars(value, vars);
+		return position ? offsets.map((offset) => ({ offset, position })) : [];
+	});
+	if (frames.length < 2) return null;
+
+	return {
+		duration,
+		easing: tokens.find((token) => EASING.test(token)) ?? 'ease',
+		frames: frames.sort((a, b) => a.offset - b.offset)
+	};
+}
+
+function effectStyle(
+	sheet: Stylesheet,
+	name: string,
+	outlines: Map<string, string>
+): PaintStyle | null {
+	const declarations = classDeclarations(sheet, name);
+	const read = (property: string): string | null => {
+		const value = declarations.get(property);
+		const resolved = value && resolveVars(value, declarations);
+		return resolved && isSafeValue(resolved)
+			? resolved.replace(/\bcurrentColor\b/gi, 'var(--user-color)')
+			: null;
+	};
+
+	const image = read('background-image');
+	const background = image && backgroundImage(image);
+	const shadow = read('text-shadow');
+	let outline: string | undefined;
+	const filters = splitTopLevel(read('filter') ?? '', ' ').filter((filter) => {
+		const id = filter.match(/^url\(\s*['"]?#([\w-]+)['"]?\s*\)$/)?.[1];
+		if (!id) return filter !== 'none';
+		outline ??= outlines.get(id);
+		return false;
+	});
+	if (shadow && shadow !== 'none') filters.push(toDropShadows(shadow));
+	if (!background && !filters.length && !outline) return null;
+
+	const position = read('background-position');
+	const size = read('background-size');
+	const repeat = read('background-repeat');
+	const animation = read('animation');
+	const moving = animation && motion(animation, sheet, declarations);
+
+	return {
+		image: background ?? '',
+		filter: filters.join(' ') || null,
+		opacity: null,
+		...((position || size || repeat) && {
+			layout: {
+				position: position ?? '0% 0%',
+				size: size ?? 'auto',
+				repeat: repeat ?? 'repeat'
+			}
+		}),
+		...(moving && { motion: moving }),
+		...(outline && { outline })
+	};
+}
+
+const imageUrls = (image: string): string[] =>
+	[...image.matchAll(/url\("([^"]+)"\)/g)].map(([, url]) => url);
+
+const title = (name: string): string =>
+	name
+		.split(/[-_]/)
+		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+		.join(' ');
+
+export async function getBTTVPaints(): Promise<Paints[]> {
+	const [styles, filters, constants] = await Promise.all(
+		[STYLES, FILTERS, CONSTANTS].map(download)
+	);
+	const sheet = parseStylesheet(styles);
+	const outlines = outlineColors(filters);
+	const classes = simpleClasses(sheet);
+	const ids = effectIds(constants).filter((id) => classes.includes(id));
+
+	const effects = ids.flatMap((name) => {
+		const style = effectStyle(sheet, name, outlines);
+		return style ? [{ name, style }] : [];
+	});
+	if (!effects.length) throw new ProviderError(SOURCE, 502);
+
+	return Promise.all(
+		effects.map(async ({ name, style }): Promise<Paints> => {
+			const images = await Promise.all(imageUrls(style.image).map(imageAnimated));
 			return {
-				id,
-				title: capitalized(id),
+				id: name,
+				title: title(name),
 				provider: 'bttv',
-				animated: (await imageAnimated(url)) ?? false,
-				style: {
-					image: `url("${url}")`,
-					filter: null,
-					opacity: null,
-					tile: 96,
-					animation: 'scroll',
-					outline
-				}
+				style,
+				// Moving backgrounds count as animated, as do textures with frames of their own
+				animated: !!style.motion || images.includes(true)
 			};
 		})
-	)),
-	{
-		id: 'glow',
-		title: 'Glow',
-		provider: 'bttv',
-		animated: false,
-		style: {
-			image: '',
-			filter: 'drop-shadow(0 0 10px color-mix(in srgb, var(--user-color) 80%, transparent))',
-			opacity: null
-		}
-	}
-];
+	);
+}

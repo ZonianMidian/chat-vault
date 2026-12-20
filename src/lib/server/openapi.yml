@@ -586,8 +586,16 @@ paths:
                                                   image: url("https://raw.githubusercontent.com/night/BetterTTV/master/src/assets/username_effects/peach.png")
                                                   filter: null
                                                   opacity: null
-                                                  tile: 96
-                                                  animation: scroll
+                                                  layout:
+                                                      position: center
+                                                      size: 96px 96px
+                                                      repeat: repeat
+                                                  motion:
+                                                      duration: 16000
+                                                      easing: linear
+                                                      frames:
+                                                          - { offset: 0, position: 0px 0px }
+                                                          - { offset: 1, position: -96px -96px }
                                                   outline: '#5c2a14'
                                             - id: 01M90H8P86EWHBN83AQKD28K75
                                               title: Fuchsia
@@ -1604,18 +1612,35 @@ components:
                     description: '`background-image` value. Empty for paints made only of filters.'
                 filter: { anyOf: [{ type: string }, { type: 'null' }] }
                 opacity: { anyOf: [{ type: number }, { type: 'null' }] }
-                tile:
-                    {
-                        type: integer,
-                        description: 'Square tile size in pixels, repeated and scrolled.'
-                    }
                 repeat:
                     {
                         type: string,
                         enum: [x],
                         description: 'Tiles horizontally at the text height.'
                     }
-                animation: { type: string, enum: [scroll, shine] }
+                layout:
+                    type: object
+                    description: 'CSS lists with one value per layer of `image`.'
+                    required: [position, size, repeat]
+                    properties:
+                        position: { type: string }
+                        size: { type: string }
+                        repeat: { type: string }
+                motion:
+                    type: object
+                    description: 'Endless `background-position` animation.'
+                    required: [duration, easing, frames]
+                    properties:
+                        duration: { type: number, description: 'Milliseconds per loop.' }
+                        easing: { type: string }
+                        frames:
+                            type: array
+                            items:
+                                type: object
+                                required: [offset, position]
+                                properties:
+                                    offset: { type: number, minimum: 0, maximum: 1 }
+                                    position: { type: string }
                 outline: { type: string, description: 'Color of a line around the letters.' }
         PaintSummary:
             type: object

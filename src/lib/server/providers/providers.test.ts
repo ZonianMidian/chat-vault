@@ -1199,3 +1199,121 @@ describe('global badges', () => {
 		});
 	});
 });
+
+describe('BetterTTV username effects', () => {
+	const styles = `
+.glow {
+  text-shadow: 0 0 20px color-mix(in srgb, currentColor 80%, transparent);
+}
+/* a comment { with braces } */
+@keyframes flareSweep {
+  0% { background-position: 200% center, center; }
+  50%, 100% { background-position: -200% center, center; }
+}
+.flare {
+  --flare-duration: 8s;
+  --flare-angle: 75deg;
+  --bttv-username-effect-animation: flareSweep var(--flare-duration) linear infinite;
+  background-image:
+    linear-gradient(var(--flare-angle), transparent 40%, white 50%, transparent 60%),
+    linear-gradient(currentColor, currentColor);
+  background-size: 200% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 200% center, center;
+  animation: var(--bttv-username-effect-animation);
+}
+@keyframes effectSweep {
+  0% { background-position: 0px 0px; }
+  100% { background-position: -96px -96px; }
+}
+.peach, .onyx {
+  --effect-duration: 16s;
+  --background-size: 96px 96px;
+  background-size: var(--background-size);
+  background-position: center;
+  background-repeat: repeat;
+  animation: effectSweep var(--effect-duration) linear infinite;
+}
+.peach { background-image: url(assets/username_effects/peach.png); filter: url(#stroke-peach); }
+.onyx { background-image: url(assets/username_effects/onyx.png); }
+.reducedMotion .peach { animation: none; }
+.wave { display: inline-block; }`;
+	const filters = `const COLORS = {
+  'stroke-peach': '#5c2a14', // from peach.png
+};`;
+	const constants = `export const UsernameEffects = {
+  GLOW: 'glow',
+  FLARE: 'flare',
+  PEACH: 'peach',
+  ONYX: 'onyx',
+  MISSING: 'missing',
+};
+export const UsernameHoverEffects = { WAVE: 'wave' };`;
+	const repository = 'https://raw.githubusercontent.com/night/BetterTTV/master/src';
+
+	it('reads the effects, their motion and outline from the extension source', async () => {
+		const { getBTTVPaints } = await import('#lib/providers/bttv/paints.server.ts');
+		const fetch = vi.fn(async (input: string | URL) => {
+			const url = String(input);
+			if (url.endsWith('.css')) return new Response(styles);
+			if (url.endsWith('.jsx')) return new Response(filters);
+			if (url.endsWith('constants.js')) return new Response(constants);
+			const still = Buffer.from('89504e470d0a1a0a0000000049444154', 'hex');
+			return new Response(still);
+		});
+		vi.stubGlobal('fetch', fetch);
+
+		const paints = await getBTTVPaints();
+		expect(paints.map(({ id }) => id)).toEqual(['glow', 'flare', 'peach', 'onyx']);
+		expect(paints[0]).toMatchObject({
+			title: 'Glow',
+			animated: false,
+			style: {
+				image: '',
+				filter: 'drop-shadow(0 0 20px color-mix(in srgb, var(--user-color) 80%, transparent))'
+			}
+		});
+		expect(paints[1]).toMatchObject({
+			animated: true,
+			style: {
+				image: expect.stringMatching(
+					/^linear-gradient\(75deg, .*\), linear-gradient\(var\(--user-color\), var\(--user-color\)\)$/
+				),
+				layout: { size: '200% 100%, 100% 100%', repeat: 'no-repeat' },
+				motion: {
+					duration: 8000,
+					easing: 'linear',
+					frames: [
+						{ offset: 0, position: '200% center, center' },
+						{ offset: 0.5, position: '-200% center, center' },
+						{ offset: 1, position: '-200% center, center' }
+					]
+				}
+			}
+		});
+		expect(paints[2]).toMatchObject({
+			title: 'Peach',
+			animated: true,
+			style: {
+				image: `url("${repository}/assets/username_effects/peach.png")`,
+				filter: null,
+				outline: '#5c2a14',
+				layout: { position: 'center', size: '96px 96px', repeat: 'repeat' },
+				motion: {
+					duration: 16000,
+					frames: [{ position: '0px 0px' }, { position: '-96px -96px' }]
+				}
+			}
+		});
+		expect(paints[3].style).not.toHaveProperty('outline');
+	});
+
+	it('fails when the source has no effects', async () => {
+		const { getBTTVPaints } = await import('#lib/providers/bttv/paints.server.ts');
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('.wave { display: inline-block; }'))
+		);
+		await expect(getBTTVPaints()).rejects.toMatchObject({ status: 502 });
+	});
+});

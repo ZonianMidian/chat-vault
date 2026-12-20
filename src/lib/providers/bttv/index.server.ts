@@ -16,7 +16,7 @@ export default defineServerProvider({
 	badgeUsers: getBTTVBadgeUsers,
 	globalPaints: getBTTVPaints,
 	paint: globalPaintById('bttv', '99257753'),
-	cache: { badge: false, paint: false, globalPaints: false },
+	cache: { badge: false, paint: false },
 	set: getBTTVSet,
 	searchEmotes: searchBTTVEmotes,
 	emoteChannels: (id, _page, before) => getBTTVChannels(id, before),

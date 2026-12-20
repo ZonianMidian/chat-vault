@@ -1,10 +1,15 @@
 <script lang="ts">
-	import { type PaintStyle, outlineId } from '#lib/utils/paints.ts';
+	import { type PaintStyle, motionKeyframes, outlineId } from '#lib/utils/paints.ts';
 
 	let { styles }: { styles: PaintStyle[] } = $props();
 
 	const outlines = $derived([...new Set(styles.flatMap((style) => style.outline ?? []))]);
+	const keyframes = $derived(motionKeyframes(styles));
 </script>
+
+{#if keyframes}
+	<svelte:element this={'style'}>{keyframes}</svelte:element>
+{/if}
 
 {#if outlines.length}
 	<svg width="0" height="0" class="absolute" aria-hidden="true">

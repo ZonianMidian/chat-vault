@@ -1,14 +1,22 @@
+export interface PaintMotion {
+	/** ms per loop, repeated forever */
+	duration: number;
+	easing: string;
+	/** `background-position` at each offset, from 0 to 1 */
+	frames: { offset: number; position: string }[];
+}
+
 /** CSS for a name painted with a provider's paint, built on the server from its design */
 export interface PaintStyle {
 	/** `background-image` value, one entry per layer. Empty for paints made only of filters */
 	image: string;
 	filter: string | null;
 	opacity: number | null;
-	/** Square tile size in px, repeated and scrolled */
-	tile?: number;
 	/** Tiles horizontally at the text's height */
 	repeat?: 'x';
-	animation?: 'scroll' | 'shine';
+	/** CSS lists with one value per layer of `image` */
+	layout?: { position: string; size: string; repeat: string };
+	motion?: PaintMotion;
 	/** Color of a line drawn around the letters by an SVG filter */
 	outline?: string;
 }
@@ -17,29 +25,58 @@ export const outlineId = (color: string): string => `paint-outline-${color.repla
 
 export const hasPaintImages = ({ image }: PaintStyle): boolean => image.includes('url(');
 
+/** FNV-1a, so equal motions share one `@keyframes` */
+function hash(value: string): string {
+	let result = 0x811c9dc5;
+	for (let i = 0; i < value.length; i++) {
+		result = Math.imul(result ^ value.charCodeAt(i), 0x01000193);
+	}
+	return (result >>> 0).toString(36);
+}
+
+export const motionName = ({ frames }: PaintMotion): string =>
+	`paint-motion-${hash(JSON.stringify(frames))}`;
+
+const isSafeCss = (value: string): boolean => /^[\w\s%.,()+-]*$/.test(value);
+
+/** `@keyframes` rules for the motions of `styles`. Values are checked, they end up in `<style>` */
+export function motionKeyframes(styles: PaintStyle[]): string {
+	const rules = new Map<string, string>();
+	for (const { motion } of styles) {
+		if (!motion?.frames.every(({ position }) => isSafeCss(position))) continue;
+		const frames = motion.frames
+			.filter(({ offset }) => Number.isFinite(offset))
+			.map(
+				({ offset, position }) =>
+					`${+(offset * 100).toFixed(3)}%{background-position:${position}}`
+			);
+		rules.set(motionName(motion), frames.join(''));
+	}
+	return [...rules].map(([name, frames]) => `@keyframes ${name}{${frames}}`).join('');
+}
+
 /** Inline style for `.paint-text`. `color` is the name color some paints blend with */
 export function paintCss(style: PaintStyle, color = 'var(--color-base-content)'): string {
-	const { image, filter, opacity, tile, repeat, animation, outline } = style;
+	const { image, filter, opacity, repeat, layout, motion, outline } = style;
 	const rules = [`--user-color: ${color}`, `background-color: ${color}`];
 	const filters = [outline && `url(#${outlineId(outline)})`, filter].filter(Boolean);
 
 	if (image) rules.push(`background-image: ${image}`);
 	if (filters.length) rules.push(`filter: ${filters.join(' ')}`);
 	if (opacity !== null) rules.push(`opacity: ${opacity}`);
-	if (tile) {
-		rules.push(
-			`--paint-tile: ${tile}px`,
-			'background-size: var(--paint-tile) var(--paint-tile)'
-		);
-		rules.push('background-position: 0 0', 'background-repeat: repeat');
+	if (layout) {
+		rules.push(`background-position: ${layout.position}`, `background-size: ${layout.size}`);
+		rules.push(`background-repeat: ${layout.repeat}`);
 	}
 	if (repeat === 'x') {
 		rules.push('background-size: auto 100%', 'background-position: 0 0');
 		rules.push('background-repeat: repeat-x');
 	}
-	if (animation === 'scroll') rules.push('animation: paint-scroll 16s linear infinite');
-	if (animation === 'shine') {
-		rules.push('background-size: 200% 100%', 'animation: paint-shine 8s linear infinite');
+	// The paint's own look, not page motion: it beats the `!important` of the animations setting
+	if (motion && isSafeCss(motion.easing)) {
+		rules.push(
+			`animation: ${motionName(motion)} ${motion.duration}ms ${motion.easing} infinite !important`
+		);
 	}
 
 	return rules.join('; ');
