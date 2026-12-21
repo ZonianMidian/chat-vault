@@ -1,9 +1,11 @@
 <script lang="ts">
 	import type { LateCounts } from '#lib/utils/usage.ts';
 
+	import { formatProviders } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { filterBadges } from '#lib/utils/index.ts';
 	import { withLateUses } from '#lib/utils/usage.ts';
+	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
 
 	import ProviderGroups from '#lib/components/ProviderGroups.svelte';
@@ -20,7 +22,9 @@
 	title={$_('global.paint')}
 	path="/paint/global"
 	pageType="CollectionPage"
-	description={$_('landing.features.paints.description')}
+	description={$_('landing.features.paints.description', {
+		values: { providers: formatProviders(page.data.locale, page.data.paintProviders) }
+	})}
 	breadcrumbs={[{ name: $_('navbar.paints') }]}
 />
 

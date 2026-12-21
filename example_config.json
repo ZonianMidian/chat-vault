@@ -12,8 +12,8 @@
 		"translate": 15
 	},
 	"analytics": {
-		"script": "https://intel.supa.sh/script.js",
-		"websiteId": "7c39eae3-171b-4105-88c5-0ec018ee5a34"
+		"script": "",
+		"websiteId": ""
 	},
 	"redis": {
 		"enabled": true,
@@ -42,7 +42,7 @@
 		"betterttv": ""
 	},
 	"twitch": {
-		"clientId": "",
+		"clientId": "kimne78kx3ncx6brgo4mv6wki5h1ko",
 		"oauth": ""
 	},
 	"log": {

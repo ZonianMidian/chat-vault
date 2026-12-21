@@ -36,7 +36,7 @@ pnpm start
 ## Configuration
 
 The app reads `config.json` from the working directory. Set `CHAT_VAULT_CONFIG` to use another file path.
-Omitted keys use the defaults in [src/lib/server/config.ts](src/lib/server/config.ts); [example_config.json](example_config.json) lists them all. Keep credentials out of version control.
+Omitted keys, at any depth, use the values in [example_config.json](example_config.json), which is bundled into the build. Keep credentials out of version control.
 
 | Key                    | Purpose                                                                                         |
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
@@ -66,7 +66,7 @@ Omitted keys use the defaults in [src/lib/server/config.ts](src/lib/server/confi
 | `youtube.invidious`    | Optional Invidious instance (domain or address) used as another fallback.                       |
 | `youtube.cookie`       | Optional `Cookie` header of a signed-in youtube.com session, for data YouTube hides from bots.  |
 | `auth.betterttv`       | Optional BetterTTV token for authenticated requests.                                            |
-| `twitch.clientId`      | Optional Client-Id for Twitch GraphQL. Empty uses the public one of the Twitch website.         |
+| `twitch.clientId`      | Client-Id for Twitch GraphQL. The default one, from the Twitch website, works without a token.  |
 | `twitch.oauth`         | Optional OAuth token sent to Twitch GraphQL. Leave empty unless Twitch starts rejecting guests. |
 | `log.level`            | Minimum log level (`debug`, `info`, `warn` or `error`). `debug` logs every upstream request.    |
 | `log.slowRequest`      | Milliseconds before an upstream request counts as slow.                                         |

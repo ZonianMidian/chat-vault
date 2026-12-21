@@ -4,8 +4,6 @@ import { config } from '#lib/server/config.ts';
 import { log } from '#lib/server/logger.ts';
 
 const ENDPOINT = 'https://gql.twitch.tv/gql';
-/** Twitch website's Client-Id, works for public queries without a token */
-const WEB_CLIENT_ID = 'kimne78kx3ncx6brgo4mv6wki5h1ko';
 
 interface GqlError {
 	message?: string;
@@ -27,7 +25,7 @@ export async function twitchGql<T>(
 ): Promise<T> {
 	const headers: Record<string, string> = {
 		'Content-Type': 'application/json',
-		'Client-Id': config.twitch.clientId || WEB_CLIENT_ID,
+		'Client-Id': config.twitch.clientId,
 		...(locale && languageHeaders(locale))
 	};
 	if (config.twitch.oauth) headers.Authorization = `OAuth ${config.twitch.oauth}`;

@@ -83,6 +83,10 @@ const byId = new Map(providers.map((entry) => [entry.id, entry]));
 
 export const getServerProvider = (id: string): ServerEntry | null => byId.get(id) ?? null;
 
+export const paintProviders: readonly string[] = providers
+	.filter((entry) => entry.paint)
+	.map(({ id }) => id);
+
 /** What `/api/providers` lists under `supports` */
 export const capabilities = (entry: ServerEntry) => ({
 	badge: !!entry.badge,

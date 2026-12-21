@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import example from '../../../example_config.json';
 import { resolve } from 'node:path';
 
 export interface AppConfig {
@@ -46,7 +47,6 @@ export interface AppConfig {
 		betterttv: string;
 	};
 	twitch: {
-		/** Empty uses the Twitch website's Client-Id */
 		clientId: string;
 		/** Token without the "OAuth " prefix */
 		oauth: string;
@@ -57,27 +57,7 @@ export interface AppConfig {
 	};
 }
 
-const defaults: AppConfig = {
-	server: { host: '0.0.0.0', port: 4935, origin: '', addressHeader: '' },
-	limits: { api: 120, search: 60, channels: 60, translate: 15 },
-	analytics: { script: '', websiteId: '' },
-	redis: {
-		enabled: true,
-		host: '127.0.0.1',
-		port: 6379,
-		username: '',
-		password: '',
-		db: 0,
-		tls: false,
-		keyPrefix: 'cv:'
-	},
-	cache: { staleAfter: 300, globalsMaxAge: 3600 },
-	http: { timeout: 15000, userAgent: '' },
-	youtube: { apiKey: '', invidious: '', cookie: '' },
-	auth: { betterttv: '' },
-	twitch: { clientId: '', oauth: '' },
-	log: { level: 'info', slowRequest: 5000 }
-};
+const defaults = example as AppConfig;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -109,9 +89,7 @@ function loadConfig(): AppConfig {
 	const path = resolve(process.cwd(), process.env.CHAT_VAULT_CONFIG ?? 'config.json');
 
 	if (!existsSync(path)) {
-		console.warn(
-			`[Config] ${path} not found, using defaults. Copy example_config.json to config.json.`
-		);
+		console.warn(`[Config] ${path} not found, using the defaults from example_config.json.`);
 		return defaults;
 	}
 

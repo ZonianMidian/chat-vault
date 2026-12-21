@@ -318,7 +318,7 @@
 			},
 			"paints": {
 				"title": "Directorio de Pinturas",
-				"description": "Previsualiza las pinturas de nombre de BetterTTV, 7TV y JilTV, con sus creadores y cuántos usuarios tiene cada una."
+				"description": "Previsualiza las pinturas de nombre de {providers}, con sus creadores y cuántos usuarios tiene cada una."
 			},
 			"channels": {
 				"title": "Búsqueda de Canales",

@@ -21,6 +21,7 @@ declare global {
 			locale: string;
 			theme: 'dark' | 'light' | null;
 			locales: LocaleInfo[];
+			paintProviders: readonly string[];
 		}
 	}
 }

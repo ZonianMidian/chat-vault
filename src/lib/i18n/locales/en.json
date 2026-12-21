@@ -318,7 +318,7 @@
 			},
 			"paints": {
 				"title": "Paint Directory",
-				"description": "Preview the username paints from BetterTTV, 7TV and JilTV, with their creators and how many users own each one."
+				"description": "Preview the username paints from {providers}, with their creators and how many users own each one."
 			},
 			"channels": {
 				"title": "Channel Search",

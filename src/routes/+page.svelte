@@ -45,7 +45,6 @@
 	const thirdParty = listOf('extension');
 	const providerListClass =
 		'grid grid-cols-6 gap-4 sm:gap-6 [&>a]:col-span-2 [&>a:nth-child(3n+1):last-child]:col-start-3 [&>a:nth-child(3n+1):nth-last-child(2)]:col-start-2';
-	const channelNames = $derived(formatProviders(page.data.locale, channelPlatforms));
 
 	const dataProviders = [
 		{
@@ -84,6 +83,7 @@
 		{
 			titleKey: 'landing.features.paints.title',
 			descKey: 'landing.features.paints.description',
+			providers: page.data.paintProviders,
 			href: resolve('/paint/global'),
 			icon: Paintbrush,
 			badge: 'bg-peach/15 text-ink-peach',
@@ -93,6 +93,7 @@
 		{
 			titleKey: 'landing.features.channels.title',
 			descKey: 'landing.features.channels.description',
+			providers: channelPlatforms,
 			href: resolve('/channel/search'),
 			icon: Users,
 			badge: 'bg-accent/15 text-ink-accent',
@@ -374,7 +375,13 @@
 					</h3>
 
 					<p class="text-muted flex-1 text-sm leading-relaxed md:text-base">
-						{$_(feature.descKey, { values: { providers: channelNames } })}
+						{$_(feature.descKey, {
+							values: {
+								providers:
+									feature.providers &&
+									formatProviders(page.data.locale, feature.providers)
+							}
+						})}
 					</p>
 
 					<span

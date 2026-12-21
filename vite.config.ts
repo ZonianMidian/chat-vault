@@ -7,8 +7,10 @@ import adapter from '@sveltejs/adapter-node';
 import tailwindcss from '@tailwindcss/vite';
 
 const configPath = process.env.CHAT_VAULT_CONFIG ?? 'config.json';
-const port: number =
-	(existsSync(configPath) && JSON.parse(readFileSync(configPath, 'utf8')).server?.port) || 4935;
+const read = (path: string) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
+const { port } = { ...read('example_config.json').server, ...read(configPath).server } as {
+	port: number;
+};
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
 

@@ -1,10 +1,11 @@
 import { readFileSync, existsSync } from 'node:fs';
 
 const configPath = process.env.CHAT_VAULT_CONFIG ?? 'config.json';
-const { server = {} } = existsSync(configPath) ? JSON.parse(readFileSync(configPath, 'utf8')) : {};
+const read = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {});
+const server = { ...read('example_config.json').server, ...read(configPath).server };
 
-process.env.HOST ??= server.host || '0.0.0.0';
-process.env.PORT ??= String(server.port || 4935);
+process.env.HOST ??= server.host;
+process.env.PORT ??= String(server.port);
 if (server.origin) process.env.ORIGIN ??= server.origin;
 if (server.addressHeader) process.env.ADDRESS_HEADER ??= server.addressHeader;
 
