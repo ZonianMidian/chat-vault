@@ -50,15 +50,15 @@ it('understands the thousands of both languages', () => {
 	expect(sortItems(shuffled, 'name-asc', fields, 'es').map(({ title }) => title)).toEqual(bits);
 });
 
-it('sorts by uses, with the ties by name and the unknown ones always last', () => {
+it('sorts by uses, with the ties by name and the unknown ones last in their order', () => {
 	expect(titles('uses-desc')).toEqual([
 		'Oso',
 		'Tier 2',
 		'Tier 10',
 		'Beta',
 		'Ñandú',
-		'alpha',
-		'zeta'
+		'zeta',
+		'alpha'
 	]);
 	expect(titles('uses-asc')).toEqual([
 		'Beta',
@@ -66,13 +66,13 @@ it('sorts by uses, with the ties by name and the unknown ones always last', () =
 		'Tier 2',
 		'Tier 10',
 		'Oso',
-		'alpha',
-		'zeta'
+		'zeta',
+		'alpha'
 	]);
 });
 
-it('sorts by creation date, with invalid or missing dates last', () => {
-	const unknown = ['alpha', 'Oso', 'Tier 2', 'zeta'];
+it('sorts by creation date, with invalid or missing dates last in their order', () => {
+	const unknown = ['zeta', 'Tier 2', 'alpha', 'Oso'];
 	expect(titles('date-desc')).toEqual(['Beta', 'Tier 10', 'Ñandú', ...unknown]);
 	expect(titles('date-asc')).toEqual(['Ñandú', 'Tier 10', 'Beta', ...unknown]);
 });

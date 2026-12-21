@@ -72,7 +72,7 @@ export function availableSortModes<Item>(
 export const effectiveSort = (mode: SortMode, available: readonly SortMode[]): SortMode =>
 	available.includes(mode) ? mode : 'default';
 
-/** Unknown values sort last in both directions, names break ties */
+/** Unknown values sort last in both directions, in the order of the provider. Names break ties */
 export function sortItems<Item>(
 	items: readonly Item[],
 	mode: SortMode,
@@ -96,7 +96,7 @@ export function sortItems<Item>(
 		const x = values.get(a);
 		const y = values.get(b);
 		if (x === undefined || y === undefined) {
-			return Number(x === undefined) - Number(y === undefined) || byName(a, b);
+			return Number(x === undefined) - Number(y === undefined);
 		}
 		return direction * (x - y) || byName(a, b);
 	});
