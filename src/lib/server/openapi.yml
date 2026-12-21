@@ -7,7 +7,7 @@ info:
 
         - GET responses allow cross-origin reads. Use `Accept: application/json` at the API root.
         - Provider IDs are case-insensitive. Aliases include __ALIASES__.
-        - Each IPv4 address or IPv6 /64 shares 120 JSON requests per fixed minute by default. Searches share an additional 60 per minute. Channel details and both emote channel lists share another 60. These limits are configurable. The YAML document is exempt.
+        - Each IPv4 address or IPv6 /64 shares 120 JSON requests per fixed minute by default. Searches share an additional 60 per minute. Channel details, emote channel lists and badge and paint user lists share another 60. These limits are configurable. The YAML document is exempt.
         - Public GETs include Cache-Control and an ETag. Repeat a tag with If-None-Match to receive 304 when unchanged. Large responses can use gzip. Cached upstream data may be served during refreshes or outages.
         - Errors use `{"error":{"status":404,"message":"Resource not found"}}`. Unknown API paths return 404. After a 429 wait the number of seconds in Retry-After.
     license:
@@ -279,7 +279,9 @@ paths:
             tags: [Emotes]
             operationId: listEmoteChannels
             summary: List channels using an emote
-            description: 'Use page for __PAGED_PROVIDERS__. For __CURSOR_PROVIDERS__ pass the last posId as before.'
+            description: >-
+                Up to 18 channels per page. Use page for __PAGED_PROVIDERS__. For __CURSOR_PROVIDERS__ pass
+                the last posId as before. Pages stop at __PAGE_LIMITS__, later ones return 400.
             parameters:
                 - $ref: '#/components/parameters/sharingProvider'
                 - $ref: '#/components/parameters/sharedId'
@@ -468,8 +470,9 @@ paths:
             summary: List users of a badge
             description: >-
                 Available for __BADGE_USER_PROVIDERS__. BetterTTV only lists member badges.
-                The total counts listed entries before missing Twitch accounts are omitted.
-                For 7TV this can be less than the full owner count.
+                Pages hold up to 18 users and are built in order, so a page far past the furthest one
+                built so far returns 400: request the pages before it first. The total counts every
+                owner minus the entries found without a Twitch account so far, and is exact on the last page.
             parameters:
                 - name: provider
                   in: path
@@ -677,8 +680,10 @@ paths:
             operationId: listPaintUsers
             summary: List users of a paint
             description: >-
-                Available for __PAINT_USER_PROVIDERS__. The total counts listed entries before missing
-                Twitch accounts are omitted, and can be less than the full owner count.
+                Available for __PAINT_USER_PROVIDERS__.
+                Pages hold up to 18 users and are built in order, so a page far past the furthest one
+                built so far returns 400: request the pages before it first. The total counts every
+                owner minus the entries found without a Twitch account so far, and is exact on the last page.
             parameters:
                 - name: provider
                   in: path

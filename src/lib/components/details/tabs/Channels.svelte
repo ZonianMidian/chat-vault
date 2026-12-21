@@ -22,19 +22,35 @@
 		kind?: 'badge' | 'paint';
 	} = $props();
 
-	const pageLimit = $derived(
-		initial ? (getProvider(provider)?.emoteChannels?.pageLimit ?? Infinity) : Infinity
-	);
+	const upstream = $derived(getProvider(provider)?.emoteChannels);
+	// Only emote channels stop early, user lists page through every owner
+	const pageLimit = $derived((initial && upstream?.pageLimit) || Infinity);
 
 	// svelte-ignore state_referenced_locally
 	let channels = $state.raw<Channel[]>(initial?.list ?? []);
+	// svelte-ignore state_referenced_locally
+	let fetched = initial?.list.length ? 1 : 0;
+	// svelte-ignore state_referenced_locally
+	let received = initial?.list.length ?? 0;
+	// svelte-ignore state_referenced_locally
+	let exhausted = $state(!upstream || (initial?.list.length ?? 0) >= (initial?.total ?? 0));
 	let userPages = $state<Record<number, Channels>>({});
-	let isLoading = $state(false);
+	let usersTotal = $state(0);
+	let waiting = $state(false);
+	let failed = $state(false);
 	let currentPage = $state(1);
 
-	const requestedPages: Record<number, boolean> = {};
+	const userRequests: Record<number, Promise<boolean>> = {};
+	let queue = Promise.resolve(true);
 
-	const total = $derived(initial?.total ?? userPages[1]?.total ?? 0);
+	// Channels the emote provider filters out are filled from its next page, so the total is exact once it runs out
+	const total = $derived(
+		initial
+			? exhausted
+				? channels.length
+				: Math.max(initial.total, channels.length)
+			: usersTotal
+	);
 	const maxPage = $derived(Math.min(pageLimit, Math.ceil(total / CHANNELS_PER_PAGE)));
 	const pageChannels = $derived(
 		initial
@@ -42,53 +58,93 @@
 			: (userPages[currentPage]?.list ?? [])
 	);
 
-	let failed = $state(false);
-
-	async function loadPage(page: number): Promise<boolean> {
-		if (requestedPages[page]) return true;
-
-		requestedPages[page] = true;
-		isLoading = true;
-		failed = false;
+	async function loadUpstream(): Promise<boolean> {
+		const page = fetched + 1;
+		let query = `provider=${provider}&id=${encodeURIComponent(id)}&page=${page}`;
+		const cursor = channels.at(-1)?.posId;
+		if (cursor) query += `&before=${encodeURIComponent(cursor)}`;
 
 		try {
-			let query = `provider=${provider}&id=${encodeURIComponent(id)}&page=${page}`;
-
-			const cursor = channels.at(-1)?.posId;
-			if (cursor) query += `&before=${encodeURIComponent(cursor)}`;
-
-			const path = initial ? 'emote/channels' : `${kind}/users`;
-			const res = await fetch(`/api/${path}?${query}`);
+			const res = await fetch(`/api/emote/channels?${query}`);
 			if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-
 			const result: Channels = await res.json();
-			if (!initial) {
-				userPages[page] = result;
-				return true;
-			}
-			const known = new Set(channels.map((channel) => channel.id));
 
+			const known = new Set(channels.map((channel) => channel.id));
 			channels = [...channels, ...result.list.filter((channel) => !known.has(channel.id))];
+			fetched = page;
+			received += result.list.length;
+			// Page sizes differ between providers, so the end is where the count or the list runs out
+			exhausted =
+				!result.list.length || page >= pageLimit || received >= (initial?.total ?? 0);
 			return true;
 		} catch (err) {
-			requestedPages[page] = false;
-			failed = true;
-			console.error(initial ? '[Emote] Channels:' : `[${kind}] Users:`, err);
+			console.error('[Emote] Channels:', err);
 			return false;
-		} finally {
-			isLoading = false;
 		}
 	}
 
+	/** Loads emote channels in order until `count` are known or the provider runs out */
+	function fill(count: number): Promise<boolean> {
+		queue = queue.then(async () => {
+			while (channels.length < count && !exhausted) {
+				if (!(await loadUpstream())) return false;
+			}
+			return true;
+		});
+		return queue;
+	}
+
+	function loadUsers(page: number): Promise<boolean> {
+		userRequests[page] ??= (async () => {
+			try {
+				const query = `provider=${provider}&id=${encodeURIComponent(id)}&page=${page}`;
+				const res = await fetch(`/api/${kind}/users?${query}`);
+				if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+
+				const result: Channels = await res.json();
+				userPages[page] = result;
+				usersTotal = result.total;
+				return true;
+			} catch (err) {
+				delete userRequests[page];
+				console.error(`[${kind}] Users:`, err);
+				return false;
+			}
+		})();
+		return userRequests[page];
+	}
+
+	const load = (page: number) => (initial ? fill(page * CHANNELS_PER_PAGE) : loadUsers(page));
+
+	/** The next page is always ready, and every second page starts on the two after it */
+	function preload(page: number) {
+		if (initial) void fill((page + (page % 2 ? 1 : 2)) * CHANNELS_PER_PAGE);
+		else if (page < maxPage) void loadUsers(page + 1);
+	}
+
+	const ready = (page: number) =>
+		initial ? exhausted || channels.length >= page * CHANNELS_PER_PAGE : !!userPages[page];
+
+	async function open(page: number) {
+		failed = false;
+		if (!ready(page)) {
+			waiting = true;
+			const ok = await load(page);
+			waiting = false;
+			if (!ok) {
+				failed = true;
+				return;
+			}
+		}
+
+		if (page > Math.max(maxPage, 1)) return;
+		currentPage = page;
+		preload(page);
+	}
+
 	// Stay on the current page if the next one fails
-	async function nextPage() {
-		if (currentPage >= maxPage || isLoading) return;
-
-		const target = currentPage + 1;
-		const needed = Math.min(target * CHANNELS_PER_PAGE, total);
-
-		if (channels.length < needed && !(await loadPage(target))) return;
-		currentPage = target;
+	function nextPage() {
+		if (currentPage < maxPage && !waiting) void open(currentPage + 1);
 	}
 
 	function prevPage() {
@@ -96,14 +152,9 @@
 		if (currentPage > 1) currentPage--;
 	}
 
+	// Before the tab opens, so the first page is usually there when it does
 	onMount(() => {
-		if (initial && initial.total > 0 && channels.length === 0) {
-			void loadPage(1);
-		}
-	});
-
-	$effect(() => {
-		if (!initial && isActive && !userPages[1]) void loadPage(1);
+		if (!initial || initial.total > 0) void open(1);
 	});
 </script>
 
@@ -114,7 +165,7 @@
 		<p role="alert" class="text-ink-error mb-3 text-sm font-medium">
 			{$_('search.failed', { values: { providers: providerName(provider) } })}
 			{#if !initial && !userPages[1]}
-				<button class="link" onclick={() => loadPage(1)}>{$_('common.retry')}</button>
+				<button class="link" onclick={() => open(1)}>{$_('common.retry')}</button>
 			{/if}
 		</p>
 	{/if}
@@ -127,7 +178,7 @@
 			nameKey="username"
 			imageKey="avatar"
 			idKey="username"
-			{isLoading}
+			isLoading={waiting}
 		/>
 	</div>
 </TabContent>

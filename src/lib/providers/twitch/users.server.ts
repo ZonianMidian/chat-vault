@@ -1,11 +1,11 @@
 import type { Channels, Channel } from '#lib/types/common.ts';
 import type { TwitchUser } from './types';
 
+import { ProviderError, RequestError } from '#lib/server/http.ts';
 import { twitchGql } from '#lib/server/sources/twitch/index.ts';
 import { userLookupQuery, usersQuery } from './queries.server';
 import { CHANNELS_PER_PAGE } from '#lib/types/common.ts';
 import { policies, cached } from '#lib/server/cache.ts';
-import { ProviderError } from '#lib/server/http.ts';
 import { compareName } from '#lib/utils/text.ts';
 import { hash } from 'node:crypto';
 
@@ -14,8 +14,16 @@ type Profile = Pick<TwitchUser, 'id' | 'login' | 'displayName' | 'profileImageUR
 const BATCH_SIZE = 100;
 /** Twitch GQL rejects queries with more than 15 root field aliases */
 const LOOKUP_SIZE = 15;
-/** Twice a page, so the users Twitch can't resolve don't leave a page short */
+/** Two pages per chunk: the next page is ready before it is asked for, with room for missing users */
 const WINDOW = CHANNELS_PER_PAGE * 2;
+/**
+ * Upstream requests a page may add to what is cached. Pages build on the ones before them, so one
+ * far past them would otherwise walk the whole list
+ */
+const MAX_FETCHES = 8;
+
+/** The page that needs these users awaits the same cache entry, so a failure surfaces there */
+const prefetch = (task: () => Promise<unknown>) => void task().catch(() => {});
 
 const source = '[Twitch] Users';
 
@@ -59,8 +67,10 @@ export async function getTwitchUsers(key: Lookup, values: string[]): Promise<Cha
 	}
 
 	const missing = values.filter((value) => !found.has(value.toLowerCase()));
-	for (let i = 0; i < missing.length; i += LOOKUP_SIZE) {
-		const users = await lookupEach(key, missing.slice(i, i + LOOKUP_SIZE));
+	const chunks = Array.from({ length: Math.ceil(missing.length / LOOKUP_SIZE) }, (_, i) =>
+		missing.slice(i * LOOKUP_SIZE, (i + 1) * LOOKUP_SIZE)
+	);
+	for (const users of await Promise.all(chunks.map((chunk) => lookupEach(key, chunk)))) {
 		for (const user of users) found.set(lookupKey(key, user), user);
 	}
 
@@ -73,28 +83,99 @@ export async function getTwitchUsers(key: Lookup, values: string[]): Promise<Cha
 	});
 }
 
-function resolveWindow(key: Lookup, values: string[]): Promise<Channel[]> {
+function resolveWindow(key: Lookup, values: string[], onFetch?: () => void): Promise<Channel[]> {
 	const id = hash('sha1', `${key}:${values.join(',')}`);
-	return cached(`twitch:users:${id}`, policies.list, () => getTwitchUsers(key, values));
+	return cached(`twitch:users:${id}`, policies.list, () => {
+		onFetch?.();
+		return getTwitchUsers(key, values);
+	});
 }
 
-/** Pages hold `CHANNELS_PER_PAGE` resolved users; accounts Twitch can't find are skipped without gaps */
-export async function twitchUserPage(
+/** Part of an upstream list: `entries` counts what it returned, `values` keeps the usable ones */
+interface UserChunk {
+	total: number;
+	entries: number;
+	values: string[];
+}
+
+/**
+ * Pages hold `CHANNELS_PER_PAGE` users: entries Twitch can't find are filled from the next chunk and
+ * taken out of `total`. Once a page leaves the next one short, the chunk after it loads in the
+ * background
+ */
+async function pagedUsers(
 	key: Lookup,
-	values: string[],
+	fetchChunk: (offset: number, limit: number, onFetch?: () => void) => Promise<UserChunk>,
 	page: number
 ): Promise<Channels> {
 	const end = page * CHANNELS_PER_PAGE;
 	const resolved: Channel[] = [];
+	const seen = new Set<string>();
+	let total = Infinity;
+	let skipped = 0;
 	let offset = 0;
-	while (resolved.length < end && offset < values.length) {
-		resolved.push(...(await resolveWindow(key, values.slice(offset, offset + WINDOW))));
+	let fetches = 0;
+	const onFetch = () => void fetches++;
+
+	while (resolved.length < end && offset < total && end - CHANNELS_PER_PAGE < total) {
+		if (fetches >= MAX_FETCHES) throw new RequestError(400, 'error.page');
+
+		const chunk = await fetchChunk(offset, WINDOW, onFetch);
+		total = chunk.total;
+		if (!chunk.entries) {
+			total = offset;
+			break;
+		}
+
+		const users = chunk.values.length ? await resolveWindow(key, chunk.values, onFetch) : [];
+		const fresh = users.filter((user) => !seen.has(user.id) && seen.add(user.id));
+		skipped += chunk.entries - fresh.length;
+		resolved.push(...fresh);
 		offset += WINDOW;
 	}
 
-	const consumed = Math.min(offset, values.length);
+	const next = offset;
+	if (
+		resolved.length > end - CHANNELS_PER_PAGE &&
+		resolved.length < end + CHANNELS_PER_PAGE &&
+		next < total
+	) {
+		prefetch(async () => {
+			const { values } = await fetchChunk(next, WINDOW);
+			if (values.length) await resolveWindow(key, values);
+		});
+	}
+
 	return {
-		total: values.length - (consumed - resolved.length),
+		total: offset >= total ? resolved.length : total - skipped,
 		list: resolved.slice(end - CHANNELS_PER_PAGE, end)
 	};
 }
+
+export const twitchUserPage = (key: Lookup, values: string[], page: number): Promise<Channels> =>
+	pagedUsers(
+		key,
+		async (offset, limit) => {
+			const slice = values.slice(offset, offset + limit);
+			return { total: values.length, entries: slice.length, values: slice };
+		},
+		page
+	);
+
+/** Users of an upstream that pages Twitch IDs by `offset` and `limit` */
+export const twitchIdPage = (
+	fetchIds: (
+		offset: number,
+		limit: number,
+		onFetch?: () => void
+	) => Promise<{ total: number; entries: number; ids: string[] }>,
+	page: number
+): Promise<Channels> =>
+	pagedUsers(
+		'ids',
+		async (offset, limit, onFetch) => {
+			const { total, entries, ids } = await fetchIds(offset, limit, onFetch);
+			return { total, entries, values: ids };
+		},
+		page
+	);

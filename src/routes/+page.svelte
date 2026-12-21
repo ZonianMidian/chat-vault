@@ -58,6 +58,7 @@
 	const additionalApis = [
 		{ name: 'PotatBotat', url: 'https://potat.app/api/docs' },
 		{ name: 'Lurkology', url: 'https://lurkology.com' },
+		{ name: 'rvbies', url: 'https://ruby.lilb.dev/' },
 		{ name: 'IVR', url: 'https://api.ivr.fi/v2/docs' }
 	];
 

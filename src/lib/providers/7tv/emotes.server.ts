@@ -13,7 +13,9 @@ import {
 	NIL_ID,
 	gql
 } from './shared.server';
+import { CHANNEL_REQUEST_SIZE, CHANNEL_REQUESTS } from './index';
 import { CHANNELS_PER_PAGE } from '#lib/types/common.ts';
+import { policies, cached } from '#lib/server/cache.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { ulidDate } from '#lib/utils/ids.ts';
 
@@ -80,39 +82,58 @@ export async function get7TVEmote(emoteId: string, ctx: EmoteContext): Promise<E
 	};
 }
 
-export async function get7TVChannels(emoteId: string, page: number = 1): Promise<Channels> {
-	const source = '[7TV] Channels';
-
-	const data = (
-		await gql<{ emotes: { emote: { channels: STVChannels } | null } }>(
-			source,
-			'EmoteChannels',
-			`query EmoteChannels($id: Id!, $page: Int!, $perPage: Int!) {
-				emotes {
-					emote(id: $id) {
-						channels(page: $page, perPage: $perPage) {
-							totalCount
-							items {${userFields}
+/** One request of the largest size 7TV allows, pages are cut from it so each one costs no request */
+function channelRequest(emoteId: string, request: number): Promise<STVChannels> {
+	return cached(`source:7tv:channels:${emoteId}:${request}`, policies.list, async () => {
+		const source = '[7TV] Channels';
+		const data = (
+			await gql<{ emotes: { emote: { channels: STVChannels } | null } }>(
+				source,
+				'EmoteChannels',
+				`query EmoteChannels($id: Id!, $page: Int!, $perPage: Int!) {
+					emotes {
+						emote(id: $id) {
+							channels(page: $page, perPage: $perPage) {
+								totalCount
+								items {${userFields}
+								}
 							}
 						}
 					}
-				}
-			}`,
-			{ id: emoteId, page, perPage: CHANNELS_PER_PAGE }
-		)
-	).emotes?.emote;
+				}`,
+				{ id: emoteId, page: request, perPage: CHANNEL_REQUEST_SIZE }
+			)
+		).emotes?.emote;
 
-	if (!data) {
-		throw new ProviderError(source, 404);
-	}
+		if (!data) throw new ProviderError(source, 404);
+		const { channels } = data;
+		if (!Array.isArray(channels?.items) || typeof channels.totalCount !== 'number')
+			throw new ProviderError(source, 502);
+		return channels;
+	});
+}
 
-	const { channels } = data;
-	if (!Array.isArray(channels?.items) || typeof channels.totalCount !== 'number')
-		throw new ProviderError(source, 502);
+/** Pages past `pageLimit` are refused before they get here */
+export async function get7TVChannels(emoteId: string, page: number = 1): Promise<Channels> {
+	const start = (page - 1) * CHANNELS_PER_PAGE;
+	const first = Math.floor(start / CHANNEL_REQUEST_SIZE) + 1;
+	const last = Math.min(
+		Math.floor((start + CHANNELS_PER_PAGE - 1) / CHANNEL_REQUEST_SIZE) + 1,
+		CHANNEL_REQUESTS
+	);
+	const requests = await Promise.all(
+		Array.from({ length: last - first + 1 }, (_, i) => channelRequest(emoteId, first + i))
+	);
 
+	// Sliced before dropping invalid users, so they don't shift the pages after them
+	const from = start - (first - 1) * CHANNEL_REQUEST_SIZE;
 	return {
-		total: channels.totalCount,
-		list: channels.items.map(transformUser).filter(Boolean) as Channel[]
+		total: requests[0].totalCount,
+		list: requests
+			.flatMap(({ items }) => items)
+			.slice(from, from + CHANNELS_PER_PAGE)
+			.map(transformUser)
+			.filter(Boolean) as Channel[]
 	};
 }
 

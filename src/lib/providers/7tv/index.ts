@@ -1,7 +1,11 @@
 import { objectIdToUlid, isObjectId, ulidDate } from '#lib/utils/ids.ts';
+import { CHANNELS_PER_PAGE } from '#lib/types/common.ts';
 import { defineProvider } from '../types';
 
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
+
+export const CHANNEL_REQUEST_SIZE = 100;
+export const CHANNEL_REQUESTS = 10;
 
 export default defineProvider({
 	id: '7tv',
@@ -26,7 +30,11 @@ export default defineProvider({
 		date: true,
 		minQuery: 1
 	},
-	emoteChannels: { paging: 'page', pageLimit: 10 },
+	// The last full page of the 1000 channels 7TV can list
+	emoteChannels: {
+		paging: 'page',
+		pageLimit: Math.floor((CHANNEL_REQUEST_SIZE * CHANNEL_REQUESTS) / CHANNELS_PER_PAGE)
+	},
 
 	images: {
 		sizes: { emote: [32, 64, 96, 128], badge: [18, 36, 54, 72] },

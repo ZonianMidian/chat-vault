@@ -88,18 +88,53 @@ describe('hidden Twitch accounts', () => {
 	});
 });
 
+describe('7TV cosmetic users', () => {
+	const stv = '01M506NG7PVVM4377YSZCWTW7G';
+	const placeholder = 'User not found or has no twitch connection';
+	const ids = Array.from({ length: 40 }, (_, i) => String(i + 101));
+	const entries = ids.map((id, i) => (i === 5 || i === 20 ? placeholder : id));
+	const found = entries.filter((id) => id !== placeholder && id !== '103');
+
+	it('fills pages past owners without a Twitch account and loads two pages ahead', async () => {
+		const { batches, fetch: twitch } = mockSources(undefined, {
+			hidden: ['102', '103'],
+			gone: ['103']
+		});
+		const requests: string[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (input: string | URL, init?: RequestInit) => {
+				const url = new URL(String(input));
+				if (url.host !== 'api.lilb.dev') return twitch(input, init);
+				requests.push(url.search);
+				const offset = Number(url.searchParams.get('offset'));
+				const limit = Number(url.searchParams.get('limit'));
+				const users = entries.slice(offset, offset + limit);
+				return Response.json({ userCount: 3, ownerCount: entries.length, users });
+			})
+		);
+		const page = (n: number) => badgeUsers('7tv', stv, new URLSearchParams(`page=${n}`));
+
+		const first = await page(1);
+		expect(first).toEqual({ total: found.length, list: expect.any(Array) });
+		expect(first.list.map(({ id }) => id)).toEqual(found.slice(0, 18));
+		// 33 users found in the first 36 owners can't fill page 2
+		await vi.waitFor(() =>
+			expect(requests).toEqual(['?limit=36&offset=0', '?limit=36&offset=36'])
+		);
+
+		const second = await page(2);
+		expect(second.list.map(({ id }) => id)).toEqual(found.slice(18, 36));
+		expect(second.total).toBe(found.length);
+		expect((await page(3)).list.map(({ id }) => id)).toEqual(found.slice(36));
+		expect(requests).toHaveLength(2);
+		expect(batches).toHaveLength(2);
+	});
+});
+
 describe('badge users', () => {
 	const ids = Array.from({ length: 21 }, (_, i) => String(i + 1));
-	const logins = ids.map((id) => profile(id).login);
-	const stv = '01M506NG7PVVM4377YSZCWTW7G';
 	const sources = [
-		{
-			provider: '7tv',
-			id: stv,
-			values: logins,
-			url: `https://api.lilb.dev/cosmetic/badge/${stv}`,
-			body: { userCount: 7, ownerCount: 90000, users: [...logins, 'USER1'] }
-		},
 		{
 			provider: 'ffz',
 			id: '2',
@@ -154,12 +189,30 @@ describe('badge users', () => {
 
 		const first = await twitchUserPage('ids', values, 1);
 		expect(first.list.map(({ id }) => id)).toEqual(found.slice(0, 18));
-		expect(batches).toEqual([values.slice(0, 36)]);
+		// The 24 users found can't fill page 2, so the next window is already on its way
+		await vi.waitFor(() =>
+			expect(batches).toEqual([values.slice(0, 36), values.slice(36, 72)])
+		);
 
 		const second = await twitchUserPage('ids', values, 2);
 		expect(second.list.map(({ id }) => id)).toEqual(found.slice(18, 36));
 		expect(second.total).toBe(80 - 12);
-		expect(batches).toEqual([values.slice(0, 36), values.slice(36, 72)]);
+		// 60 users found already cover page 3
+		expect(batches).toHaveLength(2);
+
+		await twitchUserPage('ids', values, 3);
+		await vi.waitFor(() => expect(batches[2]).toEqual(values.slice(72)));
+	});
+
+	it('refuses pages far past the ones built, and builds them in steps', async () => {
+		const { batches } = mockSources();
+		const values = Array.from({ length: 1000 }, (_, i) => String(i + 5001));
+
+		await expect(twitchUserPage('ids', values, 30)).rejects.toMatchObject({ status: 400 });
+		expect(batches).toHaveLength(8);
+
+		const page = await twitchUserPage('ids', values, 30);
+		expect(page.list.map(({ id }) => id)).toEqual(values.slice(522, 540));
 	});
 
 	it.each(['0', '-1', '1.5', '1000000'])('rejects page %s', (page) => {

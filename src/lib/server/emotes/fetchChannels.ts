@@ -12,6 +12,9 @@ export function fetchChannels(
 	const entry = getServerProvider(provider);
 	const fetcher = entry?.emoteChannels;
 	if (!fetcher) return Promise.reject(new RequestError(400, 'error.provider'));
+	if (page > (entry.meta.emoteChannels?.pageLimit ?? Infinity)) {
+		return Promise.reject(new RequestError(400, 'error.page'));
+	}
 
 	return fetcher(emoteId, page, before);
 }

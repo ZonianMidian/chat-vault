@@ -7,22 +7,29 @@ type Cosmetic = 'badge' | 'paint';
 
 const label = (kind: Cosmetic) => (kind === 'badge' ? 'Badge' : 'Paint');
 
-function cosmeticLogins(kind: Cosmetic, id: string): Promise<string[]> {
-	return cached(`source:lilb:${kind}:${id}`, policies.list, async () => {
+function cosmeticUserIds(
+	kind: Cosmetic,
+	id: string,
+	offset: number,
+	limit: number,
+	onFetch?: () => void
+): Promise<{ total: number; entries: number; ids: string[] }> {
+	return cached(`source:lilb:${kind}:${id}:${offset}:${limit}`, policies.list, async () => {
+		onFetch?.();
 		const source = `[LilB] 7TV ${label(kind)} Users`;
-		const data = await requestJson<{ users: string[] }>(
+		const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
+		const data = await requestJson<{ ownerCount: number; users: string[] }>(
 			source,
-			`https://api.lilb.dev/cosmetic/${kind}/${encodeURIComponent(id)}`
+			`https://api.lilb.dev/cosmetic/${kind}/${encodeURIComponent(id)}?${params}`
 		);
-		if (!Array.isArray(data?.users)) throw new ProviderError(source, 502);
-		// Large cosmetics list fewer logins than ownerCount. Only the listed users can be paged
-		return [
-			...new Set(
-				data.users
-					.filter((login) => typeof login === 'string' && /^\w{1,25}$/.test(login))
-					.map((login) => login.toLowerCase())
-			)
-		];
+		if (!Array.isArray(data?.users) || !Number.isSafeInteger(data.ownerCount)) {
+			throw new ProviderError(source, 502);
+		}
+
+		const ids = data.users.filter(
+			(user) => typeof user === 'string' && /^\d{1,20}$/.test(user)
+		);
+		return { total: data.ownerCount, entries: data.users.length, ids: [...new Set(ids)] };
 	});
 }
 
@@ -42,9 +49,19 @@ async function cosmeticOwners(kind: Cosmetic, keyOf: (id: string) => string): Pr
 	);
 }
 
-export const get7TVBadgeLogins = (id: string) => cosmeticLogins('badge', id);
+export const get7TVBadgeUserIds = (
+	id: string,
+	offset: number,
+	limit: number,
+	onFetch?: () => void
+) => cosmeticUserIds('badge', id, offset, limit, onFetch);
 
-export const get7TVPaintLogins = (id: string) => cosmeticLogins('paint', id);
+export const get7TVPaintUserIds = (
+	id: string,
+	offset: number,
+	limit: number,
+	onFetch?: () => void
+) => cosmeticUserIds('paint', id, offset, limit, onFetch);
 
 export const get7TVBadgeOwners = () => cosmeticOwners('badge', (id) => `${id}/`);
 

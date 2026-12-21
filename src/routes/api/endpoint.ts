@@ -10,6 +10,10 @@ import { isRedirect } from '@sveltejs/kit';
 const messages = new Map([
 	['error.provider', 'Unsupported provider for this operation'],
 	['error.id', 'Invalid identifier'],
+	[
+		'error.page',
+		'Page out of range, or too far past the pages built so far: request the ones before it first'
+	],
 	['error.endpoint_not_found', 'Unknown endpoint. See /api for documentation.'],
 	['status.429', 'Too many requests, try again later'],
 	['status.503', 'Provider unavailable']

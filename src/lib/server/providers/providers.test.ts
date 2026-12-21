@@ -15,6 +15,7 @@ import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { USAGE_DEADLINE, LateUsage } from '../metadata/usage';
 import { createTranslator, loadAllLocales } from '../i18n';
 import jiltv from '#lib/providers/jiltv/index.server.ts';
+import { fetchChannels } from '../emotes/fetchChannels';
 import { emoteSearch } from '#lib/server/api/search.ts';
 import { searchEmotes } from '../emotes/searchEmotes';
 import { globalBadgeById } from './globalBadge';
@@ -216,6 +217,47 @@ describe('7TV GraphQL', () => {
 		responses({ '7tv.io': [{ body: { data: null, errors: [{ message: 'not found' }] } }] });
 
 		await expect(get7TVChannels('missing')).rejects.toMatchObject({ status: 404 });
+	});
+
+	it('cuts pages from requests of 100 channels without shifting them', async () => {
+		const user = (n: number) => ({
+			id: n === 95 ? '00000000000000000000000000' : `u${n}`,
+			mainConnection: {
+				platform: 'TWITCH',
+				platformId: String(n),
+				platformUsername: `user${n}`,
+				platformDisplayName: `user${n}`,
+				platformAvatarUrl: null
+			},
+			connections: []
+		});
+		const requested: number[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (_input: string | URL, init?: RequestInit) => {
+				const { variables } = JSON.parse(String(init?.body));
+				expect(variables.perPage).toBe(100);
+				requested.push(variables.page);
+				const items = Array.from({ length: 100 }, (_, i) =>
+					user((variables.page - 1) * 100 + i)
+				);
+				return Response.json({
+					data: { emotes: { emote: { channels: { totalCount: 5000, items } } } }
+				});
+			})
+		);
+		const id = '01GAHR2TR0000CE5HK1DBSTTCY';
+		const range = (from: number, to: number) =>
+			Array.from({ length: to - from }, (_, i) => String(from + i));
+		const ids = async (page: number) => (await get7TVChannels(id, page)).list.map((c) => c.id);
+
+		expect(await ids(1)).toEqual(range(0, 18));
+		expect(await ids(6)).toEqual(range(90, 108).filter((n) => n !== '95'));
+		expect(await ids(7)).toEqual(range(108, 126));
+		expect(await ids(55)).toEqual(range(972, 990));
+		expect(requested).toEqual([1, 2, 10]);
+
+		await expect(fetchChannels('7tv', id, 56, null)).rejects.toMatchObject({ status: 400 });
 	});
 });
 

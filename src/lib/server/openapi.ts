@@ -24,6 +24,9 @@ const channels = sortedBy(
 );
 const emoteSearch = sortedBy(providers, ({ meta }) => meta.emoteSearch?.order);
 const paging = (kind: string) => having(({ meta }) => meta.emoteChannels?.paging === kind);
+const pageLimits = having(({ meta }) => meta.emoteChannels?.pageLimit).map(
+	({ meta }) => `page ${meta.emoteChannels!.pageLimit} for ${meta.name}`
+);
 
 const aliases = having(({ meta }) => meta.aliases?.length).map(
 	({ meta }) => `${series(meta.aliases!, ' and ')} for ${meta.name}`
@@ -51,6 +54,7 @@ const tokens: [string, string][] = [
 	],
 	['__PAGED_PROVIDERS__', names(paging('page'), 'and')],
 	['__CURSOR_PROVIDERS__', names(paging('cursor'), 'and')],
+	['__PAGE_LIMITS__', series(pageLimits, ' and ')],
 	['__EMOTE_SEARCH_PROVIDERS__', names(emoteSearch, 'and')],
 	[
 		'__BADGE_USER_PROVIDERS__',
