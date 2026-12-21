@@ -58,6 +58,8 @@ export const CHANNEL = `query User($login: String!) {
 			title
 			id
 			game {
+				slug
+				boxArt: boxArtURL
 				displayName
 			}
 		}

@@ -1,11 +1,14 @@
+import { innertube, descend } from './innertube.server';
 import { stringAt, field, list } from './json.server';
-import { innertube } from './innertube.server';
 import { log } from '#lib/server/logger.ts';
 import { largest } from './shared.server';
 
 export const TAB_VIDEOS = 'EgZ2aWRlb3PyBgQKAjoA';
 
 export const TAB_STREAMS = 'EgdzdHJlYW1z8gYECgJ6AA%3D%3D';
+
+/** Aired videos show their length, upcoming ones a localized label */
+const DURATION = /^\d+(?::\d{2}){1,2}$/;
 
 export interface Video {
 	id: string;
@@ -15,11 +18,13 @@ export interface Video {
 	upcoming: boolean;
 }
 
-export async function listVideos(channelId: string, tab: string): Promise<Video[]> {
-	const data = await innertube('[YouTube] Videos', 'browse', {
-		browseId: channelId,
-		params: tab
-	});
+export async function listVideos(channelId: string, tab: string, hl?: string): Promise<Video[]> {
+	const data = await innertube(
+		'[YouTube] Videos',
+		'browse',
+		{ browseId: channelId, params: tab },
+		{ hl }
+	);
 
 	const tabs = list(data, 'contents.twoColumnBrowseResultsRenderer.tabs');
 	const selected = tabs.find((item) => field(item, 'tabRenderer.selected'));
@@ -32,6 +37,11 @@ export async function listVideos(channelId: string, tab: string): Promise<Video[
 		if (typeof id !== 'string' || !/^[\w-]{11}$/.test(id)) return [];
 
 		const text = JSON.stringify(content);
+		const live = /BADGE_STYLE_LIVE|"style":"LIVE"/.test(text);
+		const timed =
+			[...descend(content, 'thumbnailBadgeViewModel')].some((badge) =>
+				DURATION.test(String(badge.text))
+			) || DURATION.test(stringAt(video, 'lengthText.simpleText') ?? '');
 
 		return [
 			{
@@ -45,11 +55,8 @@ export async function listVideos(channelId: string, tab: string): Promise<Video[
 						field(lockup, 'contentImage.thumbnailViewModel.image.sources') ??
 							field(video, 'thumbnail.thumbnails')
 					)?.split('?')[0] ?? null,
-				live: /BADGE_STYLE_LIVE|"style":"LIVE"/.test(text),
-				upcoming:
-					/"upcomingEventData"|"(?:text|content)":"(?:Upcoming|Scheduled|Premieres)/i.test(
-						text
-					)
+				live,
+				upcoming: !live && (/"upcomingEventData"/.test(text) || !timed)
 			}
 		];
 	});
@@ -58,8 +65,8 @@ export async function listVideos(channelId: string, tab: string): Promise<Video[
 export const aired = (videos: Video[]): string[] =>
 	videos.filter((video) => !video.live && !video.upcoming).map(({ id }) => id);
 
-export const listUploads = (channelId: string): Promise<Video[]> =>
-	listVideos(channelId, TAB_VIDEOS).catch((err): Video[] => {
+export const listUploads = (channelId: string, hl?: string): Promise<Video[]> =>
+	listVideos(channelId, TAB_VIDEOS, hl).catch((err): Video[] => {
 		log.debug('YouTube', `Could not list the videos of ${channelId}`, err);
 		return [];
 	});

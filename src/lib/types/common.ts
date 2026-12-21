@@ -133,6 +133,8 @@ export interface UserData {
 export interface OfflineInfo {
 	title: string | null;
 	image: string | null;
+	category?: CategoryInfo | null;
+	streamedAt?: Date | null;
 }
 
 export interface Socials {

@@ -3,6 +3,7 @@ import { getTwitchGlobalBadges, getTwitchBadge } from '#lib/providers/twitch/bad
 import { getYouTubeEmote, getYouTubeBadge } from '#lib/providers/youtube/emotes.server.ts';
 import { getKickGlobalEmotes, getKickEmote } from '#lib/providers/kick/emotes.server.ts';
 import { getKickGlobalBadges, getKickBadge } from '#lib/providers/kick/badges.server.ts';
+import { videoDetails, findStream } from '#lib/providers/youtube/stream.server.ts';
 import { toEmoteList, toBadgeList } from '#lib/providers/youtube/perks.server.ts';
 import { resolveBadge, fetchBadge } from '#lib/server/badges/fetchBadge.ts';
 import { getBTTVGlobalBadges } from '#lib/providers/bttv/badges.server.ts';
@@ -1530,8 +1531,18 @@ describe('platform image motion', () => {
 			user: { username: 'test' },
 			slug: 'test',
 			chatroom: {},
-			subscriber_badges: [{ id: 901, months: 1 }]
+			subscriber_badges: [{ id: 901, months: 1 }],
+			offline_banner_image: {
+				src: 'https://files.kick.com/images/channel/1/offline_banner/conversion/f12b35ae-d7c5-49e6-bddf-e319b4b8c0cf-fullsize.webp'
+			},
+			recent_categories: [{ name: 'Old', slug: 'old' }]
 		};
+		const past = (start: string, title: string) => ({
+			start_time: start,
+			duration: 3_600_000,
+			session_title: title,
+			categories: [{ name: 'Just Chatting', slug: 'just-chatting', banner: { url: 'box' } }]
+		});
 		const fetch = responses({
 			'kick.com': [
 				{
@@ -1539,15 +1550,31 @@ describe('platform image motion', () => {
 						{ user_id: 1, emotes: [{ id: 804, name: 'test', subscribers_only: true }] }
 					]
 				},
-				{ body: data }
+				{ body: data },
+				{
+					body: [
+						past('2026-12-17 22:08:46', 'Older'),
+						past('2026-12-19 19:34:30', 'Latest')
+					]
+				}
 			],
 			'files.kick.com': [new Response('GIF89a'), new Response('GIF89a'), new Response()]
 		});
 		const channel = await getKickChannel('test', i18n);
 		expect(channel.content.sub?.emotes[0].animated).toBe(true);
 		expect(channel.content.sub?.badges[0].animated).toBe(true);
+		expect(channel.user.offline).toEqual({
+			title: 'Latest',
+			image: 'https://files.kick.com/images/channel/1/offline_banner/f12b35ae-d7c5-49e6-bddf-e319b4b8c0cf',
+			category: {
+				name: 'Just Chatting',
+				url: 'https://kick.com/category/just-chatting',
+				boxArt: 'box'
+			},
+			streamedAt: new Date('2026-12-19T20:34:30Z')
+		});
 		expect((await getKickBadge('901', { globals: [], i18n })).animated).toBe(true);
-		expect(fetch).toHaveBeenCalledTimes(5);
+		expect(fetch).toHaveBeenCalledTimes(6);
 	});
 	it('only probes the requested subscriber badge', async () => {
 		const fetch = responses({
@@ -1578,5 +1605,170 @@ describe('platform image motion', () => {
 		expect((await getYouTubeEmote('emoji', context)).animated).toBe(false);
 		expect((await getYouTubeBadge('badge', { globals: [], i18n })).animated).toBe(false);
 		expect(fetch).toHaveBeenCalledTimes(2);
+	});
+});
+
+describe('YouTube streams', () => {
+	const lockup = (
+		id: string,
+		badge: string,
+		style = 'THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT'
+	) => ({
+		richItemRenderer: {
+			content: {
+				lockupViewModel: {
+					contentId: id,
+					metadata: { lockupMetadataViewModel: { title: { content: `Title ${id}` } } },
+					contentImage: {
+						thumbnailViewModel: {
+							image: {
+								sources: [
+									{ url: `https://i.ytimg.com/vi/${id}/hq.jpg`, width: 480 }
+								]
+							},
+							overlays: [
+								{
+									thumbnailBottomOverlayViewModel: {
+										badges: [
+											{
+												thumbnailBadgeViewModel: {
+													text: badge,
+													badgeStyle: style
+												}
+											}
+										]
+									}
+								}
+							]
+						}
+					}
+				}
+			}
+		}
+	});
+	const grid = (...items: unknown[]) => ({
+		contents: {
+			twoColumnBrowseResultsRenderer: {
+				tabs: [
+					{
+						tabRenderer: {
+							selected: true,
+							content: { richGridRenderer: { contents: items } }
+						}
+					}
+				]
+			}
+		}
+	});
+
+	it('tells upcoming streams from aired ones without reading their labels', async () => {
+		const fetch = responses({
+			'www.youtube.com': [
+				{
+					body: grid(
+						lockup('upcoming001', 'Próximamente'),
+						lockup('premiere001', 'Estreno'),
+						lockup('aired000001', '5:33:57'),
+						lockup('aired000002', '12:04')
+					)
+				}
+			]
+		});
+		const lookup = await findStream('UCabc', 'es');
+		expect(lookup.stream).toBeNull();
+		expect(lookup.past).toEqual(['aired000001', 'aired000002']);
+		expect(lookup.latest).toMatchObject({ id: 'aired000001', title: 'Title aired000001' });
+		const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+		expect(JSON.parse(String(init.body)).context.client.hl).toBe('es');
+	});
+
+	it('reads the game card and the date of a video in any language', async () => {
+		responses({
+			'www.youtube.com': [
+				{
+					body: {
+						engagementPanels: [
+							{
+								cardViewModel: {
+									accessibilityId: 'gaming_hero_card',
+									background: {
+										heroCardBackgroundViewModel: {
+											image: {
+												sources: [
+													{ url: 'https://yt3.ggpht.com/box', width: 350 }
+												]
+											}
+										}
+									},
+									bodyContent: {
+										heroCardBodyViewModel: {
+											bodyContent: {
+												linearLayoutViewModel: {
+													items: [
+														{
+															contentMetadataViewModel: {
+																metadataRows: [
+																	{
+																		metadataParts: [
+																			{
+																				text: {
+																					content:
+																						'Grand Theft Auto V'
+																				}
+																			}
+																		]
+																	}
+																]
+															}
+														}
+													]
+												}
+											},
+											topContent: {
+												thumbnailBadgeViewModel: { text: 'Juego' }
+											}
+										}
+									},
+									rendererContext: {
+										commandContext: {
+											onTap: {
+												innertubeCommand: {
+													commandMetadata: {
+														webCommandMetadata: {
+															url: '/channel/UCOquqcRMJmURiGfEnaitptg'
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						]
+					}
+				},
+				{
+					body: {
+						microformat: {
+							playerMicroformatRenderer: {
+								publishDate: '2024-11-30T11:30:44-08:00',
+								liveBroadcastDetails: {
+									startTimestamp: '2024-11-30T17:31:46+00:00',
+									endTimestamp: '2024-11-30T19:21:54+00:00'
+								}
+							}
+						}
+					}
+				}
+			]
+		});
+		expect(await videoDetails('aired000001', 'es')).toEqual({
+			category: {
+				name: 'Grand Theft Auto V',
+				url: 'https://www.youtube.com/channel/UCOquqcRMJmURiGfEnaitptg',
+				boxArt: 'https://yt3.ggpht.com/box'
+			},
+			streamedAt: new Date('2024-11-30T19:21:54Z')
+		});
 	});
 });

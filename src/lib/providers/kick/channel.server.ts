@@ -1,5 +1,5 @@
 import type { CategoryInfo, ChannelData, Socials, Emotes, User } from '#lib/types/common.ts';
-import type { KickEmotes, Category, KickUser, UserData } from './types';
+import type { PreviousLivestream, KickEmotes, Category, KickUser, UserData } from './types';
 import type { Translator } from '#lib/server/i18n.ts';
 
 import { subBadgeImage, channelEmotes, emoteImage, getAvatar } from './shared.server';
@@ -35,6 +35,20 @@ function getSocials(user: UserData): Socials[] {
 	});
 }
 
+const kickDate = (value: string): Date => new Date(value.replace(' ', 'T') + 'Z');
+
+/** Past streams, newest first. Empty when the channel keeps no VODs */
+async function pastStreams(login: string): Promise<PreviousLivestream[]> {
+	const videos = await requestJson<PreviousLivestream[]>(
+		'[Kick] Videos',
+		`https://kick.com/api/v2/channels/${login}/videos`
+	).catch((): null => null);
+	if (!Array.isArray(videos)) return [];
+	return videos
+		.filter((video) => typeof video?.start_time === 'string')
+		.toSorted((a, b) => String(b.start_time).localeCompare(String(a.start_time)));
+}
+
 function getCategory(categories: Category[]): CategoryInfo | null {
 	const category = categories?.[0];
 	if (!category) return null;
@@ -50,7 +64,7 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 	const source = '[Kick] Channel';
 	const login = encodeURIComponent(userLogin);
 
-	const [emotes, { data, badges }] = await Promise.all([
+	const [emotes, { data, badges }, past] = await Promise.all([
 		requestJson<KickEmotes[]>(source, `https://kick.com/emotes/${login}`).then((groups) => {
 			if (!Array.isArray(groups)) throw new ProviderError(source, 500);
 			return Promise.all(
@@ -73,7 +87,8 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 				);
 				return { data, badges };
 			}
-		)
+		),
+		pastStreams(login)
 	]).catch((err) => {
 		if (err instanceof ProviderError && err.status === 500) throw err;
 		throw new ProviderError(source, 404);
@@ -92,7 +107,7 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 			}));
 
 	const getOffline = (url: string | undefined): string => {
-		const id = url?.match(/([a-f0-9-]{36})-fullsize\.jpg$/i)?.[1];
+		const id = url?.match(/([a-f0-9-]{36})-fullsize\.\w+$/i)?.[1];
 		return id
 			? `https://files.kick.com/images/channel/${data.id}/offline_banner/${id}`
 			: defaultOffline;
@@ -104,6 +119,10 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 	const offlineImage = data.offline_banner_image
 		? getOffline(data.offline_banner_image.src)
 		: defaultOffline;
+
+	const last = past[0];
+	const lastEnd = last && kickDate(String(last.start_time));
+	if (lastEnd && last.duration > 0) lastEnd.setTime(lastEnd.getTime() + last.duration);
 
 	return {
 		provider: 'kick',
@@ -129,14 +148,16 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 				banner: data.banner_image ? data.banner_image.url : getBanner(data.id)
 			},
 			offline: {
-				title: data.previous_livestreams?.[0]?.session_title || null,
-				image: offlineImage
+				title: last?.session_title || data.previous_livestreams?.[0]?.session_title || null,
+				image: offlineImage,
+				category: getCategory(last?.categories ?? data.recent_categories),
+				streamedAt: lastEnd && !Number.isNaN(lastEnd.getTime()) ? lastEnd : null
 			},
 			stream: data.livestream && {
 				title: data.livestream.session_title,
 				language: data.livestream.lang_iso.toUpperCase(),
 				isMature: data.livestream.is_mature,
-				createdAt: new Date(data.livestream.created_at.replace(' ', 'T') + 'Z'),
+				createdAt: kickDate(data.livestream.created_at),
 				viewers: data.livestream.viewer_count,
 				category: getCategory(data.recent_categories),
 				preview: getPreview(data.livestream.thumbnail?.responsive)

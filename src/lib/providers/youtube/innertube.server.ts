@@ -9,11 +9,16 @@ const INNERTUBE = `${ORIGIN}/youtubei/v1`;
 
 export const CLIENT = { clientName: 'WEB', clientVersion: '2.20250101.00.00', hl: 'en', gl: 'US' };
 
+export interface InnertubeOptions {
+	headers?: Record<string, string>;
+	hl?: string;
+}
+
 export async function innertube(
 	source: string,
 	endpoint: string,
 	body: object,
-	headers: Record<string, string> = {}
+	{ headers = {}, hl = CLIENT.hl }: InnertubeOptions = {}
 ): Promise<Record<string, unknown>> {
 	const result = await requestJson<unknown>(
 		source,
@@ -21,7 +26,7 @@ export async function innertube(
 		{
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', ...headers },
-			body: JSON.stringify({ context: { client: CLIENT }, ...body })
+			body: JSON.stringify({ context: { client: { ...CLIENT, hl } }, ...body })
 		}
 	);
 	if (!isRecord(result) || result.error) throw new ProviderError(source, 502);

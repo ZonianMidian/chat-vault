@@ -2,14 +2,18 @@ import type { ChannelData, OfflineInfo, StreamInfo } from '#lib/types/common.ts'
 import type { Translator } from '#lib/server/i18n.ts';
 import type { StreamLookup } from './stream.server';
 import type { ChannelPage } from './profile.server';
+import type { Video } from './videos.server';
 import type { Perks } from './perks.server';
 
 import { ensureIndexed, toBadgeList, toEmoteList, getPerks } from './perks.server';
+import { videoDetails, findStream, noStream } from './stream.server';
 import { resolveYouTubeChannelId } from './search.server';
-import { findStream, noStream } from './stream.server';
 import { loadChannelPage } from './profile.server';
 import { listUploads } from './videos.server';
 import { log } from '#lib/server/logger.ts';
+
+/** YouTube has no default offline image */
+const GENERIC_OFFLINE = 'https://www.youtube.com/img/desktop/yt_1200.png';
 
 interface ChannelSnapshot extends ChannelPage {
 	stream: StreamInfo | null;
@@ -17,40 +21,57 @@ interface ChannelSnapshot extends ChannelPage {
 	perks: Perks | null;
 }
 
-async function loadChannel(channelId: string): Promise<ChannelSnapshot> {
+/** The last stream, else the last video, else the banner, else a generic image */
+async function offlineInfo(
+	latest: Video | undefined,
+	banner: Promise<string | null>,
+	hl: string
+): Promise<OfflineInfo> {
+	if (!latest) return { title: null, image: (await banner) ?? GENERIC_OFFLINE };
+
+	return {
+		title: latest.title,
+		image: latest.thumbnail ?? `https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg`,
+		...(await videoDetails(latest.id, hl))
+	};
+}
+
+async function loadChannel(channelId: string, hl: string): Promise<ChannelSnapshot> {
 	const page = loadChannelPage(channelId);
-	const lookup = findStream(channelId).catch((err): StreamLookup => {
+	const lookup = findStream(channelId, hl).catch((err): StreamLookup => {
 		log.warn('YouTube', `Could not look for the stream of ${channelId}`, err);
 		return noStream;
 	});
 
-	const uploads = listUploads(channelId);
+	const uploads = listUploads(channelId, hl);
 
-	const [{ basics, socials }, { stream }, videos, perks] = await Promise.all([
+	const offline = Promise.all([lookup, uploads]).then(([{ stream, latest }, videos]) =>
+		stream
+			? null
+			: offlineInfo(
+					latest ?? videos.find((video) => !video.live && !video.upcoming),
+					page.then(({ basics }) => basics.banner),
+					hl
+				)
+	);
+
+	const [{ basics, socials }, { stream }, perks, offlineData] = await Promise.all([
 		page,
 		lookup,
-		uploads,
 		getPerks(channelId, { page, lookup, uploads }).catch((err): null => {
 			log.warn('YouTube', `Could not get the membership perks of ${channelId}`, err);
 			return null;
-		})
+		}),
+		offline
 	]);
 
-	const latest = videos.find((video) => !video.live && !video.upcoming);
-	const offline: OfflineInfo | null = latest
-		? {
-				title: latest.title,
-				image: latest.thumbnail ?? `https://i.ytimg.com/vi/${latest.id}/hqdefault.jpg`
-			}
-		: null;
-
-	return { basics, socials, stream, offline, perks };
+	return { basics, socials, stream, offline: offlineData, perks };
 }
 
 export async function getYouTubeChannel(channel: string, i18n: Translator): Promise<ChannelData> {
 	const channelId = await resolveYouTubeChannelId(channel);
 
-	const { basics, socials, stream, offline, perks } = await loadChannel(channelId);
+	const { basics, socials, stream, offline, perks } = await loadChannel(channelId, i18n.locale);
 
 	if (perks) await ensureIndexed(perks);
 

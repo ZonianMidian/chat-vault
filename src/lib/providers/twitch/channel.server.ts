@@ -1,5 +1,5 @@
-import type { ChannelData, Socials, Badges, Emotes } from '#lib/types/common.ts';
-import type { SocialMedia, TwitchUser, GQLEmote } from './types';
+import type { CategoryInfo, ChannelData, Socials, Badges, Emotes } from '#lib/types/common.ts';
+import type { SocialMedia, TwitchUser, GQLEmote, Game } from './types';
 import type { Translator } from '#lib/server/i18n.ts';
 
 import {
@@ -48,6 +48,15 @@ function mapSocials(list: SocialMedia[] | null | undefined): Socials[] {
 		}
 	});
 }
+
+const toCategory = (game: Game | null | undefined): CategoryInfo | null =>
+	game
+		? {
+				url: `https://twitch.tv/directory/category/${game.slug}`,
+				name: game.displayName,
+				boxArt: game.boxArt.replace('-{width}x{height}', '-285x380')
+			}
+		: null;
 
 export async function getTwitchChannel(userLogin: string, i18n: Translator): Promise<ChannelData> {
 	const source = '[Twitch] Channel';
@@ -124,7 +133,12 @@ export async function getTwitchChannel(userLogin: string, i18n: Translator): Pro
 				avatar: data.profileImageURL,
 				banner
 			},
-			offline: { title: data.lastBroadcast?.title, image: data.offlineImageURL ?? banner },
+			offline: {
+				title: data.lastBroadcast?.title ?? null,
+				image: data.offlineImageURL ?? banner,
+				category: toCategory(data.lastBroadcast?.game),
+				streamedAt: data.lastBroadcast?.startedAt ?? null
+			},
 			stream: data.stream && {
 				title: data.stream.title,
 				language: data.stream.language,
@@ -132,13 +146,7 @@ export async function getTwitchChannel(userLogin: string, i18n: Translator): Pro
 				createdAt: data.stream.createdAt,
 				viewers: data.stream.viewersCount,
 				preview: `${data.stream.previewImageURL.replace('-{width}x{height}', '-640x360')}?${generateString(5)}`,
-				category: data.stream.game
-					? {
-							url: `https://twitch.tv/directory/category/${data.stream.game.slug}`,
-							name: data.stream.game.displayName,
-							boxArt: data.stream.game.boxArt.replace('-{width}x{height}', '-285x380')
-						}
-					: null
+				category: toCategory(data.stream.game)
 			}
 		},
 		content: {

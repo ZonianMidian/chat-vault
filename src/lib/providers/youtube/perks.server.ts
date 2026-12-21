@@ -150,7 +150,12 @@ async function fetchOfferedBadges(channelId: string): Promise<string[] | null> {
 	if (!session) return null;
 
 	try {
-		const page = await innertube(source, 'browse', { browseId: channelId }, session);
+		const page = await innertube(
+			source,
+			'browse',
+			{ browseId: channelId },
+			{ headers: session }
+		);
 
 		if (field(page, 'responseContext.mainAppWebResponseContext.loggedOut')) {
 			log.warn('YouTube', 'The session of `youtube.cookie` is no longer signed in');
@@ -164,7 +169,7 @@ async function fetchOfferedBadges(channelId: string): Promise<string[] | null> {
 			source,
 			'ypc/get_offers',
 			{ itemParams: offer.params },
-			session
+			{ headers: session }
 		);
 
 		for (const perk of descend(offers, 'sponsorshipsPerkRenderer')) {

@@ -3,9 +3,10 @@
 
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { getFlagEmoji } from '#lib/tools/language.ts';
+	import { locale, date, time, _ } from 'svelte-i18n';
 	import { getElapsed } from '#lib/utils/index.ts';
+	import { timeAgo } from '#lib/utils/duration.ts';
 	import { Clock, Eye, X } from '@lucide/svelte';
-	import { _ } from 'svelte-i18n';
 
 	import MediaImage from '#lib/components/MediaImage.svelte';
 	import Marquee from '#lib/components/Marquee.svelte';
@@ -20,6 +21,11 @@
 
 	const preview = $derived(stream ? stream.preview : (offline?.image ?? null));
 	const title = $derived(stream ? stream.title : (offline?.title ?? null));
+	const category = $derived(stream ? stream.category : (offline?.category ?? null));
+
+	const streamedAt = $derived(
+		!stream && offline?.streamedAt ? new Date(offline.streamedAt) : null
+	);
 	const hasDetails = $derived(!!stream || !!preview || !!title);
 
 	let modal = $state<HTMLDialogElement>();
@@ -106,12 +112,12 @@
 						<Marquee text={title} always class="mx-0" />
 					</h2>
 				{/if}
-				{#if stream}
+				{#if stream || category || streamedAt}
 					<div class="mt-3 flex flex-wrap gap-3">
-						{#if stream.category?.boxArt}
+						{#if category?.boxArt}
 							<MediaImage
-								src={stream.category.boxArt}
-								alt={stream.category.name}
+								src={category.boxArt}
+								alt={category.name}
 								width={60}
 								height={80}
 								fit="cover"
@@ -119,45 +125,63 @@
 							/>
 						{/if}
 						<div class="flex min-w-0 flex-1 flex-col justify-center space-y-1">
-							{#if stream.category}
+							{#if category}
 								<a
 									class="link text-ink-accent hover:text-ink-primary w-fit max-w-full truncate text-base font-semibold transition-colors md:text-xl"
-									href={stream.category.url}
+									href={category.url}
 									rel="external noopener noreferrer"
 									target="_blank"
 								>
-									{stream.category.name}
+									{category.name}
 								</a>
 							{/if}
-							<p
-								class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm md:text-base"
-							>
-								<span
-									class="bg-peach/12 inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium tabular-nums"
-								>
-									<Eye
-										class="text-ink-peach h-3.5 w-3.5 shrink-0"
-										aria-hidden="true"
-									/>
-									{$_('channel.viewers', { values: { count: stream.viewers } })}
-								</span>
-								{#if stream.language}
-									<span aria-hidden="true">·</span>
-									<span>{stream.language} {getFlagEmoji(stream.language)}</span>
-								{/if}
-								{#if stream.isMature}
-									<span aria-hidden="true">·</span>
-									<span class="badge badge-warning badge-sm">
-										{$_('channel.mature')}
-									</span>
-								{/if}
-							</p>
-							{#if stream.createdAt}
+							{#if stream}
 								<p
-									class="text-muted flex items-center gap-1.5 text-sm font-medium tabular-nums md:text-base"
+									class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm md:text-base"
+								>
+									<span
+										class="bg-peach/12 inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium tabular-nums"
+									>
+										<Eye
+											class="text-ink-peach h-3.5 w-3.5 shrink-0"
+											aria-hidden="true"
+										/>
+										{$_('channel.viewers', {
+											values: { count: stream.viewers }
+										})}
+									</span>
+									{#if stream.language}
+										<span aria-hidden="true">·</span>
+										<span>
+											{stream.language}
+											{getFlagEmoji(stream.language)}
+										</span>
+									{/if}
+									{#if stream.isMature}
+										<span aria-hidden="true">·</span>
+										<span class="badge badge-warning badge-sm">
+											{$_('channel.mature')}
+										</span>
+									{/if}
+								</p>
+								{#if stream.createdAt}
+									<p
+										class="text-muted flex items-center gap-1.5 text-sm font-medium tabular-nums md:text-base"
+									>
+										<Clock class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+										{elapsed}
+									</p>
+								{/if}
+							{/if}
+							{#if streamedAt}
+								<p
+									class="text-muted flex w-fit items-center gap-1.5 text-sm font-medium md:text-base"
+									{@attach tooltip(() => ({
+										title: `${$date(streamedAt, { format: 'long' })} ${$time(streamedAt, { format: 'short' })}`
+									}))}
 								>
 									<Clock class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-									{elapsed}
+									{timeAgo(streamedAt, $locale ?? 'en', true)}
 								</p>
 							{/if}
 						</div>

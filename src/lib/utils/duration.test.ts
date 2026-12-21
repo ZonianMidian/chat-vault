@@ -1,4 +1,4 @@
-import { translateDurations } from './duration';
+import { translateDurations, timeAgo } from './duration';
 import { expect, it, vi } from 'vitest';
 
 it.each([
@@ -21,4 +21,15 @@ it('translates durations without Intl.DurationFormat', () => {
 	} finally {
 		vi.unstubAllGlobals();
 	}
+});
+
+it('says how long ago a date was in the largest whole unit', () => {
+	const now = Date.parse('2026-12-21T12:00:00Z');
+	const ago = (iso: string, locale: string, capitalized = false) =>
+		timeAgo(new Date(iso), locale, capitalized, now);
+	expect(ago('2026-12-21T11:59:30Z', 'en')).toBe('1 minute ago');
+	expect(ago('2026-12-21T09:00:00Z', 'en')).toBe('3 hours ago');
+	expect(ago('2026-12-18T12:00:00Z', 'es')).toBe('hace 3 días');
+	expect(ago('2025-11-01T12:00:00Z', 'es')).toBe('hace 1 año');
+	expect(ago('2026-12-18T12:00:00Z', 'es', true)).toBe('Hace 3 días');
 });

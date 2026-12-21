@@ -67,3 +67,22 @@ export function translateDurations(title: string, locale: string): string {
 		return unitsText(amounts, locale, capitalized);
 	});
 }
+
+const AGO: [Intl.RelativeTimeFormatUnit, number][] = [
+	['year', 365 * 86_400_000],
+	['month', 30 * 86_400_000],
+	['week', 7 * 86_400_000],
+	['day', 86_400_000],
+	['hour', 3_600_000],
+	['minute', 60_000]
+];
+
+export function timeAgo(date: Date, locale: string, capitalized = false, now = Date.now()): string {
+	const elapsed = Math.max(0, now - date.getTime());
+	const [unit, size] = AGO.find(([, size]) => elapsed >= size) ?? ['minute', 60_000];
+	const text = new Intl.RelativeTimeFormat(locale).format(
+		-Math.max(1, Math.floor(elapsed / size)),
+		unit
+	);
+	return capitalized ? text.charAt(0).toLocaleUpperCase(locale) + text.slice(1) : text;
+}

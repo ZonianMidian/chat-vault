@@ -195,6 +195,7 @@ export interface Badge {
 export interface LastBroadcast {
 	startedAt: Date | null;
 	title: null | string;
+	game: Game | null;
 }
 
 export enum AssetType {
