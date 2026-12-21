@@ -36,15 +36,17 @@
 			</button>
 		</div>
 
-		<SortPicker
-			inline
-			modes={options.sortModes}
-			value={options.sort}
-			onselect={(mode) => view.chooseSort(mode)}
-		/>
+		{#if options.sortModes.length > 1}
+			<SortPicker
+				inline
+				modes={options.sortModes}
+				value={options.sort}
+				onselect={(mode) => view.chooseSort(mode)}
+			/>
+		{/if}
 
 		{#if options.dimensions.length}
-			<div class="divider my-0"></div>
+			{#if options.sortModes.length > 1}<div class="divider my-0"></div>{/if}
 
 			<FilterMenu
 				inline

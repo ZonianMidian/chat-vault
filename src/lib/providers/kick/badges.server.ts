@@ -7,6 +7,7 @@ import { resizeImageUrl, compareName, sortBadges } from '#lib/utils/index.ts';
 import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
 import { subBadgeImage, getAvatar, kickOwner } from './shared.server';
 import { findGlobalBadge } from '#lib/server/providers/context.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 import DateData from './data/badge-dates.json';
 
 interface Dates {
@@ -73,6 +74,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 		};
 
 		images = Array(3).fill(subBadgeImage(id));
+		badge.animated = await imageAnimated(images[0]);
 	} else if (!channel && (!version || /^\d{1,5}$/.test(version))) {
 		const globalData = findGlobalBadge(globals, id, version ?? '1', 'kick');
 		if (!globalData.badge) {
@@ -155,6 +157,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 			true
 		).related;
 
+		badge.animated = await imageAnimated(badge.image);
 		related = [...relatedBadges, ...relatedGlobal];
 		images = Array(3).fill(subBadgeImage(badgeData.id));
 	}
@@ -162,6 +165,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 	return {
 		id: badge.id,
 		name: badge.title,
+		animated: badge.animated,
 		provider: 'kick',
 		owner,
 		images,

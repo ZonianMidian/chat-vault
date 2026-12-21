@@ -189,7 +189,7 @@ export async function getTwitchEmote(emoteId: string, ctx: EmoteContext): Promis
 		type: data.emoteType ?? null,
 		approved: data.emoteState !== 'PENDING',
 		public: data.emoteState === 'ACTIVE',
-		animated: data.emoteAssetType === 'ANIMATED',
+		...(data.emoteAssetType && { animated: data.emoteAssetType === 'ANIMATED' }),
 		tier: data.emoteTier,
 		cost: data.emoteBitCost,
 		global: !!ctx.global,

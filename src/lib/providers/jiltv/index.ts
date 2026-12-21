@@ -9,6 +9,7 @@ export default defineProvider({
 	website: 'https://jiltv.app',
 	order: 6,
 	kind: 'extension',
+	aliases: ['jtv'],
 	canonicalId: (id) => id.toUpperCase(),
 	emoteDate: ulidDate,
 	emoteIdPattern: ULID,
@@ -23,6 +24,7 @@ export default defineProvider({
 		minQuery: 1
 	},
 	emoteChannels: { paging: 'page', pageLimit: 6 },
+	detectMotion: ['badge', 'paint'],
 	images: {
 		sizes: { emote: [32, 64, 96, 128], badge: [18, 36, 72, 128] },
 		fixedSize: ['badge']

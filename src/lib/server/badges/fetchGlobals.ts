@@ -3,6 +3,7 @@ import type { Badges } from '#lib/types/common.ts';
 import type { Translator } from '../i18n';
 
 import { type LateUsage, badgeUsage, withUses, badgeKey } from '../metadata/usage';
+import { withImageMotion } from '#lib/server/metadata/files.ts';
 import { withBadgeDates, globalDates } from '../metadata/dates';
 import { translateDurations } from '#lib/utils/duration.ts';
 import { collectGlobals } from '../providers/globals';
@@ -25,7 +26,11 @@ export function fetchAllGlobalBadges(
 			return;
 
 		return Promise.all([
-			globalBadges(i18n),
+			globalBadges(i18n).then((items) =>
+				!forProvider && meta.detectMotion?.includes('badge')
+					? withImageMotion(items)
+					: items
+			),
 			globalDates('globalBadges', [id]),
 			badgeUsage(id, undefined, late)
 		]).then(([badges, dates, usage]) => {

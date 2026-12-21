@@ -18,7 +18,7 @@ export interface Emote {
 	type: string | null;
 	approved: boolean;
 	public: boolean;
-	animated: boolean;
+	animated?: boolean;
 	zero_width?: boolean;
 	tier?: number | null;
 	cost?: number | null;
@@ -108,6 +108,7 @@ export interface SubTier {
 }
 
 export interface ChannelPoints {
+	animated: false;
 	name: string;
 	image: string;
 }
@@ -216,6 +217,7 @@ export interface Origin {
 }
 
 export interface Variant {
+	animated?: boolean;
 	id: string;
 	image: string;
 	name: string;

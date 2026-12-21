@@ -1,19 +1,17 @@
-import type { ExtraInfo } from '#lib/server/providers/types.ts';
-import type { Badge, Emote } from '#lib/types/common.ts';
+import type { ServerProvider } from '#lib/server/providers/types.ts';
 
 import { fetchStreamDatabase } from '#lib/server/sources/streamdatabase/index.ts';
 import { customBadges } from './badges.server';
 import { TWITCH_ID } from './shared.server';
 
-export const emoteExtras = async (emote: Emote, baseId: string): Promise<ExtraInfo | null> =>
-	!emote.owner || emote.owner.id === TWITCH_ID
-		? fetchStreamDatabase('global-emotes', encodeURIComponent(baseId))
-		: null;
-
-export function badgeExtras(badge: Badge, badgeId: string): Promise<ExtraInfo | null> {
-	const channel = badge.owner?.username?.toLowerCase();
-
-	return channel && customBadges.includes(badge.id)
-		? fetchStreamDatabase('channel-badges', `${encodeURIComponent(channel)}/${badgeId}`)
-		: fetchStreamDatabase('global-badges', badgeId);
-}
+export const extras = {
+	supportsEmote: (emote) => emote.global || !emote.owner || emote.owner.id === TWITCH_ID,
+	supportsBadge: (badge) =>
+		badge.global || !badge.owner || (!!badge.owner.username && customBadges.includes(badge.id)),
+	emote: (_, baseId) => fetchStreamDatabase('global-emotes', encodeURIComponent(baseId)),
+	badge: (badge, badgeId) => {
+		const channel = badge.owner?.username?.toLowerCase();
+		if (badge.global || !channel) return fetchStreamDatabase('global-badges', badgeId);
+		return fetchStreamDatabase('channel-badges', `${encodeURIComponent(channel)}/${badgeId}`);
+	}
+} satisfies NonNullable<ServerProvider['extras']>;

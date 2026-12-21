@@ -299,6 +299,7 @@ export async function findPerks(itemId: string): Promise<Perks | null> {
 export const membershipName = (i18n: Translator, months: number): string =>
 	i18n.t('badge.youtube.membership', { count: months });
 
+// YouTube accepts JPEG/PNG badges and renders GIF emoji as stills (support.google.com/youtube/answer/7544492)
 export const toBadgeList = (badges: PerkBadge[], i18n: Translator): Badges[] =>
 	badges.map(({ id, months }) => ({
 		id,
@@ -307,7 +308,8 @@ export const toBadgeList = (badges: PerkBadge[], i18n: Translator): Badges[] =>
 		description: null,
 		image: badgeImage(id, 64),
 		type: 'MEMBERS',
-		provider: 'youtube'
+		provider: 'youtube',
+		animated: false
 	}));
 
 export const toEmoteList = (emotes: PerkEmote[]): Emotes[] =>
@@ -316,5 +318,6 @@ export const toEmoteList = (emotes: PerkEmote[]): Emotes[] =>
 		name,
 		image: emoteImage(id, 96),
 		owner: null,
-		provider: 'youtube'
+		provider: 'youtube',
+		animated: false
 	}));

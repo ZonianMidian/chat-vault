@@ -92,8 +92,12 @@ export async function get7TVYouTubeEmotes(channelId: string): Promise<ChannelPro
 						? compareName(emote.data.owner.username, emote.data.owner.display_name)
 						: null,
 				zero_width: isZeroWidth(emote.data.flags),
-				...(typeof emote.data.animated === 'boolean' && { animated: emote.data.animated }),
-				...(typeof emote.data.listed === 'boolean' && { approved: emote.data.listed }),
+				...(typeof emote.data.animated === 'boolean' && {
+					animated: emote.data.animated
+				}),
+				...(typeof emote.data.listed === 'boolean' && {
+					approved: emote.data.listed
+				}),
 				createdAt: ulidDate(emote.id),
 				provider: '7tv'
 			}))

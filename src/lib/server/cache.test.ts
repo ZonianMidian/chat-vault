@@ -1,5 +1,6 @@
 import { type CachePolicy, revalidate, policies, cached, peek } from './cache';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import { log } from './logger';
 
 const redis = vi.hoisted(() => {
 	const store = new Map<string, { value: string; expires: number }>();
@@ -142,6 +143,14 @@ describe('cached', () => {
 		goStale();
 		await Promise.all([cached(key, policy, fetcher), cached(key, policy, fetcher)]);
 		expect(fetcher).toHaveBeenCalledTimes(2);
+	});
+
+	it('keeps optional extras misses quiet without hiding unexpected empty results', async () => {
+		await cached(key, policies.extras, async () => null);
+		expect(await peek(key)).toBeNull();
+		expect(log.warn).not.toHaveBeenCalledWith('Cache', expect.stringContaining(key));
+		await cached(key, policies.entity, async () => null);
+		expect(log.warn).toHaveBeenCalledWith('Cache', expect.stringContaining(key));
 	});
 
 	it('only stores empty values when the policy allows it', async () => {

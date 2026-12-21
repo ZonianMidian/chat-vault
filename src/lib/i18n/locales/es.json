@@ -1,7 +1,7 @@
 {
 	"language": "Español",
 	"sort": {
-		"label": "Ordenar por",
+		"label": "Ordenar",
 		"relevance": "Relevancia",
 		"name-asc": "Nombre (A-Z)",
 		"name-desc": "Nombre (Z-A)",
@@ -226,7 +226,7 @@
 		"bits": "{cost, plural, one {# Bit} other {# Bits}}",
 		"info": {
 			"cost": "Costo",
-			"animated": "Animada",
+			"animated": "Animado",
 			"color": "Color",
 			"users": "Usuarios",
 			"description": "Descripción",
@@ -260,7 +260,7 @@
 		},
 		"youtube": {
 			"member": "Miembro",
-			"membership": "{count, plural, =0 {Nuevo miembro} =1 {Miembro: # mes} other {Miembro: # meses}}"
+			"membership": "{count, plural, =0 {Nuevo Miembro} =1 {Miembro: # mes} other {Miembro: # meses}}"
 		}
 	},
 	"paint": {

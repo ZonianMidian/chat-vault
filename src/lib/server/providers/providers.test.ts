@@ -1,25 +1,33 @@
 import { get7TVGlobalBadges, badgeTitle, badgeText } from '#lib/providers/7tv/badges.server.ts';
 import { getTwitchGlobalBadges, getTwitchBadge } from '#lib/providers/twitch/badges.server.ts';
+import { getYouTubeEmote, getYouTubeBadge } from '#lib/providers/youtube/emotes.server.ts';
+import { getKickGlobalEmotes, getKickEmote } from '#lib/providers/kick/emotes.server.ts';
+import { getKickGlobalBadges, getKickBadge } from '#lib/providers/kick/badges.server.ts';
+import { toEmoteList, toBadgeList } from '#lib/providers/youtube/perks.server.ts';
 import { resolveBadge, fetchBadge } from '#lib/server/badges/fetchBadge.ts';
 import { getBTTVGlobalBadges } from '#lib/providers/bttv/badges.server.ts';
-import { getKickGlobalBadges } from '#lib/providers/kick/badges.server.ts';
 import { getImageSizes, imageRules, cdnImage } from '#lib/utils/images.ts';
 import { defaultEmoteSearch, supportsSearch } from '#lib/emotes/search.ts';
 import { availableDimensions, applyFilters } from '#lib/utils/filters.ts';
 import { getFFZGlobalBadges } from '#lib/providers/ffz/badges.server.ts';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { getTwitchEmote } from '#lib/providers/twitch/emotes.server.ts';
+import { getKickChannel } from '#lib/providers/kick/channel.server.ts';
+import { withImageMotion, withPaintMotion } from '../metadata/files';
 import { get7TVChannels } from '#lib/providers/7tv/emotes.server.ts';
 import { largestImage, badgeSchema, itemPath } from '#lib/seo.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { USAGE_DEADLINE, LateUsage } from '../metadata/usage';
 import { createTranslator, loadAllLocales } from '../i18n';
+import { fetchGlobalEmotes } from '../emotes/fetchGlobals';
 import jiltv from '#lib/providers/jiltv/index.server.ts';
 import { fetchChannels } from '../emotes/fetchChannels';
 import { emoteSearch } from '#lib/server/api/search.ts';
 import { searchEmotes } from '../emotes/searchEmotes';
 import { globalBadgeById } from './globalBadge';
 import { getServerProvider } from './index';
+import { peek } from '../cache';
+import { log } from '../logger';
 
 vi.mock('#lib/server/logger.ts', () => ({
 	log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }
@@ -141,6 +149,84 @@ describe('Twitch emotes', () => {
 		).toBe(true);
 	});
 
+	it('only caches successful StreamDatabase records for global emotes', async () => {
+		const fetch = responses({
+			'gql.twitch.tv': [{ body: gqlKappa }, { body: avatar }],
+			'api.streamdatabase.com': [
+				{ status: 404 },
+				{ body: { data: null } },
+				{ status: 503 },
+				{
+					body: {
+						data: {
+							_id: 'record',
+							history: [{ type: 'added', timestamp: '2025-01-01T00:00:00Z' }]
+						}
+					}
+				},
+				{ body: { data: [] } }
+			]
+		});
+		const item = await getTwitchEmote('25', context);
+		const lookup = getServerProvider('twitch')!.extras!.emote!;
+		const key = 'provider:twitch:extras.emote:25';
+		for (let i = 0; i < 2; i++) {
+			expect(await lookup(item, item.id)).toBeNull();
+			expect(await peek(key)).toBeNull();
+		}
+		expect(log.warn).not.toHaveBeenCalledWith('Cache', expect.stringContaining(key));
+		await expect(lookup(item, item.id)).rejects.toMatchObject({ status: 503 });
+		expect(await peek(key)).toBeNull();
+		const result = await lookup(item, item.id);
+		expect(result?.createdAt).toEqual(new Date('2025-01-01T00:00:00Z'));
+		expect(await peek(key)).toEqual(result);
+		expect(await lookup(item, item.id)).toEqual(result);
+		expect(
+			await lookup(
+				{
+					...item,
+					global: false,
+					owner: { id: '300', username: 'Streamer', platform: 'twitch', source: '' }
+				},
+				item.id
+			)
+		).toBeNull();
+		expect(
+			fetch.mock.calls.filter(
+				([url]) => String(url) === 'https://api.streamdatabase.com/twitch/global-emotes/25'
+			)
+		).toHaveLength(4);
+	});
+
+	it('skips normal channel badges and routes global and campaign badges to their collections', async () => {
+		const lookup = getServerProvider('twitch')!.extras!.badge!;
+		const badge = {
+			id: 'subscriber',
+			version: '1/100',
+			provider: 'twitch',
+			owner: { username: 'Streamer', platform: 'twitch', source: '' },
+			global: false,
+			images: [],
+			name: 'Badge',
+			description: null,
+			related: { list: [], total: 0 },
+			setId: null,
+			source: null,
+			createdAt: null
+		};
+		const fetch = responses({ 'api.streamdatabase.com': [{ status: 404 }, { status: 404 }] });
+		expect(await lookup(badge, 'subscriber/1')).toBeNull();
+		expect(await peek('provider:twitch:extras.badge:subscriber:1/100')).toBeNull();
+		expect(fetch).not.toHaveBeenCalled();
+		await lookup({ ...badge, id: 'ariatopia' }, 'ariatopia/1');
+		await lookup({ ...badge, global: true, id: 'vip', version: '1' }, 'vip/1');
+		expect(fetch.mock.calls.map(([url]) => String(url))).toEqual([
+			'https://api.streamdatabase.com/twitch/channel-badges/streamer/ariatopia/1',
+			'https://api.streamdatabase.com/twitch/global-badges/vip/1'
+		]);
+		expect(await peek('provider:twitch:extras.badge:ariatopia:1/100')).toBeNull();
+	});
+
 	it('maps the tier and the owner of a subscriber emote', async () => {
 		const emote = {
 			...gqlKappa.data.emote,
@@ -155,13 +241,19 @@ describe('Twitch emotes', () => {
 				profileImageURL: 'https://example.com/streamer.png'
 			}
 		};
-		responses({ 'gql.twitch.tv': [{ body: { data: { emote } } }] });
-
-		await expect(getTwitchEmote('emotesv2_1', context)).resolves.toMatchObject({
+		const fetch = responses({ 'gql.twitch.tv': [{ body: { data: { emote } } }] });
+		const result = await getTwitchEmote('emotesv2_1', context);
+		expect(result).toMatchObject({
 			tier: 2,
 			owner: { id: '1', username: 'Streamer', avatar: 'https://example.com/streamer.png' },
 			source: 'https://twitch.tv/subs/Streamer'
 		});
+		const key = 'provider:twitch:extras.emote:emotesv2_1';
+		const extras = getServerProvider('twitch')!.extras!.emote!;
+		expect(await extras(result, result.id)).toBeNull();
+		expect(await peek(key)).toBeNull();
+		expect(log.warn).not.toHaveBeenCalledWith('Cache', expect.stringContaining(key));
+		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
 	it.each([
@@ -355,7 +447,7 @@ describe('JilTV', () => {
 			],
 			'cdn.jiltv.app': [new Response(Buffer.from('89504e470d0a1a0a0000000049444154', 'hex'))]
 		});
-		const globals = await jiltv.globalBadges();
+		const globals = await withImageMotion(await jiltv.globalBadges());
 		const queries = fetch.mock.calls.filter(
 			([input]) => new URL(input).host === 'api.jiltv.app'
 		);
@@ -442,7 +534,13 @@ describe('JilTV', () => {
 			],
 			'cdn.jiltv.app': [webp(2), webp(0)]
 		});
-		const globals = await jiltv.globalPaints();
+		const catalog = await jiltv.globalPaints();
+		expect(vi.mocked(fetch)).toHaveBeenCalledTimes(1);
+		await expect(jiltv.paint(id, { globals: catalog })).resolves.toMatchObject({
+			animated: true
+		});
+		expect(vi.mocked(fetch)).toHaveBeenCalledTimes(2);
+		const globals = await withPaintMotion(catalog);
 		expect(globals[0]).toMatchObject({
 			provider: 'jiltv',
 			title: 'Paint',
@@ -1030,6 +1128,7 @@ describe('global badges', () => {
 			id,
 			provider,
 			title: 'Badge',
+			animated: false,
 			image: svg,
 			version: '',
 			description: null
@@ -1185,7 +1284,7 @@ describe('global badges', () => {
 			'streamnook.app': [{ body: { badges: [{ id: uuid, url, tier: 25 }] } }],
 			'cdn.betterttv.net': [new Response(bytes, { status: 206 })]
 		});
-		const globals = await getBTTVGlobalBadges(i18n);
+		const globals = await withImageMotion(await getBTTVGlobalBadges(i18n));
 		expect(globals).toMatchObject([
 			{ id: '1', title: 'NightDev Developer', image: svg, uses: 2, animated: false },
 			{ id: uuid, title: 'BetterTTV Pro (25 meses)', image: url, animated: true }
@@ -1305,7 +1404,7 @@ export const UsernameHoverEffects = { WAVE: 'wave' };`;
 		});
 		vi.stubGlobal('fetch', fetch);
 
-		const paints = await getBTTVPaints();
+		const paints = await withPaintMotion(await getBTTVPaints());
 		expect(paints.map(({ id }) => id)).toEqual(['glow', 'flare', 'peach', 'onyx']);
 		expect(paints[0]).toMatchObject({
 			title: 'Glow',
@@ -1357,5 +1456,127 @@ export const UsernameHoverEffects = { WAVE: 'wave' };`;
 			vi.fn(async () => new Response('.wave { display: inline-block; }'))
 		);
 		await expect(getBTTVPaints()).rejects.toMatchObject({ status: 502 });
+	});
+});
+
+describe('platform image motion', () => {
+	const i18n = createTranslator('en');
+	it('uses 7TV flags without requesting any global emote images', async () => {
+		const fetch = responses({
+			'7tv.io': [
+				{
+					body: {
+						data: {
+							emoteSets: {
+								global: {
+									emotes: {
+										items: [
+											{
+												id: '01MA03RFPXFEMTED153P0XSD5N',
+												alias: 'test',
+												emote: { flags: { animated: true } }
+											},
+											{
+												id: '01M9V4JCPXEKGRF54T8CCXNFEA',
+												alias: 'unknown',
+												emote: null
+											}
+										]
+									}
+								}
+							}
+						}
+					}
+				}
+			]
+		});
+		const items = await fetchGlobalEmotes('7tv');
+		expect(items.map((item) => item.animated)).toEqual([true, undefined]);
+		expect(fetch).toHaveBeenCalledTimes(1);
+		expect(String(vi.mocked(globalThis.fetch).mock.calls[0][1]?.body)).toContain('animated');
+	});
+	it('detects Kick globals and preserves unknown results', async () => {
+		const fetch = responses({
+			'kick.com': [
+				{
+					body: [
+						{
+							emotes: [
+								{ id: 801, name: 'a' },
+								{ id: 802, name: 'b' },
+								{ id: 803, name: 'c' }
+							]
+						}
+					]
+				}
+			],
+			'files.kick.com': [
+				new Response('GIF89a'),
+				new Response(new Uint8Array([255, 216])),
+				new Response('unknown')
+			]
+		});
+		const catalog = await getKickGlobalEmotes();
+		expect(fetch).toHaveBeenCalledTimes(1);
+		const globals = await withImageMotion(catalog);
+		expect(globals.map((item) => item.animated)).toEqual([true, false, undefined]);
+		expect((await getKickEmote('801', { ...context, global: globals[0] })).animated).toBe(true);
+		expect(fetch).toHaveBeenCalledTimes(4);
+	});
+	it('reads original Kick subscriber badges and shares the result with details', async () => {
+		const data = {
+			id: 1,
+			user_id: 1,
+			user: { username: 'test' },
+			slug: 'test',
+			chatroom: {},
+			subscriber_badges: [{ id: 901, months: 1 }]
+		};
+		const fetch = responses({
+			'kick.com': [
+				{
+					body: [
+						{ user_id: 1, emotes: [{ id: 804, name: 'test', subscribers_only: true }] }
+					]
+				},
+				{ body: data }
+			],
+			'files.kick.com': [new Response('GIF89a'), new Response('GIF89a'), new Response()]
+		});
+		const channel = await getKickChannel('test', i18n);
+		expect(channel.content.sub?.emotes[0].animated).toBe(true);
+		expect(channel.content.sub?.badges[0].animated).toBe(true);
+		expect((await getKickBadge('901', { globals: [], i18n })).animated).toBe(true);
+		expect(fetch).toHaveBeenCalledTimes(5);
+	});
+	it('only probes the requested subscriber badge', async () => {
+		const fetch = responses({
+			'kick.com': [
+				{
+					body: {
+						id: 2,
+						slug: 'tester',
+						user: { username: 'tester' },
+						subscriber_badges: [
+							{ id: 902, months: 1 },
+							{ id: 903, months: 2 }
+						]
+					}
+				}
+			],
+			'files.kick.com': [new Response('GIF89a')]
+		});
+		const badge = await getKickBadge('subscriber/1/tester', { globals: [], i18n });
+		expect(badge.animated).toBe(true);
+		expect(badge.related.list[0].animated).toBeUndefined();
+		expect(fetch).toHaveBeenCalledTimes(2);
+	});
+	it('maps YouTube membership images as still without probing their bytes', async () => {
+		const fetch = responses({ 'yt3.ggpht.com': [new Response(), new Response()] });
+		expect(toEmoteList([{ id: 'emoji', name: 'test' }])[0].animated).toBe(false);
+		expect(toBadgeList([{ id: 'badge', months: 1 }], i18n)[0].animated).toBe(false);
+		expect((await getYouTubeEmote('emoji', context)).animated).toBe(false);
+		expect((await getYouTubeBadge('badge', { globals: [], i18n })).animated).toBe(false);
+		expect(fetch).toHaveBeenCalledTimes(2);
 	});
 });

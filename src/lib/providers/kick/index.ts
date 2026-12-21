@@ -40,6 +40,7 @@ export default defineProvider({
 		searchOrder: 1
 	},
 
+	detectMotion: ['emote', 'badge'],
 	images: {
 		sizes: { emote: [35, 70, 140], badge: [18, 36, 72] },
 		noCors: ['emote', 'badge'],

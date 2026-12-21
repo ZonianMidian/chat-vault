@@ -1,5 +1,5 @@
+import type { CachedCapability, ServerProvider, ExtraInfo } from './types';
 import type { EmoteSearchOptions } from '#lib/emotes/search.ts';
-import type { CachedCapability, ServerProvider } from './types';
 import type { ProviderMeta } from '#lib/providers/types.ts';
 import type { PageRequest } from '../emotes/pages';
 
@@ -58,6 +58,14 @@ function searchKey(options: EmoteSearchOptions, page: PageRequest): string {
 	const flags = [options.zeroWidth, options.personal, options.exact].map(Number).join('');
 
 	return `${options.format}:${flags}:${options.sort}:${page.count}@${page.cursor ?? ''}:${query}`;
+}
+
+function applicable<T>(
+	lookup: ((item: T, id: string) => Promise<ExtraInfo | null>) | undefined,
+	supports?: (item: T) => boolean
+) {
+	if (!lookup || !supports) return lookup;
+	return (item: T, id: string) => (supports(item) ? lookup(item, id) : Promise.resolve(null));
 }
 
 /** Wraps every capability of `server` in the shared cache, keyed by provider, capability and arguments */
@@ -145,8 +153,15 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		},
 
 		extras: extras && {
-			emote: wrap('extras.emote', extras.emote, (_emote, baseId) => baseId),
-			badge: wrap('extras.badge', extras.badge, (badge) => `${badge.id}:${badge.version}`)
+			...extras,
+			emote: applicable(
+				wrap('extras.emote', extras.emote, (_emote, baseId) => baseId),
+				extras.supportsEmote
+			),
+			badge: applicable(
+				wrap('extras.badge', extras.badge, (badge) => `${badge.id}:${badge.version}`),
+				extras.supportsBadge
+			)
 		},
 		dates: dates && {
 			...dates,

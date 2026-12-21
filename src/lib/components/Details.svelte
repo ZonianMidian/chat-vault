@@ -15,7 +15,6 @@
 	import { _ } from 'svelte-i18n';
 
 	import ChannelsTab from '#lib/components/details/tabs/Channels.svelte';
-	import VariantsTab from '#lib/components/details/tabs/Variants.svelte';
 	import RelatedTab from '#lib/components/details/tabs/Related.svelte';
 	import OriginTab from '#lib/components/details/tabs/Origin.svelte';
 	import InfoTab from '#lib/components/details/tabs/Info.svelte';
@@ -217,7 +216,12 @@
 				{/if}
 
 				{#if showVariants}
-					<VariantsTab isActive={activeTab === 'variants'} {variants} />
+					<RelatedTab
+						isActive={activeTab === 'variants'}
+						items={variants}
+						type="emote"
+						logo={false}
+					/>
 				{/if}
 
 				{#if showOrigin}

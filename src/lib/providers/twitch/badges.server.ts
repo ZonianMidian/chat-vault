@@ -128,9 +128,9 @@ export async function getTwitchGlobalBadges(i18n: Translator): Promise<Badges[]>
 					? badge.description
 					: null,
 			image: badge.image_url_4x,
-			animated: false,
 			clickAction: badge.onClickAction,
 			clickURL: badge.clickURL,
+			animated: false,
 			provider: 'twitch'
 		}))
 	);
@@ -160,6 +160,7 @@ async function getTwitchFlair(
 	return {
 		id: 'flair',
 		name: i18n.t('common.flair'),
+		animated: false,
 		provider: 'twitch',
 		owner,
 		images: [18, 36, 72].map((size) => flairImage(flairOwner, version, size)),
@@ -218,6 +219,7 @@ export async function getTwitchBadge(idCode: string, ctx: BadgeContext): Promise
 				image: url,
 				description: null,
 				version: '',
+				animated: false,
 				provider: 'twitch'
 			};
 		}
@@ -267,6 +269,7 @@ export async function getTwitchBadge(idCode: string, ctx: BadgeContext): Promise
 			clickAction: data.onClickAction?.length ? data.onClickAction.toLowerCase() : null,
 			clickURL: data.clickURL ?? null,
 			image: data.image_url_4x,
+			animated: false,
 			provider: 'twitch'
 		};
 
@@ -285,6 +288,7 @@ export async function getTwitchBadge(idCode: string, ctx: BadgeContext): Promise
 				version: `${b.version}/${userData.id}`,
 				description: b.description,
 				image: b.image_url_4x,
+				animated: false,
 				provider: 'twitch'
 			}));
 
@@ -314,6 +318,7 @@ export async function getTwitchBadge(idCode: string, ctx: BadgeContext): Promise
 	return {
 		id: badge.id,
 		name: badge.id === 'subscriber' ? i18n.duration(versionNum, true) : badge.title,
+		animated: false,
 		provider: 'twitch',
 		owner,
 		images: [1, 2, 3].map(

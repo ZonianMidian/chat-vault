@@ -162,6 +162,7 @@ export async function getTwitchChannel(userLogin: string, i18n: Translator): Pro
 				badges: [] as Badges[]
 			},
 			points: {
+				animated: false,
 				image: points.image?.image_url_4x ?? points.defaultImage.image_url_4x,
 				name: points.name ?? i18n.t('channel.points')
 			}
@@ -180,6 +181,7 @@ export async function getTwitchChannel(userLogin: string, i18n: Translator): Pro
 				version: `${badge.version}/${data.id}`,
 				description: badge.description,
 				image: badge.image_url_4x,
+				animated: false,
 				provider: 'twitch'
 			};
 

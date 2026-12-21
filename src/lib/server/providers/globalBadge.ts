@@ -2,6 +2,8 @@ import type { Badge } from '#lib/types/common.ts';
 import type { BadgeContext } from './context';
 
 import { getTwitchUser } from '#lib/providers/twitch/emotes.server.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
+import { getProvider } from '#lib/providers/index.ts';
 import { policies, cached } from '../cache';
 import { ProviderError } from '../http';
 
@@ -14,6 +16,11 @@ export function globalBadgeById(provider: string, twitchOwnerId?: string) {
 			throw new ProviderError(`[${provider}] Badge`, available ? 404 : 503);
 		}
 
+		const animated =
+			badge.animated ??
+			(getProvider(provider)?.detectMotion?.includes('badge')
+				? imageAnimated(badge.image)
+				: undefined);
 		const owner = twitchOwnerId
 			? await cached(`source:twitch:user:id:${twitchOwnerId}`, policies.static, () =>
 					getTwitchUser(twitchOwnerId, true)
@@ -27,7 +34,7 @@ export function globalBadgeById(provider: string, twitchOwnerId?: string) {
 			version: badge.version,
 			description: badge.description,
 			images: badge.images ?? [badge.image],
-			animated: badge.animated,
+			animated: await animated,
 			color: badge.color,
 			tags: badge.tags,
 			uses: badge.uses,

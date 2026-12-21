@@ -4,6 +4,7 @@ import type { ProviderId } from '#lib/providers/index.ts';
 import { type LateUsage, paintUsage, withUses } from '../metadata/usage';
 import { resolveProvider } from '#lib/providers/index.ts';
 import { collectGlobals } from '../providers/globals';
+import { withPaintMotion } from '../metadata/files';
 import { getServerProvider } from '../providers';
 import { RequestError } from '../http';
 
@@ -17,9 +18,10 @@ export function fetchAllGlobalPaints(late?: LateUsage, forProvider?: string): Pr
 	return collectGlobals('Global Paints', ({ id, globalPaints }) => {
 		if (!globalPaints || (forProvider && forProvider !== id)) return;
 
-		return Promise.all([globalPaints(), paintUsage(id, undefined, late)]).then(
-			([paints, usage]) => withUses(paints, usage)
-		);
+		return Promise.all([
+			globalPaints().then((items) => (forProvider ? items : withPaintMotion(items))),
+			paintUsage(id, undefined, late)
+		]).then(([paints, usage]) => withUses(paints, usage));
 	});
 }
 

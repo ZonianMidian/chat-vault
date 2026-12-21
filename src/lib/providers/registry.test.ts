@@ -31,6 +31,20 @@ describe('discovery', () => {
 		]);
 	});
 
+	it('declares image motion detection only for kinds missing provider flags', () => {
+		expect(
+			Object.fromEntries(
+				providers
+					.filter((meta) => meta.detectMotion)
+					.map((meta) => [meta.id, meta.detectMotion])
+			)
+		).toEqual({
+			kick: ['emote', 'badge'],
+			bttv: ['badge', 'paint'],
+			jiltv: ['badge', 'paint']
+		});
+	});
+
 	it('sorts by order, then by ID', () => {
 		const list = loadProviders(
 			modules(meta('b', { order: 1 }), meta('c', { order: 0 }), meta('a', { order: 1 }))

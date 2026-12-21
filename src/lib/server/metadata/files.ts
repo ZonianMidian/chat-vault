@@ -1,4 +1,5 @@
 import type { ImageKind } from '#lib/providers/types.ts';
+import type { Paints } from '#lib/types/common.ts';
 
 import { getProvider } from '#lib/providers/index.ts';
 import { policies, cached } from '../cache';
@@ -179,6 +180,16 @@ export function imageAnimated(url: string): Promise<boolean | undefined> {
 	});
 }
 
+export function withImageMotion<T extends { image: string; animated?: boolean }>(
+	items: T[]
+): Promise<T[]> {
+	return Promise.all(
+		items.map(async (item) =>
+			item.animated != null ? item : { ...item, animated: await imageAnimated(item.image) }
+		)
+	);
+}
+
 const bytes = (value: null | string | undefined): null | number => {
 	const count = Number(value);
 	return value && Number.isSafeInteger(count) && count > 0 ? count : null;
@@ -231,4 +242,23 @@ export async function imageFileSizes(
 	if (!getProvider(provider)?.images?.noCors?.includes(kind)) return null;
 
 	return Promise.all(images.map(fileSize));
+}
+
+const imageUrls = (css: string): string[] => [
+	...new Set(
+		[...css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^)]*?))\s*\)/gi)]
+			.map(([, double, single, bare]) => double ?? single ?? bare)
+			.filter(Boolean)
+	)
+];
+
+export async function paintMotion(paint: Paints): Promise<boolean | undefined> {
+	if (paint.animated != null || !getProvider(paint.provider)?.detectMotion?.includes('paint'))
+		return paint.animated;
+	const images = await Promise.all(imageUrls(paint.style.image).map(imageAnimated));
+	return images.includes(true) ? true : images.includes(undefined) ? undefined : false;
+}
+
+export function withPaintMotion(items: Paints[]): Promise<Paints[]> {
+	return Promise.all(items.map(async (item) => ({ ...item, animated: await paintMotion(item) })));
 }

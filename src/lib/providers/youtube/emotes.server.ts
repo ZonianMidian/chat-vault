@@ -73,8 +73,7 @@ export async function getYouTubeGlobalEmotes(): Promise<Emotes[]> {
 		const comments = await readComments(videoId);
 		const emotes = toEmoteList(toEmotes(comments?.emojis ?? [], GLOBAL_EMOJIS));
 
-		// YouTube's global emojis are all still images
-		if (emotes.length) return emotes.map((emote) => ({ ...emote, animated: false }));
+		if (emotes.length) return emotes;
 	}
 
 	log.warn('YouTube', 'The global emojis were not listed, using the bundled copy');
@@ -101,6 +100,7 @@ export async function getYouTubeBadge(badgeId: string, ctx: BadgeContext): Promi
 		images: [16, 32, 64].map((size) => badgeImage(id, size)),
 		description: null,
 		version: '',
+		animated: false,
 		related: { total: related.length, list: toBadgeList(related, i18n) },
 		setId: null,
 		type: 'MEMBERS',

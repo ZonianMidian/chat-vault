@@ -1,9 +1,16 @@
 <script lang="ts">
 	import type { ChannelContent, EmoteBadge, UserData, SubTier } from '#lib/types/common.ts';
+	import type { Emotes, Badges } from '#lib/types/common.ts';
 
-	import { UUID } from '#lib/utils/index.ts';
-	import { _ } from 'svelte-i18n';
+	import { filterEmotes, filterBadges, UUID } from '#lib/utils/index.ts';
+	import { type SortFields, effectiveSort } from '#lib/utils/sort.ts';
+	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
+	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
+	import { locale, _ } from 'svelte-i18n';
 
+	import SearchError from '#lib/components/SearchError.svelte';
+	import FilterEmpty from '#lib/components/FilterEmpty.svelte';
+	import ListToolbar from '#lib/components/ListToolbar.svelte';
 	import ImageGrid from '#lib/components/ImageGrid.svelte';
 
 	let {
@@ -18,18 +25,86 @@
 		tier?: number;
 	}
 
-	const sections = $derived<Section[]>(
-		[
-			{ key: 'follower', value: content.follower },
-			{ key: 'sub', value: content.sub, tier: 1 },
-			{ key: 'subT2', value: content.subT2, tier: 2 },
-			{ key: 'subT3', value: content.subT3, tier: 3 },
-			{ key: 'bits', value: content.bits },
-			{ key: 'special_events', value: content.special },
-			{ key: 'campaign', value: content.campaign }
-		].filter(({ value }) => value && (value.emotes.length > 0 || value.badges.length > 0))
+	const tiers = $derived<Section[]>([
+		{ key: 'follower', value: content.follower },
+		{ key: 'sub', value: content.sub, tier: 1 },
+		{ key: 'subT2', value: content.subT2, tier: 2 },
+		{ key: 'subT3', value: content.subT3, tier: 3 },
+		{ key: 'bits', value: content.bits },
+		{ key: 'special_events', value: content.special },
+		{ key: 'campaign', value: content.campaign }
+	]);
+	const groups = $derived(
+		tiers.flatMap(({ key, value, tier }) => {
+			if (!value) return [];
+			const badges = [...value.badges];
+			if (tier && 'flair' in value && value.flair)
+				badges.unshift({
+					id: 'flair',
+					image: value.flair,
+					title: $_('common.flair'),
+					description: null,
+					version: `${tier * 1000}/${userData.id}`,
+					provider,
+					animated: false
+				});
+			return value.emotes.length || badges.length
+				? [{ key, tier, value: { ...value, badges } }]
+				: [];
+		})
 	);
 
+	const view = new ListView(getPreferences());
+	let search = $state('');
+	const fields: SortFields<Emotes | Badges> = {
+		name: (item) => ('name' in item ? item.name : [item.title, item.value].join(' ')),
+		uses: (item) => item.uses,
+		date: (item) => item.createdAt
+	};
+	const lists = $derived(groups.flatMap(({ value }) => [value.emotes, value.badges]));
+	const options = $derived.by(() => {
+		const options = view.options(lists.flat(), fields);
+		const varies = (read: (item: Emotes | Badges) => unknown) =>
+			lists.some((list) => list.some((item) => read(item) !== read(list[0])));
+		const names = varies(fields.name);
+		const sortModes = options.sortModes.filter(
+			(mode) =>
+				mode === 'default' ||
+				(mode.startsWith('name')
+					? names
+					: mode.startsWith('uses')
+						? varies((item) => item.uses)
+						: varies((item) => item.createdAt))
+		);
+		return { ...options, sortModes, sort: effectiveSort(options.sort, sortModes) };
+	});
+	const found = $derived(
+		groups
+			.map(({ key, tier, value }) => ({
+				key,
+				tier,
+				value: {
+					...value,
+					emotes: filterEmotes(value.emotes, search),
+					badges: filterBadges(value.badges, search)
+				}
+			}))
+			.filter(({ value }) => value.emotes.length || value.badges.length)
+	);
+	const sections = $derived(
+		found.map((section) => {
+			const { value } = section;
+
+			return {
+				...section,
+				value: {
+					...value,
+					emotes: arrange(value.emotes, options, fields, $locale),
+					badges: arrange(value.badges, options, fields, $locale)
+				}
+			};
+		})
+	);
 	const showPoints = $derived(
 		!!content.points && (userData.roles.isAffiliate || userData.roles.isPartner)
 	);
@@ -43,10 +118,17 @@
 </script>
 
 <div class="channel-content space-y-6">
+	{#if groups.length}
+		<ListToolbar label={$_('search.placeholder')} {view} {options} bind:search />
+		{#if !found.length}<SearchError {search} onclear={() => (search = '')} />
+		{:else if !sections.some(({ value }) => value.emotes.length || value.badges.length)}<FilterEmpty
+				onclear={() => view.clear()}
+			/>{/if}
+	{/if}
 	{#each sections as section (section.key)}
-		{@const { value, tier } = section}
+		{@const { value } = section}
 
-		{#if value}
+		{#if value.emotes.length || value.badges.length}
 			<section class="space-y-1">
 				<h2 class="text-xl font-semibold">{getTitle(section)}</h2>
 
@@ -75,24 +157,6 @@
 									{value.badges.length}
 								</span>
 							</h3>
-							{#if 'flair' in value && value.flair}
-								<ImageGrid
-									items={[
-										{
-											id: 'flair',
-											image: value.flair,
-											name: $_('common.flair'),
-											owner: null,
-											version: `${Number(tier) * 1000}/${userData.id}`,
-											provider
-										}
-									]}
-									versionKey="version"
-									linkPrefix="badge"
-									nameKey="name"
-								/>
-							{/if}
-
 							<ImageGrid
 								items={value.badges}
 								versionKey="version"
@@ -114,8 +178,7 @@
 				items={[
 					{
 						id: 'points',
-						image: content.points.image,
-						name: content.points.name,
+						...content.points,
 						owner: null,
 						version: `${content.points.image.match(UUID)}/${userData.id}`,
 						provider

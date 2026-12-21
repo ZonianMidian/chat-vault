@@ -2,6 +2,7 @@ import type { Paint } from '#lib/types/common.ts';
 import type { PaintContext } from './context';
 
 import { getTwitchUser } from '#lib/providers/twitch/emotes.server.ts';
+import { paintMotion } from '../metadata/files';
 import { policies, cached } from '../cache';
 import { ProviderError } from '../http';
 
@@ -14,6 +15,7 @@ export function globalPaintById(provider: string, twitchOwnerId?: string) {
 			throw new ProviderError(`[${provider}] Paint`, available ? 404 : 503);
 		}
 
+		const animated = paintMotion(paint);
 		const owner = twitchOwnerId
 			? await cached(`source:twitch:user:id:${twitchOwnerId}`, policies.static, () =>
 					getTwitchUser(twitchOwnerId, true)
@@ -27,7 +29,7 @@ export function globalPaintById(provider: string, twitchOwnerId?: string) {
 			style: paint.style,
 			description: paint.description ?? null,
 			tags: paint.tags,
-			animated: paint.animated,
+			animated: await animated,
 			uses: paint.uses,
 			createdAt: paint.createdAt ? new Date(paint.createdAt) : null,
 			global: true,

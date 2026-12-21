@@ -99,6 +99,8 @@ export interface ProviderMeta {
 	emoteSearch?: EmoteSearchInfo;
 	/** Required with the server `emoteChannels` capability */
 	emoteChannels?: EmoteChannelsInfo;
+	/** Kinds whose API has no animation flag, it is read from the image instead */
+	detectMotion?: (ImageKind | 'paint')[];
 	images?: ImageInfo;
 }
 

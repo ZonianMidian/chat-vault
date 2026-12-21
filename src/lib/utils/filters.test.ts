@@ -62,3 +62,15 @@ it('reads and writes the filters in a stable order', () => {
 	expect(serializeFilters(['static', 'zero-width'])).toBe('zero-width.static');
 	expect(serializeFilters([])).toBe('');
 });
+
+it('never includes unknown emotes or badges in either motion filter', () => {
+	const unknown = [{ name: 'unknown' }, { title: 'unknown' }];
+	const still = { title: 'badge', animated: false };
+	const moving = { name: 'emote', animated: true };
+	const items = [...unknown, still, moving];
+	expect(availableDimensions(unknown)).toEqual([]);
+	expect(availableDimensions([still])).toEqual([]);
+	expect(availableDimensions([still, moving])).toEqual(['motion']);
+	expect(applyFilters(items, ['animated'])).toEqual([moving]);
+	expect(applyFilters(items, ['static'])).toEqual([still]);
+});

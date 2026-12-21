@@ -31,6 +31,7 @@ export default defineProvider({
 	},
 	emoteChannels: { paging: 'cursor' },
 
+	detectMotion: ['badge', 'paint'],
 	images: {
 		sizes: { emote: [28, 56, 112], badge: [18, 36, 72] },
 		fixedSize: ['badge'],

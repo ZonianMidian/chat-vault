@@ -1,7 +1,7 @@
 {
 	"language": "English",
 	"sort": {
-		"label": "Sort by",
+		"label": "Sort",
 		"relevance": "Relevance",
 		"name-asc": "Name (A-Z)",
 		"name-desc": "Name (Z-A)",

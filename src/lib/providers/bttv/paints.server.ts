@@ -12,7 +12,6 @@ import {
 	isSafeValue
 } from '#lib/server/css.ts';
 import { ProviderError, requestOk } from '#lib/server/http.ts';
-import { imageAnimated } from '#lib/server/metadata/files.ts';
 
 /**
  * BetterTTV Pro username effects have no API. They are read from the extension's source, so new
@@ -138,14 +137,6 @@ function effectStyle(
 	};
 }
 
-const imageUrls = (css: string): string[] => [
-	...new Set(
-		[...css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^)]*?))\s*\)/gi)]
-			.map(([, double, single, bare]) => double ?? single ?? bare)
-			.filter(Boolean)
-	)
-];
-
 const title = (name: string): string =>
 	name
 		.split(/[-_]/)
@@ -167,22 +158,11 @@ export async function getBTTVPaints(): Promise<Paints[]> {
 	});
 	if (!effects.length) throw new ProviderError(SOURCE, 502);
 
-	return Promise.all(
-		effects.map(async ({ name, style }): Promise<Paints> => {
-			const images = style.motion
-				? [true]
-				: await Promise.all(imageUrls(style.image).map(imageAnimated));
-			return {
-				id: name,
-				title: title(name),
-				provider: 'bttv',
-				style,
-				animated: images.includes(true)
-					? true
-					: images.includes(undefined)
-						? undefined
-						: false
-			};
-		})
-	);
+	return effects.map(({ name, style }) => ({
+		id: name,
+		title: title(name),
+		provider: 'bttv',
+		style,
+		animated: style.motion ? true : undefined
+	}));
 }

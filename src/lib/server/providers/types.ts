@@ -78,6 +78,8 @@ export interface ServerProvider {
 
 	/** Extra dates and history shown on emote and badge pages */
 	extras?: {
+		supportsEmote?(emote: Emote): boolean;
+		supportsBadge?(badge: Badge): boolean;
 		emote?(emote: Emote, baseId: string): Promise<ExtraInfo | null>;
 		badge?(badge: Badge, badgeId: string): Promise<ExtraInfo | null>;
 	};

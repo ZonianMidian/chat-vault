@@ -4,7 +4,6 @@ import type { Translator } from '#lib/server/i18n.ts';
 import { getProBadges } from '#lib/server/sources/streamnook/index.ts';
 import { twitchUserPage } from '#lib/providers/twitch/users.server.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
-import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { policies, cached } from '#lib/server/cache.ts';
 import { durationText } from '#lib/utils/duration.ts';
 import { getImageSizes } from '#lib/utils/images.ts';
@@ -67,26 +66,17 @@ export async function getBTTVBadgeUsers(id: string, page: number): Promise<Chann
 
 async function proBadges(i18n: Translator): Promise<Badges[]> {
 	const badges = await getProBadges();
-	const result: Badges[] = [];
-	for (let i = 0; i < badges.length; i += 5) {
-		const batch = badges.slice(i, i + 5);
-		const items = await Promise.all(
-			batch.map(async ({ id, url, tier }) => ({
-				id,
-				title: i18n.t('badge.bttv_pro', { count: tier }),
-				label: 'BetterTTV Pro',
-				value: durationText(0, tier, i18n.locale),
-				version: '',
-				provider: 'bttv',
-				type: 'GLOBALS',
-				description: null,
-				image: url,
-				animated: await imageAnimated(url)
-			}))
-		);
-		result.push(...items);
-	}
-	return result;
+	return badges.map(({ id, url, tier }) => ({
+		id,
+		title: i18n.t('badge.bttv_pro', { count: tier }),
+		label: 'BetterTTV Pro',
+		value: durationText(0, tier, i18n.locale),
+		version: '',
+		provider: 'bttv',
+		type: 'GLOBALS',
+		description: null,
+		image: url
+	}));
 }
 
 export async function getBTTVGlobalBadges(i18n: Translator): Promise<Badges[]> {

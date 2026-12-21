@@ -69,7 +69,10 @@ Add `static/logos/example.svg`, then run `pnpm dev`: the provider appears on the
 | `channel`        | Channel links, login format and URL. Required with the `channel` capability                            |
 | `emoteSearch`    | Search filter support and position. Required with `searchEmotes`                                       |
 | `emoteChannels`  | `paging: 'page' \| 'cursor'` and an optional `pageLimit`. Required with `emoteChannels`                |
+| `detectMotion`   | Kinds (`emote`, `badge`, `paint`) whose API has no animation flag; see [Animation](#animation)         |
 | `images`         | Image sizes, and hosts that block hotlinking, are slow or lack CORS headers                            |
+
+Set `pageLimit` to the last full page upstream can return: the site stops there and the API answers `400` past it. 7TV, for example, returns at most 10 requests of 100 channels, so its limit is page 55.
 
 `channel.searchOrder` lists the platform in channel search and live channels; it needs `searchChannels`. The registry checks these pairs when it loads.
 
@@ -92,6 +95,9 @@ List the image kinds whose CDN sends no CORS headers in `images.noCors`. Preview
 | `badgeUsers(id, page)`               | The Users tab of a badge                                                       |
 | `resolveBadge(id, globals)`          | Turns an alternative badge ID into the canonical one                           |
 | `globalBadges(i18n)`                 | `/badge/global`                                                                |
+| `paint(id, context)`                 | `/paint/<id>/<paint>`. Goes with `globalPaints`                                |
+| `paintUsers(id, page)`               | The Users tab of a paint. Needs `paint`                                        |
+| `globalPaints()`                     | `/paint/global`                                                                |
 | `channel(login, i18n)`               | `/channel/<id>/<login>`                                                        |
 | `resolveChannel(login)`              | Turns a handle or ID into the canonical login. Default: lowercase              |
 | `searchChannels(query)`              | `/channel/search`                                                              |
@@ -106,17 +112,32 @@ Optional hooks add metadata from outside sources:
 | `usage.channel(channelId)`                 | Chat usage counts on channel tabs and sets; `potatChannelUsage(code)` covers PotatBotat |
 | `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                       |
 | `usage.globalBadges()`                     | How many chatters wear each global badge                                                |
+| `usage.globalPaints()`                     | How many users own each global paint                                                    |
 | `extras.emote`, `extras.badge`             | Dates and history on emote and badge pages                                              |
+| `extras.supportsEmote`, `supportsBadge`    | Which items the extras source covers; others skip the lookup and the cache              |
 | `origins`                                  | How Supibot origin notes match this provider's emotes                                   |
 | `cache`                                    | Per-capability cache overrides; see [Caching](#caching)                                 |
 
 Fill the `Emotes` fields list responses already carry (`animated`, `zero_width`, `approved`, `createdAt`) without extra requests. Leave `uses` and missing dates to these hooks.
 
-For unversioned global badges, use a stable provider ID, `version: ''` and `badge: globalBadgeById('example')` from [globalBadge.ts](../src/lib/server/providers/globalBadge.ts). The detail view reads the cached global list, so set `cache: { badge: false }`. Return the largest URL in `image` and all sizes in `images` (smallest first) when there are several. Set `animated` to enable the shared motion filter and leave it out when unknown. Include `color`, `tags` and the number of users in `uses` when the catalog provides them. Separate usage sources return counts keyed by `id/` for these badges.
+The `extras` hooks return `null` when the source has no record; `null` is not cached, so declare `supportsEmote` and `supportsBadge` when the source only covers some items (Twitch's StreamDatabase covers global emotes, global badges and campaign badges) instead of requesting the rest.
+
+For unversioned global badges, use a stable provider ID, `version: ''` and `badge: globalBadgeById('example')` from [globalBadge.ts](../src/lib/server/providers/globalBadge.ts). The detail view reads the cached global list, so set `cache: { badge: false }`. Return the largest URL in `image` and all sizes in `images` (smallest first) when there are several. Set `animated` as described in [Animation](#animation). Include `color`, `tags` and the number of users in `uses` when the catalog provides them. Separate usage sources return counts keyed by `id/` for these badges.
 
 For badges with individual users, implement `badgeUsers(id, page)` alongside `badge` in `index.server.ts`. A positive `uses` count enables the Users tab. Omit `uses` for badges without data. Providers that only report counts can leave out `badgeUsers` to keep the count in Info.
 
-Return `Channels` with the number of available entries in `total` and one page in `list`. Pages start at 1 and contain up to `CHANNELS_PER_PAGE` entries (18). The registry caches each page by provider and badge ID. For Twitch IDs or logins, [twitchUserPage](../src/lib/providers/twitch/users.server.ts) slices the list before requesting profiles and skips missing accounts. The site loads the first page on demand through `/api/badge/users?provider=...&id=...&page=1`, also exposed at `/api/badge/{provider}/{id}/users?page=1`.
+Paints follow the same pattern: `paint: globalPaintById('example')` from [globalPaint.ts](../src/lib/server/providers/globalPaint.ts) reads the cached `globalPaints` list, and `paintUsers` works like `badgeUsers`.
+
+Return `Channels` with the number of available entries in `total` and one page in `list`. Pages start at 1 and contain up to `CHANNELS_PER_PAGE` entries (18). The registry caches each page by provider and badge ID. For Twitch IDs or logins, [twitchUserPage](../src/lib/providers/twitch/users.server.ts) slices the list before requesting profiles and skips missing accounts; `twitchIdPage` does the same for a source that pages its IDs with an offset and a limit. Both fill short pages from the next entries and adjust `total`. The site loads the first page on demand through `/api/badge/users?provider=...&id=...&page=1`, also exposed at `/api/badge/{provider}/{id}/users?page=1`.
+
+## Animation
+
+`animated` on emotes, badges and paints drives the Animated row of the Info tab and the animated/static filter, which only appears when a list has both. Leave it `undefined` when unknown, never guess `false`.
+
+1. Read it from the API whenever the API has it, requesting the field if needed (7TV `flags.animated`, Twitch `assetType`, BetterTTV `animated`).
+2. Set `false` when the format can't be animated, e.g. Twitch and YouTube badges.
+3. Only when the API has no flag, read it from the image with `imageAnimated(url)` or `withImageMotion(items)` from [files.ts](../src/lib/server/metadata/files.ts). Results are cached per URL and requests run in parallel, 12 at a time. Use them in channel and set lists and for the main item of a detail page, never for related items or variants.
+4. List those kinds in `detectMotion`: the shared global lists of emotes, badges and paints, and `globalBadgeById` and `globalPaintById` details, fill the missing flags from the image only for providers that declare them.
 
 ## Fetch and validate
 

@@ -4,6 +4,7 @@ import type { KickGlobals, KickEmotes } from './types';
 
 import { channelEmotes, emoteImage, getAvatar, kickOwner } from './shared.server';
 import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { compareName } from '#lib/utils/index.ts';
 
 export async function getKickEmote(emoteId: string, ctx: EmoteContext): Promise<Emote> {
@@ -82,7 +83,7 @@ export async function getKickEmote(emoteId: string, ctx: EmoteContext): Promise<
 		approved: true,
 		type: ctx.global ? 'GLOBALS' : (emote.type ?? 'CHANNEL'),
 		public: true,
-		animated: false,
+		animated: emote.animated ?? (await imageAnimated(emote.image)),
 		global: !!ctx.global,
 		deleted: false,
 		channels: {

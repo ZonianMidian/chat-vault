@@ -14,6 +14,8 @@ export interface CachePolicy {
 	retention: number;
 	/** Store empty results too, otherwise they are returned but not stored */
 	allowEmpty?: boolean;
+	/** A missing optional record is expected but must not be cached. */
+	quietNull?: boolean;
 	/** ms to wait for upstream before serving the stale value. Default `STALE_TIMEOUT` */
 	timeout?: number;
 }
@@ -24,7 +26,7 @@ export const policies = {
 	entity: { ttl: config.cache.staleAfter, retention: 3 * DAY },
 	live: { ttl: MINUTE, retention: DAY, allowEmpty: true },
 	list: { ttl: config.cache.staleAfter, retention: DAY, allowEmpty: true },
-	extras: { ttl: 2 * config.cache.staleAfter, retention: 3 * DAY, allowEmpty: true },
+	extras: { ttl: 2 * config.cache.staleAfter, retention: 3 * DAY, quietNull: true },
 	// Ranked weekly upstream; searches wait at most `USAGE_DEADLINE` for it, so stale wins sooner
 	trending: { ttl: DAY, retention: 3 * DAY, allowEmpty: true, timeout: 1000 },
 	static: { ttl: 6 * HOUR, retention: 7 * DAY, allowEmpty: true },
@@ -125,7 +127,7 @@ function refresh<T>(key: string, policy: CachePolicy, fetcher: () => Promise<T>)
 
 			if (value != null && (policy.allowEmpty || isPresent(value))) {
 				await write(key, { v: value, t: Date.now() }, policy.retention);
-			} else {
+			} else if (value !== null || !policy.quietNull) {
 				log.warn('Cache', `"${key}" came back empty and was not stored`);
 			}
 

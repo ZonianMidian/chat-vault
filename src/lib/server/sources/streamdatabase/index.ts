@@ -115,13 +115,10 @@ async function fetchContext(
 	}
 }
 
-/** A record StreamDatabase doesn't have is an empty answer, so it is cached like any other */
-const unknownRecord: ExtraInfo = { createdAt: null, deletedAt: null, origin: null };
-
 export async function fetchStreamDatabase(
 	collection: StreamDatabaseCollection,
 	id: string
-): Promise<ExtraInfo> {
+): Promise<ExtraInfo | null> {
 	const path = `${collection}/${id}`;
 	let data: RecordResponse['data'];
 
@@ -129,11 +126,11 @@ export async function fetchStreamDatabase(
 		data = (await requestJson<RecordResponse>('[StreamDatabase]', `${API}/twitch/${path}`))
 			.data;
 	} catch (err) {
-		if (isNotFound(err)) return unknownRecord;
+		if (isNotFound(err)) return null;
 		throw err;
 	}
 
-	if (!data) return unknownRecord;
+	if (!data) return null;
 
 	const dates = datesOf(data);
 	const createdAt = dates.createdAt ? new Date(dates.createdAt) : null;

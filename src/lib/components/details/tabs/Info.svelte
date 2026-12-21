@@ -153,12 +153,12 @@
 				/>
 			{/if}
 
-			{#if cosmetic?.animated != null}
+			{#if item?.animated != null}
 				<MenuContent
 					icon={Film}
 					label="badge.info.animated"
 					valueClass={value}
-					content={cosmetic.animated ? $_('common.yes') : $_('common.no')}
+					content={item.animated ? $_('common.yes') : $_('common.no')}
 				/>
 			{/if}
 

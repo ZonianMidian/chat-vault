@@ -5,6 +5,7 @@ import type { Translator } from '#lib/server/i18n.ts';
 import { subBadgeImage, channelEmotes, emoteImage, getAvatar } from './shared.server';
 import { resizeImageUrl, compareName, getFavicon } from '#lib/utils/index.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 
 const defaultOffline = 'https://kick.com/img/default-channel-banners/offline-banner.webp';
 
@@ -49,26 +50,42 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 	const source = '[Kick] Channel';
 	const login = encodeURIComponent(userLogin);
 
-	const [emotesData, data] = await Promise.all([
-		requestJson<KickEmotes[]>(source, `https://kick.com/emotes/${login}`),
-		requestJson<KickUser>(source, `https://kick.com/api/v1/channels/${login}`)
-	]).catch(() => {
+	const [emotes, { data, badges }] = await Promise.all([
+		requestJson<KickEmotes[]>(source, `https://kick.com/emotes/${login}`).then((groups) => {
+			if (!Array.isArray(groups)) throw new ProviderError(source, 500);
+			return Promise.all(
+				channelEmotes(groups)
+					.flatMap((group) => group.emotes)
+					.map(async (emote) => ({
+						...emote,
+						animated: await imageAnimated(emoteImage(emote.id))
+					}))
+			);
+		}),
+		requestJson<KickUser>(source, `https://kick.com/api/v1/channels/${login}`).then(
+			async (data) => {
+				if (!data?.user) throw new ProviderError(source, 500);
+				const badges = await Promise.all(
+					(data.subscriber_badges ?? []).map(async (badge) => ({
+						...badge,
+						animated: await imageAnimated(subBadgeImage(badge.id))
+					}))
+				);
+				return { data, badges };
+			}
+		)
+	]).catch((err) => {
+		if (err instanceof ProviderError && err.status === 500) throw err;
 		throw new ProviderError(source, 404);
 	});
-
-	if (!emotesData || !data?.user) {
-		throw new ProviderError(source, 500);
-	}
-
-	const emotesList = channelEmotes(emotesData).flatMap((group) => group.emotes);
-
 	const mapEmotes = (subscribersOnly: boolean): Emotes[] =>
-		emotesList
+		emotes
 			.filter((emote) => emote.subscribers_only === subscribersOnly)
 			.map((emote) => ({
 				id: `${emote.id}/${data.slug}`,
 				name: emote.name,
 				image: emoteImage(emote.id),
+				animated: emote.animated,
 				type: subscribersOnly ? 'SUBSCRIPTIONS' : 'FOLLOWER',
 				owner: null,
 				provider: 'kick'
@@ -133,7 +150,8 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 			sub: {
 				title: null,
 				emotes: mapEmotes(true),
-				badges: (data.subscriber_badges ?? []).map((badge) => ({
+				badges: badges.map((badge) => ({
+					animated: badge.animated,
 					id: `subscriber/${badge.months}`,
 					title: i18n.t('channel.subscriber'),
 					value: i18n.duration(badge.months),

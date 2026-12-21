@@ -3,7 +3,6 @@ import type { Paints } from '#lib/types/common.ts';
 import type { JilTVUser } from './types';
 
 import { transformUser, userFields, gql } from './shared.server';
-import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { toIsoDate } from '#lib/utils/index.ts';
 
@@ -11,7 +10,7 @@ interface PaintDocument {
 	shadows?: { x: number; y: number; blur: number; color: string }[];
 	stroke?: { width: number; color: string } | null;
 	fallback?: string;
-	/** Seconds into the animation shown as a still image. Animated when missing */
+	/** Seconds into the animation shown as a still image */
 	still?: number | null;
 	/** Hash of the rendered texture, `<hash>.webp` animated and `<hash>-0.webp` still */
 	texture?: string;
@@ -84,36 +83,32 @@ export async function getJilTVGlobalPaints(): Promise<Paints[]> {
 	const { paints } = await gql<{ paints: JilTVPaint[] }>(source, query);
 	if (!Array.isArray(paints) || !paints.length) throw new ProviderError(source, 502);
 
-	return Promise.all(
-		paints.map(async (paint): Promise<Paints> => {
-			if (
-				!paint?.id ||
-				!paint.name ||
-				!paint.data ||
-				!Number.isInteger(paint.ownerCount) ||
-				!Array.isArray(paint.designers)
-			)
-				throw new ProviderError(source, 502);
+	return paints.map((paint): Paints => {
+		if (
+			!paint?.id ||
+			!paint.name ||
+			!paint.data ||
+			!Number.isInteger(paint.ownerCount) ||
+			!Array.isArray(paint.designers)
+		)
+			throw new ProviderError(source, 502);
 
-			const { id, name, description, ownerCount, createdAt, designers } = paint;
-			const texture = textureUrl(paint);
-			const creator = paint.creator ?? designers[0];
-			const artists = designers
-				.filter((designer) => designer.id !== creator?.id)
-				.map((designer) => transformUser(source, designer));
-			return {
-				id,
-				title: name,
-				provider: 'jiltv',
-				description: description?.trim() || null,
-				style: paintStyle(paint),
-				// A texture without a still frame may still be a single image
-				animated: !!texture && ((await imageAnimated(texture)) ?? paint.data.still == null),
-				uses: ownerCount,
-				createdAt: toIsoDate(createdAt),
-				...(creator && { creator: transformUser(source, creator) }),
-				artists
-			};
-		})
-	);
+		const { id, name, description, ownerCount, createdAt, designers } = paint;
+		const creator = paint.creator ?? designers[0];
+		const artists = designers
+			.filter((designer) => designer.id !== creator?.id)
+			.map((designer) => transformUser(source, designer));
+		return {
+			id,
+			title: name,
+			provider: 'jiltv',
+			description: description?.trim() || null,
+			style: paintStyle(paint),
+			animated: paint.data.still != null || !textureUrl(paint) ? false : undefined,
+			uses: ownerCount,
+			createdAt: toIsoDate(createdAt),
+			...(creator && { creator: transformUser(source, creator) }),
+			artists
+		};
+	});
 }
