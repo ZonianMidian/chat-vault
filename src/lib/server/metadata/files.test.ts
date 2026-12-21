@@ -92,7 +92,7 @@ describe('image file sizes', () => {
 
 describe('image animation', () => {
 	it.each([
-		['VP8X', 2, true],
+		['VP8X', 0x12, true],
 		['VP8X', 16, false],
 		['VP8L', 2, false],
 		['VP8 ', 2, false]
@@ -102,7 +102,7 @@ describe('image animation', () => {
 		bytes.write('WEBP' + chunk, 8);
 		bytes[20] = flags;
 		const fetch = vi.fn(async (_url: string, init: RequestInit) => {
-			expect(new Headers(init.headers).get('range')).toBe('bytes=0-4095');
+			expect(new Headers(init.headers).get('range')).toBe('bytes=0-524287');
 			return new Response(bytes, { status: 206 });
 		});
 		vi.stubGlobal('fetch', fetch);
@@ -124,10 +124,26 @@ describe('image animation', () => {
 		]);
 
 	it.each([
+		[
+			'compatible AVIF sequence',
+			Buffer.from('000000186674797061766966000000006d69663161766973', 'hex'),
+			true
+		],
+		['AVIF sequence', Buffer.from('00000010667479706176697300000000', 'hex'), true],
+		['still AVIF', Buffer.from('00000010667479706176696600000000', 'hex'), false],
+		[
+			'APNG after metadata',
+			Buffer.concat([
+				png('IHDR'),
+				Buffer.from('0000200069545874', 'hex'),
+				Buffer.alloc(8196),
+				png('acTL').subarray(8)
+			]),
+			true
+		],
 		['APNG', png('IHDR', 'acTL', 'IDAT'), true],
 		['PNG', png('IHDR', 'IDAT', 'acTL'), false],
-		['looping GIF', Buffer.from('GIF89a\0\0NETSCAPE2.0'), true],
-		['single frame GIF', Buffer.from('GIF89a\0\0\0\0'), false],
+		['GIF', Buffer.from('GIF89a\0\0\0\0'), true],
 		['JPEG', Buffer.from('ffd8ffe0', 'hex'), false]
 	])(
 		'reads %s from the file start, even when the range is ignored',
@@ -140,6 +156,29 @@ describe('image animation', () => {
 			expect(await imageAnimated(url())).toBe(animated);
 		}
 	);
+
+	it('reads inline images and WebP chunks without network access', async () => {
+		const fetch = vi.fn();
+		vi.stubGlobal('fetch', fetch);
+		const bytes = Buffer.from(
+			'524946462400000057454250565038580a00000010000000000000000000414e494d06000000000000000000',
+			'hex'
+		);
+		expect(await imageAnimated('data:image/webp;base64,' + bytes.toString('base64'))).toBe(
+			true
+		);
+		expect(await imageAnimated('data:image/jpeg,%FF%D8%FF')).toBe(false);
+		expect(await imageAnimated('data:image/svg+xml,%3Csvg%2F%3E')).toBe(false);
+		expect(await imageAnimated('data:image/gif;base64,R0lGODlh')).toBe(true);
+		expect(fetch).not.toHaveBeenCalled();
+	});
+
+	it('takes GIF links as animated without reading them', async () => {
+		const fetch = vi.fn();
+		vi.stubGlobal('fetch', fetch);
+		expect(await imageAnimated('https://cdn.example.com/badge.GIF?v=2')).toBe(true);
+		expect(fetch).not.toHaveBeenCalled();
+	});
 
 	it('leaves motion unknown on missing or malformed files', async () => {
 		vi.stubGlobal(

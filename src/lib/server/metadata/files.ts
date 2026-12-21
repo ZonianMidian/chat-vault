@@ -8,68 +8,155 @@ import { log } from '../logger';
 /** ms per request, sizes are a detail, not worth the full upstream timeout */
 const SIZE_TIMEOUT = 5000;
 
-/** Enough for the WebP VP8X flags, the PNG chunks before `IDAT` and the GIF loop extension */
-const HEADER_BYTES = 4096;
+/** Metadata (C2PA, XMP, ICC profiles) can push the answer past the first few KB */
+const MAX_BYTES = 512 * 1024;
+const TIMEOUT = 5000;
+const CONCURRENCY = 12;
 
-async function readHeader(url: string): Promise<Buffer> {
-	const response = await request(url, {
-		headers: { range: `bytes=0-${HEADER_BYTES - 1}` },
-		timeout: 1500
-	});
+/** The start of a file, read only as far as a parser asks */
+class FileStart {
+	#storage = Buffer.alloc(0);
+	#length = 0;
+	get bytes() {
+		return this.#storage.subarray(0, this.#length);
+	}
+	#reader: ReadableStreamDefaultReader<Uint8Array>;
+	#done = false;
+
+	constructor(reader: ReadableStreamDefaultReader<Uint8Array>) {
+		this.#reader = reader;
+	}
+
+	/** Whether the first `end` bytes are available */
+	async has(end: number): Promise<boolean> {
+		if (end > MAX_BYTES) return false;
+		while (this.#length < end && !this.#done) {
+			const { done, value } = await this.#reader.read();
+			if (done) this.#done = true;
+			else {
+				const length = Math.min(MAX_BYTES, this.#length + value.length);
+				if (length > this.#storage.length) {
+					const buffer = Buffer.allocUnsafe(
+						Math.min(MAX_BYTES, Math.max(length, 256, this.#storage.length * 2))
+					);
+					this.bytes.copy(buffer);
+					this.#storage = buffer;
+				}
+				this.#storage.set(value.subarray(0, length - this.#length), this.#length);
+				this.#length = length;
+			}
+		}
+		return this.#length >= end;
+	}
+}
+
+/** In extended WebP, bit 1 of the VP8X flags marks animation */
+async function webpMotion(file: FileStart): Promise<boolean | null> {
+	let extended = false;
+	for (let offset = 12; await file.has(offset + 4);) {
+		const chunk = file.bytes.toString('latin1', offset, offset + 4);
+		if (chunk === 'ANIM' || chunk === 'ANMF') return true;
+		if (chunk === 'VP8 ' || chunk === 'VP8L' || chunk === 'ALPH') return false;
+		if (chunk === 'VP8X') {
+			if (!(await file.has(offset + 9))) return null;
+			if (file.bytes[offset + 8] & 2) return true;
+			extended = true;
+		}
+		if (!(await file.has(offset + 8))) break;
+		const size = file.bytes.readUInt32LE(offset + 4);
+		if (!size) break;
+		offset += 8 + size + (size & 1);
+	}
+	return extended ? false : null;
+}
+
+/** APNG declares `acTL` before the first `IDAT` */
+async function pngMotion(file: FileStart): Promise<boolean | null> {
+	for (let offset = 8; await file.has(offset + 8);) {
+		const type = file.bytes.toString('latin1', offset + 4, offset + 8);
+		if (type === 'acTL') return true;
+		if (type === 'IDAT') return false;
+		offset += 12 + file.bytes.readUInt32BE(offset);
+	}
+	return null;
+}
+
+/** Animated AVIF lists the `avis` brand, as the major brand or a compatible one */
+async function avifMotion(file: FileStart): Promise<boolean | null> {
+	const size = file.bytes.readUInt32BE(0);
+	if (size < 16 || size % 4 || !(await file.has(size))) return null;
+	let still = false;
+	for (let offset = 8; offset + 4 <= size; offset += 4) {
+		if (offset === 12) continue;
+		const brand = file.bytes.toString('latin1', offset, offset + 4);
+		if (brand === 'avis') return true;
+		if (brand === 'avif') still = true;
+	}
+	return still ? false : null;
+}
+
+async function readMotion(file: FileStart): Promise<boolean | null> {
+	await file.has(16);
+	const head = file.bytes;
+	if (head.toString('latin1', 0, 4) === 'RIFF' && head.toString('latin1', 8, 12) === 'WEBP')
+		return webpMotion(file);
+	if (head.toString('hex', 0, 8) === '89504e470d0a1a0a') return pngMotion(file);
+	// Nearly every GIF moves, the format survives for that alone
+	if (/^GIF8[79]a$/.test(head.toString('latin1', 0, 6))) return true;
+	if (head.toString('latin1', 4, 8) === 'ftyp' && head.length >= 16) return avifMotion(file);
+	if (head[0] === 0xff && head[1] === 0xd8) return false;
+	// SVG has no frames, SMIL and CSS animations inside it are rare enough to ignore
+	await file.has(256);
+	if (/^\s*(<\?xml|<svg)/i.test(file.bytes.toString('utf8', 0, 256))) return false;
+	return null;
+}
+
+function inlineImage(url: string): Response {
+	const comma = url.indexOf(',');
+	if (comma < 0) throw new Error('Missing image payload');
+	const payload = url
+		.slice(comma + 1, comma + 1 + 3 * MAX_BYTES)
+		.replace(/%([\da-f]{2})/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
+	return new Response(
+		Buffer.from(payload, /;base64$/i.test(url.slice(0, comma)) ? 'base64' : 'latin1')
+	);
+}
+
+async function detect(url: string): Promise<boolean> {
+	const response = /^data:/i.test(url)
+		? inlineImage(url)
+		: await request(url, {
+				headers: { range: `bytes=0-${MAX_BYTES - 1}` },
+				timeout: TIMEOUT
+			});
 	if (!response.ok || !response.body) {
 		await response.body?.cancel();
 		throw new Error(`${url} answered ${response.status}`);
 	}
-	// A CDN that ignores the range sends the whole file, only its start is read
-	const chunks: Uint8Array[] = [];
-	let length = 0;
+	// A CDN that ignores the range sends the whole file, reading stops once the answer is known
 	const reader = response.body.getReader();
-	while (length < HEADER_BYTES) {
-		const { done, value } = await reader.read();
-		if (done) break;
-		chunks.push(value);
-		length += value.length;
+	try {
+		const motion = await readMotion(new FileStart(reader));
+		if (motion === null) throw new Error('Unknown image format at ' + url);
+		return motion;
+	} finally {
+		await reader.cancel();
 	}
-	await reader.cancel();
-	return Buffer.concat(chunks).subarray(0, HEADER_BYTES);
 }
 
-/** In extended WebP, bit 1 of the VP8X flags marks animation */
-function webpMotion(header: Buffer): boolean | null {
-	const chunk = header.toString('ascii', 12, 16);
-	if (chunk === 'VP8X' && header.length >= 21) return (header[20] & 2) !== 0;
-	if (chunk === 'VP8 ' || chunk === 'VP8L') return false;
-	return null;
-}
+let running = 0;
+const waiting: (() => void)[] = [];
 
-/** APNG declares `acTL` before the first `IDAT` */
-function pngMotion(header: Buffer): boolean | null {
-	for (let offset = 8; offset + 8 <= header.length;) {
-		const type = header.toString('ascii', offset + 4, offset + 8);
-		if (type === 'acTL') return true;
-		if (type === 'IDAT') return false;
-		offset += 12 + header.readUInt32BE(offset);
+async function slot<T>(task: () => Promise<T>): Promise<T> {
+	if (running >= CONCURRENCY) await new Promise<void>((next) => waiting.push(next));
+	else running++;
+	try {
+		return await task();
+	} finally {
+		const next = waiting.shift();
+		if (next) next();
+		else running--;
 	}
-	return null;
-}
-
-/** Looping GIFs carry the NETSCAPE2.0 or ANIMEXTS1.0 application extension before the frames */
-const gifMotion = (header: Buffer): boolean =>
-	header.includes('NETSCAPE2.0', 0, 'ascii') || header.includes('ANIMEXTS1.0', 0, 'ascii');
-
-async function readMotion(url: string): Promise<boolean> {
-	const header = await readHeader(url);
-	let motion: boolean | null = null;
-	if (header.toString('ascii', 0, 4) === 'RIFF' && header.toString('ascii', 8, 12) === 'WEBP')
-		motion = webpMotion(header);
-	else if (header.toString('hex', 0, 8) === '89504e470d0a1a0a') motion = pngMotion(header);
-	else if (/^GIF8[79]a$/.test(header.toString('ascii', 0, 6))) motion = gifMotion(header);
-	else if (header.toString('ascii', 4, 8) === 'ftyp' && header.length >= 12)
-		motion = header.toString('ascii', 8, 12) === 'avis';
-	else if (/^\xff\xd8/.test(header.toString('latin1', 0, 2))) motion = false;
-
-	if (motion === null) throw new Error(`Unknown image format at ${url}`);
-	return motion;
 }
 
 /**
@@ -77,12 +164,19 @@ async function readMotion(url: string): Promise<boolean> {
  * from an animated one. `undefined` when the file can't be read
  */
 export function imageAnimated(url: string): Promise<boolean | undefined> {
-	return cached(`file-motion:${url}`, policies.files, () => readMotion(url)).catch(
-		(err: unknown) => {
-			log.debug('Files', `No animation data for ${url}`, err);
-			return undefined;
-		}
-	);
+	if (/^data:image\/gif[;,]/i.test(url) || /\.gif(?:[?#]|$)/i.test(url))
+		return Promise.resolve(true);
+	if (/^data:image\/svg\+xml[;,]/i.test(url)) return Promise.resolve(false);
+	if (url.startsWith('/'))
+		return Promise.resolve(/\.svg(?:[?#]|$)/i.test(url) ? false : undefined);
+	const read = () => slot(() => detect(url));
+	const result = /^data:/i.test(url)
+		? read()
+		: cached(`file-motion:${url}`, policies.files, read);
+	return result.catch((err: unknown) => {
+		log.debug('Files', `No animation data for ${url}`, err);
+		return undefined;
+	});
 }
 
 const bytes = (value: null | string | undefined): null | number => {

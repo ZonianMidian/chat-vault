@@ -138,8 +138,13 @@ function effectStyle(
 	};
 }
 
-const imageUrls = (image: string): string[] =>
-	[...image.matchAll(/url\("([^"]+)"\)/g)].map(([, url]) => url);
+const imageUrls = (css: string): string[] => [
+	...new Set(
+		[...css.matchAll(/url\(\s*(?:"([^"]+)"|'([^']+)'|([^)]*?))\s*\)/gi)]
+			.map(([, double, single, bare]) => double ?? single ?? bare)
+			.filter(Boolean)
+	)
+];
 
 const title = (name: string): string =>
 	name
@@ -164,14 +169,19 @@ export async function getBTTVPaints(): Promise<Paints[]> {
 
 	return Promise.all(
 		effects.map(async ({ name, style }): Promise<Paints> => {
-			const images = await Promise.all(imageUrls(style.image).map(imageAnimated));
+			const images = style.motion
+				? [true]
+				: await Promise.all(imageUrls(style.image).map(imageAnimated));
 			return {
 				id: name,
 				title: title(name),
 				provider: 'bttv',
 				style,
-				// Moving backgrounds count as animated, as do textures with frames of their own
-				animated: !!style.motion || images.includes(true)
+				animated: images.includes(true)
+					? true
+					: images.includes(undefined)
+						? undefined
+						: false
 			};
 		})
 	);
