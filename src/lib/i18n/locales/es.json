@@ -219,7 +219,7 @@
 	},
 	"badge": {
 		"label": "Insignia",
-		"bttv_pro": "BetterTTV Pro ({count, plural, one {# mes} other {# meses}})",
+		"bttv_pro": "BetterTTV Pro (Nivel {tier})",
 		"stv_subscriber": "Suscriptor de 7TV",
 		"month": "{count, plural, =0 {Suscriptor} =1 {Suscriptor} other {Suscriptor: # meses}}",
 		"year": "{count, plural, one {Suscriptor: # año} other {Suscriptor: # años}}",

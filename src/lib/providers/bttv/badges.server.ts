@@ -5,7 +5,6 @@ import { getProBadges } from '#lib/server/sources/streamnook/index.ts';
 import { twitchUserPage } from '#lib/providers/twitch/users.server.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { policies, cached } from '#lib/server/cache.ts';
-import { durationText } from '#lib/utils/duration.ts';
 import { getImageSizes } from '#lib/utils/images.ts';
 import { log } from '#lib/server/logger.ts';
 import { API } from './shared.server';
@@ -68,9 +67,9 @@ async function proBadges(i18n: Translator): Promise<Badges[]> {
 	const badges = await getProBadges();
 	return badges.map(({ id, url, tier }) => ({
 		id,
-		title: i18n.t('badge.bttv_pro', { count: tier }),
+		title: i18n.t('badge.bttv_pro', { tier }),
 		label: 'BetterTTV Pro',
-		value: durationText(0, tier, i18n.locale),
+		value: i18n.t('set.tier', { tier }),
 		version: '',
 		provider: 'bttv',
 		type: 'GLOBALS',

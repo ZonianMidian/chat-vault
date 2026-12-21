@@ -1288,7 +1288,7 @@ describe('global badges', () => {
 		const globals = await withImageMotion(await getBTTVGlobalBadges(i18n));
 		expect(globals).toMatchObject([
 			{ id: '1', title: 'NightDev Developer', image: svg, uses: 2, animated: false },
-			{ id: uuid, title: 'BetterTTV Pro (25 meses)', image: url, animated: true }
+			{ id: uuid, title: 'BetterTTV Pro (Nivel 25)', image: url, animated: true }
 		]);
 		const lookup = globalBadgeById('bttv');
 		expect(imageRules('bttv').fixedSize).toEqual(['badge']);

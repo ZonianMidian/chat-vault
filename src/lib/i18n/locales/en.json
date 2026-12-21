@@ -219,7 +219,7 @@
 	},
 	"badge": {
 		"label": "Badge",
-		"bttv_pro": "BetterTTV Pro ({count, plural, one {# month} other {# months}})",
+		"bttv_pro": "BetterTTV Pro (Tier {tier})",
 		"stv_subscriber": "7TV Subscriber",
 		"month": "{count, plural, =0 {Subscriber} =1 {Subscriber} other {Subscriber: #-months}}",
 		"year": "{count, plural, one {Subscriber: #-year} other {Subscriber: #-years}}",
