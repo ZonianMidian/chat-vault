@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
 
-import { itemCard } from '#lib/server/preview/pages.ts';
+import { cardFormat, itemCard } from '#lib/server/preview/pages.ts';
 import { requireParam } from '#lib/server/params.ts';
 import { limitVisitor } from '#lib/server/limit.ts';
 import { toHttpError } from '#lib/server/load.ts';
@@ -16,7 +16,12 @@ export const GET: RequestHandler = async (event) => {
 
 	try {
 		await limitVisitor(event, 'previews');
-		return await itemCard(type === 'gif', kind, provider, requireParam(id));
+		return await itemCard(
+			cardFormat(type, event.url.searchParams),
+			kind,
+			provider,
+			requireParam(id)
+		);
 	} catch (err) {
 		toHttpError(err);
 	}

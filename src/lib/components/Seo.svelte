@@ -14,6 +14,7 @@
 		type PageType,
 		socialImage,
 		type Schema,
+		smallCard,
 		cardImage,
 		SITE_NAME,
 		absolute,
@@ -129,9 +130,11 @@
 	const previews = $derived(
 		(accepts === 'moving' && moving
 			? [withOrigin(moving)]
-			: accepts === 'still' || !moving
-				? [card]
-				: [withOrigin(moving), card]
+			: accepts === 'small' && moving
+				? [withOrigin(smallCard(moving))]
+				: accepts === 'still' || !moving
+					? [card]
+					: [withOrigin(moving), card]
 		).map(socialImage)
 	);
 	const isCard = $derived(card.width === CARD.width);

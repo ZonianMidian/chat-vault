@@ -1,5 +1,6 @@
 import {
 	type SharedImage,
+	type CardFormat,
 	previewImages,
 	previewPaints,
 	previewSearch,
@@ -26,6 +27,7 @@ import { seededSample, sampleEach } from '../sample';
 import { defaultLocale } from '#lib/i18n/index.ts';
 import { parseColor } from '#lib/utils/color.ts';
 import { createTranslator } from '../i18n';
+import { SMALL_PARAM } from '#lib/seo.ts';
 import { type Translator } from '../i18n';
 import { interleave } from '../search';
 import { RequestError } from '../http';
@@ -50,6 +52,10 @@ export const sections = [
 	'channel-search'
 ] as const;
 type Section = (typeof sections)[number];
+
+/** The address of a small card is made by `smallCard` */
+export const cardFormat = (type: string, query: URLSearchParams): CardFormat =>
+	type !== 'gif' ? 'still' : query.has(SMALL_PARAM) ? 'small' : 'moving';
 
 /** Badges stored in this site are left out, the cards have enough without them */
 const isRemote = ({ image }: { image: string }): boolean => /^https:/.test(image);
@@ -82,11 +88,11 @@ function popularEmotes({ byProvider }: Pick<TopEmotes, 'byProvider'>): SearchEmo
 const untilNext = (period: number): number => Math.ceil((period - (Date.now() % period)) / 1000);
 
 /** A different selection of global items every day */
-export async function sectionCard(section: Section, moving: boolean): Promise<Response> {
+export async function sectionCard(section: Section, format: CardFormat): Promise<Response> {
 	const key = `${section}:${Math.floor(Date.now() / DAY)}`;
 	// The still and the moving card show the same items, and expire at once
 	const pick = seededSample(key);
-	const today = { moving, maxAge: untilNext(DAY) };
+	const today = { format, maxAge: untilNext(DAY) };
 
 	switch (section) {
 		case 'emote':
@@ -130,7 +136,7 @@ export async function sectionCard(section: Section, moving: boolean): Promise<Re
 			return previewSearch(
 				`emotes:${Math.floor(Date.now() / HOUR)}`,
 				() => trends(getTopEmotes().then((top) => popularEmotes(top).map(withLogo))),
-				{ providers: searchProviders, round: false, moving, maxAge: untilNext(HOUR) }
+				{ providers: searchProviders, round: false, format, maxAge: untilNext(HOUR) }
 			);
 		case 'channel-search':
 			return previewSearch(
@@ -146,7 +152,7 @@ export async function sectionCard(section: Section, moving: boolean): Promise<Re
 				{
 					providers: channelPlatforms,
 					round: true,
-					moving: false,
+					format: 'still',
 					maxAge: untilNext(HOUR)
 				}
 			);
@@ -159,12 +165,12 @@ export async function paintCard(
 	provider: string,
 	id: string,
 	query: URLSearchParams,
-	moving: boolean
+	format: CardFormat
 ): Promise<Response> {
 	return previewPaint(await fetchPaint(resolvePaint(provider, id)), {
 		text: cleanPaintText(query.get('t')),
 		color: parseColor(query.get('c')),
-		moving
+		format
 	});
 }
 
@@ -190,8 +196,8 @@ type Ref = [kind: ItemKind, provider: string, id: string];
 const load = ([kind, provider, id]: Ref): Promise<Item> =>
 	loadItem(kind, provider, id, createTranslator(defaultLocale));
 
-export const itemCard = async (moving: boolean, ...ref: Ref): Promise<Response> =>
-	previewItem(await load(ref), moving);
+export const itemCard = async (format: CardFormat, ...ref: Ref): Promise<Response> =>
+	previewItem(await load(ref), format);
 
 /** How many fit in a row */
 const ROW_EMOTES = 6;

@@ -1,4 +1,5 @@
 import type { LocaleInfo } from '#lib/types/common.ts';
+import type { LinkPreview } from '#lib/seo.ts';
 
 declare global {
 	const __VERSION__: string;
@@ -24,7 +25,7 @@ declare global {
 			theme: 'dark' | 'light' | null;
 			locales: LocaleInfo[];
 			paintProviders: readonly string[];
-			linkPreview: 'moving' | 'still' | null;
+			linkPreview: LinkPreview | null;
 		}
 	}
 }

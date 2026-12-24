@@ -24,11 +24,11 @@ import { FRAME_TIME, MAX_FRAMES, loadImage, readImage, toDataUri } from './image
 import { DEFAULT_ACCENT, vividColor, brighten, accentOf, isVivid } from './color';
 import { providerLogo, providerName, providers } from '#lib/providers/index.ts';
 import { paintFacts, type Fact, isoDate } from '#lib/facts.ts';
+import { MOVING_CARD, SMALL_CARD, CARD } from '#lib/seo.ts';
 import { DEFAULT_PAINT_TEXT } from '#lib/utils/paints.ts';
 import { markIcons, factIcon, isMark } from './icons';
 import { ProviderError } from '#lib/server/http.ts';
 import { createQueue } from '#lib/server/queue.ts';
-import { MOVING_CARD, CARD } from '#lib/seo.ts';
 import { etag } from '#lib/server/response.ts';
 import { log } from '#lib/server/logger.ts';
 import sharp, { type Sharp } from 'sharp';
@@ -160,10 +160,16 @@ interface Canvas {
 	drawnWidth: number;
 }
 
+export type CardFormat = 'still' | 'moving' | 'small';
+
 /** GIFs are smaller than the still cards */
-const cardCanvas: Canvas = { ...MOVING_CARD, drawnWidth: CARD.width };
-const cardSize = (size: number, moving: boolean): number =>
-	moving ? Math.ceil((size * MOVING_CARD.width) / CARD.width) : size;
+const cardCanvas: Record<CardFormat, Canvas> = {
+	still: { ...CARD, drawnWidth: CARD.width },
+	moving: { ...MOVING_CARD, drawnWidth: CARD.width },
+	small: { ...SMALL_CARD, drawnWidth: CARD.width }
+};
+const cardSize = (size: number, format: CardFormat): number =>
+	Math.ceil((size * cardCanvas[format].width) / CARD.width);
 
 /** The first frame, with an extra byte that makes it different to any other image */
 function slotOf(frames: Frames, index: number): string {
@@ -223,12 +229,12 @@ interface PaintOptions {
 	/** Text of a shared link, the name of the paint without it */
 	text?: string | null;
 	color?: string | null;
-	moving?: boolean;
+	format?: CardFormat;
 }
 
 export async function previewPaint(
 	paint: Paint,
-	{ text, color, moving = false }: PaintOptions = {}
+	{ text, color, format = 'still' }: PaintOptions = {}
 ): Promise<Response> {
 	const title = drawable(paint.name);
 	const name = text || title || DEFAULT_PAINT_TEXT;
@@ -246,9 +252,9 @@ export async function previewPaint(
 		const content = { ...base, ...labels, fontSize };
 
 		return queued(async () => {
-			if (moving && loaded.frames > 1) {
+			if (format !== 'still' && loaded.frames > 1) {
 				// Some chats only show the first frame
-				const image = await toGif(loaded, cardCanvas, (step) => {
+				const image = await toGif(loaded, cardCanvas[format], (step) => {
 					const frame = (step + loaded.best) % loaded.frames;
 					return drawPaintCard({
 						...content,
@@ -268,7 +274,7 @@ export async function previewPaint(
 		});
 	};
 
-	const key = JSON.stringify(['paint', moving, base, paint.provider, paint.style, facts]);
+	const key = JSON.stringify(['paint', format, base, paint.provider, paint.style, facts]);
 	return toResponse(await remember(key, render, keep), HOUR);
 }
 
@@ -282,7 +288,7 @@ interface SharedPaint {
 export async function previewPaints(
 	key: string,
 	paints: SharedPaint[],
-	{ moving, maxAge }: { moving: boolean; maxAge: number }
+	{ format, maxAge }: { format: CardFormat; maxAge: number }
 ): Promise<Response> {
 	const render = async (): Promise<Preview> => {
 		const [styles, logos] = await Promise.all([
@@ -316,17 +322,17 @@ export async function previewPaints(
 		const frames = Math.min(MAX_FRAMES, Math.round(Math.max(...durations) / FRAME_TIME));
 
 		return queued(async () => {
-			if (!moving || frames < 2) {
+			if (format === 'still' || frames < 2) {
 				return { image: await toPng(await drawAt(0)), type: 'image/png', complete };
 			}
-			const image = await toGif({ frames, delay: FRAME_TIME }, cardCanvas, (frame) =>
+			const image = await toGif({ frames, delay: FRAME_TIME }, cardCanvas[format], (frame) =>
 				drawAt(frame * FRAME_TIME)
 			);
 			return { image, type: 'image/gif', complete };
 		});
 	};
 
-	return toResponse(await remember(`paints:${moving}:${key}`, render, keep), maxAge);
+	return toResponse(await remember(`paints:${format}:${key}`, render, keep), maxAge);
 }
 
 export interface SharedImage {
@@ -336,9 +342,11 @@ export interface SharedImage {
 }
 
 /** The images that load, as big as the card needs, and the logos that go on them */
-async function loadTiles(images: SharedImage[], size: number, moving: boolean) {
+async function loadTiles(images: SharedImage[], size: number, format: CardFormat) {
 	const [loaded, logos] = await Promise.all([
-		Promise.all(images.map(({ image }) => loadImage(image, cardSize(size, moving), moving))),
+		Promise.all(
+			images.map(({ image }) => loadImage(image, cardSize(size, format), format !== 'still'))
+		),
 		Promise.all(images.map(({ badge }) => (badge ? logoImage(badge) : [])))
 	]);
 	const ready = loaded.flatMap((frames, i) => (frames ? [{ frames, badge: logos[i][0] }] : []));
@@ -354,19 +362,19 @@ async function loadTiles(images: SharedImage[], size: number, moving: boolean) {
 export async function previewImages(
 	key: string,
 	images: SharedImage[],
-	{ moving, maxAge = DAY }: { moving: boolean; maxAge?: number }
+	{ format, maxAge = DAY }: { format: CardFormat; maxAge?: number }
 ): Promise<Response> {
 	const render = async (): Promise<Preview> => {
-		const { frames, tilesOf, complete } = await loadTiles(images, TILE, moving);
+		const { frames, tilesOf, complete } = await loadTiles(images, TILE, format);
 		if (!frames.length) throw new ProviderError('Preview', 502);
 
-		const drawn = await renderImages(frames, cardCanvas, (stills) =>
+		const drawn = await renderImages(frames, cardCanvas[format], (stills) =>
 			drawImagesCard(tilesOf(stills))
 		);
 		return { ...drawn, complete };
 	};
 
-	return toResponse(await remember(`images:${moving}:${key}`, render, keep), maxAge);
+	return toResponse(await remember(`images:${format}:${key}`, render, keep), maxAge);
 }
 
 const logoFiles = import.meta.glob<string>('../../../../static/logos/*.svg', {
@@ -447,9 +455,9 @@ async function blurred(image: string, radius: number): Promise<string> {
 	return toDataUri(await sharp(padded).blur(radius).png().toBuffer());
 }
 
-async function loadShowcase(images: string[], moving: boolean): Promise<Frames[]> {
+async function loadShowcase(images: string[], format: CardFormat): Promise<Frames[]> {
 	const loaded = await Promise.all(
-		images.map((image) => loadImage(image, cardSize(STRIP_IMAGE, moving), moving))
+		images.map((image) => loadImage(image, cardSize(STRIP_IMAGE, format), format !== 'still'))
 	);
 	return loaded.filter((frames) => frames !== null);
 }
@@ -462,8 +470,8 @@ export async function accentFor({ color, image }: Pick<Item, 'color' | 'image'>)
 	return frames ? accentOf(frames[0]) : DEFAULT_ACCENT;
 }
 
-/** Image, name and facts of an item. `moving` animates its images */
-export async function previewItem(item: Item, moving: boolean): Promise<Response> {
+/** Image, name and facts of an item */
+export async function previewItem(item: Item, format: CardFormat): Promise<Response> {
 	const { kind, hidden, image } = item;
 	const facts = item.facts.flat();
 	const mosaic = kind === 'set' && item.images.length > 0;
@@ -472,18 +480,20 @@ export async function previewItem(item: Item, moving: boolean): Promise<Response
 	const render = async (): Promise<Preview> => {
 		const accent = await accentFor(item);
 		const [main, showcase, labels] = await Promise.all([
-			image && !mosaic ? loadImage(image, cardSize(CARD_IMAGE, moving), moving) : null,
-			loadShowcase(item.images, moving),
+			image && !mosaic
+				? loadImage(image, cardSize(CARD_IMAGE, format), format !== 'still')
+				: null,
+			loadShowcase(item.images, format),
 			labelsOf(item.provider, facts, accent)
 		]);
 		if (mosaic ? !showcase.length : !main) throw new ProviderError('Preview', 502);
 
-		const radius = cardSize(BLUR, moving);
+		const radius = cardSize(BLUR, format);
 		const shown =
 			main && hidden ? await Promise.all(main.map((frame) => blurred(frame, radius))) : main;
 		const frames = shown ? [shown, ...showcase] : showcase;
 
-		const drawn = await renderImages(frames, cardCanvas, (stills) =>
+		const drawn = await renderImages(frames, cardCanvas[format], (stills) =>
 			drawItemCard({
 				name: drawable(item.name),
 				images: mosaic ? stills : stills.slice(0, 1),
@@ -497,7 +507,7 @@ export async function previewItem(item: Item, moving: boolean): Promise<Response
 	};
 
 	const { provider, name, images } = item;
-	const key = ['card', moving, kind, provider, name, image, hidden, images, facts];
+	const key = ['card', format, kind, provider, name, image, hidden, images, facts];
 	return toResponse(await remember(JSON.stringify(key), render, keep), HOUR);
 }
 
@@ -506,7 +516,7 @@ export async function previewEmotes(images: string[], moving: boolean): Promise<
 	if (!images.length) throw new ProviderError('Preview', 404);
 
 	const render = async (): Promise<Preview> => {
-		const strip = await loadShowcase(images, moving);
+		const strip = await loadShowcase(images, moving ? 'moving' : 'still');
 		if (!strip.length) throw new ProviderError('Preview', 502);
 
 		const canvas = { ...ROW, drawnWidth: ROW.width };
@@ -524,21 +534,21 @@ export async function previewSearch(
 	{
 		providers: ids,
 		round,
-		moving,
+		format,
 		maxAge
-	}: { providers: readonly string[]; round: boolean; moving: boolean; maxAge: number }
+	}: { providers: readonly string[]; round: boolean; format: CardFormat; maxAge: number }
 ): Promise<Response> {
 	const render = async (): Promise<Preview> => {
 		const [{ frames, tilesOf, complete }, logos] = await Promise.all([
-			getExamples().then((examples) => loadTiles(examples, SEARCH_TILE, moving)),
+			getExamples().then((examples) => loadTiles(examples, SEARCH_TILE, format)),
 			Promise.all(ids.map(logoImage))
 		]);
 
-		const drawn = await renderImages(frames, cardCanvas, (stills) =>
+		const drawn = await renderImages(frames, cardCanvas[format], (stills) =>
 			drawSearchCard({ tiles: tilesOf(stills), logos: logos.flat(), round })
 		);
 		return { ...drawn, complete };
 	};
 
-	return toResponse(await remember(`search:${moving}:${key}`, render, keep), maxAge);
+	return toResponse(await remember(`search:${format}:${key}`, render, keep), maxAge);
 }

@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
 
-import { sectionCard, sections } from '#lib/server/preview/pages.ts';
+import { sectionCard, cardFormat, sections } from '#lib/server/preview/pages.ts';
 import { limitVisitor } from '#lib/server/limit.ts';
 import { toHttpError } from '#lib/server/load.ts';
 import { error } from '@sveltejs/kit';
@@ -13,7 +13,7 @@ export const GET: RequestHandler = async (event) => {
 
 	try {
 		await limitVisitor(event, 'previews');
-		return await sectionCard(name, type === 'gif');
+		return await sectionCard(name, cardFormat(type, event.url.searchParams));
 	} catch (err) {
 		toHttpError(err);
 	}

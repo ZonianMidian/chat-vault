@@ -48,9 +48,18 @@ function toIsoDate(value: Date | string | null | undefined): string | undefined 
 export const absolute = (origin: string, url: string): string =>
 	url.startsWith('//') ? `https:${url}` : url.startsWith('/') ? `${origin}${url}` : url;
 
+/** Cards accepted by the site that shows a link */
+export type LinkPreview = 'moving' | 'small' | 'still';
+
 /** Images drawn by this site, for pages without one of their own */
 export const CARD = { width: 1200, height: 630 };
 export const MOVING_CARD = { width: 800, height: 420 };
+/**
+ * For Chatterino, which drops images over 20 MB once decoded, all frames included. Its API forwards
+ * files up to 300 px per side as they are, and only shrinks bigger ones to 300 px of height
+ */
+export const SMALL_CARD = { width: 300, height: 158 };
+export const SMALL_PARAM = 'small';
 const CONVERTED = { width: 256, height: 256 };
 
 export const cardImage = (name: string): PageImage => ({ url: `/og/${name}.png`, ...CARD });
@@ -58,6 +67,12 @@ export const cardImage = (name: string): PageImage => ({ url: `/og/${name}.png`,
 export const movingCard = (name: string): PageImage => ({
 	url: `/og/${name}.gif`,
 	...MOVING_CARD
+});
+
+export const smallCard = (moving: PageImage): PageImage => ({
+	...moving,
+	url: `${moving.url}${moving.url.includes('?') ? '&' : '?'}${SMALL_PARAM}`,
+	...SMALL_CARD
 });
 
 export interface ItemCard {

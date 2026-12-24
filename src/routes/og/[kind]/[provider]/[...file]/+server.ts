@@ -1,6 +1,12 @@
 import type { RequestHandler } from './$types';
 
-import { emotesRow, badgeCard, emoteCard, paintCard } from '#lib/server/preview/pages.ts';
+import {
+	cardFormat,
+	emotesRow,
+	badgeCard,
+	emoteCard,
+	paintCard
+} from '#lib/server/preview/pages.ts';
 import { requireParam } from '#lib/server/params.ts';
 import { limitVisitor } from '#lib/server/limit.ts';
 import { toHttpError } from '#lib/server/load.ts';
@@ -11,6 +17,7 @@ const moving = ['paint', 'channel', 'set'];
 /** Images of one item, `<id>.png`, or `<id>.gif` for the kinds that may move */
 export const GET: RequestHandler = async (event) => {
 	const { kind, provider, file } = event.params;
+	const query = event.url.searchParams;
 	const [, id, type] = file.match(/^(.+)\.(png|gif)$/) ?? error(404);
 	if (type === 'gif' && !moving.includes(kind)) error(404);
 
@@ -20,7 +27,7 @@ export const GET: RequestHandler = async (event) => {
 
 		switch (kind) {
 			case 'paint':
-				return await paintCard(provider, id, event.url.searchParams, type === 'gif');
+				return await paintCard(provider, id, query, cardFormat(type, query));
 			case 'channel':
 			case 'set':
 				return await emotesRow(type === 'gif', kind, provider, id);

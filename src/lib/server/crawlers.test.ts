@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { isCrawler, deferred } from './crawlers';
+import { linkPreview, isCrawler, deferred } from './crawlers';
 
 const GOOGLEBOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 const BINGBOT = 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)';
@@ -12,6 +12,17 @@ const event = (agent: string, isDataRequest = false) => ({
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
+
+describe('linkPreview', () => {
+	it.each([
+		['Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)', 'moving'],
+		['chatterino-api-cache/2.0.3 link-resolver', 'small'],
+		['WhatsApp/2.23.20.0', 'still'],
+		[CHROME, null]
+	])('%s gets %s cards', (agent, expected) => {
+		expect(linkPreview(event(agent).request)).toBe(expected);
+	});
+});
 
 describe('deferred', () => {
 	it('recognizes search engines only', () => {

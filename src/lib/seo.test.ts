@@ -203,6 +203,16 @@ describe('catalog entities', () => {
 		expect(discord).toContain('summary_large_image');
 
 		expect(imagesOf(head('/emote/twitch/1', props, 200, 'still'))).toEqual([still]);
+
+		const small = head('/emote/twitch/1', props, 200, 'small');
+		expect(imagesOf(small)).toEqual([`${moving}?small`]);
+		expect(small).toContain('property="og:image:width" content="300"');
+		const shared = itemCard('/paint/7tv/1', { section: 'og', query: '?t=Ada', moving: true });
+		expect(imagesOf(head('/paint/7tv/1', { item: shared }, 200, 'small'))).toEqual([
+			`${origin}/og/paint/7tv/1.gif?t=Ada&amp;small`
+		]);
+		const quiet = { ...props, item: itemCard('/emote/twitch/1') };
+		expect(imagesOf(head('/emote/twitch/1', quiet, 200, 'small'))).toEqual([still]);
 	});
 
 	it('converts only the previews that can not be shared as they are', () => {
