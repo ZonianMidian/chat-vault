@@ -1,7 +1,7 @@
 {
 	"name": "Chat Vault",
 	"short_name": "Chat Vault",
-	"description": "Explore emotes, badges and channels from Twitch, YouTube, Kick, 7TV, BetterTTV and FrankerFaceZ.",
+	"description": "Your unified hub for chat elements across streaming platforms.",
 	"start_url": "/",
 	"icons": [
 		{
@@ -17,7 +17,7 @@
 			"purpose": "any maskable"
 		}
 	],
-	"theme_color": "#1e1e2e",
-	"background_color": "#1e1e2e",
+	"theme_color": "#181825",
+	"background_color": "#181825",
 	"display": "standalone"
 }
