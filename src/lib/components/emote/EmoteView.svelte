@@ -53,9 +53,11 @@
 	const setName = $derived.by(() => {
 		if (!item.setId) return null;
 
-		const name = $_('set.title', { values: { user: item.owner?.username || 'Twitch' } });
+		const name = $_('set.title', {
+			values: { user: (!item.global && item.owner?.username) || provider }
+		});
 		const subtitle =
-			(item.setId === '0' && 'set.global') ||
+			(item.global && 'set.global') ||
 			(item.tier && 'set.tier') ||
 			(item.type === 'FOLLOWER' && 'set.follower') ||
 			(item.type === 'BITS_BADGE_TIERS' && 'set.bits') ||

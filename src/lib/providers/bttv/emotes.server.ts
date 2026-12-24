@@ -1,17 +1,11 @@
 import type { ChannelProvider, Channels, Emotes, Emote } from '#lib/types/common.ts';
 import type { BTTVChannels, BTTVGlobals, BTTVEmote, BTTVUser } from './types';
 
-import {
-	zeroWidthEmotes,
-	transformEmotes,
-	emoteFlags,
-	emoteImage,
-	options,
-	API
-} from './shared.server';
+import { zeroWidthEmotes, emoteFlags, emoteImage, options, API } from './shared.server';
 import { ProviderError, requestJson, requestOk } from '#lib/server/http.ts';
 import { twitchAvatar } from '#lib/server/sources/twitch/index.ts';
 import { compareName } from '#lib/utils/index.ts';
+import { getBTTVUserSets } from './sets.server';
 import EmoteAuthor from './data/authors.json';
 
 export async function getBTTVEmote(emoteId: string): Promise<Emote> {
@@ -133,27 +127,24 @@ export async function getBTTVEmotes(
 		throw new ProviderError(source, 404);
 	}
 
+	const profile = `https://betterttv.com/users/${data.id}`;
+
 	return {
 		provider: 'bttv',
 		bots: data.bots || [],
-		sets: [
-			{
-				id: data.id.toString(),
-				name: null,
-				subtitle: null,
-				mainSet: true,
-				tags: [],
-				source: `https://betterttv.com/users/${data.id}`,
-				provider: 'bttv',
-				owner: {
-					id: userId.toString(),
-					username: null,
-					source: `https://betterttv.com/users/${data.id}`,
-					avatar: data.avatar,
-					platform
-				},
-				emotes: transformEmotes(data)
+		sets: (await getBTTVUserSets(data)).map((set) => ({
+			...set,
+			subtitle: null,
+			tags: [],
+			source: profile,
+			provider: 'bttv',
+			owner: {
+				id: userId.toString(),
+				username: null,
+				source: profile,
+				avatar: data.avatar,
+				platform
 			}
-		]
+		}))
 	};
 }

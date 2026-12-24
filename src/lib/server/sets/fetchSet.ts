@@ -4,6 +4,7 @@ import type { Set } from '#lib/types/common.ts';
 import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
 import { type LateUsage, withSetUsage } from '../metadata/usage';
 import { withEmoteDates, globalDates } from '../metadata/dates';
+import { isGlobalSet } from '../emotes/fetchGlobals';
 import { RequestError } from '#lib/server/http.ts';
 import { getServerProvider } from '../providers';
 
@@ -27,10 +28,19 @@ export async function fetchSet({ provider, id }: SetRef, late?: LateUsage): Prom
 	const fetcher = entry?.set;
 	if (!fetcher) throw new RequestError(400, 'error.provider');
 
-	const [set, dates] = await Promise.all([
+	const [set, inGlobals, dates] = await Promise.all([
 		fetcher(id),
+		isGlobalSet(id, provider),
 		id === entry.dates?.globalSet ? globalDates('globalEmotes', [provider]) : null
 	]);
 
-	return withSetUsage({ ...set, emotes: withEmoteDates(set.emotes, dates) }, undefined, late);
+	return withSetUsage(
+		{
+			...set,
+			global: set.global || inGlobals,
+			emotes: withEmoteDates(set.emotes, dates)
+		},
+		undefined,
+		late
+	);
 }

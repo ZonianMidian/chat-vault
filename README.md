@@ -69,7 +69,7 @@ Omitted keys, at any depth, use the values in [example_config.json](example_conf
 | `youtube.apiKey`       | Optional YouTube Data API v3 key, used when the keyless API fails.                              |
 | `youtube.invidious`    | Optional Invidious instance (domain or address) used as another fallback.                       |
 | `youtube.cookie`       | Optional `Cookie` header of a signed-in youtube.com session, for data YouTube hides from bots.  |
-| `auth.betterttv`       | Optional BetterTTV token for authenticated requests.                                            |
+| `auth.betterttv`       | Optional BetterTTV token. Shows the additional sets of its account and the channels it edits.   |
 | `twitch.clientId`      | Client-Id for Twitch GraphQL. The default one, from the Twitch website, works without a token.  |
 | `twitch.oauth`         | Optional OAuth token sent to Twitch GraphQL. Leave empty unless Twitch starts rejecting guests. |
 | `log.level`            | Minimum log level (`debug`, `info`, `warn` or `error`). `debug` logs every upstream request.    |

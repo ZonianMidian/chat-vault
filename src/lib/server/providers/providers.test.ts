@@ -1,6 +1,8 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { getTwitchEmote } from '#lib/providers/twitch/emotes.server.ts';
 import { get7TVChannels } from '#lib/providers/7tv/emotes.server.ts';
+import { isGlobalSet } from '#lib/server/emotes/fetchGlobals.ts';
+import { fetchEmote } from '#lib/server/emotes/fetchEmote.ts';
 import { requestJson } from '#lib/server/http.ts';
 
 vi.mock('#lib/server/logger.ts', () => ({
@@ -142,6 +144,111 @@ describe('Twitch emotes', () => {
 		});
 
 		await expect(getTwitchEmote('25', context)).rejects.toMatchObject({ status: 404 });
+	});
+});
+
+describe('global sets', () => {
+	it('links global emotes to the set that holds them', async () => {
+		const owner = { name: 'ffz', display_name: 'FFZ', provider: 'twitch', provider_id: '1' };
+		const emote = (id: number) => ({ id, name: `Emote${id}`, owner, status: 1 });
+		responses({
+			'api.frankerfacez.com': [
+				{
+					body: {
+						default_sets: [3, 4],
+						sets: {
+							3: { emoticons: [emote(9)] },
+							4: { emoticons: [emote(10)] },
+							5: { emoticons: [emote(11)] }
+						}
+					}
+				},
+				{ body: { emote: emote(10) } },
+				{ body: { emote: emote(11) } }
+			]
+		});
+
+		const global = await fetchEmote({ provider: 'ffz', id: '10' });
+		expect(global).toMatchObject({ global: true, setId: '4' });
+		const other = await fetchEmote({ provider: 'ffz', id: '11' });
+		expect(other.global).toBe(false);
+		expect(other).not.toHaveProperty('setId');
+
+		expect(await isGlobalSet('4', 'ffz')).toBe(true);
+		expect(await isGlobalSet('5', 'ffz')).toBe(false);
+	});
+});
+
+describe('BetterTTV sets', () => {
+	const emote = (id: string) => ({ id, code: `Emote${id}`, imageType: 'png', animated: false });
+	const user = { id: 'u1', channelEmotes: [], sharedEmotes: [emote('a')], bots: [] };
+	const added = { id: 's1', name: 'Extra', user: 'u1', sharedEmotes: [emote('b')] };
+
+	/** Replies by path, the sets are read at once */
+	function bttv(replies: Record<string, unknown>) {
+		const fetch = vi.fn(async (input: string | URL) => {
+			const path = new URL(input).pathname.replace('/3/', '');
+			const body = replies[path];
+			return new Response(JSON.stringify(body ?? {}), { status: body ? 200 : 403 });
+		});
+		vi.stubGlobal('fetch', fetch);
+		return fetch;
+	}
+
+	async function load(token: string) {
+		vi.resetModules();
+		const { config } = await import('#lib/server/config.ts');
+		config.auth.betterttv = token;
+		return import('#lib/providers/bttv/emotes.server.ts');
+	}
+
+	const summary = ({
+		sets
+	}: {
+		sets: { id: string; name: string | null; mainSet?: boolean }[];
+	}) => sets.map(({ id, name, mainSet }) => [id, name, mainSet]);
+
+	it('lists every set of the channels the token manages', async () => {
+		const { getBTTVEmotes } = await load('token');
+		const replies = {
+			'cached/users/twitch/1': user,
+			account: { id: 'me' },
+			'account/dashboards': [{ id: 'u1' }],
+			'users/u1/emote_sets': [{ id: 's1', name: 'Extra', user: 'u1' }],
+			'emote_sets/s1': added
+		};
+
+		bttv({ ...replies, 'users/u1': { ...user, primaryEmoteSetId: 'u1' } });
+		expect(summary(await getBTTVEmotes('1'))).toEqual([
+			['u1', null, true],
+			['s1', 'Extra', false]
+		]);
+
+		bttv({ ...replies, 'users/u1': { ...user, primaryEmoteSetId: 's1' } });
+		expect(summary(await getBTTVEmotes('1'))).toEqual([
+			['u1', null, false],
+			['s1', 'Extra', true]
+		]);
+
+		// The channel still works when they fail
+		bttv({ 'cached/users/twitch/1': user });
+		expect(summary(await getBTTVEmotes('1'))).toEqual([['u1', null, true]]);
+	});
+
+	it('does not ask for sets it can not read', async () => {
+		const other = await load('token');
+		const fetch = bttv({
+			'cached/users/twitch/1': user,
+			account: { id: 'me' },
+			'account/dashboards': []
+		});
+		expect(summary(await other.getBTTVEmotes('1'))).toEqual([['u1', null, true]]);
+		expect(fetch).toHaveBeenCalledTimes(3);
+
+		const anonymous = await load('');
+		const alone = bttv({ 'cached/users/twitch/1': user });
+		expect(summary(await anonymous.getBTTVEmotes('1'))).toEqual([['u1', null, true]]);
+		expect(alone).toHaveBeenCalledTimes(1);
 	});
 });
 

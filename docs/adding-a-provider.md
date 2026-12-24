@@ -130,6 +130,10 @@ Paints follow the same pattern: `paint: globalPaintById('example')` from [global
 
 Return `Channels` with the number of available entries in `total` and one page in `list`. Pages start at 1 and contain up to `CHANNELS_PER_PAGE` entries (18). The registry caches each page by provider and badge ID. For Twitch IDs or logins, [twitchUserPage](../src/lib/providers/twitch/users.server.ts) slices the list before requesting profiles and skips missing accounts; `twitchIdPage` does the same for a source that pages its IDs with an offset and a limit. Both fill short pages from the next entries and adjust `total`. The site loads the first page on demand through `/api/badge/users?provider=...&id=...&page=1`, also exposed at `/api/badge/{provider}/{id}/users?page=1`.
 
+## Global sets
+
+If the global emotes belong to sets that `set(id)` can open, give each one its `setId` in `globalEmotes()`. The emote page then links to its set, and the page of that set is marked as global. Leave it out when the provider has no such set, like BetterTTV or YouTube.
+
 ## Animation
 
 `animated` on emotes, badges and paints drives the Animated row of the Info tab and the animated/static filter, which only appears when a list has both. Leave it `undefined` when unknown, never guess `false`.

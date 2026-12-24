@@ -35,3 +35,12 @@ export async function findGlobalEmote(emoteId: string, provider: string): Promis
 		return null;
 	}
 }
+
+export async function isGlobalSet(setId: string, provider: string): Promise<boolean> {
+	try {
+		const emotes = await getServerProvider(provider)?.globalEmotes();
+		return !!emotes?.some((item) => item.setId === setId);
+	} catch {
+		return false;
+	}
+}

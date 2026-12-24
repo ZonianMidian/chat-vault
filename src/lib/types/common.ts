@@ -44,6 +44,8 @@ export interface Emotes {
 	uses?: number | null;
 	/** Channels that added it */
 	channelCount?: number | null;
+	/** Set of the provider that holds it, only in global lists */
+	setId?: string;
 }
 
 export interface Set {

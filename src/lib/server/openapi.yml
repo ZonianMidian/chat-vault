@@ -884,7 +884,7 @@ paths:
             tags: [Sets]
             operationId: getSet
             summary: Look up an emote set
-            description: 'Use a Twitch set ID, BetterTTV user ID, FrankerFaceZ collection ID, 7TV set ID or JilTV set ID.'
+            description: 'Use a Twitch set ID, BetterTTV user ID or set ID, FrankerFaceZ collection ID, 7TV set ID or JilTV set ID.'
             parameters:
                 - $ref: '#/components/parameters/setProvider'
                 - $ref: '#/components/parameters/setId'
@@ -1393,6 +1393,9 @@ components:
                 channelCount:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
                     description: 'Channels that added it. Available in FrankerFaceZ sets and in FrankerFaceZ and JilTV search results.'
+                setId:
+                    type: string
+                    description: 'Set that holds it. Only in global lists, for providers with a global set.'
         BadgeSummary:
             type: object
             required: [id, title, version, description, image, provider]
@@ -1499,7 +1502,9 @@ components:
                 owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
                 images: { type: array, items: { type: string } }
                 altImage: { anyOf: [{ type: string }, { type: 'null' }] }
-                setId: { type: string }
+                setId:
+                    type: string
+                    description: 'Set that holds the emote, for Twitch emotes and for global emotes of providers with sets.'
                 tags: { type: array, items: { type: string } }
                 artist: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
                 channels: { $ref: '#/components/schemas/Channels' }

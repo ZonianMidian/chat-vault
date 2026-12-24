@@ -202,7 +202,8 @@ export async function getTwitchEmote(emoteId: string, ctx: EmoteContext): Promis
 }
 
 export async function getTwitchGlobalEmotes(): Promise<Emotes[]> {
-	return (await getTwitchSet('0')).emotes;
+	const { id, emotes } = await getTwitchSet('0');
+	return emotes.map((emote) => ({ ...emote, setId: id }));
 }
 
 interface GqlSet {

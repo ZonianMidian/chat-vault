@@ -54,15 +54,15 @@
 		"emoteResults": "Find emotes matching “{query}” across streaming platforms and chat extensions. Open an emote to view its images and creator.",
 		"channelResults": "Find channels matching “{query}” on {providers}. Explore each channel’s emotes, badges and subscription perks.",
 		"api": {
-			"title": "API documentation",
+			"title": "API Documentation",
 			"description": "Explore the Chat Vault API, try requests for emotes, badges, sets and channels, and download the OpenAPI specification."
 		},
 		"home": {
 			"title": "{platforms} emotes, badges and paints"
 		},
 		"emote": {
-			"title": "{provider} emote: {name}",
-			"title_by": "{provider} emote: {name} by {owner}",
+			"title": "{provider} Emote: {name}",
+			"title_by": "{provider} Emote: {name} by {owner}",
 			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} emote",
 			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} emote.",
 			"lead_by": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} emote by {owner}.",
@@ -71,28 +71,28 @@
 			"zero_width": "It goes on top of other emotes."
 		},
 		"badge": {
-			"title": "{provider} badge: {name}",
+			"title": "{provider} Badge: {name}",
 			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} badge",
 			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} badge.",
 			"channel": "It belongs to the channel {owner}."
 		},
 		"paint": {
-			"title": "{provider} paint: {name}",
+			"title": "{provider} Paint: {name}",
 			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} paint",
 			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} paint.",
 			"owner": "Created by {owner}."
 		},
 		"channel": {
-			"kind": "{provider} channel",
-			"title": "{provider} channel: {name}",
+			"kind": "{provider} Channel",
+			"title": "{provider} Channel: {name}",
 			"summary": "Emotes, badges and subscription perks of {name}, a {provider} channel with {followers}.",
 			"content": "It offers {list}.",
 			"extensions": "It also uses {list}.",
 			"from": "{emotes} from {provider}"
 		},
 		"set": {
-			"kind": "{global, select, true {Global } other {}}{provider} emote set",
-			"title": "{global, select, true {Global } other {}}{provider} set: {name}",
+			"kind": "{global, select, true {Global } other {}}{provider} Emote Set",
+			"title": "{global, select, true {Global } other {}}{provider} Set: {name}",
 			"summary": "{title}: {count} {global, select, true {available in every {provider} channel} other {on {provider}}}, including {names}.",
 			"owner": "It belongs to {owner}."
 		},
@@ -132,7 +132,6 @@
 		},
 		"count": {
 			"emotes": "{count, plural, one {# emote} other {# emotes}}",
-			"badges": "{count, plural, one {# badge} other {# badges}}",
 			"badges": "{count, plural, one {# badge} other {# badges}}",
 			"paints": "{count, plural, one {# paint} other {# paints}}",
 			"uses": "{count, plural, one {{amount} use} other {{amount} uses}}",

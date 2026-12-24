@@ -56,7 +56,7 @@ function schemas(html: string) {
 describe('page metadata', () => {
 	it('indexes the API docs and excludes failed responses', () => {
 		const api = head('/api');
-		expect(api).toContain('API documentation | Chat Vault');
+		expect(api).toContain('API Documentation | Chat Vault');
 		expect(api).not.toContain('noindex');
 		expect(schemas(api)[1]['@type']).toBe('WebPage');
 		const error = head('/missing', { noindex: true }, 404);

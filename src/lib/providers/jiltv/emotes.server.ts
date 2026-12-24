@@ -18,14 +18,18 @@ import { compareName } from '#lib/utils/index.ts';
 
 export async function getJilTVGlobalEmotes(): Promise<Emotes[]> {
 	const source = '[JilTV] Global Emotes';
-	const { globalEmoteSets } = await gql<{ globalEmoteSets: { emotes: JilTVEntry[] }[] }>(
+	const { globalEmoteSets } = await gql<{
+		globalEmoteSets: { id: string; emotes: JilTVEntry[] }[];
+	}>(
 		source,
 		`query GlobalEmotes {
-			globalEmoteSets { emotes { ${entryFields} } }
+			globalEmoteSets { id emotes { ${entryFields} } }
 		}`
 	);
 	if (!Array.isArray(globalEmoteSets)) throw new ProviderError(source, 502);
-	return globalEmoteSets.flatMap((set) => transformEntries(source, set?.emotes));
+	return globalEmoteSets.flatMap((set) =>
+		transformEntries(source, set?.emotes).map((emote) => ({ ...emote, setId: set.id }))
+	);
 }
 
 export async function getJilTVEmote(id: string, ctx: EmoteContext): Promise<Emote> {

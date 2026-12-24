@@ -160,7 +160,7 @@ export async function get7TVGlobalEmotes(): Promise<Emotes[]> {
 	).emoteSets?.global;
 
 	if (!set?.emotes) throw new ProviderError(source, 404);
-	return transformSetEmotes(set.emotes.items);
+	return transformSetEmotes(set.emotes.items).map((emote) => ({ ...emote, setId: set.id }));
 }
 
 const v4Platforms = { twitch: 'TWITCH', kick: 'KICK' } as const;

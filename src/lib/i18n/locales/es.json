@@ -91,8 +91,8 @@
 			"from": "{emotes} de {provider}"
 		},
 		"set": {
-			"kind": "Conjunto{global, select, true { global} other {}} de emotes de {provider}",
-			"title": "Conjunto{global, select, true { global} other {}} de {provider}: {name}",
+			"kind": "Conjunto{global, select, true { Global} other {}} de Emotes de {provider}",
+			"title": "Conjunto{global, select, true { Global} other {}} de {provider}: {name}",
 			"summary": "{title}: {count} {global, select, true {disponibles en todos los canales de {provider}} other {en {provider}}}, como {names}.",
 			"owner": "Es de {owner}."
 		},
@@ -132,7 +132,6 @@
 		},
 		"count": {
 			"emotes": "{count, plural, one {# emote} other {# emotes}}",
-			"badges": "{count, plural, one {# insignia} other {# insignias}}",
 			"badges": "{count, plural, one {# insignia} other {# insignias}}",
 			"paints": "{count, plural, one {# pintura} other {# pinturas}}",
 			"uses": "{count, plural, one {{amount} uso} other {{amount} usos}}",

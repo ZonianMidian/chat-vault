@@ -7,6 +7,9 @@ import { config } from '#lib/server/config.ts';
 
 export const API = 'https://api.betterttv.net/3';
 
+/** Sets besides the default one are only shown to who manages them */
+export const hasToken = !!config.auth.betterttv;
+
 export const options = {
 	headers: {
 		Origin: 'https://betterttv.com',
@@ -37,7 +40,9 @@ export const emoteFlags = (
 	createdAt: objectIdDate(emote.id)
 });
 
-export function transformEmotes(data: BTTVUser): Emotes[] {
+export function transformEmotes(
+	data: Partial<Pick<BTTVUser, 'channelEmotes' | 'sharedEmotes'>>
+): Emotes[] {
 	const allEmotes = [
 		...(Array.isArray(data.channelEmotes) ? data.channelEmotes : []),
 		...(Array.isArray(data.sharedEmotes) ? data.sharedEmotes : [])

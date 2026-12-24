@@ -106,7 +106,12 @@ export async function getFFZGlobalEmotes(): Promise<Emotes[]> {
 		throw new ProviderError(source, 500);
 	}
 
-	return transformEmotes(body.default_sets.flatMap((id) => body.sets[id]?.emoticons ?? []));
+	return body.default_sets.flatMap((id) =>
+		transformEmotes(body.sets[id]?.emoticons ?? []).map((emote) => ({
+			...emote,
+			setId: id.toString()
+		}))
+	);
 }
 
 export async function getFFZEmotes(

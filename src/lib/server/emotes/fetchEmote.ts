@@ -28,5 +28,7 @@ export async function fetchEmote({ provider, id }: EmoteRef): Promise<Emote> {
 		entry.origins?.context ? getOrigins() : []
 	]);
 
-	return entry.emote(id, { global, origins });
+	const emote = await entry.emote(id, { global, origins });
+	const setId = emote.setId ?? global?.setId;
+	return setId ? { ...emote, setId } : emote;
 }
