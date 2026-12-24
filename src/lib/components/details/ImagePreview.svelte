@@ -65,8 +65,11 @@
 	const measure = $derived(!unreadable || (proxied && !bytesLoading && !bytes) || directFailed);
 	const sizing = $derived(bytesLoading || (measure && info === null && !failed));
 
-	const width = $derived(keepSize ? fallbackSize.width : (natural ?? fallbackSize).width);
-	const height = $derived(keepSize ? fallbackSize.height : (natural ?? fallbackSize).height);
+	// Without its own dimensions an SVG reports the browser's default size
+	const vector = $derived(/\.svg(?:[?#]|$)/i.test(image));
+	const shownSize = $derived(keepSize || vector ? fallbackSize : (natural ?? fallbackSize));
+	const width = $derived(shownSize.width);
+	const height = $derived(shownSize.height);
 
 	$effect(() => {
 		const url = image;

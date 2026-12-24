@@ -1,13 +1,16 @@
 import type { BadgeContext } from '#lib/server/providers/context.ts';
 import type { Badges, Badge, User } from '#lib/types/common.ts';
+import type { KickBadgeFile } from './globalBadges.server';
 import type { Translator } from '#lib/server/i18n.ts';
 import type { KickUser } from './types';
 
+import { subBadgeImage, readableName, getAvatar, kickOwner } from './shared.server';
 import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
-import { subBadgeImage, getAvatar, kickOwner } from './shared.server';
 import { findGlobalBadge } from '#lib/server/providers/context.ts';
 import { compareName, sortBadges } from '#lib/utils/index.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
+import { kickBadgeFiles } from './globalBadges.server';
+import { getImageSizes } from '#lib/utils/images.ts';
 import DateData from './data/badge-dates.json';
 
 interface Dates {
@@ -16,32 +19,48 @@ interface Dates {
 	removedAt: string | null;
 }
 
-const badgeFiles = Object.keys(
-	import.meta.glob('/static/images/badge/kick/*.{svg,png}', {
-		import: 'default',
-		query: 'url',
-		eager: true
+const roleImages = Object.fromEntries(
+	Object.keys(
+		import.meta.glob('/static/images/badge/kick/*.svg', {
+			import: 'default',
+			query: 'url',
+			eager: true
+		})
+	).map((path) => {
+		const file = path.split('/').pop() ?? '';
+		return [
+			file.replace(/\.svg$/, ''),
+			{ image: `/images/badge/kick/${file}`, animated: false }
+		];
 	})
-).map((path) => path.split('/').pop() ?? '');
+);
 
-export function getKickGlobalBadges(i18n: Translator): Badges[] {
+const widths = getImageSizes('badge', 'kick').map(({ width }) => width);
+
+const resized = (image: string, width: number): string =>
+	image.startsWith('/') ? image : `${image.split('?')[0]}?width=${width}`;
+
+export async function getKickGlobalBadges(i18n: Translator): Promise<Badges[]> {
 	const dates = DateData as Record<string, Dates>;
+	const files: Record<string, KickBadgeFile> = { ...(await kickBadgeFiles()), ...roleImages };
 
 	return sortBadges(
-		badgeFiles.map((file) => {
-			const [id, version] = file.replace(/\.(svg|png)$/, '').split('~');
+		Object.entries(files).map(([key, { image, createdAt, animated }]) => {
+			const [id, version] = key.split('~');
+			const added = createdAt ?? dates[key]?.addedAt;
 
 			return {
 				id,
 				title:
 					dates[id]?.badgeName ||
-					i18n.t(`badge.kick.${id}`, { count: version || '0' }, id),
+					i18n.t(`badge.kick.${id}`, { count: version || '0' }, readableName(id)),
 				type: id === 'subscriber' ? 'SUBSCRIPTIONS' : 'GLOBALS',
 				version: version || '1',
 				description: null,
-				animated: false,
-				image: `/images/badge/kick/${file}`,
-				provider: 'kick'
+				image: resized(image, widths[widths.length - 1]),
+				provider: 'kick',
+				...(animated != null && { animated }),
+				...(added && { createdAt: added })
 			};
 		})
 	);
@@ -73,7 +92,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 			provider: 'kick'
 		};
 
-		images = Array(3).fill(subBadgeImage(id));
+		images = [subBadgeImage(id)];
 		badge.animated = await imageAnimated(images[0]);
 	} else if (!channel && (!version || /^\d{1,5}$/.test(version))) {
 		const globalData = findGlobalBadge(globals, id, version ?? '1', 'kick');
@@ -91,7 +110,9 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 		related = globalData.related;
 		isGlobal = true;
 		owner = kickOwner;
-		images = Array(3).fill(globalData.badge.image);
+		const { image } = globalData.badge;
+		images = widths.map((width) => resized(image, width));
+		badge.animated ??= await imageAnimated(image);
 	} else {
 		const data = await requestJson<KickUser>(
 			source,
@@ -159,7 +180,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 
 		badge.animated = await imageAnimated(badge.image);
 		related = [...relatedBadges, ...relatedGlobal];
-		images = Array(3).fill(subBadgeImage(badgeData.id));
+		images = [subBadgeImage(badgeData.id)];
 	}
 
 	return {
@@ -176,6 +197,6 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 		type: badge.type,
 		global: isGlobal,
 		source: isGlobal || !owner ? null : `https://kick.com/${owner.username}/subscribe`,
-		createdAt: null
+		createdAt: badge.createdAt ? new Date(badge.createdAt) : null
 	};
 }

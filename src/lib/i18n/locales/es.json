@@ -302,6 +302,8 @@
 			"vip": "VIP",
 			"kick_founder22": "Fundador KICK 22",
 			"kick_whale": "Ballena KICK",
+			"early_follower": "Seguidor Temprano",
+			"Pioneer": "Pionero",
 			"level": "Nivel {count}"
 		},
 		"youtube": {

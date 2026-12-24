@@ -37,6 +37,9 @@
 		"timeout": 15000,
 		"userAgent": "Chat Vault"
 	},
+	"kick": {
+		"publishBadges": false
+	},
 	"youtube": {
 		"apiKey": "",
 		"invidious": "",

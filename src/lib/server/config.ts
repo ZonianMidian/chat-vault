@@ -43,6 +43,9 @@ export interface AppConfig {
 		timeout: number;
 		userAgent: string;
 	};
+	kick: {
+		publishBadges: boolean;
+	};
 	youtube: {
 		apiKey: string;
 		invidious: string;

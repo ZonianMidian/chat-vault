@@ -229,7 +229,7 @@
 					name={`${name} (${providerName(provider)})`}
 					fallbackSize={sizes[i] ?? sizes[sizes.length - 1]}
 					keepSize={rules.fixedSize?.includes(type)}
-					{unreadable}
+					unreadable={unreadable && !image.startsWith('/')}
 					bytes={files.value?.[i] ?? null}
 					bytesLoading={files.loading}
 					dark={darkBackground}

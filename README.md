@@ -66,6 +66,7 @@ Omitted keys, at any depth, use the values in [example_config.json](example_conf
 | `cache.globalsMaxAge`  | Seconds global emote and badge lists may age before a background refresh. `0` turns it off.     |
 | `http.timeout`         | Upstream request timeout in milliseconds.                                                       |
 | `http.userAgent`       | `User-Agent` sent to upstream APIs. Empty keeps the default one.                                |
+| `kick.publishBadges`   | Commits newly found Kick badges and pushes them.               |
 | `youtube.apiKey`       | Optional YouTube Data API v3 key, used when the keyless API fails.                              |
 | `youtube.invidious`    | Optional Invidious instance (domain or address) used as another fallback.                       |
 | `youtube.cookie`       | Optional `Cookie` header of a signed-in youtube.com session, for data YouTube hides from bots.  |

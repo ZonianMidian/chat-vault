@@ -293,3 +293,30 @@ export interface KickEmote {
 	name: string;
 	subscribers_only: boolean;
 }
+
+export interface KickLivestreams {
+	data?: { livestreams?: { channel?: { id: number; slug: string } }[] };
+}
+
+export interface KickChatBadge {
+	name: string;
+	badge_type: 'channel' | 'global';
+	image_url: string;
+	metadata?: { level?: number };
+}
+
+export interface KickUserProfile {
+	badges_v2?: KickChatBadge[];
+}
+
+export interface KickDropCampaigns {
+	data?: {
+		status: 'upcoming' | 'expired' | 'active';
+		category?: { id: number };
+		rewards?: { in_app_reward_type: 'badge' | 'emote' | 'none' }[];
+	}[];
+}
+
+export interface KickChatHistory {
+	data?: { messages?: { sender?: { identity?: { badges_v2?: KickChatBadge[] } } }[] };
+}

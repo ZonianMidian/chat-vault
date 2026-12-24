@@ -42,9 +42,9 @@ export default defineProvider({
 
 	detectMotion: ['emote', 'badge'],
 	images: {
-		sizes: { emote: [35, 70, 140], badge: [18, 36, 72] },
+		sizes: { emote: [35, 70, 140], badge: [36, 72, 144] },
 		noCors: ['emote', 'badge'],
 		// Every size points to the same full-size file
-		fixedSize: ['emote', 'badge']
+		fixedSize: ['emote']
 	}
 });

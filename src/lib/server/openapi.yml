@@ -378,7 +378,7 @@ paths:
                                               title: Flyby
                                               version: '1'
                                               description: null
-                                              image: /images/badge/kick/Flyby.png
+                                              image: https://ext.cdn.kick.com/chat/badges/Flyby_019f591a-e1bb-7a1a-be0a-97d8d1ae1a91.png?width=144
                                               provider: kick
                                               type: GLOBALS
                                               createdAt: '2026-07-01T00:21:44.000Z'
@@ -436,9 +436,9 @@ paths:
                                                 source: https://kick.com/Kick
                                                 platform: kick
                                             images:
-                                                - /images/badge/kick/Flyby.png
-                                                - /images/badge/kick/Flyby.png
-                                                - /images/badge/kick/Flyby.png
+                                                - https://ext.cdn.kick.com/chat/badges/Flyby_019f591a-e1bb-7a1a-be0a-97d8d1ae1a91.png?width=36
+                                                - https://ext.cdn.kick.com/chat/badges/Flyby_019f591a-e1bb-7a1a-be0a-97d8d1ae1a91.png?width=72
+                                                - https://ext.cdn.kick.com/chat/badges/Flyby_019f591a-e1bb-7a1a-be0a-97d8d1ae1a91.png?width=144
                                             description: Flyby
                                             version: '1'
                                             related:
@@ -448,7 +448,7 @@ paths:
                                             type: GLOBALS
                                             global: true
                                             source: null
-                                            createdAt: null
+                                            createdAt: 2026-07-01T00:21:44.000Z
                                         extras:
                                             createdAt: 2026-07-01T00:21:44.000Z
                                             deletedAt: null

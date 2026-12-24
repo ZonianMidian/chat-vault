@@ -12,6 +12,8 @@ export const kickOwner: User = {
 	platform: 'kick'
 };
 
+export const BADGE_CDN = 'https://ext.cdn.kick.com/chat/badges/';
+
 export const emoteImage = (id: string | number): string =>
 	`https://files.kick.com/emotes/${id}/fullsize`;
 
@@ -21,3 +23,10 @@ export const subBadgeImage = (id: string | number): string =>
 export function channelEmotes(data: KickEmotes[]): KickEmotes[] {
 	return data.filter((group) => group.emotes && group.user_id);
 }
+
+/** `SunsetWheel_vip` -> `Sunset Wheel Vip`, for badges newer than the bundled names */
+export const readableName = (id: string): string =>
+	id
+		.replace(/([a-z\d])([A-Z])/g, '$1 $2')
+		.replace(/[_-]+/g, ' ')
+		.replace(/(^| )[a-z]/g, (letter) => letter.toUpperCase());

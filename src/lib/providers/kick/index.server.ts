@@ -10,13 +10,11 @@ export default defineServerProvider({
 	globalEmotes: getKickGlobalEmotes,
 
 	badge: getKickBadge,
-	globalBadges: async (i18n) => getKickGlobalBadges(i18n),
+	globalBadges: getKickGlobalBadges,
 
 	channel: getKickChannel,
 	searchChannels: searchKickChannel,
 	liveChannels: lurkologyLive('kick'),
 
-	dates: { local: { badges: BadgeDates } },
-	// The global badges ship with the app
-	cache: { globalBadges: false }
+	dates: { local: { badges: BadgeDates } }
 });

@@ -302,6 +302,8 @@
 			"vip": "VIP",
 			"kick_founder22": "KICK Founder 22",
 			"kick_whale": "KICK Whale",
+			"early_follower": "Early Follower",
+			"Pioneer": "Pioneer",
 			"level": "Level {count}"
 		},
 		"youtube": {
