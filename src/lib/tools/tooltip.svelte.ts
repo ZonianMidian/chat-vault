@@ -21,8 +21,6 @@ export interface TooltipContent {
 	image?: string;
 	color?: string;
 	fallback?: 'image' | 'avatar';
-	/** Load through the wsrv.nl cache */
-	cdn?: boolean;
 	counts?: { kind: CountKind; count: number }[];
 }
 

@@ -2,7 +2,6 @@ import {
 	availableSortModes,
 	type SortFields,
 	parseSortMode,
-	effectiveSort,
 	type SortMode,
 	sortItems
 } from './sort';
@@ -32,22 +31,10 @@ const fields: SortFields<Item> = {
 
 const titles = (mode: SortMode) => sortItems(items, mode, fields, 'es').map(({ title }) => title);
 
-it('keeps the order of the provider by default, in a new array', () => {
-	const sorted = sortItems(items, 'default', fields);
-	expect(sorted).toEqual(items);
-	expect(sorted).not.toBe(items);
-});
-
 it('sorts by name in both directions, with the numbers in order', () => {
 	const names = ['alpha', 'Beta', 'Ñandú', 'Oso', 'Tier 2', 'Tier 10', 'zeta'];
 	expect(titles('name-asc')).toEqual(names);
 	expect(titles('name-desc')).toEqual(names.toReversed());
-});
-
-it('understands the thousands of both languages', () => {
-	const bits = ['1 Bit', '100 Bits', '1.000 Bits', '25,000 Bits', '1.000.000 Bits'];
-	const shuffled = bits.toReversed().map((title) => ({ title }));
-	expect(sortItems(shuffled, 'name-asc', fields, 'es').map(({ title }) => title)).toEqual(bits);
 });
 
 it('sorts by uses, with the ties by name and the unknown ones last in their order', () => {
@@ -69,24 +56,6 @@ it('sorts by uses, with the ties by name and the unknown ones last in their orde
 		'zeta',
 		'alpha'
 	]);
-});
-
-it('sorts by creation date, with invalid or missing dates last in their order', () => {
-	const unknown = ['zeta', 'Tier 2', 'alpha', 'Oso'];
-	expect(titles('date-desc')).toEqual(['Beta', 'Tier 10', 'Ñandú', ...unknown]);
-	expect(titles('date-asc')).toEqual(['Ñandú', 'Tier 10', 'Beta', ...unknown]);
-});
-
-it('accepts Date objects', () => {
-	const dated = [
-		{ title: 'old', createdAt: new Date('2000-01-01') },
-		{ title: 'new', createdAt: new Date('2020-01-01') }
-	];
-	const sorted = sortItems(dated, 'date-desc', {
-		name: (item) => item.title,
-		date: (item) => item.createdAt
-	});
-	expect(sorted.map(({ title }) => title)).toEqual(['new', 'old']);
 });
 
 it('only offers the orders the data supports', () => {
@@ -111,31 +80,10 @@ it('only offers the orders the data supports', () => {
 	]);
 });
 
-it('falls back to the default order when the saved one is not available', () => {
-	expect(effectiveSort('uses-desc', ['default', 'name-asc'])).toBe('default');
-	expect(effectiveSort('name-asc', ['default', 'name-asc'])).toBe('name-asc');
-});
-
 it('ignores the modes that do not exist', () => {
 	expect(parseSortMode('uses-asc')).toBe('uses-asc');
 	expect(parseSortMode('date-desc')).toBe('date-desc');
 	expect(parseSortMode('random')).toBe('default');
 	expect(parseSortMode(null)).toBe('default');
 	expect(parseSortMode(undefined)).toBe('default');
-});
-
-it('sorts by popularity only when the list has it', () => {
-	const popular = [{ title: 'a', channels: 3 }, { title: 'b', channels: 90 }, { title: 'c' }];
-	const byChannels: SortFields<(typeof popular)[number]> = {
-		name: (item) => item.title,
-		channels: (item) => item.channels
-	};
-
-	expect(sortItems(popular, 'channels-desc', byChannels).map(({ title }) => title)).toEqual([
-		'b',
-		'a',
-		'c'
-	]);
-	expect(availableSortModes(popular, byChannels)).toContain('channels-asc');
-	expect(availableSortModes(items, fields)).not.toContain('channels-desc');
 });

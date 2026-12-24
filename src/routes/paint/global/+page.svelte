@@ -3,6 +3,7 @@
 
 	import { formatProviders } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { movingCard, cardImage } from '#lib/seo.ts';
 	import { filterBadges } from '#lib/utils/index.ts';
 	import { withLateUses } from '#lib/utils/usage.ts';
 	import { page } from '$app/state';
@@ -25,6 +26,8 @@
 	description={$_('landing.features.paints.description', {
 		values: { providers: formatProviders(page.data.locale, page.data.paintProviders) }
 	})}
+	primaryImage={cardImage('paint')}
+	movingImage={movingCard('paint')}
 	breadcrumbs={[{ name: $_('navbar.paints') }]}
 />
 

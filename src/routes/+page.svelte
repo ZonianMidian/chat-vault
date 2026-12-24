@@ -193,7 +193,14 @@
 	});
 </script>
 
-<Seo path="/" title="Chat Vault" description={$_('landing.hero.subtitle')} />
+<Seo
+	path="/"
+	title={$_('seo.home.title', {
+		values: { platforms: providerKinds(page.data.locale).platforms }
+	})}
+	description={$_('landing.hero.subtitle')}
+	summary={$_('landing.hero.description', { values: providerKinds(page.data.locale) })}
+/>
 
 <section
 	id="hero"

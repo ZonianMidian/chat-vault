@@ -1,6 +1,15 @@
-import type { ChannelData, Badges, Emotes, Badge, Emote, User, Set } from '#lib/types/common.ts';
+import type {
+	ChannelData,
+	Badges,
+	Emotes,
+	Badge,
+	Emote,
+	Paint,
+	User,
+	Set
+} from '#lib/types/common.ts';
 
-import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
+import { resolveProvider, canonicalId, getProvider } from '#lib/providers/index.ts';
 import { getImageSizes, imageRules } from '#lib/utils/images.ts';
 import { getChannelPath } from '#lib/utils/text.ts';
 
@@ -25,7 +34,8 @@ export interface PageImage {
 	width?: number | null;
 	height?: number | null;
 	caption?: string | null;
-	blur?: boolean;
+	/** The size is the usual one of the provider, wide emotes have another */
+	nominal?: boolean;
 }
 
 function toIsoDate(value: Date | string | null | undefined): string | undefined {
@@ -38,35 +48,47 @@ function toIsoDate(value: Date | string | null | undefined): string | undefined 
 export const absolute = (origin: string, url: string): string =>
 	url.startsWith('//') ? `https:${url}` : url.startsWith('/') ? `${origin}${url}` : url;
 
-const IMAGE_PROXY = 'https://wsrv.nl/';
-const PREVIEW_BLUR = 12;
+/** Images drawn by this site, for pages without one of their own */
+export const CARD = { width: 1200, height: 630 };
+export const MOVING_CARD = { width: 800, height: 420 };
+const CONVERTED = { width: 256, height: 256 };
 
-export function socialImage({ blur, ...image }: PageImage) {
-	const format = image.url.split(/[?#]/)[0].match(/\.(png|webp|gif|jpe?g)$/i)?.[1];
-	if (format && image.width && image.height && !blur) {
-		return { ...image, type: `image/${format.toLowerCase().replace('jpg', 'jpeg')}` };
-	}
+export const cardImage = (name: string): PageImage => ({ url: `/og/${name}.png`, ...CARD });
 
-	const output = blur ? 'webp' : 'png';
-	const params = new URLSearchParams({
-		url: image.url,
-		w: '256',
-		h: '256',
-		fit: 'contain',
-		output
-	});
-	if (blur) {
-		params.set('n', '-1');
-		params.set('blur', String(PREVIEW_BLUR));
-	}
+export const movingCard = (name: string): PageImage => ({
+	url: `/og/${name}.gif`,
+	...MOVING_CARD
+});
 
-	return {
-		...image,
-		url: `${IMAGE_PROXY}?${params}`,
-		width: 256,
-		height: 256,
-		type: `image/${output}`
-	};
+export interface ItemCard {
+	card: PageImage;
+	/** Animated version */
+	moving: PageImage | null;
+	/** Path of the layout Discord shows instead of the usual preview */
+	embed: string;
+	/** What a shared link adds to the page, with its `?` */
+	query: string;
+}
+
+/** `section` draws the cards, `moving` tells if there is something to animate */
+export const itemCard = (
+	path: string,
+	{ section = 'og/card', query = '', moving = false } = {}
+): ItemCard => ({
+	card: { url: `/${section}${path}.png${query}`, ...CARD },
+	moving: moving ? { url: `/${section}${path}.gif${query}`, ...MOVING_CARD } : null,
+	embed: `/og/embed${path}.json${query}`,
+	query
+});
+
+const imageType = (url: string): string | undefined => {
+	const format = url.split(/[?#]/)[0].match(/\.(png|webp|gif|jpe?g)$/i)?.[1];
+	return format && `image/${format.toLowerCase().replace('jpg', 'jpeg')}`;
+};
+
+/** What link previews are told about an image. They read the file for whatever is missing */
+export function socialImage({ nominal, width, height, ...image }: PageImage) {
+	return { ...image, type: imageType(image.url), ...(!nominal && { width, height }) };
 }
 
 function clean(schema: Schema): Schema {
@@ -94,9 +116,7 @@ export function toJsonLd(schema: Schema | Schema[]): string {
 const pixels = (value?: number | null) =>
 	value ? { '@type': 'QuantitativeValue', value, unitText: 'px' } : undefined;
 
-function imageObject(origin: string, page: PageImage): Schema {
-	const image = page.blur ? { ...socialImage(page), caption: page.caption } : page;
-
+function imageObject(origin: string, image: PageImage): Schema {
 	return clean({
 		'@type': 'ImageObject',
 		name: image.caption,
@@ -118,6 +138,22 @@ function person(origin: string, user: User | null | undefined): Schema | undefin
 		sameAs: user.source
 	});
 }
+
+/** Who hosts an item */
+function publisher(provider: string): Schema | undefined {
+	const meta = getProvider(provider);
+	return meta ? { '@type': 'Organization', name: meta.name, url: meta.website } : undefined;
+}
+
+const usage = (count: number | null | undefined, name?: string | null): Schema | undefined =>
+	count
+		? {
+				'@type': 'InteractionCounter',
+				...(name && { name }),
+				interactionType: { '@type': 'UseAction' },
+				userInteractionCount: count
+			}
+		: undefined;
 
 const CONTEXT = 'https://schema.org';
 
@@ -198,6 +234,7 @@ export interface PageDetails {
 	description: string;
 	image: PageImage;
 	source?: string | null;
+	keywords?: string[] | null;
 	datePublished?: Date | string | null;
 	dateModified?: Date | string | null;
 	mainEntity?: Schema | null;
@@ -222,13 +259,14 @@ export function webPageSchema(details: PageDetails): Schema {
 		primaryImageOfPage: imageObject(details.origin, details.image),
 		mainEntity,
 		isBasedOn: details.source,
+		keywords: details.keywords ? unique(details.keywords).join(', ') : undefined,
 		dateCreated: isProfile ? toIsoDate(details.datePublished) : undefined,
 		datePublished: isProfile ? undefined : toIsoDate(details.datePublished),
 		dateModified: toIsoDate(details.dateModified)
 	});
 }
 
-export function largestImage(
+function largestImage(
 	origin: string,
 	kind: 'emote' | 'badge',
 	item: { images: string[]; provider: string; name: string }
@@ -244,6 +282,27 @@ export function largestImage(
 		url: absolute(origin, source),
 		width: size?.width,
 		height: size?.height,
+		caption: item.name,
+		nominal: true
+	};
+}
+
+/**
+ * Image of an item in link previews: the original file, or a PNG made by this site when it is an
+ * SVG, which chats don't show, or has to be blurred because nobody approved it
+ */
+export function itemPreview(
+	origin: string,
+	kind: 'emote' | 'badge',
+	item: Emote | Badge
+): PageImage | null {
+	const largest = largestImage(origin, kind, item);
+	const hidden = 'approved' in item && item.approved === false;
+	if (!largest || (!hidden && !/\.svg$/i.test(largest.url))) return largest;
+
+	return {
+		url: `${origin}/og${itemPath(kind, item)}.png`,
+		...CONVERTED,
 		caption: item.name
 	};
 }
@@ -253,7 +312,12 @@ interface ImageDetails {
 	url: string;
 	description: string;
 	credit: string;
+	/** How people get it */
+	access?: string | null;
+	/** Meaning of the number of uses */
+	usageName?: string | null;
 	createdAt?: Date | string | null;
+	deletedAt?: Date | string | null;
 }
 
 function imageEntity(
@@ -277,8 +341,12 @@ function imageEntity(
 		height: pixels(largest?.height),
 		thumbnailUrl: smallest ? absolute(origin, smallest) : undefined,
 		representativeOfPage: true,
+		encodingFormat: largest ? imageType(largest.url) : undefined,
 		creditText: details.credit,
+		publisher: publisher(item.provider),
+		conditionsOfAccess: details.access,
 		datePublished: toIsoDate(details.createdAt),
+		expires: toIsoDate(details.deletedAt),
 		sameAs: item.source,
 		...extra
 	});
@@ -286,7 +354,6 @@ function imageEntity(
 
 interface EmoteDetails extends ImageDetails {
 	setName?: string | null;
-	usageName?: string | null;
 }
 
 export function emoteSchema(emote: Emote, details: EmoteDetails): Schema {
@@ -303,19 +370,13 @@ export function emoteSchema(emote: Emote, details: EmoteDetails): Schema {
 					url: `${origin}/set/${emote.provider}/${emote.setId}`
 				})
 			: undefined,
-		interactionStatistic: emote.channels.total
-			? {
-					'@type': 'InteractionCounter',
-					name: details.usageName ?? undefined,
-					interactionType: { '@type': 'UseAction' },
-					userInteractionCount: emote.channels.total
-				}
-			: undefined
+		interactionStatistic: usage(emote.channels.total, details.usageName)
 	});
 }
 
 export function badgeSchema(badge: Badge, details: ImageDetails): Schema {
 	const owner = person(details.origin, badge.owner);
+	const artists = badge.artists?.flatMap((user) => person(details.origin, user) ?? []);
 	const sizes = getImageSizes('badge', badge.provider);
 	const thumbnail = imageRules(badge.provider).fixedSize?.includes('badge')
 		? badge.images
@@ -324,9 +385,36 @@ export function badgeSchema(badge: Badge, details: ImageDetails): Schema {
 		: undefined;
 
 	return imageEntity('badge', badge, details, {
-		creator: owner,
+		creator: artists?.length ? artists : owner,
 		copyrightHolder: owner,
+		keywords: unique([badge.name, ...(badge.tags ?? [])]).join(', '),
+		interactionStatistic: usage(badge.uses, details.usageName),
 		thumbnail
+	});
+}
+
+interface PaintDetails extends Pick<ImageDetails, 'description' | 'usageName' | 'origin' | 'url'> {
+	image: PageImage;
+}
+
+export function paintSchema(paint: Paint, details: PaintDetails): Schema {
+	const { origin } = details;
+	const [creator, ...contributors] = [paint.owner, ...(paint.artists ?? [])].flatMap(
+		(user) => person(origin, user) ?? []
+	);
+
+	return clean({
+		'@type': 'CreativeWork',
+		name: paint.name,
+		description: details.description,
+		url: details.url,
+		image: imageObject(origin, details.image),
+		creator,
+		contributor: contributors,
+		publisher: publisher(paint.provider),
+		keywords: unique([paint.name, ...(paint.tags ?? [])]).join(', '),
+		datePublished: toIsoDate(paint.createdAt),
+		interactionStatistic: usage(paint.uses, details.usageName)
 	});
 }
 
@@ -369,10 +457,13 @@ interface ListDetails {
 	section: 'emote' | 'badge';
 }
 
-export function itemPath(section: ListDetails['section'], item: Emotes | Badges): string {
+export function itemPath(
+	section: ListDetails['section'],
+	item: { id: string; provider: string; version?: string }
+): string {
 	const provider = resolveProvider(item.provider);
 	const id = section === 'emote' && provider ? canonicalId(provider, item.id) : item.id;
-	const version = 'version' in item && item.version ? item.version.split('/') : [];
+	const version = item.version ? item.version.split('/') : [];
 	return (
 		'/' + [section, provider ?? item.provider, id, ...version].map(encodeURIComponent).join('/')
 	);
@@ -419,6 +510,7 @@ export function channelListSchema(channels: User[], details: Omit<ListDetails, '
 export function setSchema(set: Set, details: Omit<ListDetails, 'section'>): Schema {
 	return {
 		...collectionSchema(set.emotes, { ...details, section: 'emote' }),
+		...(details.description && { description: details.description }),
 		sameAs: set.source
 	};
 }

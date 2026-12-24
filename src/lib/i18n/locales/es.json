@@ -56,7 +56,52 @@
 		"api": {
 			"title": "Documentación de la API",
 			"description": "Explora la API de Chat Vault, prueba consultas de emotes, insignias, conjuntos y canales, y descarga la especificación OpenAPI."
-		}
+		},
+		"home": {
+			"title": "Emotes, insignias y pinturas de {platforms}"
+		},
+		"emote": {
+			"title": "Emote de {provider}: {name}",
+			"title_by": "Emote de {provider}: {name} por {owner}",
+			"kind": "Emote{global, select, true { global} other {}}{motion, select, animated { animado} static { estático} other {}} de {provider}",
+			"lead": "{name} es un emote{global, select, true { global} other {}}{motion, select, animated { animado} static { estático} other {}} de {provider}.",
+			"lead_by": "{name} es un emote{global, select, true { global} other {}}{motion, select, animated { animado} static { estático} other {}} de {provider} subido por {owner}.",
+			"unapproved": "No está aprobado por {provider}.",
+			"channels": "{count, plural, one {Está en # canal.} other {Está en # canales.}}",
+			"zero_width": "Se superpone a otros emotes."
+		},
+		"badge": {
+			"title": "Insignia de {provider}: {name}",
+			"kind": "Insignia{global, select, true { global} other {}}{motion, select, animated { animada} static { estática} other {}} de {provider}",
+			"lead": "{name} es una insignia{global, select, true { global} other {}}{motion, select, animated { animada} static { estática} other {}} de {provider}.",
+			"channel": "Es del canal {owner}."
+		},
+		"paint": {
+			"title": "Pintura de {provider}: {name}",
+			"kind": "Pintura{global, select, true { global} other {}}{motion, select, animated { animada} static { estática} other {}} de {provider}",
+			"lead": "{name} es una pintura{global, select, true { global} other {}}{motion, select, animated { animada} static { estática} other {}} de {provider}.",
+			"owner": "La creó {owner}."
+		},
+		"channel": {
+			"kind": "Canal de {provider}",
+			"title": "Canal de {provider}: {name}",
+			"summary": "Emotes, insignias y ventajas de suscripción de {name}, un canal de {provider} con {followers}.",
+			"content": "Ofrece {list}.",
+			"extensions": "También usa {list}.",
+			"from": "{emotes} de {provider}"
+		},
+		"set": {
+			"kind": "Conjunto{global, select, true { global} other {}} de emotes de {provider}",
+			"title": "Conjunto{global, select, true { global} other {}} de {provider}: {name}",
+			"summary": "{title}: {count} {global, select, true {disponibles en todos los canales de {provider}} other {en {provider}}}, como {names}.",
+			"owner": "Es de {owner}."
+		},
+		"artist": "Arte de {artist}.",
+		"created": "Se creó el {date}.",
+		"removed": "Se eliminó el {date}.",
+		"tags": "Etiquetas: {tags}.",
+		"users": "{count, plural, one {La tiene # usuario.} other {La tienen # usuarios.}}",
+		"access": "{kind, select, tier {Se consigue con una suscripción{tier, select, none {} other { de nivel {tier}}}.} member {Es para los miembros del canal.} bits {Se consigue con {count, plural, =0 {Bits} one {# Bit} other {# Bits}}.} follower {Se consigue al seguir al canal.} points {Se consigue con puntos del canal.} gift {Se consigue al suscribirse o regalar una suscripción.} event {Es de un evento especial.} hype {Se consigue en un tren del Hype.} limited {Estuvo disponible por tiempo limitado.} prime {Se consigue con Prime.} turbo {Se consigue con Turbo.} security {Se consigue al activar la autenticación de dos factores.} watchtime {Se consigue por tiempo de visualización.} other {}}"
 	},
 	"common": {
 		"select_language": "Seleccionar Idioma",
@@ -82,10 +127,12 @@
 			"label": "Información",
 			"created": "Creado el",
 			"removed": "Removido el",
-			"related": "Relacionado"
+			"related": "Relacionado",
+			"others": "Otros"
 		},
 		"count": {
 			"emotes": "{count, plural, one {# emote} other {# emotes}}",
+			"badges": "{count, plural, one {# insignia} other {# insignias}}",
 			"badges": "{count, plural, one {# insignia} other {# insignias}}",
 			"paints": "{count, plural, one {# pintura} other {# pinturas}}",
 			"uses": "{count, plural, one {{amount} uso} other {{amount} usos}}",

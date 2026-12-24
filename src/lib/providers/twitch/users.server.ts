@@ -52,7 +52,7 @@ async function lookupEach(key: Lookup, values: string[]): Promise<Profile[]> {
 		.filter((user): user is Profile => !!user?.id && !!user.login);
 }
 
-export async function getTwitchUsers(key: Lookup, values: string[]): Promise<Channel[]> {
+async function getTwitchUsers(key: Lookup, values: string[]): Promise<Channel[]> {
 	const found = new Map<string, Profile>();
 	for (let i = 0; i < values.length; i += BATCH_SIZE) {
 		const batch = values.slice(i, i + BATCH_SIZE);

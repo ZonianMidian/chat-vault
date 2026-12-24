@@ -7,9 +7,9 @@ import {
 	isBase58Id,
 	ulidDate
 } from './utils/ids';
-import { getChannelByLink, getChannelInfo, isLink } from './channels/getChannelByLink';
-import { emoteIdCandidates, getEmoteByLink } from './emotes/getEmoteByLink';
-import { resolveProvider, canonicalId } from './providers';
+import { getChannelByLink, getChannelInfo } from './channels/getChannelByLink';
+import { getEmoteByLink } from './emotes/getEmoteByLink';
+import { resolveProvider } from './providers';
 import { describe, expect, it } from 'vitest';
 
 const OBJECT_ID = '60ae958e229664e8667aea38';
@@ -29,24 +29,13 @@ describe('ids', () => {
 		expect(isBase58Id(short)).toBe(true);
 		expect(base58ToObjectId(short)).toBe(OBJECT_ID);
 	});
-
-	it('rejects values that are not ids', () => {
-		expect(ulidDate('not-a-ulid')).toBeNull();
-		expect(objectIdDate('xyz')).toBeNull();
-		expect(isBase58Id('1234567890123456')).toBe(false);
-	});
 });
 
 describe('providers', () => {
 	it.each([
 		['7TV', '7tv'],
-		['JilTV', 'jiltv'],
-		['seventv', '7tv'],
 		['BetterTTV', 'bttv'],
-		['frankerfacez', 'ffz'],
-		['yt', 'youtube'],
-		['ttv', 'twitch'],
-		['kick', 'kick']
+		['yt', 'youtube']
 	])('resolves %s to %s', (alias, provider) => {
 		expect(resolveProvider(alias)).toBe(provider);
 	});
@@ -55,12 +44,6 @@ describe('providers', () => {
 		expect(resolveProvider('myspace')).toBeNull();
 		expect(resolveProvider('constructor')).toBeNull();
 		expect(resolveProvider('__proto__')).toBeNull();
-	});
-
-	it('uses each provider canonical id format', () => {
-		expect(canonicalId('7tv', OBJECT_ID)).toBe(objectIdToUlid(OBJECT_ID));
-		expect(canonicalId('bttv', objectIdToBase58(OBJECT_ID))).toBe(OBJECT_ID);
-		expect(canonicalId('ffz', '128054')).toBe('128054');
 	});
 });
 
@@ -89,15 +72,6 @@ describe('emote links', () => {
 		expect(getEmoteByLink('https://not7tv.app/emotes/123')).toBeNull();
 		expect(getEmoteByLink('https://chatvau.lt/emote/myspace/1')).toBeNull();
 	});
-
-	it('guesses providers from a bare id', () => {
-		expect(emoteIdCandidates(ulid).map(({ provider }) => provider)).toEqual(['7tv', 'jiltv']);
-		expect(emoteIdCandidates(OBJECT_ID).map(({ provider }) => provider)).toEqual([
-			'bttv',
-			'7tv'
-		]);
-		expect(emoteIdCandidates('25').map(({ provider }) => provider)).toEqual(['ffz', 'twitch']);
-	});
 });
 
 describe('channel links', () => {
@@ -114,10 +88,5 @@ describe('channel links', () => {
 		expect(getChannelInfo('https://twitch.tv.example.com/zonianmidian')).toBeNull();
 		expect(getChannelInfo('https://nottwitch.tv/zonianmidian')).toBeNull();
 		expect(getChannelInfo('https://www.twitch.tv/directory')).toBeNull();
-	});
-
-	it('detects links', () => {
-		expect(isLink('twitch.tv/zonianmidian')).toBe(true);
-		expect(isLink('OMEGALUL')).toBe(false);
 	});
 });

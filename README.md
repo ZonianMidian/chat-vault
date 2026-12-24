@@ -33,6 +33,8 @@ pnpm build
 pnpm start
 ```
 
+Do not serve the site with `pnpm preview`: it answers as plain `http` and ignores `server.addressHeader`, so every visitor shares the same rate limits.
+
 ## Configuration
 
 The app reads `config.json` from the working directory. Set `CHAT_VAULT_CONFIG` to use another file path.
@@ -42,12 +44,14 @@ Omitted keys, at any depth, use the values in [example_config.json](example_conf
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
 | `server.host`          | Bind address for the Node server.                                                               |
 | `server.port`          | Port for development, preview and production.                                                   |
-| `server.origin`        | Public origin of the production server, e.g. `https://chatvau.lt`.                              |
+| `server.origin`        | Public origin, e.g. `https://chatvau.lt`. Used in canonical URLs, the sitemap and IndexNow.     |
 | `server.addressHeader` | Client IP header for rate limits, e.g. `CF-Connecting-IP`. Set only behind a trusted proxy.     |
 | `limits.api`           | JSON API requests per client per minute.                                                        |
 | `limits.search`        | Emote and channel search pages per client per minute, on top of `limits.api`.                   |
 | `limits.channels`      | Channel details and emote channel lists per client per minute, on top of `limits.api`.          |
 | `limits.translate`     | Origin translations (internal, not part of the public API) per client per minute.               |
+| `limits.previews`      | Images for link previews drawn by the server (`/og/...`) per client per minute.                 |
+| `indexNow.key`         | [IndexNow](https://www.indexnow.org) key, 8 to 128 letters, digits or dashes. Empty is off.     |
 | `analytics.script`     | Umami script URL. Both analytics keys are required to enable tracking.                          |
 | `analytics.websiteId`  | Umami website ID.                                                                               |
 | `redis.enabled`        | Enable shared caching and rate limits.                                                          |

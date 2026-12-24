@@ -4,18 +4,20 @@
 		Badges,
 		Emotes,
 		Origin,
+		Paints,
 		Badge,
 		Emote,
 		Paint
 	} from '#lib/types/common.ts';
 	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
-	import { WandSparkles, BookText, Images, Users, Info } from '@lucide/svelte';
+	import { WandSparkles, BookText, Images, Globe, Users, Info } from '@lucide/svelte';
 	import { appear, rise } from '#lib/tools/motion.ts';
 	import { _ } from 'svelte-i18n';
 
 	import ChannelsTab from '#lib/components/details/tabs/Channels.svelte';
 	import RelatedTab from '#lib/components/details/tabs/Related.svelte';
+	import GlobalsTab from '#lib/components/details/tabs/Globals.svelte';
 	import OriginTab from '#lib/components/details/tabs/Origin.svelte';
 	import InfoTab from '#lib/components/details/tabs/Info.svelte';
 	import ImageList from '#lib/components/details/Images.svelte';
@@ -36,6 +38,8 @@
 		relatedLoading = false,
 		variantsLoading = false,
 		originLoading = false,
+		globals = [],
+		globalsLoading = false,
 		fileSizes = null
 	}: {
 		type: 'emote' | 'badge' | 'paint';
@@ -50,6 +54,9 @@
 		relatedLoading?: boolean;
 		variantsLoading?: boolean;
 		originLoading?: boolean;
+		/** Other global items of the provider */
+		globals?: Badges[] | Paints[];
+		globalsLoading?: boolean;
 		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
@@ -63,6 +70,7 @@
 	const showRelated = $derived(related.length > 0);
 	const showVariants = $derived(variants.length > 0);
 	const showOrigin = $derived(origins.length > 0);
+	const showGlobals = $derived(globals.length > 0);
 
 	const changeTab = (id: string) => (activeTab = id);
 </script>
@@ -183,6 +191,18 @@
 				{:else if item && originLoading}
 					<TabButton id="placeholder-origin" isActive={false} changeTab={() => {}} />
 				{/if}
+
+				{#if showGlobals}
+					<TabButton
+						id="globals"
+						label={$_('common.info.others')}
+						icon={Globe}
+						isActive={activeTab === 'globals'}
+						{changeTab}
+					/>
+				{:else if item && globalsLoading}
+					<TabButton id="placeholder-globals" isActive={false} changeTab={() => {}} />
+				{/if}
 			{/snippet}
 
 			{#snippet content()}
@@ -226,6 +246,10 @@
 
 				{#if showOrigin}
 					<OriginTab isActive={activeTab === 'origin'} {origins} />
+				{/if}
+
+				{#if showGlobals && type !== 'emote'}
+					<GlobalsTab isActive={activeTab === 'globals'} items={globals} {type} />
 				{/if}
 			{/snippet}
 		</Tabs>

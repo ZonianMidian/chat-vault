@@ -27,15 +27,22 @@ function transformSet(source: string, set: JilTVSet): Set {
 
 export async function getJilTVSet(id: string): Promise<Set> {
 	const source = '[JilTV] Set';
-	const { emoteSet } = await gql<{ emoteSet: JilTVSet | null }>(
+	const { emoteSet, globalEmoteSets } = await gql<{
+		emoteSet: JilTVSet | null;
+		globalEmoteSets?: { id: string }[];
+	}>(
 		source,
 		`query EmoteSet($id: ID!) {
 			emoteSet(id: $id) { ${setFields} }
+			globalEmoteSets { id }
 		}`,
 		{ id }
 	);
 	if (emoteSet === null) throw new ProviderError(source, 404);
-	return transformSet(source, emoteSet);
+	return {
+		...transformSet(source, emoteSet),
+		global: !!globalEmoteSets?.some((set) => set.id === emoteSet.id)
+	};
 }
 
 type Platform = 'TWITCH' | 'KICK' | 'YOUTUBE';

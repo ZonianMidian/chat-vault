@@ -1,5 +1,7 @@
+import type { PageServerLoad } from './$types';
+
 import { redirect } from '@sveltejs/kit';
 
-export const load = () => {
-	redirect(302, '/badge/global');
+export const load: PageServerLoad = ({ url }) => {
+	redirect(301, `/badge/global${url.search}`);
 };

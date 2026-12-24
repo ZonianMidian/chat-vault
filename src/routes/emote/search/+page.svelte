@@ -36,13 +36,13 @@
 		supportsSearch
 	} from '#lib/emotes/search.ts';
 	import { formatProviders, providerName, providerLogo } from '#lib/providers/index.ts';
+	import { collectionSchema, movingCard, cardImage } from '#lib/seo.ts';
 	import { getEmoteByLink } from '#lib/emotes/getEmoteByLink.ts';
 	import { describeError, debounce } from '#lib/utils/index.ts';
 	import { isLink } from '#lib/channels/getChannelByLink.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { withLateUses } from '#lib/utils/usage.ts';
-	import { collectionSchema } from '#lib/seo.ts';
 	import { appear } from '#lib/tools/motion.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -82,8 +82,8 @@
 	const schema = $derived(
 		resolved?.emotes.length
 			? collectionSchema(resolved.emotes, {
-					origin: page.url.origin,
-					url: `${page.url.origin}/emote/search${params ? `?${params}` : ''}`,
+					origin: page.data.origin,
+					url: `${page.data.origin}/emote/search${params ? `?${params}` : ''}`,
 					name: data.options.query ? title : $_('search.trending'),
 					description: searchDescription,
 					section: 'emote'
@@ -282,6 +282,8 @@
 	description={data.options.query
 		? $_('seo.emoteResults', { values: { query: data.options.query } })
 		: searchDescription}
+	primaryImage={cardImage('emote-search')}
+	movingImage={movingCard('emote-search')}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('emote.search') }]}
 	noindex={!!params}
 	{schema}

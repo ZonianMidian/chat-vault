@@ -3,10 +3,14 @@
 	import type { LateCounts } from '#lib/utils/usage.ts';
 
 	import { withProviderCounts, withContentCounts } from '#lib/utils/usage.ts';
+	import { channelShowcase, isMoving } from '#lib/showcase.ts';
+	import { channelFacts, writeFacts } from '#lib/facts.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { isChannelIndexable } from '#lib/indexing.ts';
+	import { channelSchema, itemCard } from '#lib/seo.ts';
+	import { channelSummary } from '#lib/summary.ts';
 	import { appear } from '#lib/tools/motion.ts';
-	import { channelSchema } from '#lib/seo.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
 
@@ -35,30 +39,38 @@
 
 	const user = $derived(channel.user);
 
-	const description = $derived.by(() => {
-		const text = [
-			`[${providerName(channel.provider)}]`,
-			$_('channel.followers', { values: { count: user.followers } }),
-			String(user.bio ?? '')
-		].join(' · ');
+	const description = $derived(writeFacts(channelFacts(channel), { after: [user.bio] }));
 
-		return text.length > 160 ? `${text.slice(0, 157)}...` : text;
-	});
+	const labels = $derived({ name: user.username, provider: providerName(channel.provider) });
+	const summary = $derived(
+		channelSummary(channel, providerList, { t: $_, locale: page.data.locale })
+	);
+	const keywords = $derived([
+		user.username,
+		user.slug,
+		labels.provider,
+		$_('navbar.emotes'),
+		$_('navbar.badges'),
+		...providerList.map(({ provider }) => providerName(provider))
+	]);
 
 	const schema = $derived(
 		channelSchema(
 			channel,
-			page.url.origin,
+			page.data.origin,
 			$_('channel.followers', { values: { count: user.followers } })
 		)
 	);
 </script>
 
 <Seo
-	title={`${$_('channel.label')}: ${user.username}`}
+	title={$_('seo.channel.title', { values: labels })}
+	noindex={!isChannelIndexable(channel)}
 	path={page.url.pathname}
-	image={user.images.avatar}
-	primaryImage={{ url: user.images.avatar, caption: user.username }}
+	primaryImage={user.images.avatar ? { url: user.images.avatar, caption: user.username } : null}
+	item={itemCard(page.url.pathname, {
+		moving: isMoving(channelShowcase(channel.content))
+	})}
 	type="profile"
 	pageType="ProfilePage"
 	datePublished={user.createdAt}
@@ -68,6 +80,8 @@
 		{ name: user.username }
 	]}
 	{description}
+	{summary}
+	{keywords}
 	{schema}
 />
 

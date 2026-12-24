@@ -18,7 +18,6 @@
 		fit = 'contain',
 		loading = 'lazy',
 		proxy = true,
-		cdn = false,
 		class: className = '',
 		imgClass = '',
 		fallbackClass = '',
@@ -34,17 +33,15 @@
 		fit?: 'contain' | 'cover';
 		loading?: 'lazy' | 'eager';
 		proxy?: boolean;
-		/** Try the wsrv.nl cache first, then the original URL (always on for slow CDNs like 7TV) */
-		cdn?: boolean;
 		class?: string;
 		imgClass?: string;
 		fallbackClass?: string;
-		onload?: () => void;
+		onload?: (image: HTMLImageElement) => void;
 		onerror?: () => void;
 	} = $props();
 
 	const direct = $derived(src ? (proxy ? displayImage(src) : src) : '');
-	const cached = $derived(src && (cdn || prefersCdn(src)) ? cdnImage(src) : '');
+	const cached = $derived(src && prefersCdn(src) ? cdnImage(src) : '');
 	const shown = $derived(cached && !broken.has(cached) ? cached : direct);
 
 	let element = $state<HTMLImageElement>();
@@ -56,7 +53,7 @@
 
 		if (element?.complete && element.naturalWidth > 0) {
 			loaded = url;
-			onload?.();
+			onload?.(element);
 		} else if (element?.complete) {
 			element.src = url;
 		}
@@ -96,7 +93,7 @@
 			class:opacity-0={loaded !== shown}
 			onload={(e) => {
 				loaded = e.currentTarget.getAttribute('src') ?? undefined;
-				onload?.();
+				onload?.(e.currentTarget as HTMLImageElement);
 			}}
 			onerror={(e) => {
 				broken.add(e.currentTarget.getAttribute('src') ?? shown);

@@ -1,10 +1,13 @@
 <script lang="ts">
 	import type { FileSizes } from '#lib/components/details/Images.svelte';
+	import type { Variant, Extras, Emote } from '#lib/types/common.ts';
 
-	import { type Variant, type Extras, typeLabels, type Emote } from '#lib/types/common.ts';
-	import { largestImage, emoteSchema } from '#lib/seo.ts';
+	import { emoteFacts, withExtras, writeFacts, motionOf, ownerOf } from '#lib/facts.ts';
+	import { itemPreview, emoteSchema, itemCard } from '#lib/seo.ts';
+	import { emoteSummary, accessText } from '#lib/summary.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { isEmoteIndexable } from '#lib/indexing.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
 	import { number, _ } from 'svelte-i18n';
 	import { page } from '$app/state';
@@ -27,43 +30,25 @@
 	const extras = pending<Extras | null>(() => extrasSource, null);
 	const variants = pending<Variant[]>(() => variantsSource, []);
 
-	const item = $derived.by((): Emote => {
-		const extra = extras.value;
-		if (!extra) return emote;
-
-		const type = emote.type ?? extra.type ?? null;
-
-		return {
-			...emote,
-			type,
-			artist: emote.artist ?? extra.artist ?? null,
-			tier: emote.tier || (type === 'SUBSCRIPTIONS' ? extra.tier : emote.tier),
-			cost: emote.cost || (type === 'BITS_BADGE_TIERS' ? extra.cost : emote.cost)
-		};
-	});
+	const item = $derived(withExtras(emote, extras.value));
 
 	const createdAt = $derived(emote.createdAt ?? extras.value?.createdAt ?? null);
 	const deletedAt = $derived(extras.value?.deletedAt ?? null);
 
-	const image = $derived(emote.images[2] ?? emote.images[1] ?? emote.images[0]);
-	const preview = $derived.by(() => {
-		const largest = largestImage(page.url.origin, 'emote', emote);
-		return largest && emote.approved === false ? { ...largest, blur: true } : largest;
+	const description = $derived(writeFacts(emoteFacts(emote, extras.value)));
+
+	const provider = $derived(providerName(emote.provider));
+	const author = $derived(ownerOf(emote)?.username);
+	const labels = $derived({
+		name: emote.name,
+		provider,
+		owner: author ?? '',
+		global: String(emote.global),
+		motion: motionOf(emote)
 	});
 
-	const description = $derived(
-		[
-			`${emote.global ? '🌍 ' : ''}[${providerName(emote.provider)}]`,
-			`👤 ${emote.owner?.username}`,
-			`🏷️ ${emote.type == null ? $_('emote.info.status.deleted') : $_(typeLabels[emote.type] ?? 'emote.info.status.deleted')}`,
-			emote.cost ? `💰 ${$_('badge.bits', { values: { cost: emote.cost } })}` : null,
-			emote.tier ? `🧾 ${$_('set.tier', { values: { tier: emote.tier } })}` : null,
-			emote.artist ? `🎨 ${emote.artist.username}` : null,
-			emote.channels.total ? `👥 ${$number(emote.channels.total)}` : null
-		]
-			.filter(Boolean)
-			.join(' · ')
-	);
+	const writer = $derived({ t: $_, locale: page.data.locale });
+	const summary = $derived(emoteSummary(emote, extras.value, writer));
 
 	const setName = $derived.by(() => {
 		if (!item.setId) return null;
@@ -79,22 +64,26 @@
 		return subtitle ? `${name} - ${$_(subtitle, { values: { tier: item.tier ?? '' } })}` : name;
 	});
 
-	const url = $derived(page.url.origin + page.url.pathname);
+	const url = $derived(page.data.origin + page.url.pathname);
 	const schema = $derived(
 		emoteSchema(item, {
-			origin: page.url.origin,
-			credit: providerName(emote.provider),
+			origin: page.data.origin,
+			credit: provider,
 			setName,
 			usageName: `${$number(emote.channels.total)} ${$_('navbar.channels')}`,
-			description,
+			description: summary,
+			access: accessText(item, writer),
 			createdAt,
+			deletedAt,
 			url
 		})
 	);
 </script>
 
 <Seo
-	title={`${$_('emote.label')}: ${emote.name}`}
+	title={$_(author ? 'seo.emote.title_by' : 'seo.emote.title', { values: labels })}
+	previewTitle={$_('seo.emote.title', { values: labels })}
+	noindex={!extras.loading && !isEmoteIndexable(emote, extras.value)}
 	path={page.url.pathname}
 	pageType="ItemPage"
 	breadcrumbs={[
@@ -108,10 +97,13 @@
 	].filter((crumb) => crumb !== null)}
 	datePublished={createdAt}
 	source={emote.source}
-	primaryImage={preview}
+	primaryImage={itemPreview(page.data.origin, 'emote', emote)}
+	item={itemCard(page.url.pathname, {
+		moving: !!emote.animated
+	})}
 	{description}
+	{summary}
 	{schema}
-	{image}
 />
 
 <Details

@@ -34,7 +34,7 @@ function hash(value: string): string {
 	return (result >>> 0).toString(36);
 }
 
-export const motionName = ({ frames }: PaintMotion): string =>
+const motionName = ({ frames }: PaintMotion): string =>
 	`paint-motion-${hash(JSON.stringify(frames))}`;
 
 const isSafeCss = (value: string): boolean => /^[\w\s%.,()+-]*$/.test(value);

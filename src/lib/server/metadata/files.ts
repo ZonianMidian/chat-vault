@@ -3,6 +3,7 @@ import type { Paints } from '#lib/types/common.ts';
 
 import { getProvider } from '#lib/providers/index.ts';
 import { policies, cached } from '../cache';
+import { createQueue } from '../queue';
 import { request } from '../http';
 import { log } from '../logger';
 
@@ -145,20 +146,7 @@ async function detect(url: string): Promise<boolean> {
 	}
 }
 
-let running = 0;
-const waiting: (() => void)[] = [];
-
-async function slot<T>(task: () => Promise<T>): Promise<T> {
-	if (running >= CONCURRENCY) await new Promise<void>((next) => waiting.push(next));
-	else running++;
-	try {
-		return await task();
-	} finally {
-		const next = waiting.shift();
-		if (next) next();
-		else running--;
-	}
-}
+const slot = createQueue(CONCURRENCY);
 
 /**
  * Whether an image file is animated, from its own bytes: the extension can't tell a still WebP
@@ -229,17 +217,20 @@ function fileSize(url: string): Promise<null | number> {
 	});
 }
 
+const isFlair = (url: string): boolean => /^https:\/\/[\w.-]+\.amazonaws\.com\//.test(url);
+
 /**
- * Sizes in bytes of images whose CDN sends no CORS headers (`images.noCors`): the browser can't
- * read them, and the wsrv.nl copy it reads instead is re-encoded. `null` when the browser can
- * measure the files itself. Never rejects
+ * Sizes in bytes of images whose host sends no CORS headers (`images.noCors` and Twitch flairs), so
+ * the browser can't read them. `null` when it can measure the files itself. Never rejects
  */
 export async function imageFileSizes(
 	provider: string,
 	kind: ImageKind,
 	images: string[]
 ): Promise<(null | number)[] | null> {
-	if (!getProvider(provider)?.images?.noCors?.includes(kind)) return null;
+	const unreadable =
+		getProvider(provider)?.images?.noCors?.includes(kind) || images.some(isFlair);
+	if (!unreadable) return null;
 
 	return Promise.all(images.map(fileSize));
 }

@@ -8,7 +8,7 @@ const API = 'https://api.potat.app';
 /** The largest page `/emotes/stats` accepts */
 export const PAGE_SIZE = 300;
 /** Channels can have thousands of rows, mostly long-removed emotes */
-export const MAX_PAGES = 10;
+const MAX_PAGES = 10;
 const PARALLEL_PAGES = 4;
 
 /** PotatBotat answers 400 or 404 when it has no data for an ID */
@@ -49,10 +49,7 @@ export const encodeCursor = (offset: number): string =>
 	Buffer.from(String(offset)).toString('base64');
 
 /** Uses of one provider's emotes in a Twitch channel's chat, by emote ID */
-export async function getChannelUsage(
-	channelId: string,
-	provider: PotatProvider
-): Promise<UsageCounts> {
+async function getChannelUsage(channelId: string, provider: PotatProvider): Promise<UsageCounts> {
 	const source = '[PotatBotat] Channel Usage';
 	const counts: UsageCounts = {};
 

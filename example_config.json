@@ -9,7 +9,11 @@
 		"api": 120,
 		"search": 60,
 		"channels": 60,
-		"translate": 15
+		"translate": 15,
+		"previews": 120
+	},
+	"indexNow": {
+		"key": ""
 	},
 	"analytics": {
 		"script": "",

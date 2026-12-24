@@ -1,7 +1,7 @@
-import { supportedLocales, loadLocale } from '#lib/i18n/index.ts';
+import { supportedLocales, LANGUAGE_PARAM, loadLocale } from '#lib/i18n/index.ts';
 import { getStoredTheme, parseTheme, setTheme } from './theme';
 import { writeCookie, readCookie } from './cookies';
-import { refreshAll } from '$app/navigation';
+import { refreshAll, goto } from '$app/navigation';
 import { locale } from 'svelte-i18n';
 
 export async function setLocale(code: string): Promise<void> {
@@ -10,7 +10,13 @@ export async function setLocale(code: string): Promise<void> {
 	await loadLocale(code);
 	await locale.set(code);
 
-	await refreshAll();
+	const url = new URL(location.href);
+	if (!url.searchParams.has(LANGUAGE_PARAM)) return refreshAll();
+
+	// It would win over the choice
+	url.searchParams.delete(LANGUAGE_PARAM);
+	// eslint-disable-next-line svelte/no-navigation-without-resolve
+	await goto(url, { replace: true, reset: false, refreshAll: true });
 }
 
 const legacyKeys = [

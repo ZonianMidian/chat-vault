@@ -23,7 +23,7 @@
 
 	onMount(() => {
 		polyfillCountryFlagEmojis();
-		migrateLegacyStorage(data.locale);
+		if (!data.forcedLocale) migrateLegacyStorage(data.locale);
 	});
 </script>
 
@@ -34,7 +34,8 @@
 	{$_('common.skip_to_content')}
 </a>
 <NavBar />
-<main id="main" tabindex="-1">
+<!-- Any click on the page focuses it, not only the link above -->
+<main id="main" tabindex="-1" class="outline-none">
 	{@render children()}
 </main>
 <Tooltip />

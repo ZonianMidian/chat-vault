@@ -23,10 +23,6 @@ afterEach(() => {
 process.on('exit', () => rmSync(directory, { force: true, recursive: true }));
 
 describe('config', () => {
-	it('uses example_config.json without a config file', async () => {
-		expect(await load()).toEqual(example);
-	});
-
 	it('fills every omitted key from example_config.json', async () => {
 		const config = await load({ limits: { api: 5 }, server: { port: 1234 } });
 

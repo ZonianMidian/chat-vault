@@ -28,6 +28,7 @@ export async function getFFZSet(setId: string): Promise<Set> {
 		id: setId.toString(),
 		name: setName(set.title),
 		subtitle: null,
+		global: set.type === 'global',
 		tags: [],
 		source: `https://frankerfacez.com/channel/${set.owner.name}`,
 		provider: 'ffz',

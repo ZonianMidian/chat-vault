@@ -8,6 +8,7 @@
 	import { Layers2, EyeOff, Globe, Moon, Sun } from '@lucide/svelte';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { getImageSizes, imageRules } from '#lib/utils/images.ts';
+	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { debounce } from '#lib/utils/debounce.ts';
@@ -55,7 +56,7 @@
 	const sizes = $derived(type === 'paint' ? [] : getImageSizes(type, provider));
 
 	const files = pending<FileSizes>(() => fileSizes, null);
-	const proxied = $derived(type !== 'paint' && !!rules.noCors?.includes(type));
+	const unreadable = $derived(type !== 'paint' && !!rules.noCors?.includes(type));
 
 	let darkBackground = $state<boolean | null>(null);
 
@@ -208,12 +209,12 @@
 				<ImagePreview
 					{image}
 					{color}
-					{name}
+					name={`${name} (${providerName(provider)})`}
 					fallbackSize={sizes[i] ?? sizes[sizes.length - 1]}
 					keepSize={rules.fixedSize?.includes(type)}
-					proxy={proxied}
+					{unreadable}
 					bytes={files.value?.[i] ?? null}
-					bytesLoading={proxied && files.loading}
+					bytesLoading={files.loading}
 					dark={darkBackground}
 					blurred={unapproved && preferences.blur}
 				/>

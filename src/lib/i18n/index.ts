@@ -7,6 +7,9 @@ const loaders = import.meta.glob<Dictionary>('./locales/*.json', { import: 'defa
 
 export const defaultLocale = 'en';
 
+/** Shows a page in another language, without changing the one of the visitor */
+export const LANGUAGE_PARAM = 'hl';
+
 export const supportedLocales = Object.keys(loaders)
 	.map((path) => path.match(/\/([^/]+)\.json$/)?.[1])
 	.filter((code): code is string => !!code);

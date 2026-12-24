@@ -26,7 +26,7 @@ const subscriber = /^7TV Subscriber - (?:(\d+) Years?(?:, (\d+) Months?)?|(\d+) 
 
 type BadgeText = Pick<Badges, 'title' | 'label' | 'value'>;
 
-export function badgeText(name: string, i18n: Translator): BadgeText {
+function badgeText(name: string, i18n: Translator): BadgeText {
 	const match = subscriber.exec(name);
 	if (!match) return { title: name };
 
@@ -43,8 +43,6 @@ export function badgeText(name: string, i18n: Translator): BadgeText {
 			: durationText(years, months, i18n.locale, true);
 	return { title: labeledTitle(label, value) + version, label: label + version, value };
 }
-
-export const badgeTitle = (name: string, i18n: Translator) => badgeText(name, i18n).title;
 
 export async function get7TVGlobalBadges(i18n: Translator): Promise<Badges[]> {
 	const source = '[7TV] Global Badges';

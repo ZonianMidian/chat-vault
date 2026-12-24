@@ -2,11 +2,12 @@ import type { HandleServerError, ServerInit, Handle } from '@sveltejs/kit/hooks'
 
 import { startGlobalRefresh } from '#lib/server/providers/refresh.ts';
 import { readPreferences } from '#lib/tools/preferences.svelte.ts';
+import { LANGUAGE_PARAM, resolveLocale } from '#lib/i18n/index.ts';
 import { parseAcceptLanguage } from '#lib/utils/locale.ts';
 import { motionAttribute } from '#lib/tools/motion.ts';
 import { loadAllLocales } from '#lib/server/i18n.ts';
+import { publicOrigin } from '#lib/server/origin.ts';
 import { connectRedis } from '#lib/server/redis.ts';
-import { resolveLocale } from '#lib/i18n/index.ts';
 import { parseTheme } from '#lib/tools/theme.ts';
 import { escapeHtml } from '#lib/utils/text.ts';
 import { config } from '#lib/server/config.ts';
@@ -27,6 +28,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	await loadAllLocales();
 
 	const locale = resolveLocale(
+		event.url.searchParams.get(LANGUAGE_PARAM),
 		event.cookies.get('locale'),
 		...parseAcceptLanguage(event.request.headers.get('accept-language'))
 	);
@@ -35,6 +37,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	event.locals.locale = locale;
 	event.locals.theme = theme;
+	event.locals.origin = publicOrigin(event.url);
 
 	const response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
@@ -48,6 +51,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (response.headers.get('content-type')?.startsWith('text/html')) {
 		response.headers.set('Content-Language', locale);
 		response.headers.append('Vary', 'Accept-Language, Cookie');
+	}
+
+	if (event.isDataRequest || event.url.pathname.startsWith('/api/')) {
+		response.headers.set('X-Robots-Tag', 'noindex');
 	}
 
 	if (response.status >= 500) {

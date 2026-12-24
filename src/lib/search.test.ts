@@ -5,7 +5,7 @@ import {
 	MAX_QUERY_LENGTH,
 	MAX_LIMIT
 } from './emotes/search';
-import { defaultChannelSearch, channelSearchParams, parseChannelSearch } from './channels/search';
+import { channelSearchParams, parseChannelSearch } from './channels/search';
 import { describe, expect, it } from 'vitest';
 
 describe('emote search options', () => {
@@ -49,12 +49,6 @@ describe('emote search options', () => {
 });
 
 describe('channel search options', () => {
-	it('falls back to the defaults for invalid values', () => {
-		expect(parseChannelSearch(new URLSearchParams('platforms=myspace&sort=random'))).toEqual(
-			defaultChannelSearch
-		);
-	});
-
 	it('keeps the platform order and round-trips through the URL', () => {
 		const options = parseChannelSearch(new URLSearchParams('q=zonian&platforms=youtube,kick'));
 

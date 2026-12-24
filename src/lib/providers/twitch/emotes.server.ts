@@ -283,6 +283,7 @@ export async function getTwitchSet(setId: string): Promise<Set> {
 		id: setId,
 		name: null,
 		subtitle,
+		global: !set.channelID,
 		tags: [],
 		source: `https://twitch.tv/${set.tier ? 'subs/' : ''}${userName}`,
 		provider: 'twitch',

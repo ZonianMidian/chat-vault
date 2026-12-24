@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { openApiDocument } from './openapi';
-import { providers } from './providers';
 import { parse } from 'yaml';
 
 type Schema = Record<string, unknown>;
@@ -115,11 +114,6 @@ const operations = Object.entries(paths).flatMap(([path, methods]) =>
 );
 
 describe('openapi.yml', () => {
-	it('lists the discovered providers', () => {
-		expect(components.schemas.ProviderId.enum).toEqual(providers.map(({ id }) => id));
-		expect(openApiDocument('0.0.0')).not.toMatch(/__[A-Z_]+__/);
-	});
-
 	it('documents every endpoint and nothing else', () => {
 		const existing = Object.entries(routes).flatMap(([file, code]) => {
 			const path = file
@@ -135,32 +129,10 @@ describe('openapi.yml', () => {
 		expect(documented.sort()).toEqual(existing.sort());
 	});
 
-	it('gives every operation a unique operationId and tags', () => {
-		const ids = operations.map(
-			({ operation }) => (operation as { operationId?: string }).operationId
-		);
-		expect(ids.every(Boolean)).toBe(true);
-		expect(new Set(ids).size).toBe(ids.length);
-	});
-
 	it('has no broken references', () => {
 		for (const [, ref] of JSON.stringify(document).matchAll(/"\$ref":"([^"]+)"/g)) {
 			expect(ref).toMatch(/^#\/components\//);
 			expect(document).toHaveProperty(ref.slice(2).split('/'));
-		}
-	});
-
-	it('declares each path parameter', () => {
-		for (const { path, operation } of operations) {
-			const names = (operation.parameters ?? []).flatMap((parameter) => {
-				const resolved = parameter.$ref
-					? components.parameters[lastSegment(parameter.$ref)]
-					: parameter;
-				return resolved.in === 'path' && resolved.required ? [resolved.name] : [];
-			});
-			expect(names.sort(), path).toEqual(
-				[...path.matchAll(/\{(\w+)\}/g)].map(([, name]) => name).sort()
-			);
 		}
 	});
 

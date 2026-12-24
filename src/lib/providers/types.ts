@@ -54,7 +54,7 @@ export interface ImageInfo {
 	blockedHosts?: RegExp;
 	/** Slow CDN hosts,their images load through wsrv.nl first */
 	slowHosts?: RegExp;
-	/** Kinds the CDN serves without CORS headers,previews read them through wsrv.nl */
+	/** Kinds the CDN serves without CORS headers, the server reads their size */
 	noCors?: ImageKind[];
 	/** Previews keep the listed size instead of the file's */
 	fixedSize?: ImageKind[];

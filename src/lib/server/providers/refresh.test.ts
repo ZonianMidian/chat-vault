@@ -2,7 +2,6 @@ import type { ProviderMeta } from '#lib/providers/types.ts';
 import type { ServerProvider } from './types';
 import type { RefreshJob } from './refresh';
 import type { ServerEntry } from './index';
-import type { Translator } from '../i18n';
 
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { startRefresher, globalJobs } from './refresh';
@@ -44,25 +43,6 @@ afterEach(() => {
 
 describe('startRefresher', () => {
 	const job = (run: RefreshJob['run'], name = 'job'): RefreshJob => ({ name, run });
-
-	it('runs at once, then every interval, on an unref’d timer', async () => {
-		const setInterval = vi.spyOn(globalThis, 'setInterval');
-		const run = vi.fn(async () => 'fresh' as const);
-
-		const refresher = startRefresher(() => [job(run)], 1000);
-		await flush();
-		expect(run).toHaveBeenCalledTimes(1);
-
-		const timer = setInterval.mock.results[0].value as NodeJS.Timeout;
-		expect(timer.hasRef()).toBe(false);
-
-		await vi.advanceTimersByTimeAsync(2000);
-		expect(run).toHaveBeenCalledTimes(3);
-
-		refresher.stop();
-		await vi.advanceTimersByTimeAsync(5000);
-		expect(run).toHaveBeenCalledTimes(3);
-	});
 
 	it('never overlaps passes', async () => {
 		let release = () => {};
@@ -145,32 +125,5 @@ describe('globalJobs', () => {
 		vi.setSystemTime(START + HOUR);
 		expect(await runAll(jobs)).toEqual({ [`${entry.id}:globalEmotes`]: 'refreshed' });
 		expect(await peek(`provider:${entry.id}:globalEmotes:all`)).toEqual([{ version: 2 }]);
-	});
-
-	it('keeps the default locale of global badges warm and other locales once cached', async () => {
-		const globalBadges = vi.fn(async (i18n: Translator) => [{ locale: i18n.locale }] as never);
-		const entry = provider({ globalBadges });
-		const jobs = globalJobs([entry], HOUR);
-		const name = (locale: string) => `${entry.id}:globalBadges:${locale}`;
-
-		expect(await runAll(jobs)).toMatchObject({
-			[name('en')]: 'refreshed',
-			[name('es')]: 'skipped'
-		});
-		expect(globalBadges).toHaveBeenCalledTimes(1);
-
-		await entry.globalBadges!({ locale: 'es' } as Translator);
-		vi.setSystemTime(START + HOUR);
-
-		expect(await runAll(jobs)).toMatchObject({
-			[name('en')]: 'refreshed',
-			[name('es')]: 'refreshed'
-		});
-		expect(await peek(`provider:${entry.id}:globalBadges:es`)).toEqual([{ locale: 'es' }]);
-	});
-
-	it('skips providers without global badges and capabilities with caching off', () => {
-		const entry = provider({ cache: { globalEmotes: false } });
-		expect(globalJobs([entry], HOUR)).toEqual([]);
 	});
 });

@@ -55,7 +55,7 @@ export const localEmoteDates = (provider: string, id: string): DateRange =>
 export const localBadgeDates = (provider: string, id: string): DateRange =>
 	toRange(local.badges.get(`${provider}:${id}`));
 
-export const idDate = (provider: string, id: string): null | string =>
+const idDate = (provider: string, id: string): null | string =>
 	getProvider(provider)?.emoteDate?.(id) ?? null;
 
 /**

@@ -17,7 +17,12 @@
 			<Details type="paint" provider={data.provider} />
 		{/snippet}
 		{#snippet ready(paint)}
-			<PaintView {paint} canListUsers={data.canListUsers} usage={data.usage} />
+			<PaintView
+				{paint}
+				canListUsers={data.canListUsers}
+				usage={data.usage}
+				globals={data.globals}
+			/>
 		{/snippet}
 		{#snippet failed(error)}
 			<LoadError {error} />

@@ -29,6 +29,7 @@
 	import { getChannelInfo, isLink } from '#lib/channels/getChannelByLink.ts';
 	import { describeError, debounce } from '#lib/utils/index.ts';
 	import { appear } from '#lib/tools/motion.ts';
+	import { cardImage } from '#lib/seo.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -236,6 +237,7 @@
 	description={data.options.query
 		? $_('seo.channelResults', { values: { query: data.options.query, providers } })
 		: $_('landing.features.channels.description', { values: { providers } })}
+	primaryImage={cardImage('channel-search')}
 	breadcrumbs={[{ name: $_('navbar.channels') }]}
 	noindex={!!params}
 	channels={resolved?.channels.length ? resolved.channels : null}

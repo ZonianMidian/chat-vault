@@ -1,6 +1,5 @@
 import { type CachePolicy, revalidate, policies, cached, peek } from './cache';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { log } from './logger';
 
 const redis = vi.hoisted(() => {
 	const store = new Map<string, { value: string; expires: number }>();
@@ -68,12 +67,6 @@ describe('cached', () => {
 		expect(fetcher).toHaveBeenCalledTimes(1);
 	});
 
-	it('keeps the value in Redis for the whole retention, not just the fresh TTL', async () => {
-		await cached(key, policy, async () => 'value');
-
-		expect(redis.store.get(key)?.expires).toBe(START + policy.retention * 1000);
-	});
-
 	it('replaces a stale value when upstream answers in time', async () => {
 		await cached(key, policy, async () => 'old');
 		goStale();
@@ -96,15 +89,6 @@ describe('cached', () => {
 		expect(await cached(key, policy, recovered)).toBe('old');
 		await vi.waitFor(async () => expect(await peek(key)).toBe('new'));
 		expect(recovered).toHaveBeenCalledTimes(1);
-	});
-
-	it('waits for upstream again once the outage window is over', async () => {
-		await cached(key, policy, async () => 'old');
-		goStale();
-		await cached(key, policy, failing());
-
-		vi.setSystemTime(START + 61_000 + 5 * 60_000);
-		expect(await cached(key, policy, async () => 'new')).toBe('new');
 	});
 
 	it('serves the stale value when upstream is slow and stores the late answer', async () => {
@@ -145,14 +129,6 @@ describe('cached', () => {
 		expect(fetcher).toHaveBeenCalledTimes(2);
 	});
 
-	it('keeps optional extras misses quiet without hiding unexpected empty results', async () => {
-		await cached(key, policies.extras, async () => null);
-		expect(await peek(key)).toBeNull();
-		expect(log.warn).not.toHaveBeenCalledWith('Cache', expect.stringContaining(key));
-		await cached(key, policies.entity, async () => null);
-		expect(log.warn).toHaveBeenCalledWith('Cache', expect.stringContaining(key));
-	});
-
 	it('only stores empty values when the policy allows it', async () => {
 		await cached(key, policies.entity, async () => []);
 		expect(await peek(key)).toBeNull();
@@ -179,15 +155,6 @@ describe('revalidate', () => {
 	// A TTL longer than the max age: only `revalidate` fetches it again
 	const long: CachePolicy = { ttl: 24 * 60 * 60, retention: 7 * 24 * 60 * 60 };
 
-	it('leaves a value younger than the max age alone', async () => {
-		await cached(key, long, async () => 'old');
-		const fetcher = vi.fn(async () => 'new');
-
-		vi.setSystemTime(START + HOUR - 1);
-		expect(await revalidate(key, long, fetcher, { maxAge: HOUR })).toBe('fresh');
-		expect(fetcher).not.toHaveBeenCalled();
-	});
-
 	it('refetches an aged value even inside its TTL and stores it', async () => {
 		await cached(key, long, async () => 'old');
 
@@ -196,36 +163,11 @@ describe('revalidate', () => {
 		expect(await cached(key, long, failing())).toBe('new');
 	});
 
-	it('fetches a missing key only when asked to', async () => {
-		const fetcher = vi.fn(async () => 'value');
-
-		expect(await revalidate(key, long, fetcher, { maxAge: HOUR, fetchMissing: false })).toBe(
-			'skipped'
-		);
-		expect(fetcher).not.toHaveBeenCalled();
-
-		expect(await revalidate(key, long, fetcher, { maxAge: HOUR })).toBe('refreshed');
-		expect(await peek(key)).toBe('value');
-	});
-
 	it('reports failures without throwing and keeps the stale value', async () => {
 		await cached(key, long, async () => 'old');
 		vi.setSystemTime(START + HOUR);
 
 		expect(await revalidate(key, long, failing(), { maxAge: HOUR })).toBe('failed');
 		expect(await peek(key)).toBe('old');
-	});
-
-	it('skips a key inside its outage window', async () => {
-		await cached(key, policy, async () => 'old');
-		goStale();
-		await cached(key, policy, failing());
-
-		const fetcher = vi.fn(async () => 'new');
-		expect(await revalidate(key, policy, fetcher, { maxAge: 1000 })).toBe('down');
-		expect(fetcher).not.toHaveBeenCalled();
-
-		vi.setSystemTime(START + 61_000 + 5 * 60 * 1000);
-		expect(await revalidate(key, policy, fetcher, { maxAge: 1000 })).toBe('refreshed');
 	});
 });

@@ -51,7 +51,7 @@ export async function get7TVEmote(emoteId: string, ctx: EmoteContext): Promise<E
 			}`,
 			{ id: emoteId }
 		),
-		get7TVChannels(emoteId).catch((): Channels => ({ total: 0, list: [] }))
+		get7TVChannels(emoteId).catch((): Channels => ({ total: 0, list: [], failed: true }))
 	]);
 	const data = response.emotes?.emote;
 

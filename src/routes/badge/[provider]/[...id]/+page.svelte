@@ -23,6 +23,7 @@
 				extras={data.extras}
 				fileSizes={data.fileSizes}
 				usage={data.usage}
+				globals={data.globals}
 			/>
 		{/snippet}
 		{#snippet failed(error)}

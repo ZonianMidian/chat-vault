@@ -2,6 +2,7 @@ import type { Revalidation } from '../cache';
 import type { ServerEntry } from './index';
 
 import { supportedLocales, defaultLocale } from '#lib/i18n/index.ts';
+import { submitNewPages, checkIndexNow } from '../indexnow';
 import { createTranslator, loadAllLocales } from '../i18n';
 import { revalidator } from './cache';
 import { building } from '$app/env';
@@ -104,11 +105,17 @@ const state = globalThis as typeof globalThis & { __chatVaultRefresher?: Refresh
 export function startGlobalRefresh(): void {
 	if (building || process.env.VITEST || GLOBALS_MAX_AGE <= 0) return;
 
+	checkIndexNow();
+
 	// Dev reloads the hooks: one timer per process
 	state.__chatVaultRefresher?.stop();
 	state.__chatVaultRefresher = startRefresher(async () => {
 		await loadAllLocales();
-		return globalJobs(providers, GLOBALS_MAX_AGE);
+		return [
+			...globalJobs(providers, GLOBALS_MAX_AGE),
+			// Last, so it sees the lists the other jobs just refreshed
+			{ name: 'indexnow', run: submitNewPages }
+		];
 	}, GLOBALS_CHECK_INTERVAL);
 
 	log.info(

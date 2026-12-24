@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { movingCard, cardImage } from '#lib/seo.ts';
 	import { _ } from 'svelte-i18n';
 
 	import SelectOption from '#lib/components/SelectOption.svelte';
@@ -9,6 +10,8 @@
 	title={$_('navbar.emotes')}
 	path="/emote"
 	description={$_('seo.emotes.description')}
+	primaryImage={cardImage('emote')}
+	movingImage={movingCard('emote')}
 	breadcrumbs={[{ name: $_('navbar.emotes') }]}
 />
 

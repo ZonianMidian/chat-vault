@@ -1,12 +1,14 @@
 <script lang="ts">
 	import type { FileSizes } from '#lib/components/details/Images.svelte';
+	import type { Badges, Extras, Badge } from '#lib/types/common.ts';
 
-	import { type Extras, typeLabels, type Badge } from '#lib/types/common.ts';
-	import { largestImage, badgeSchema } from '#lib/seo.ts';
+	import { badgeFacts, writeFacts, motionOf, describe } from '#lib/facts.ts';
+	import { itemPreview, badgeSchema, itemCard } from '#lib/seo.ts';
+	import { badgeSummary, accessText } from '#lib/summary.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { badgeUserDisplay } from '#lib/utils/usage.ts';
-	import { resizeImageUrl } from '#lib/utils/index.ts';
+	import { isBadgeIndexable } from '#lib/indexing.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
@@ -19,16 +21,20 @@
 		canListUsers,
 		usage = null,
 		extras: extrasSource,
+		globals: globalsSource = [],
 		fileSizes = null
 	}: {
 		badge: Badge;
 		canListUsers: boolean;
 		usage?: Promise<number | null> | number | null;
 		extras: Promise<Extras | null> | Extras | null;
+		/** Other global badges of the provider */
+		globals?: Promise<Badges[]> | Badges[];
 		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
 	const extras = pending<Extras | null>(() => extrasSource, null);
+	const globals = pending<Badges[]>(() => globalsSource, []);
 	const late = pending<number | null>(() => usage, null);
 	const badge = $derived(
 		late.value == null ? initialBadge : { ...initialBadge, uses: late.value }
@@ -37,41 +43,36 @@
 	const createdAt = $derived(badge.createdAt ?? extras.value?.createdAt ?? null);
 	const deletedAt = $derived(extras.value?.deletedAt ?? null);
 
-	const image = $derived.by(() => {
-		const source = badge.images.at(-1);
-		if (!source) return null;
+	const text = $derived(describe(badge));
+	const description = $derived(writeFacts(badgeFacts(badge, extras.value), { after: [text] }));
 
-		return resizeImageUrl(source.startsWith('/') ? `${page.url.origin}${source}` : source, 72);
+	const labels = $derived({
+		name: badge.name,
+		provider: providerName(badge.provider),
+		global: String(badge.global),
+		motion: motionOf(badge)
 	});
+	const writer = $derived({ t: $_, locale: page.data.locale });
+	const summary = $derived(badgeSummary(badge, extras.value, writer));
 
-	const description = $derived(
-		badge.global
-			? `🌍 [${providerName(badge.provider)}] · ${badge.description || badge.name}`
-			: [
-					`[${providerName(badge.provider)}]`,
-					`👤 ${badge.owner?.username}`,
-					`🏷️ ${badge.type == null ? $_('emote.info.status.deleted') : $_(typeLabels[badge.type] ?? 'emote.info.status.deleted')}`,
-					badge.cost ? `💰 ${$_('badge.bits', { values: { cost: badge.cost } })}` : null,
-					badge.tier ? `🧾 ${$_('set.tier', { values: { tier: badge.tier } })}` : null
-				]
-					.filter(Boolean)
-					.join(' · ')
-	);
-
-	const url = $derived(page.url.origin + page.url.pathname);
+	const url = $derived(page.data.origin + page.url.pathname);
 	const schema = $derived(
 		badgeSchema(badge, {
-			origin: page.url.origin,
+			origin: page.data.origin,
 			credit: (badge.global && badge.owner?.username) || providerName(badge.provider),
-			description,
+			description: summary,
+			access: accessText(badge, writer),
+			usageName: badge.uses ? $_('seo.users', { values: { count: badge.uses } }) : null,
 			createdAt,
+			deletedAt,
 			url
 		})
 	);
 </script>
 
 <Seo
-	title={`${$_('badge.label')}: ${badge.name}`}
+	title={$_('seo.badge.title', { values: labels })}
+	noindex={!isBadgeIndexable(badge)}
 	path={page.url.pathname}
 	pageType="ItemPage"
 	breadcrumbs={[
@@ -83,10 +84,11 @@
 	].filter((crumb) => crumb !== null)}
 	datePublished={createdAt}
 	source={badge.source}
-	primaryImage={largestImage(page.url.origin, 'badge', badge)}
+	primaryImage={itemPreview(page.data.origin, 'badge', badge)}
+	item={itemCard(page.url.pathname, { moving: !!badge.animated })}
 	{description}
+	{summary}
 	{schema}
-	{image}
 />
 
 <Details
@@ -99,5 +101,7 @@
 	related={badge.related.list}
 	origins={extras.value?.origin ?? []}
 	originLoading={extras.loading}
+	globals={globals.value}
+	globalsLoading={badge.global && globals.loading}
 	{fileSizes}
 />

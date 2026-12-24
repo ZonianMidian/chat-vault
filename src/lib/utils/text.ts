@@ -41,10 +41,6 @@ export function normalizeText(text: string | null | undefined): string {
 		.toLowerCase();
 }
 
-export function includesFromArray(str: string, arr: string[]): boolean {
-	return arr.some((item) => str.includes(item));
-}
-
 export function escapeHtml(text: string): string {
 	return text
 		.replace(/&/g, '&amp;')

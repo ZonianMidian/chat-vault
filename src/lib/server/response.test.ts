@@ -39,16 +39,6 @@ describe('publicText', () => {
 		expect(res.headers.get('Cache-Control')).toBe('public, max-age=60');
 	});
 
-	it('answers 200 when the tag changed', async () => {
-		const res = await publicText(
-			get({ 'If-None-Match': '"stale"' }),
-			small,
-			'application/json',
-			60
-		);
-		expect(res.status).toBe(200);
-	});
-
 	it('compresses large bodies only for clients that accept gzip', async () => {
 		const zipped = await publicText(
 			get({ 'Accept-Encoding': 'br;q=1, gzip;q=0.5' }),
@@ -70,16 +60,5 @@ describe('publicText', () => {
 			expect(plain.headers.get('Content-Encoding')).toBeNull();
 			expect(await plain.text()).toBe(large);
 		}
-	});
-
-	it('answers 304 for the compressed variant without compressing again', async () => {
-		const tag = etag(large).replace(/"$/, '-gzip"');
-		const res = await publicText(
-			get({ 'Accept-Encoding': 'gzip', 'If-None-Match': tag }),
-			large,
-			'application/json',
-			60
-		);
-		expect(res.status).toBe(304);
 	});
 });

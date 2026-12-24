@@ -63,7 +63,11 @@ export async function getBTTVEmote(emoteId: string): Promise<Emote> {
 		zero_width: zeroWidthEmotes.includes(emoteId),
 		global: data.global,
 		deleted: false,
-		channels: await getBTTVChannels(emoteId).catch(() => ({ total: 0, list: [] }))
+		channels: await getBTTVChannels(emoteId).catch((): Channels => ({
+			total: 0,
+			list: [],
+			failed: true
+		}))
 	};
 }
 

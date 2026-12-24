@@ -15,13 +15,16 @@ declare global {
 		interface Locals {
 			locale: string;
 			theme: 'dark' | 'light' | null;
+			origin: string;
 		}
 
 		interface PageData {
+			origin: string;
 			locale: string;
 			theme: 'dark' | 'light' | null;
 			locales: LocaleInfo[];
 			paintProviders: readonly string[];
+			linkPreview: 'moving' | 'still' | null;
 		}
 	}
 }

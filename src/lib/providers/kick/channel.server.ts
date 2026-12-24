@@ -3,8 +3,8 @@ import type { PreviousLivestream, KickEmotes, Category, KickUser, UserData } fro
 import type { Translator } from '#lib/server/i18n.ts';
 
 import { subBadgeImage, channelEmotes, emoteImage, getAvatar } from './shared.server';
-import { resizeImageUrl, compareName, getFavicon } from '#lib/utils/index.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
+import { compareName, getFavicon } from '#lib/utils/index.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
 
 const defaultOffline = 'https://kick.com/img/default-channel-banners/offline-banner.webp';
@@ -179,7 +179,7 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 					description: null,
 					version: data.slug,
 					type: 'SUBSCRIPTIONS',
-					image: resizeImageUrl(subBadgeImage(badge.id), 72),
+					image: subBadgeImage(badge.id),
 					provider: 'kick'
 				}))
 			},

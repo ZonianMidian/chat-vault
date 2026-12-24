@@ -14,6 +14,11 @@ export interface AppConfig {
 		search: number;
 		channels: number;
 		translate: number;
+		previews: number;
+	};
+	indexNow: {
+		/** Empty turns the submissions off */
+		key: string;
 	};
 	analytics: {
 		script: string;

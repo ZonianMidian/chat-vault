@@ -190,7 +190,6 @@
 					: undefined,
 			image: isHidden(item) ? undefined : field(item, imageKey) || undefined,
 			color: 'color' in item ? item.color : undefined,
-			cdn: linkPrefix === 'emote',
 			fallback: linkPrefix === 'channel' ? 'avatar' : 'image',
 			counts: getCounts(item),
 			noteParts: noteParts.length ? noteParts : undefined,
@@ -240,7 +239,6 @@
 		width={64}
 		height={64}
 		fallback={linkPrefix === 'channel' ? 'avatar' : 'image'}
-		cdn={linkPrefix === 'emote'}
 		imgClass={isHidden(item) ? 'blur-md' : ''}
 		class="size-16 rounded-xs"
 	/>

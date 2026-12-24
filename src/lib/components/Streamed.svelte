@@ -1,6 +1,7 @@
 <script lang="ts" generics="T">
 	import type { Snippet } from 'svelte';
 
+	import { isPromise } from '#lib/tools/pending.svelte.ts';
 	import { untrack } from 'svelte';
 
 	type Shown =
@@ -22,9 +23,6 @@
 		ready: Snippet<[T]>;
 		failed: Snippet<[unknown]>;
 	} = $props();
-
-	const isPromise = (source: unknown): source is Promise<T> =>
-		typeof (source as Promise<T> | null)?.then === 'function';
 
 	let shown = $state.raw<Shown>(
 		untrack(() => (isPromise(value) ? { status: 'pending' } : { status: 'ready', value }))

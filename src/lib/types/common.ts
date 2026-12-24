@@ -51,6 +51,8 @@ export interface Set {
 	name: string | null;
 	subtitle: string | null;
 	mainSet?: boolean;
+	/** Its emotes work in every channel */
+	global?: boolean;
 	tags: string[];
 	owner: User | null;
 	emotes: Emotes[];
@@ -232,6 +234,8 @@ export const CHANNELS_PER_PAGE = 18;
 export interface Channels {
 	total: number;
 	list: Channel[];
+	/** The provider could not be asked, `total` is not a count */
+	failed?: true;
 }
 
 export interface Sizes {

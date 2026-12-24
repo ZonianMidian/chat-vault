@@ -72,7 +72,6 @@
 					src={content.image}
 					color={content.color}
 					fallback={content.fallback ?? 'image'}
-					cdn={content.cdn}
 					width={56}
 					height={56}
 					loading="eager"

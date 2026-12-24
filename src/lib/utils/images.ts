@@ -2,7 +2,6 @@ import type { ImageKind, ImageInfo } from '#lib/providers/types.ts';
 import type { Sizes } from '#lib/types/common.ts';
 
 import { getProvider, providers } from '#lib/providers/index.ts';
-import { includesFromArray } from './text';
 import { formatFileSize } from './format';
 
 const imageProxy = 'https://wsrv.nl/?n=-1&url=';
@@ -45,21 +44,10 @@ export const prefersCdn = (url: string): boolean => matchesAny(slowHosts, url);
 export const imageRules = (provider: string): ImageInfo => getProvider(provider)?.images ?? {};
 
 /**
- * wsrv.nl is faster than most provider CDNs, but refuses very long animations: callers fall back
- * to the original URL. Slow hosts keep WebP output because PNG output with `n=-1` stacks every
- * frame.
+ * Copy of an image of a slow host in the wsrv.nl cache. It refuses very long animations, so callers
+ * fall back to the original URL. WebP, because PNG output with `n=-1` stacks every frame
  */
-export function cdnImage(url: string): string {
-	if (!/^https?:\/\//i.test(url) || /^https?:\/\/wsrv\.nl\//i.test(url)) return url;
-
-	return prefersCdn(url) || url.endsWith('.webp')
-		? `${proxyImage(url)}&output=webp`
-		: proxyImage(url);
-}
-
-export function resizeImageUrl(url: string, size: number): string {
-	return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${size}&h=${size}&n=-1&output=webp`;
-}
+export const cdnImage = (url: string): string => `${proxyImage(url)}&output=webp`;
 
 export function getFavicon(url: string): { url: string; icon: string } {
 	let fixed = url.trim();
@@ -77,15 +65,10 @@ export function getFavicon(url: string): { url: string; icon: string } {
 	};
 }
 
-export async function getImageInfo(url: string, proxy: boolean): Promise<Sizes> {
-	if (includesFromArray(url, ['imgur', 'ivr', 'amazonaws'])) {
-		proxy = true;
-	} else if (includesFromArray(url, ['wsrv.nl']) || url.startsWith('/')) {
-		proxy = false;
-	}
-
+/** Reads a file to know its size, which hosts without CORS headers don't allow */
+export async function getImageInfo(url: string): Promise<Sizes> {
 	try {
-		const response = await fetch(proxy ? cdnImage(url) : url);
+		const response = await fetch(displayImage(url));
 		if (!response.ok) {
 			throw new Error(`Image request failed: ${response.status}`);
 		}

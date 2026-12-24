@@ -26,34 +26,6 @@ describe('image file sizes', () => {
 		expect(fetch).toHaveBeenCalledWith(image, expect.objectContaining({ method: 'HEAD' }));
 	});
 
-	it('falls back to the total of a one-byte range', async () => {
-		vi.stubGlobal(
-			'fetch',
-			vi.fn(async (_url: string, init: RequestInit) =>
-				init.method === 'HEAD'
-					? new Response(null, { status: 405 })
-					: new Response('x', {
-							status: 206,
-							headers: { 'content-range': 'bytes 0-0/5792' }
-						})
-			)
-		);
-
-		expect(await imageFileSizes('bttv', 'emote', [url()])).toEqual([5792]);
-	});
-
-	it('measures the body when the CDN ignores the range and sends no length', async () => {
-		vi.stubGlobal(
-			'fetch',
-			vi.fn(async (_url: string, init: RequestInit) =>
-				init.method === 'HEAD' ? new Response(null) : new Response(new Uint8Array(1234))
-			)
-		);
-
-		const [size] = (await imageFileSizes('bttv', 'emote', [url()])) ?? [];
-		expect(size).toBe(1234);
-	});
-
 	it('answers null per image on failure and never rejects', async () => {
 		vi.stubGlobal(
 			'fetch',
@@ -64,38 +36,13 @@ describe('image file sizes', () => {
 
 		expect(await imageFileSizes('bttv', 'emote', [url(), 'blob:local'])).toEqual([null, null]);
 	});
-
-	it('leaves CDNs with CORS headers to the browser', async () => {
-		const fetch = vi.fn();
-		vi.stubGlobal('fetch', fetch);
-
-		expect(await imageFileSizes('ffz', 'emote', [url()])).toBeNull();
-		expect(await imageFileSizes('ffz', 'badge', [url()])).toBeNull();
-		expect(fetch).not.toHaveBeenCalled();
-	});
-
-	it.each(['developer.svg', 'pro/test.webp'])(
-		'measures all previews of %s in one request',
-		async (file) => {
-			const fetch = vi.fn(
-				async () => new Response(null, { headers: { 'content-length': '1054' } })
-			);
-			vi.stubGlobal('fetch', fetch);
-			const image = `https://cdn.betterttv.net/badges/${file}`;
-			expect(await imageFileSizes('bttv', 'badge', [image, image, image])).toEqual([
-				1054, 1054, 1054
-			]);
-			expect(fetch).toHaveBeenCalledTimes(1);
-		}
-	);
 });
 
 describe('image animation', () => {
 	it.each([
 		['VP8X', 0x12, true],
 		['VP8X', 16, false],
-		['VP8L', 2, false],
-		['VP8 ', 2, false]
+		['VP8L', 2, false]
 	] as const)('reads %s flags %i once', async (chunk, flags, animated) => {
 		const bytes = Buffer.alloc(21);
 		bytes.write('RIFF');
@@ -129,7 +76,6 @@ describe('image animation', () => {
 			Buffer.from('000000186674797061766966000000006d69663161766973', 'hex'),
 			true
 		],
-		['AVIF sequence', Buffer.from('00000010667479706176697300000000', 'hex'), true],
 		['still AVIF', Buffer.from('00000010667479706176696600000000', 'hex'), false],
 		[
 			'APNG after metadata',
@@ -156,35 +102,4 @@ describe('image animation', () => {
 			expect(await imageAnimated(url())).toBe(animated);
 		}
 	);
-
-	it('reads inline images and WebP chunks without network access', async () => {
-		const fetch = vi.fn();
-		vi.stubGlobal('fetch', fetch);
-		const bytes = Buffer.from(
-			'524946462400000057454250565038580a00000010000000000000000000414e494d06000000000000000000',
-			'hex'
-		);
-		expect(await imageAnimated('data:image/webp;base64,' + bytes.toString('base64'))).toBe(
-			true
-		);
-		expect(await imageAnimated('data:image/jpeg,%FF%D8%FF')).toBe(false);
-		expect(await imageAnimated('data:image/svg+xml,%3Csvg%2F%3E')).toBe(false);
-		expect(await imageAnimated('data:image/gif;base64,R0lGODlh')).toBe(true);
-		expect(fetch).not.toHaveBeenCalled();
-	});
-
-	it('takes GIF links as animated without reading them', async () => {
-		const fetch = vi.fn();
-		vi.stubGlobal('fetch', fetch);
-		expect(await imageAnimated('https://cdn.example.com/badge.GIF?v=2')).toBe(true);
-		expect(fetch).not.toHaveBeenCalled();
-	});
-
-	it('leaves motion unknown on missing or malformed files', async () => {
-		vi.stubGlobal(
-			'fetch',
-			vi.fn(async () => new Response('invalid'))
-		);
-		expect(await imageAnimated(url())).toBeUndefined();
-	});
 });

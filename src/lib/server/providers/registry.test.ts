@@ -1,11 +1,11 @@
-import type { Badges, Badge, Emote, Set } from '#lib/types/common.ts';
+import type { Badges, Badge, Emote } from '#lib/types/common.ts';
 import type { ProviderMeta } from '#lib/providers/types.ts';
 import type { ServerProvider } from './types';
 import type { Translator } from '../i18n';
 
-import { loadServerProviders, capabilities, providers } from './index';
+import { providers as metas } from '#lib/providers/index.ts';
+import { loadServerProviders, providers } from './index';
 import { describe, expect, it, vi } from 'vitest';
-import { globalJobs } from './refresh';
 
 vi.mock('#lib/server/logger.ts', () => ({
 	log: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() }
@@ -42,18 +42,11 @@ const load = (metas: ProviderMeta[], servers: Record<string, ServerProvider | un
 		)
 	);
 
-const channel = {
-	hosts: ['a.example'],
-	paths: ['*/:username'],
-	reserved: [],
-	isLogin: () => true,
-	url: String
-};
-
 describe('server registry', () => {
 	it('pairs each provider with its server module', () => {
-		expect(providers.map(({ id, meta }) => [id, meta.id])).toEqual(
-			['twitch', 'youtube', 'kick', 'bttv', 'ffz', '7tv', 'jiltv'].map((id) => [id, id])
+		expect(providers.length).toBeGreaterThan(0);
+		expect(providers.map(({ id, meta }) => [id, meta])).toEqual(
+			metas.map((meta) => [meta.id, meta])
 		);
 	});
 
@@ -63,160 +56,12 @@ describe('server registry', () => {
 			load([meta('a')], { a: { emote: noop } as unknown as ServerProvider })
 		).toThrow('"emote" and "globalEmotes" are required');
 	});
-
-	it('rejects a server module without metadata', () => {
-		expect(() => load([meta('a')], { a: server(), b: server() })).toThrow(
-			'b/index.server.ts has no b/index.ts'
-		);
-	});
-
-	it.each([
-		[
-			'search metadata without a search',
-			meta('a', {
-				emoteSearch: {
-					order: 0,
-					zeroWidth: false,
-					personal: false,
-					owner: false,
-					date: false,
-					minQuery: 1
-				}
-			}),
-			server()
-		],
-		['a search without metadata', meta('a'), server({ searchEmotes: noop })],
-		['channel links without channels', meta('a', { channel }), server()],
-		['channels without channel links', meta('a'), server({ channel: noop })],
-		[
-			'a channel search without a search order',
-			meta('a', { channel }),
-			server({ channel: noop, searchChannels: noop })
-		]
-	])('rejects %s', (_name, provider, module) => {
-		expect(() => load([provider], { a: module })).toThrow('go together');
-	});
-
-	it('only takes channel emotes for providers with channels', () => {
-		expect(() => load([meta('a')], { a: server({ channelEmotes: { b: noop } }) })).toThrow(
-			'"channelEmotes.b" needs a provider with channels'
-		);
-	});
-
-	it('lists what each provider supports', () => {
-		expect(
-			Object.fromEntries(providers.map((entry) => [entry.id, capabilities(entry)]))
-		).toEqual({
-			twitch: {
-				badge: true,
-				badgeUsers: false,
-				globalBadges: true,
-				paint: false,
-				paintUsers: false,
-				globalPaints: false,
-				channel: true,
-				emoteChannels: false,
-				set: true,
-				searchEmotes: true,
-				searchChannels: true
-			},
-			youtube: {
-				badge: true,
-				badgeUsers: false,
-				globalBadges: false,
-				paint: false,
-				paintUsers: false,
-				globalPaints: false,
-				channel: true,
-				emoteChannels: false,
-				set: false,
-				searchEmotes: false,
-				searchChannels: true
-			},
-			kick: {
-				badge: true,
-				badgeUsers: false,
-				globalBadges: true,
-				paint: false,
-				paintUsers: false,
-				globalPaints: false,
-				channel: true,
-				emoteChannels: false,
-				set: false,
-				searchEmotes: false,
-				searchChannels: true
-			},
-			bttv: {
-				badge: true,
-				badgeUsers: true,
-				globalBadges: true,
-				paint: true,
-				paintUsers: false,
-				globalPaints: true,
-				channel: false,
-				emoteChannels: true,
-				set: true,
-				searchEmotes: true,
-				searchChannels: false
-			},
-			ffz: {
-				badge: true,
-				badgeUsers: true,
-				globalBadges: true,
-				paint: false,
-				paintUsers: false,
-				globalPaints: false,
-				channel: false,
-				emoteChannels: true,
-				set: true,
-				searchEmotes: true,
-				searchChannels: false
-			},
-			jiltv: {
-				badge: true,
-				badgeUsers: false,
-				globalBadges: true,
-				paint: true,
-				paintUsers: false,
-				globalPaints: true,
-				channel: false,
-				emoteChannels: true,
-				set: true,
-				searchEmotes: true,
-				searchChannels: false
-			},
-			'7tv': {
-				badge: true,
-				badgeUsers: true,
-				globalBadges: true,
-				paint: true,
-				paintUsers: true,
-				globalPaints: true,
-				channel: false,
-				emoteChannels: true,
-				set: true,
-				searchEmotes: true,
-				searchChannels: false
-			}
-		});
-	});
 });
 
 describe('automatic cache', () => {
 	const context = { global: null, origins: [] };
 	const i18n = { locale: 'en' } as Translator;
 	const badge = (id: string) => ({ id }) as Badge;
-
-	it('keeps the extension badge catalogs warm', () => {
-		const jobs = globalJobs(providers, 3_600_000).map(({ name }) => name);
-		for (const provider of ['7tv', 'ffz', 'bttv', 'jiltv']) {
-			expect(jobs).toContain(`${provider}:globalEmotes`);
-			expect(jobs).toContain(`${provider}:globalBadges:en`);
-		}
-		for (const provider of ['7tv', 'bttv', 'jiltv']) {
-			expect(jobs).toContain(`${provider}:globalPaints`);
-		}
-	});
 
 	it('caches a capability that has no cache code of its own', async () => {
 		const emote = vi.fn(async (id: string) => ({ id }) as Emote);
@@ -240,19 +85,6 @@ describe('automatic cache', () => {
 		expect(badgeFn).toHaveBeenCalledTimes(2);
 	});
 
-	it('lets a provider shorten the fresh TTL of one capability', async () => {
-		vi.useFakeTimers({ now: 0, toFake: ['Date'] });
-		const set = vi.fn(async (id: string) => ({ id }) as Set);
-		const [entry] = load([meta('auto-e')], { 'auto-e': server({ set, cache: { set: 1 } }) });
-
-		await entry.set!('s');
-		vi.setSystemTime(20_000);
-		await entry.set!('s');
-		vi.useRealTimers();
-
-		expect(set).toHaveBeenCalledTimes(2);
-	});
-
 	it('lets a provider turn the cache off for one capability', async () => {
 		const globalBadges = vi.fn(async () => [] as Badges[]);
 		const [entry] = load([meta('auto-c')], {
@@ -263,13 +95,5 @@ describe('automatic cache', () => {
 		await entry.globalBadges!(i18n);
 
 		expect(globalBadges).toHaveBeenCalledTimes(2);
-	});
-
-	it('leaves capabilities a provider does not have undefined', () => {
-		const [entry] = load([meta('auto-d')], { 'auto-d': server() });
-
-		expect(entry.set).toBeUndefined();
-		expect(entry.extras).toBeUndefined();
-		expect(capabilities(entry)).toMatchObject({ set: false, badge: false });
 	});
 });

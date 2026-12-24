@@ -25,7 +25,7 @@ export function redirectToCanonical(url: URL, current: string[], canonical: stri
 	if (current.every((segment, i) => segment === canonical[i])) return;
 
 	const prefix = url.pathname.split('/')[1];
-	redirect(308, encodeURI(`/${prefix}/${canonical.join('/')}`) + url.search);
+	redirect(301, encodeURI(`/${prefix}/${canonical.join('/')}`) + url.search);
 }
 
 export function searchParams(

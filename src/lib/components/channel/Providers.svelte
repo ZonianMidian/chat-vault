@@ -63,9 +63,18 @@
 		)
 	);
 
-	// svelte-ignore state_referenced_locally
-	let activeTab = $state<string>(channel.provider);
-	let currentSets = $state.raw<Record<string, Set>>({});
+	// The URL hash picks others once mounted, these are in the HTML when the list arrived with it
+	let activeTab = $state<string>(untrack(getDefaultTab));
+	let currentSets = $state.raw<Record<string, Set>>(
+		untrack(() =>
+			Object.fromEntries(
+				available.flatMap((entry) => {
+					const set = getMainSet(entry);
+					return set ? [[entry.provider, set]] : [];
+				})
+			)
+		)
+	);
 	let searches = $state<Record<string, string>>({});
 	let openSetMenu = $state<string | null>(null);
 	const setMenuEls: Record<string, HTMLElement | undefined> = {};

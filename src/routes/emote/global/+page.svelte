@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { collectionSchema, movingCard, cardImage } from '#lib/seo.ts';
 	import { filterEmotes } from '#lib/utils/index.ts';
-	import { collectionSchema } from '#lib/seo.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
 
@@ -13,8 +13,8 @@
 	const schema = $derived(
 		Array.isArray(data.emotes)
 			? collectionSchema(data.emotes, {
-					origin: page.url.origin,
-					url: `${page.url.origin}/emote/global`,
+					origin: page.data.origin,
+					url: `${page.data.origin}/emote/global`,
 					name: $_('global.emote'),
 					description: $_('landing.features.emotes.description'),
 					section: 'emote'
@@ -28,6 +28,8 @@
 	path="/emote/global"
 	pageType="CollectionPage"
 	description={$_('landing.features.emotes.description')}
+	primaryImage={cardImage('emote')}
+	movingImage={movingCard('emote')}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('global.emote') }]}
 	{schema}
 />

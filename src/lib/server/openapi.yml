@@ -1450,6 +1450,9 @@ components:
             properties:
                 total: { type: integer }
                 list: { type: array, items: { $ref: '#/components/schemas/ChannelSummary' } }
+                failed:
+                    type: boolean
+                    description: 'Present when the provider could not be asked, `total` is then not a count.'
         ChannelSummary:
             type: object
             required: [id, username, avatar, platform]
@@ -1716,6 +1719,9 @@ components:
                 name: { anyOf: [{ type: string }, { type: 'null' }] }
                 subtitle: { anyOf: [{ type: string }, { type: 'null' }] }
                 mainSet: { type: boolean }
+                global:
+                    type: boolean
+                    description: 'Its emotes work in every channel. Only in the details of a set.'
                 tags: { type: array, items: { type: string } }
                 owner: { anyOf: [{ $ref: '#/components/schemas/User' }, { type: 'null' }] }
                 emotes: { type: array, items: { $ref: '#/components/schemas/EmoteSummary' } }

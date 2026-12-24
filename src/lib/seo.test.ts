@@ -1,13 +1,12 @@
-import type { Emotes, User } from '#lib/types/common.ts';
+import type { Emotes, Badge, Emote, User } from '#lib/types/common.ts';
 import type { ComponentProps } from 'svelte';
 
 import {
 	collectionSchema,
 	channelSchema,
-	badgeSchema,
-	emoteSchema,
-	socialImage,
+	itemPreview,
 	setSchema,
+	itemCard,
 	toJsonLd
 } from '#lib/seo.ts';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -26,10 +25,21 @@ const entry: Emotes = { id: 'a b', name: 'Wave', provider: 'ttv', image, owner: 
 
 beforeAll(() => loadLocale('en'));
 
-function head(path: string, props: ComponentProps<typeof Seo> = {}, status = 200) {
+function head(
+	path: string,
+	props: ComponentProps<typeof Seo> = {},
+	status = 200,
+	linkPreview: App.PageData['linkPreview'] = null
+) {
 	Object.assign(page, {
 		url: new URL(path, origin),
-		data: { locale: 'en', locales: [{ code: 'en' }, { code: 'pt-BR' }], theme: null },
+		data: {
+			origin,
+			locale: 'en',
+			locales: [{ code: 'en' }, { code: 'pt-BR' }],
+			theme: null,
+			linkPreview
+		},
 		status,
 		error: status >= 400 ? { message: 'Error' } : null
 	});
@@ -44,28 +54,6 @@ function schemas(html: string) {
 }
 
 describe('page metadata', () => {
-	it('connects the home page and application to the searchable website', () => {
-		const html = head('/?ref=tracking');
-		const [site, home] = schemas(html);
-		expect(site).toMatchObject({ '@context': 'https://schema.org', '@type': 'WebSite' });
-		expect(site.potentialAction[0]).toMatchObject({
-			'@type': 'SearchAction',
-			target: { urlTemplate: `${origin}/emote/search?q={search_term_string}` }
-		});
-		expect(home).toMatchObject({
-			isPartOf: { '@id': site['@id'] },
-			mainEntity: { '@type': 'WebApplication', isAccessibleForFree: true }
-		});
-		expect(html).toContain(`rel="canonical" href="${origin}/"`);
-		expect(html).toContain('property="og:locale" content="en_US"');
-		expect(html).toContain('property="og:locale:alternate" content="pt_BR"');
-		expect(html).not.toContain('hreflang');
-		expect(html).toContain('property="og:image:type" content="image/png"');
-		expect(html).toContain('property="og:image:width" content="512"');
-		expect(html).toContain('#1e1e2e');
-		expect(html).toContain('#eff1f5');
-	});
-
 	it('indexes the API docs and excludes failed responses', () => {
 		const api = head('/api');
 		expect(api).toContain('API documentation | Chat Vault');
@@ -75,25 +63,6 @@ describe('page metadata', () => {
 		expect(error).toContain('noindex, follow');
 		expect(error).not.toContain('rel="canonical"');
 		expect(error).not.toContain('application/ld+json');
-	});
-
-	it('keeps meaningful search parameters and exposes a channel list for crawlers', () => {
-		const path = '/channel/search?q=Ada';
-		const html = head(path, {
-			path,
-			noindex: true,
-			pageType: 'SearchResultsPage',
-			channels: [owner]
-		});
-		expect(html).toContain('noindex, follow');
-		expect(html).toContain(`rel="canonical" href="${origin}${path}"`);
-		expect(schemas(html)[1]).toMatchObject({
-			'@type': ['CollectionPage', 'SearchResultsPage'],
-			mainEntity: {
-				'@type': 'ItemList',
-				itemListElement: [{ position: 1, url: `${origin}/channel/twitch/ada` }]
-			}
-		});
 	});
 
 	it('preserves untrusted names without closing the script element', () => {
@@ -198,76 +167,64 @@ describe('catalog entities', () => {
 		expect(badges.itemListElement).toMatchObject([{ url: `${origin}/badge/twitch/vip/1/42` }]);
 	});
 
-	it('credits image creators and omits invalid publication dates', () => {
-		const details = {
-			origin,
-			url: origin + '/emote/twitch/1',
-			description: 'Wave',
-			credit: 'Twitch',
-			createdAt: 'invalid'
+	const imagesOf = (html: string) =>
+		[...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(([, url]) => url);
+
+	it('gives each site the preview it shows best', () => {
+		const props = {
+			title: 'Twitch emote: Wave by Ada',
+			previewTitle: 'Twitch emote: Wave',
+			description: '👤 Ada\n📅 2024-01-01',
+			primaryImage: { url: 'https://cdn.example/3x.webp' },
+			item: itemCard('/emote/twitch/1', { moving: true })
 		};
-		const item = {
-			...entry,
-			provider: 'twitch',
-			images: ['/1.png', '/2.png', image],
-			owner,
-			source: null,
-			createdAt: null,
-			type: null,
-			global: true
-		};
-		const emote = emoteSchema(
-			{
-				...item,
-				tags: [],
-				channels: { total: 1, list: [] },
-				artist: null,
-				approved: true,
-				public: true,
-				animated: false,
-				deleted: false
-			},
-			details
-		);
-		expect(emote).toMatchObject({
-			'@type': 'ImageObject',
-			contentUrl: 'https://cdn.example/3x.webp',
-			creator: { '@type': 'Person', name: 'Ada' },
-			width: { '@type': 'QuantitativeValue', value: 112, unitText: 'px' }
+		const html = head('/emote/twitch/1', props);
+		expect(html).toContain('<title>Twitch emote: Wave by Ada | Chat Vault</title>');
+		expect(html).toContain('property="og:title" content="Twitch emote: Wave | Chat Vault"');
+		expect(html).toContain('property="og:description" content="👤 Ada\n📅 2024-01-01"');
+		expect(html).toContain('name="description" content="👤 Ada 📅 2024-01-01"');
+		const still = `${origin}/og/card/emote/twitch/1.png`;
+		const moving = `${origin}/og/card/emote/twitch/1.gif`;
+		expect(imagesOf(html)).toEqual([moving, still]);
+		// Search engines are told about the original
+		expect(schemas(html)[1].primaryImageOfPage).toMatchObject({
+			contentUrl: 'https://cdn.example/3x.webp'
 		});
-		expect(emote).not.toHaveProperty('datePublished');
+		expect(html).toContain(
+			`name="twitter:image" content="${origin}/og/card/emote/twitch/1.png"`
+		);
+		expect(html).toContain('summary_large_image');
+		expect(html).toContain(`href="${origin}/og/embed/emote/twitch/1.json?hl=en"`);
+
+		// Every image of the page would end up in a gallery
+		const discord = head('/emote/twitch/1', props, 200, 'moving');
+		expect(imagesOf(discord)).toEqual([moving]);
+		expect(discord).not.toContain('twitter:image');
+		expect(discord).toContain('summary_large_image');
+
+		expect(imagesOf(head('/emote/twitch/1', props, 200, 'still'))).toEqual([still]);
+	});
+
+	it('converts only the previews that can not be shared as they are', () => {
+		const emote = { ...entry, images: [image], approved: true } as unknown as Emote;
+		expect(itemPreview(origin, 'emote', emote)).toMatchObject({
+			url: 'https://cdn.example/3x.webp',
+			nominal: true
+		});
+		expect(itemPreview(origin, 'emote', { ...emote, approved: false })).toMatchObject({
+			url: `${origin}/og/emote/twitch/a%20b.png`,
+			width: 256
+		});
+
 		const badge = {
-			...item,
-			setId: null,
-			version: '1',
-			description: null,
-			related: { total: 0, list: [] }
-		};
-		expect(badgeSchema(badge, { ...details, createdAt: '2025-01-01' })).toMatchObject({
-			'@type': 'ImageObject',
-			datePublished: '2025-01-01T00:00:00.000Z',
-			creditText: 'Twitch'
-		});
-	});
-
-	it('uses a fixed-size social preview when an avatar has no dimensions', () => {
-		const preview = socialImage({ url: 'https://cdn.example/avatar?a=1&b=2' });
-		expect(preview).toMatchObject({ width: 256, height: 256, type: 'image/png' });
-		expect(new URL(preview.url).searchParams.has('n')).toBe(false);
-		expect(new URL(preview.url).searchParams.get('url')).toBe(
-			'https://cdn.example/avatar?a=1&b=2'
+			id: 'level',
+			version: '45',
+			name: 'Level 45',
+			provider: 'kick',
+			images: ['/images/badge/kick/level~45.svg']
+		} as unknown as Badge;
+		expect(itemPreview(origin, 'badge', badge)?.url).toBe(
+			`${origin}/og/badge/kick/level/45.png`
 		);
-	});
-
-	it('blurs the social preview of unapproved emotes, even when it could be shared as is', () => {
-		const image = { url: 'https://cdn.example/4x.webp', width: 128, height: 128 };
-		expect(socialImage(image).url).toBe(image.url);
-
-		const blurred = socialImage({ ...image, blur: true });
-		const params = new URL(blurred.url).searchParams;
-		expect(params.get('blur')).toBe('12');
-		expect(params.get('n')).toBe('-1');
-		expect(blurred).toMatchObject({ width: 256, height: 256, type: 'image/webp' });
-		expect(blurred).not.toHaveProperty('blur');
 	});
 });

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { LateCounts } from '#lib/utils/usage.ts';
 
+	import { collectionSchema, movingCard, cardImage } from '#lib/seo.ts';
 	import { withLateUses, badgeKey } from '#lib/utils/usage.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { filterBadges } from '#lib/utils/index.ts';
-	import { collectionSchema } from '#lib/seo.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
 
@@ -20,8 +20,8 @@
 	const schema = $derived(
 		Array.isArray(data.badges)
 			? collectionSchema(data.badges, {
-					origin: page.url.origin,
-					url: `${page.url.origin}/badge/global`,
+					origin: page.data.origin,
+					url: `${page.data.origin}/badge/global`,
 					name: $_('global.badge'),
 					description: $_('landing.features.badges.description'),
 					section: 'badge'
@@ -35,6 +35,8 @@
 	path="/badge/global"
 	pageType="CollectionPage"
 	description={$_('landing.features.badges.description')}
+	primaryImage={cardImage('badge')}
+	movingImage={movingCard('badge')}
 	breadcrumbs={[{ name: $_('navbar.badges') }]}
 	{schema}
 />

@@ -3,10 +3,10 @@ import type { Badges, Badge, User } from '#lib/types/common.ts';
 import type { Translator } from '#lib/server/i18n.ts';
 import type { KickUser } from './types';
 
-import { resizeImageUrl, compareName, sortBadges } from '#lib/utils/index.ts';
 import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
 import { subBadgeImage, getAvatar, kickOwner } from './shared.server';
 import { findGlobalBadge } from '#lib/server/providers/context.ts';
+import { compareName, sortBadges } from '#lib/utils/index.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
 import DateData from './data/badge-dates.json';
 
@@ -66,7 +66,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 		badge = {
 			id,
 			title: '',
-			image: resizeImageUrl(subBadgeImage(id), 72),
+			image: subBadgeImage(id),
 			description: null,
 			version: '',
 			type: 'SUBSCRIPTIONS',

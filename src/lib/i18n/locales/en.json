@@ -56,7 +56,52 @@
 		"api": {
 			"title": "API documentation",
 			"description": "Explore the Chat Vault API, try requests for emotes, badges, sets and channels, and download the OpenAPI specification."
-		}
+		},
+		"home": {
+			"title": "{platforms} emotes, badges and paints"
+		},
+		"emote": {
+			"title": "{provider} emote: {name}",
+			"title_by": "{provider} emote: {name} by {owner}",
+			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} emote",
+			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} emote.",
+			"lead_by": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} emote by {owner}.",
+			"unapproved": "It is not approved by {provider}.",
+			"channels": "{count, plural, one {It is in # channel.} other {It is in # channels.}}",
+			"zero_width": "It goes on top of other emotes."
+		},
+		"badge": {
+			"title": "{provider} badge: {name}",
+			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} badge",
+			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} badge.",
+			"channel": "It belongs to the channel {owner}."
+		},
+		"paint": {
+			"title": "{provider} paint: {name}",
+			"kind": "{global, select, true {Global {motion, select, animated {animated } static {static } other {}}} other {{motion, select, animated {Animated } static {Static } other {}}}}{provider} paint",
+			"lead": "{name} is {global, select, true {a global } other {{motion, select, animated {an } other {a }}}}{motion, select, animated {animated } static {static } other {}}{provider} paint.",
+			"owner": "Created by {owner}."
+		},
+		"channel": {
+			"kind": "{provider} channel",
+			"title": "{provider} channel: {name}",
+			"summary": "Emotes, badges and subscription perks of {name}, a {provider} channel with {followers}.",
+			"content": "It offers {list}.",
+			"extensions": "It also uses {list}.",
+			"from": "{emotes} from {provider}"
+		},
+		"set": {
+			"kind": "{global, select, true {Global } other {}}{provider} emote set",
+			"title": "{global, select, true {Global } other {}}{provider} set: {name}",
+			"summary": "{title}: {count} {global, select, true {available in every {provider} channel} other {on {provider}}}, including {names}.",
+			"owner": "It belongs to {owner}."
+		},
+		"artist": "Art by {artist}.",
+		"created": "Created on {date}.",
+		"removed": "Removed on {date}.",
+		"tags": "Tags: {tags}.",
+		"users": "{count, plural, one {# user has it.} other {# users have it.}}",
+		"access": "{kind, select, tier {Unlocked with a {tier, select, none {} other {tier {tier} }}subscription.} member {For channel members.} bits {Unlocked with {count, plural, =0 {Bits} one {# Bit} other {# Bits}}.} follower {Unlocked by following the channel.} points {Unlocked with channel points.} gift {Unlocked by subscribing or gifting a subscription.} event {From a special event.} hype {Unlocked in a Hype Train.} limited {It was available for a limited time.} prime {Unlocked with Prime.} turbo {Unlocked with Turbo.} security {Unlocked by enabling two-factor authentication.} watchtime {Unlocked with watch time.} other {}}"
 	},
 	"common": {
 		"select_language": "Select Language",
@@ -82,10 +127,12 @@
 			"label": "Information",
 			"created": "Created on",
 			"removed": "Removed on",
-			"related": "Related"
+			"related": "Related",
+			"others": "Others"
 		},
 		"count": {
 			"emotes": "{count, plural, one {# emote} other {# emotes}}",
+			"badges": "{count, plural, one {# badge} other {# badges}}",
 			"badges": "{count, plural, one {# badge} other {# badges}}",
 			"paints": "{count, plural, one {# paint} other {# paints}}",
 			"uses": "{count, plural, one {{amount} use} other {{amount} uses}}",

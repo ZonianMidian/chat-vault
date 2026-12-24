@@ -19,7 +19,7 @@
 		name,
 		fallbackSize,
 		keepSize = false,
-		proxy = false,
+		unreadable = false,
 		dark = null,
 		blurred = false,
 		bytes = null,
@@ -30,7 +30,8 @@
 		name: string;
 		fallbackSize: { width: number; height: number };
 		keepSize?: boolean;
-		proxy?: boolean;
+		/** The host sends no CORS headers, so the browser can show the file but not read it */
+		unreadable?: boolean;
 		dark?: boolean | null;
 		/** Stays blurred until hovered or focused */
 		blurred?: boolean;
@@ -40,6 +41,7 @@
 	} = $props();
 
 	let info = $state<Sizes | null>(null);
+	let natural = $state<{ width: number; height: number } | null>(null);
 	let loaded = $state(false);
 	let directFailed = $state(false);
 	let blobFailed = $state(false);
@@ -59,11 +61,12 @@
 
 	// The size waits for its source, so it never flashes "unknown" before it arrives
 	const size = $derived(bytes ? formatFileSize(bytes) : info?.size);
-	const measure = $derived(!keepSize || !proxy || (!bytesLoading && !bytes) || directFailed);
+	const proxied = $derived(displayImage(image) !== image);
+	const measure = $derived(!unreadable || (proxied && !bytesLoading && !bytes) || directFailed);
 	const sizing = $derived(bytesLoading || (measure && info === null && !failed));
 
-	const width = $derived(keepSize ? fallbackSize.width : (info?.width ?? fallbackSize.width));
-	const height = $derived(keepSize ? fallbackSize.height : (info?.height ?? fallbackSize.height));
+	const width = $derived(keepSize ? fallbackSize.width : (natural ?? fallbackSize).width);
+	const height = $derived(keepSize ? fallbackSize.height : (natural ?? fallbackSize).height);
 
 	$effect(() => {
 		const url = image;
@@ -76,7 +79,7 @@
 			if (target?.startsWith('blob:')) URL.revokeObjectURL(target);
 		};
 
-		getImageInfo(url, proxy).then((result) => {
+		getImageInfo(url).then((result) => {
 			if (!active) return release(result.objectUrl);
 
 			objectUrl = result.objectUrl;
@@ -106,7 +109,7 @@
 					src={failed ? null : source}
 					{color}
 					proxy={false}
-					alt=""
+					alt={name}
 					{width}
 					{height}
 					loading="eager"
@@ -119,7 +122,10 @@
 						: dark === false
 							? 'text-[#4c4f69]'
 							: 'text-base-content'}
-					onload={() => (loaded = true)}
+					onload={({ naturalWidth, naturalHeight }) => {
+						natural = { width: naturalWidth, height: naturalHeight };
+						loaded = true;
+					}}
 					onerror={handleError}
 				/>
 			{/if}

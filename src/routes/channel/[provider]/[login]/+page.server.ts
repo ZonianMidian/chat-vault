@@ -6,6 +6,7 @@ import { fetchChannelEmotes } from '#lib/server/channels/fetchEmotes.ts';
 import { toHttpError, critical, optional } from '#lib/server/load.ts';
 import { LateUsage } from '#lib/server/metadata/usage.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
+import { deferred } from '#lib/server/crawlers.ts';
 
 export const load: PageServerLoad = async (event) => {
 	const { params, url, locals } = event;
@@ -25,7 +26,7 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		...ref,
 		...(await critical(event, { channel })),
-		providers,
+		...(await deferred(event, { providers })),
 		usage: late.collect(channel, providers)
 	};
 };

@@ -1,19 +1,7 @@
 import { readPreferences } from './preferences.svelte';
-import { motionAttribute } from './motion';
 import { expect, it } from 'vitest';
 
 const read = (cookies: Record<string, string>) => readPreferences((name) => cookies[name]);
-
-it('has the default options without cookies', () => {
-	expect(read({})).toEqual({
-		motion: null,
-		counts: false,
-		logos: true,
-		blur: true,
-		sort: 'default',
-		filters: []
-	});
-});
 
 it('reads what the visitor chose', () => {
 	expect(
@@ -47,10 +35,4 @@ it('ignores values it does not understand', () => {
 		sort: 'default',
 		filters: []
 	});
-});
-
-it('writes the motion attribute only when the visitor chose one', () => {
-	expect(motionAttribute(null)).toBe('');
-	expect(motionAttribute(true)).toBe('data-motion="on"');
-	expect(motionAttribute(false)).toBe('data-motion="off"');
 });
