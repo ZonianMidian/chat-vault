@@ -1,6 +1,6 @@
 import type { Item } from './items';
 
-import { escapeMarkdown, writeEmbed } from './embed';
+import { escapeMarkdown, writeEmbed, link } from './embed';
 import { describe, expect, it } from 'vitest';
 
 const origin = 'https://vault.example';
@@ -23,7 +23,7 @@ const item: Item = {
 	color: null,
 	images: []
 };
-const images = { thumbnail: item.image, picture: '/og/chat/emote/7tv/1.gif' };
+const images = { thumbnail: item.image, picture: null };
 const write = (changes: Partial<Item> = {}) =>
 	writeEmbed({ ...item, ...changes }, images, { origin, accent: '#0102FF' });
 
@@ -45,5 +45,11 @@ describe('previews on Discord', () => {
 
 	it('does not let names format the text', () => {
 		expect(escapeMarkdown('[a](b) <@1>\n# x')).toBe('\\[a\\]\\(b\\) \\<\\@1\\> \\# x');
+	});
+
+	it('escapes only the names that can not go in a link', () => {
+		expect(link('caseoh_', 'https://x.example')).toBe('[caseoh_](https://x.example)');
+		expect(link('_a_', 'https://x.example')).toBe('\\_a\\_');
+		expect(link('[a](b)', 'https://x.example')).toBe('\\[a\\]\\(b\\)');
 	});
 });

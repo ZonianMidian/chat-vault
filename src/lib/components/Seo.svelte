@@ -90,7 +90,8 @@
 	const name = $derived(api ? $_('seo.api.title') : (title ?? SITE_NAME));
 	const withSite = (text: string) => (text === SITE_NAME ? text : `${text} | ${SITE_NAME}`);
 	const fullTitle = $derived(withSite(name));
-	const socialTitle = $derived(withSite(api || failed ? name : (previewTitle ?? name)));
+	/** Link previews show the name of the site on their own */
+	const socialTitle = $derived(api || failed ? name : (previewTitle ?? name));
 	const fixedText = $derived(
 		failed ? describeError(page.error, $_, page.status) : api ? $_('seo.api.description') : null
 	);

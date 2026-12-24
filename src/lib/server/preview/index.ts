@@ -4,7 +4,6 @@ import type { Frames } from './images';
 import type { Item } from './items';
 
 import {
-	drawChannelChat,
 	drawSearchCard,
 	drawImagesCard,
 	drawPaintsCard,
@@ -13,13 +12,13 @@ import {
 	drawSiteCard,
 	ITEM_PADDING,
 	SEARCH_TILE,
+	drawEmotes,
 	type Tile,
-	drawChat,
 	drawable,
 	fitName,
-	CHAT,
 	LOGO,
-	TILE
+	TILE,
+	ROW
 } from './card';
 import { FRAME_TIME, MAX_FRAMES, loadImage, readImage, toDataUri } from './images';
 import { DEFAULT_ACCENT, vividColor, brighten, accentOf, isVivid } from './color';
@@ -430,7 +429,6 @@ export async function previewImage(url: string, blur = false): Promise<Response>
 }
 
 const CARD_IMAGE = 320;
-const CHAT_IMAGE = 192;
 const STRIP_IMAGE = 150;
 
 /** With space around it, the blur would end at the edges of the image */
@@ -503,36 +501,20 @@ export async function previewItem(item: Item, moving: boolean): Promise<Response
 	return toResponse(await remember(JSON.stringify(key), render, keep), HOUR);
 }
 
-/** How an emote or a badge looks in a chat, moving if it does. For channels, some of its emotes */
-export async function previewChat(item: Item, moving: boolean): Promise<Response> {
-	const drawn = item.kind === 'channel' ? item.images.length : item.image && !item.hidden;
-	if (!drawn) throw new ProviderError('Preview', 404);
-
-	const canvas = { ...CHAT, drawnWidth: CHAT.width };
+/** Emotes in a row, moving if any does */
+export async function previewEmotes(images: string[], moving: boolean): Promise<Response> {
+	if (!images.length) throw new ProviderError('Preview', 404);
 
 	const render = async (): Promise<Preview> => {
-		if (item.kind === 'channel') {
-			const strip = await loadShowcase(item.images, moving);
-			if (!strip.length) throw new ProviderError('Preview', 502);
+		const strip = await loadShowcase(images, moving);
+		if (!strip.length) throw new ProviderError('Preview', 502);
 
-			const complete = strip.length === item.images.length;
-			return { ...(await renderImages(strip, canvas, drawChannelChat)), complete };
-		}
-
-		const [frames, accent] = await Promise.all([
-			item.image ? loadImage(item.image, CHAT_IMAGE, moving) : null,
-			accentFor(item)
-		]);
-		if (!frames) throw new ProviderError('Preview', 502);
-
-		const drawn = await renderImages([frames], canvas, ([image]) =>
-			drawChat({ image, badge: item.kind === 'badge', accent })
-		);
-		return { ...drawn, complete: true };
+		const canvas = { ...ROW, drawnWidth: ROW.width };
+		const drawn = await renderImages(strip, canvas, drawEmotes);
+		return { ...drawn, complete: strip.length === images.length };
 	};
 
-	const key = JSON.stringify(['chat', moving, item.kind, item.name, item.image, item.images]);
-	return toResponse(await remember(key, render, keep));
+	return toResponse(await remember(JSON.stringify(['emotes', moving, images]), render, keep));
 }
 
 /** Name of the site, what people look at these days and where the search looks */

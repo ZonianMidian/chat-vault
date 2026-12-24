@@ -21,6 +21,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { resolveSet, fetchSet } from '../sets/fetchSet';
 import { providerName } from '#lib/providers/index.ts';
 import { fetchExtras } from '../emotes/fetchExtras';
+import { originText } from '#lib/summary.ts';
 import { RequestError } from '../http';
 import { vividColor } from './color';
 
@@ -86,7 +87,8 @@ const base = {
 };
 
 const loaders: Record<ItemKind, Loader> = {
-	async emote(provider, id, { t }) {
+	async emote(provider, id, i18n) {
+		const { t } = i18n;
 		const ref = resolveEmote(provider, id);
 		const emote = await fetchEmote(ref);
 		const extras = await extrasOf(fetchExtras(emote));
@@ -111,6 +113,7 @@ const loaders: Record<ItemKind, Loader> = {
 			hidden: emote.approved === false,
 			animated: !!emote.animated,
 			facts: emoteFacts(emote, extras),
+			description: originText(extras?.origin, i18n),
 			source,
 			images: []
 		};
@@ -135,7 +138,7 @@ const loaders: Record<ItemKind, Loader> = {
 			image: largest(badge.images),
 			animated: !!badge.animated,
 			facts: badgeFacts(badge, extras),
-			description: describe(badge),
+			description: describe(badge) ?? originText(extras?.origin, i18n),
 			source: badge.source,
 			images: []
 		};

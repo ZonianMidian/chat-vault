@@ -180,7 +180,7 @@ describe('catalog entities', () => {
 		};
 		const html = head('/emote/twitch/1', props);
 		expect(html).toContain('<title>Twitch emote: Wave by Ada | Chat Vault</title>');
-		expect(html).toContain('property="og:title" content="Twitch emote: Wave | Chat Vault"');
+		expect(html).toContain('property="og:title" content="Twitch emote: Wave"');
 		expect(html).toContain('property="og:description" content="👤 Ada\n📅 2024-01-01"');
 		expect(html).toContain('name="description" content="👤 Ada 📅 2024-01-01"');
 		const still = `${origin}/og/card/emote/twitch/1.png`;

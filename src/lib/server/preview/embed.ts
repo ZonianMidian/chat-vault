@@ -46,8 +46,14 @@ const clip = (text: string, limit: number): string => {
 export const escapeMarkdown = (text: string): string =>
 	text.replace(/[\\*_~`|>#[\]()<@:-]/g, '\\$&').replace(/\s+/g, ' ');
 
-const link = (text: string, url: string): string =>
-	`[${text}](${url.replace(/[()]/g, (bracket) => (bracket === '(' ? '%28' : '%29'))})`;
+const BREAKS_LINK = /[\\*`~|[\]<>]|_.*_|:\/\/|@(?:everyone|here)/;
+
+export function link(name: string, url: string): string {
+	const text = name.replace(/\s+/g, ' ');
+	if (BREAKS_LINK.test(text)) return escapeMarkdown(text);
+
+	return `[${text}](${url.replace(/[()]/g, (bracket) => (bracket === '(' ? '%28' : '%29'))})`;
+}
 
 function writeFact({ kind, text, date, path }: Fact, origin: string): string {
 	const emoji = factEmoji[kind];
@@ -55,8 +61,8 @@ function writeFact({ kind, text, date, path }: Fact, origin: string): string {
 	if (date) return `${emoji} <t:${Math.floor(date.valueOf() / 1000)}:D>`;
 	if (!text) return emoji;
 
-	const escaped = escapeMarkdown(clip(text, MAX_NAME));
-	return `${emoji} ${path ? link(escaped, origin + path) : escaped}`;
+	const name = clip(text, MAX_NAME);
+	return `${emoji} ${path ? link(name, origin + path) : escapeMarkdown(name)}`;
 }
 
 function layout(
@@ -70,7 +76,7 @@ function layout(
 	const facts = item.facts.map((row) => row.filter(({ kind }) => !LABELED.includes(kind)));
 
 	const texts = [
-		`## ${link(escapeMarkdown(name), page)}\n-# ${escapeMarkdown(item.label)}`,
+		`## ${link(name, page)}\n-# ${escapeMarkdown(item.label)}`,
 		item.notice && `${factEmoji.unapproved} ${escapeMarkdown(item.notice)}`,
 		writeFacts(facts, { write: (fact) => writeFact(fact, origin) }),
 		description && `> ${escapeMarkdown(clip(description, MAX_DESCRIPTION))}`

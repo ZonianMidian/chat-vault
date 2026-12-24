@@ -372,68 +372,24 @@ export const drawPaintCard = (paint: PaintCardContent): Promise<string> =>
 		brand()
 	]);
 
-/** Size of the chat line, half a card so it stays small below the text */
-export const CHAT = { width: 800, height: 160 };
-const CHAT_ROW = 88;
-const CHAT_SPACE = 400;
-const MAX_COPIES = 3;
+/** Size of the row of emotes, half a card so it stays small below the text */
+export const ROW = { width: 800, height: 160 };
+const ROW_IMAGE = 88;
 
-/** Width of a PNG when it is as tall as a row */
-function rowWidth(png: string, height: number): number {
-	const header = Buffer.from(png.slice(png.indexOf(',') + 1, png.indexOf(',') + 45), 'base64');
-	return Math.round((header.readUInt32BE(16) / header.readUInt32BE(20)) * height);
-}
-
-const drawRow = (children: unknown[]): Promise<string> =>
+export const drawEmotes = (images: string[]): Promise<string> =>
 	satori(
 		box(
 			{
-				...CHAT,
+				...ROW,
 				alignItems: 'center',
-				gap: 18,
+				gap: 28,
 				padding: '0 36px',
-				backgroundColor: colors.mantle,
-				...text,
-				fontSize: 40,
-				color: colors.text
+				backgroundColor: colors.mantle
 			},
-			children
+			images.map((image) => picture(image, ROW_IMAGE))
 		),
-		{ ...CHAT, fonts }
+		{ ...ROW, fonts }
 	);
-
-interface ChatContent {
-	image: string;
-	/** Before the name, emotes go in the message */
-	badge: boolean;
-	accent: string;
-}
-
-export function drawChat({ image, badge, accent }: ChatContent): Promise<string> {
-	const author = box({ color: accent, whiteSpace: 'nowrap', flexShrink: 0 }, [
-		SITE_NAME,
-		box({ color: colors.text }, ':')
-	]);
-	if (badge) {
-		return drawRow([picture(image, 72), author, ':)']);
-	}
-
-	const width = Math.min(CHAT_SPACE, rowWidth(image, CHAT_ROW));
-	const copies = Math.min(MAX_COPIES, Math.max(1, Math.floor(CHAT_SPACE / (width + 18))));
-	return drawRow([
-		picture(logo, 48),
-		author,
-		...Array.from({ length: copies }, () => picture(image, CHAT_ROW, width))
-	]);
-}
-
-export const drawChannelChat = (images: string[]): Promise<string> =>
-	drawRow([
-		box(
-			{ gap: 28 },
-			images.map((image) => picture(image, CHAT_ROW))
-		)
-	]);
 
 export const SEARCH_TILE = 136;
 

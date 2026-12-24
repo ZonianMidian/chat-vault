@@ -3,10 +3,10 @@ import {
 	previewImages,
 	previewPaints,
 	previewSearch,
+	previewEmotes,
 	previewImage,
 	previewPaint,
 	previewSite,
-	previewChat,
 	previewItem,
 	accentFor
 } from './index';
@@ -193,23 +193,22 @@ const load = ([kind, provider, id]: Ref): Promise<Item> =>
 export const itemCard = async (moving: boolean, ...ref: Ref): Promise<Response> =>
 	previewItem(await load(ref), moving);
 
-export const chatCard = async (moving: boolean, ...ref: Ref): Promise<Response> =>
-	previewChat(await load(ref), moving);
+/** How many fit in a row */
+const ROW_EMOTES = 6;
 
-/** Only the emotes of a set, without a name or facts */
-export async function setCard(moving: boolean, provider: string, id: string): Promise<Response> {
-	const { images, path } = await load(['set', provider, id]);
-	if (!images.length) return previewSite();
-
-	return previewImages(
-		`${path}:${images}`,
-		images.map((image) => ({ image })),
-		{ moving }
-	);
+/** Some emotes of a channel or a set, without a name or facts */
+export async function emotesRow(
+	moving: boolean,
+	kind: 'channel' | 'set',
+	provider: string,
+	id: string
+): Promise<Response> {
+	const { images } = await load([kind, provider, id]);
+	return previewEmotes(images.slice(0, ROW_EMOTES), moving);
 }
 
 function embedImages(item: Item, query: string): EmbedImages {
-	const { kind, path, image, hidden, animated, images } = item;
+	const { kind, path, image, animated, images } = item;
 	const type = animated ? 'gif' : 'png';
 
 	switch (kind) {
@@ -218,15 +217,14 @@ function embedImages(item: Item, query: string): EmbedImages {
 				thumbnail: null,
 				picture: `/og${path}.${type}${query}`
 			};
-		case 'set':
-			return { thumbnail: image, picture: `/og${path}.${type}` };
 		case 'channel':
-			return { thumbnail: image, picture: images.length ? `/og/chat${path}.${type}` : null };
+		case 'set':
+			return { thumbnail: image, picture: images.length ? `/og${path}.${type}` : null };
 		default:
 			return {
 				// Discord does not show SVG files
 				thumbnail: image && /\.svg$/.test(image) ? `/og${path}.png` : image,
-				picture: hidden ? null : `/og/chat${path}.${type}`
+				picture: null
 			};
 	}
 }

@@ -63,7 +63,10 @@ const usersOf = (uses: number | null | undefined, { t }: Writer): string | null 
 	uses ? t('seo.users', { values: { count: uses } }) : null;
 
 /** First sentences of its history, which is written in English */
-function originText(origins: Origin[] | undefined, { locale }: Writer): string | null {
+export function originText(
+	origins: Origin[] | undefined,
+	{ locale }: Pick<Writer, 'locale'>
+): string | null {
 	const source = origins?.find(({ text }) => text)?.text;
 	if (!source || !/^en\b/.test(locale)) return null;
 
@@ -72,6 +75,8 @@ function originText(origins: Origin[] | undefined, { locale }: Writer): string |
 		.replace(/^#+ .*$/gm, '')
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
 		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		// Left by links that only had an image
+		.replace(/\s*\[\s*\]/g, '')
 		.replace(/[*_`]{2,}/g, '')
 		.replace(/\s+/g, ' ')
 		.trim();
