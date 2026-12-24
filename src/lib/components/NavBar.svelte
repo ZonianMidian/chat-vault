@@ -212,7 +212,7 @@
 						class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 w-52 space-y-1 border p-2"
 					>
 						{#each themeOptions as option (option.value)}
-							{@const active = currentTheme === option.value}
+							{const active = $derived(currentTheme === option.value)}
 							<button
 								type="button"
 								aria-current={active ? 'true' : undefined}
@@ -272,7 +272,7 @@
 						</a>
 						<div class="divider my-1"></div>
 						{#each page.data.locales as option (option.code)}
-							{@const active = isActiveLocale(option.code)}
+							{const active = $derived(isActiveLocale(option.code))}
 							<button
 								type="button"
 								aria-current={active ? 'true' : undefined}

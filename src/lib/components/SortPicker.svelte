@@ -74,8 +74,8 @@
 
 	<div role="group" aria-label={$_('sort.label')} class="grid grid-cols-2 gap-2">
 		{#each modes as mode (mode)}
-			{@const active = value === mode}
-			{@const Icon = icons[mode]}
+			{const active = $derived(value === mode)}
+			{const Icon = $derived(icons[mode])}
 			<button
 				type="button"
 				aria-pressed={active}

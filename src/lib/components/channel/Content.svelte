@@ -126,7 +126,7 @@
 			/>{/if}
 	{/if}
 	{#each sections as section (section.key)}
-		{@const { value } = section}
+		{const { value } = $derived(section)}
 
 		{#if value.emotes.length || value.badges.length}
 			<section class="space-y-1">

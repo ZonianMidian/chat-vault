@@ -102,10 +102,14 @@
 </script>
 
 <div
-	class="still:transition-none border-base-content/10 relative flex min-h-50 justify-center rounded-lg border p-4 transition-colors duration-200"
-	class:bg-[#eff1f5]={darkBackground === false}
-	class:bg-[#0c0c16]={darkBackground === true}
-	class:bg-(--color-solid)={darkBackground === null}
+	class={[
+		'still:transition-none border-base-content/10 relative flex min-h-50 justify-center rounded-lg border p-4 transition-colors duration-200',
+		{
+			'bg-[#eff1f5]': darkBackground === false,
+			'bg-[#0c0c16]': darkBackground === true,
+			'bg-(--color-solid)': darkBackground === null
+		}
+	]}
 >
 	<div class="absolute top-2 left-2">
 		{#if isLoading}
@@ -116,10 +120,14 @@
 					<span
 						role="img"
 						aria-label={$_('global.label')}
-						class="inline-flex h-6 w-6 items-center justify-center"
-						class:text-accent={darkBackground === null}
-						class:text-[#1e66f5]={darkBackground === false}
-						class:text-[#89b4fa]={darkBackground === true}
+						class={[
+							'inline-flex h-6 w-6 items-center justify-center',
+							{
+								'text-accent': darkBackground === null,
+								'text-[#1e66f5]': darkBackground === false,
+								'text-[#89b4fa]': darkBackground === true
+							}
+						]}
 						{@attach tooltip(() => ({ title: $_('global.label') }))}
 					>
 						<Globe class="h-5 w-5" aria-hidden="true" />
@@ -129,10 +137,14 @@
 					<span
 						role="img"
 						aria-label={$_('common.zero_width')}
-						class="inline-flex h-6 w-6 items-center justify-center"
-						class:text-overlay={darkBackground === null}
-						class:text-[#8839ef]={darkBackground === false}
-						class:text-[#f5c2e7]={darkBackground === true}
+						class={[
+							'inline-flex h-6 w-6 items-center justify-center',
+							{
+								'text-overlay': darkBackground === null,
+								'text-[#8839ef]': darkBackground === false,
+								'text-[#f5c2e7]': darkBackground === true
+							}
+						]}
 						{@attach tooltip(() => ({ title: $_('common.zero_width') }))}
 					>
 						<Layers2 class="h-5 w-5" aria-hidden="true" />
@@ -142,10 +154,14 @@
 					<span
 						role="img"
 						aria-label={$_('filters.unapproved')}
-						class="inline-flex h-6 w-6 items-center justify-center"
-						class:text-ink-error={darkBackground === null}
-						class:text-[#d20f39]={darkBackground === false}
-						class:text-[#f38ba8]={darkBackground === true}
+						class={[
+							'inline-flex h-6 w-6 items-center justify-center',
+							{
+								'text-ink-error': darkBackground === null,
+								'text-[#d20f39]': darkBackground === false,
+								'text-[#f38ba8]': darkBackground === true
+							}
+						]}
 						{@attach tooltip(() => ({ title: $_('filters.unapproved') }))}
 					>
 						<EyeOff class="h-5 w-5" aria-hidden="true" />
@@ -167,9 +183,10 @@
 			{/if}
 			<button
 				type="button"
-				class="still:transition-none hover:bg-base-content/10 flex size-11 cursor-pointer items-center justify-center rounded-full opacity-75 transition-[background-color,opacity,transform] duration-150 hover:opacity-100 focus-visible:opacity-100 active:scale-[0.97] sm:size-9"
-				class:text-[#5c5f77]={!darkBackground}
-				class:text-[#a6adc8]={darkBackground}
+				class={[
+					'still:transition-none hover:bg-base-content/10 flex size-11 cursor-pointer items-center justify-center rounded-full opacity-75 transition-[background-color,opacity,transform] duration-150 hover:opacity-100 focus-visible:opacity-100 active:scale-[0.97] sm:size-9',
+					{ 'text-[#5c5f77]': !darkBackground, 'text-[#a6adc8]': darkBackground }
+				]}
 				aria-label={$_('common.toggle_background')}
 				aria-pressed={darkBackground}
 				{@attach tooltip(() => ({ title: $_('common.toggle_background') }))}

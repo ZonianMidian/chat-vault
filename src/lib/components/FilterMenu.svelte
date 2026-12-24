@@ -50,7 +50,7 @@
 <svelte:window onpointerdown={handlePointerDown} onkeydown={handleWindowKeydown} />
 
 {#snippet option(dimension: FilterDimension, value: Filter | null, label: string)}
-	{@const active = current(dimension) === value}
+	{const active = $derived(current(dimension) === value)}
 	<button
 		type="button"
 		role="radio"
@@ -69,7 +69,7 @@
 
 	<div class="grid gap-2">
 		{#each dimensions as dimension (dimension)}
-			{@const [on, off] = filterDimensions[dimension]}
+			{const [on, off] = $derived(filterDimensions[dimension])}
 			<div
 				role="radiogroup"
 				aria-label="{$_(filterLabels[on])} / {$_(filterLabels[off])}"

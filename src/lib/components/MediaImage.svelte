@@ -61,8 +61,11 @@
 </script>
 
 <span
-	class="relative inline-flex shrink-0 items-center justify-center overflow-hidden {className}"
-	class:bg-base-200={fallback === 'avatar' && (!shown || broken.has(shown))}
+	class={[
+		'relative inline-flex shrink-0 items-center justify-center overflow-hidden',
+		className,
+		{ 'bg-base-200': fallback === 'avatar' && (!shown || broken.has(shown)) }
+	]}
 >
 	{#if !shown || broken.has(shown)}
 		{#if fallback === 'avatar'}
@@ -85,12 +88,13 @@
 			decoding="async"
 			draggable="false"
 			style:background-color={color}
-			class="still:transition-none relative size-full transition-opacity duration-200 {color
-				? 'rounded-[12%] inset-ring inset-ring-black/15'
-				: 'rounded-[inherit]'} {fit === 'cover'
-				? 'object-cover'
-				: 'object-contain'} {imgClass}"
-			class:opacity-0={loaded !== shown}
+			class={[
+				'still:transition-none relative size-full transition-opacity duration-200',
+				color ? 'rounded-[12%] inset-ring inset-ring-black/15' : 'rounded-[inherit]',
+				fit === 'cover' ? 'object-cover' : 'object-contain',
+				imgClass,
+				{ 'opacity-0': loaded !== shown }
+			]}
 			onload={(e) => {
 				loaded = e.currentTarget.getAttribute('src') ?? undefined;
 				onload?.(e.currentTarget as HTMLImageElement);

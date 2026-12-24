@@ -74,7 +74,7 @@
 </script>
 
 <TabContent {isActive}>
-	<ul class:animate-tab-in={isActive} class="menu menu-horizontal bg-base-100 w-full">
+	<ul class={['menu menu-horizontal bg-base-100 w-full', { 'animate-tab-in': isActive }]}>
 		{#if !item}
 			{#each Array.from({ length: placeholderCount }, (_, i) => i) as index (index)}
 				<li>

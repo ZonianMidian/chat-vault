@@ -202,8 +202,10 @@
 			<p
 				bind:this={bioEl}
 				id={bioId}
-				class="max-w-none text-center wrap-break-word whitespace-pre-line md:text-left"
-				class:line-clamp-4={!bioOpen}
+				class={[
+					'max-w-none text-center wrap-break-word whitespace-pre-line md:text-left',
+					{ 'line-clamp-4': !bioOpen }
+				]}
 			>
 				{user.bio}
 			</p>

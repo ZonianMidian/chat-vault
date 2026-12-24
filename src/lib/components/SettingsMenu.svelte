@@ -24,7 +24,7 @@
 
 <div role="group" aria-labelledby={headingId} class="space-y-1 pt-1">
 	{#each motionOptions as option (option.key)}
-		{@const active = preferences.motion === option.value}
+		{const active = $derived(preferences.motion === option.value)}
 		<button
 			type="button"
 			aria-pressed={active}
@@ -34,7 +34,7 @@
 			onclick={() => preferences.chooseMotion(option.value)}
 		>
 			{#key active}
-				<span class:animate-icon-pop={active} class="inline-flex shrink-0">
+				<span class={['inline-flex shrink-0', { 'animate-icon-pop': active }]}>
 					<option.icon class="h-5 w-5" aria-hidden="true" />
 				</span>
 			{/key}
@@ -54,7 +54,7 @@
 	activeColor: string,
 	InactiveIcon: Icon = ActiveIcon
 )}
-	{@const CurrentIcon = checked ? ActiveIcon : InactiveIcon}
+	{const CurrentIcon = $derived(checked ? ActiveIcon : InactiveIcon)}
 	<label
 		class="rounded-field hover:bg-base-content/5 flex cursor-pointer items-start gap-3 p-2 transition-colors duration-150"
 	>

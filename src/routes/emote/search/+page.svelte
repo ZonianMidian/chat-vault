@@ -340,15 +340,18 @@
 					aria-label={$_('filters.providers')}
 				>
 					{#each searchProviders as name (name)}
-						{@const selected = options.providers.includes(name)}
-						{@const available = supportsSearch(name, options)}
-						{@const label = providerName(name)}
+						{const selected = $derived(options.providers.includes(name))}
+						{const available = $derived(supportsSearch(name, options))}
+						{const label = $derived(providerName(name))}
 						<button
 							type="button"
-							class="btn btn-sm still:transition-none min-h-11 transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.97] sm:min-h-8 {selected
-								? 'btn-secondary'
-								: 'btn-soft hover:bg-secondary/15 hover:border-secondary/30'}"
-							class:opacity-50={selected && !available}
+							class={[
+								'btn btn-sm still:transition-none min-h-11 transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.97] sm:min-h-8',
+								selected
+									? 'btn-secondary'
+									: 'btn-soft hover:bg-secondary/15 hover:border-secondary/30',
+								{ 'opacity-50': selected && !available }
+							]}
 							aria-pressed={selected}
 							aria-label={label}
 							{@attach tooltip(() =>
@@ -382,7 +385,7 @@
 
 				<div class="flex flex-wrap gap-2" role="group" aria-label={$_('filters.label')}>
 					{#each toggles as toggle (toggle.key)}
-						{@const active = options[toggle.key]}
+						{const active = $derived(options[toggle.key])}
 						<button
 							type="button"
 							class="btn press btn-sm min-h-11 sm:min-h-8 {active
@@ -421,7 +424,7 @@
 				{@render results(true)}
 			{/snippet}
 			{#snippet ready(result)}
-				{@const total = result.emotes.length + more.length}
+				{const total = $derived(result.emotes.length + more.length)}
 				{@render heading(total)}
 
 				<p class="sr-only" role="status" aria-live="polite">

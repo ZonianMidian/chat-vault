@@ -17,7 +17,7 @@
 </script>
 
 <TabContent {isActive}>
-	<div class:animate-tab-in={isActive}>
+	<div class={{ 'animate-tab-in': isActive }}>
 		{#if type === 'paint'}
 			<PaintGrid items={items as Paints[]} />
 		{:else}

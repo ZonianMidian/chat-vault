@@ -99,7 +99,7 @@
 		>
 			<p class="text-muted px-2 py-1 text-xs font-semibold">{label}</p>
 			{#each options as option (option.value)}
-				{@const active = option.value === value}
+				{const active = $derived(option.value === value)}
 				<button
 					type="button"
 					role="option"

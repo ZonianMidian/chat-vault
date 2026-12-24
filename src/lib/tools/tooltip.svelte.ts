@@ -123,7 +123,7 @@ export function tooltip(content: () => TooltipContent | null | undefined): Attac
 		const controller = new AbortController();
 		const { signal } = controller;
 
-		node.classList.add('has-tooltip');
+		node.dataset.tooltip = '';
 		node.addEventListener('pointerenter', handleEnter, { signal });
 		node.addEventListener('pointerleave', handleLeave, { signal });
 		node.addEventListener('pointerdown', handleDown, { signal });

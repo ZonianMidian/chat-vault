@@ -315,12 +315,12 @@
 			{/if}
 
 			{#each available as provider (provider.provider)}
-				{@const name = provider.provider}
-				{@const providerLabel = providerName(name)}
-				{@const currentSet = currentSets[name]}
-				{@const query = searches[name] ?? ''}
-				{@const list = lists[name]}
-				{@const setMenuId = `${menuPrefix}-${name}`}
+				{const name = $derived(provider.provider)}
+				{const providerLabel = $derived(providerName(name))}
+				{const currentSet = $derived(currentSets[name])}
+				{const query = $derived(searches[name] ?? '')}
+				{const list = $derived(lists[name])}
+				{const setMenuId = $derived(`${menuPrefix}-${name}`)}
 
 				<TabContent isActive={activeTab === name}>
 					<div
@@ -394,7 +394,9 @@
 												class="bg-base-300 rounded-box border-base-content/10 shadow-popover absolute right-0 z-20 mt-2 max-h-60 w-64 max-w-[calc(100vw-2rem)] space-y-1 overflow-y-auto border p-2"
 											>
 												{#each provider.sets as set (set.id)}
-													{@const active = currentSet?.id === set.id}
+													{const active = $derived(
+														currentSet?.id === set.id
+													)}
 													<button
 														type="button"
 														role="option"

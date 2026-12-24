@@ -199,11 +199,11 @@
 </script>
 
 {#snippet content(item: Item)}
-	{@const provider = field(item, providerKey)}
-	{@const owner = getOwner(item)}
-	{@const value = getValue(item)}
-	{@const counts = preferences.counts ? getCounts(item) : []}
-	{@const color = 'color' in item ? item.color : undefined}
+	{const provider = $derived(field(item, providerKey))}
+	{const owner = $derived(getOwner(item))}
+	{const value = $derived(getValue(item))}
+	{const counts = $derived(preferences.counts ? getCounts(item) : [])}
+	{const color = $derived('color' in item ? item.color : undefined)}
 
 	<div class="absolute top-2 right-2 z-10 flex flex-col items-center gap-0.5">
 		{#if showLogo && provider}

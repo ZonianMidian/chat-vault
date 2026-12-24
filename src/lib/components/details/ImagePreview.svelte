@@ -133,10 +133,14 @@
 	</div>
 	<div class="space-y-0.5 text-center leading-tight font-medium tabular-nums">
 		<div
-			class="text-sm"
-			class:text-base-content={dark === null}
-			class:text-[#4c4f69]={dark === false}
-			class:text-[#cdd6f4]={dark === true}
+			class={[
+				'text-sm',
+				{
+					'text-base-content': dark === null,
+					'text-[#4c4f69]': dark === false,
+					'text-[#cdd6f4]': dark === true
+				}
+			]}
 		>
 			{width} × {height}
 		</div>
@@ -145,10 +149,14 @@
 		{:else}
 			<div
 				in:appear
-				class="text-xs"
-				class:text-muted={dark === null}
-				class:text-[#5c5f77]={dark === false}
-				class:text-[#a6adc8]={dark === true}
+				class={[
+					'text-xs',
+					{
+						'text-muted': dark === null,
+						'text-[#5c5f77]': dark === false,
+						'text-[#a6adc8]': dark === true
+					}
+				]}
 			>
 				{size ?? $_('common.unknown')}
 			</div>

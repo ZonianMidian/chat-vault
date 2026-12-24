@@ -77,14 +77,17 @@
 
 <TabContent {isActive}>
 	<div
-		class:animate-tab-in={isActive}
-		class="grid grid-cols-1 gap-6"
-		class:md:grid-cols-2={origins.length > 1}
+		class={[
+			'grid grid-cols-1 gap-6',
+			{ 'animate-tab-in': isActive, 'md:grid-cols-2': origins.length > 1 }
+		]}
 	>
 		{#each origins as origin, idx (`${origin.provider}-${idx}`)}
-			{@const key = `${idx}-${language}`}
-			{@const translation = translated[key] ? translations[key] : null}
-			{@const action = translation ? $_('emote.origin.undo') : $_('emote.origin.translate')}
+			{const key = $derived(`${idx}-${language}`)}
+			{const translation = $derived(translated[key] ? translations[key] : null)}
+			{const action = $derived(
+				translation ? $_('emote.origin.undo') : $_('emote.origin.translate')
+			)}
 
 			<div
 				class="bg-base-300 border-base-content/10 flex flex-col gap-2 rounded-lg border p-4"

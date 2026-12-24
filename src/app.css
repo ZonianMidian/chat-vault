@@ -263,7 +263,7 @@ html {
 	scroll-padding-top: 5rem;
 }
 
-.has-tooltip {
+[data-tooltip] {
 	-webkit-touch-callout: none;
 	user-select: none;
 }

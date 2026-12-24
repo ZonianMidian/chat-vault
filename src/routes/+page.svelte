@@ -286,12 +286,16 @@
 							target="_blank"
 							href={platform.url}
 							rel="external noopener noreferrer"
-							class:reveal-hidden={hiddenSections.has('platforms')}
-							class:reveal-visible={revealedSections.has('platforms')}
 							style={revealedSections.has('platforms')
 								? `transition-delay: ${i * 50}ms;`
 								: undefined}
-							class="group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-accent/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
+							class={[
+								'group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-accent/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]',
+								{
+									'reveal-hidden': hiddenSections.has('platforms'),
+									'reveal-visible': revealedSections.has('platforms')
+								}
+							]}
 						>
 							<img
 								src={platform.logo}
@@ -321,12 +325,16 @@
 							href={tp.url}
 							target="_blank"
 							rel="external noopener noreferrer"
-							class:reveal-hidden={hiddenSections.has('platforms')}
-							class:reveal-visible={revealedSections.has('platforms')}
 							style={revealedSections.has('platforms')
 								? `transition-delay: ${(i + 3) * 50}ms;`
 								: undefined}
-							class="group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-info/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
+							class={[
+								'group bg-base-200 hover:bg-base-300 border-base-content/10 hover:border-info/35 still:transition-none flex flex-col items-center justify-center rounded-xl border px-4 py-5 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]',
+								{
+									'reveal-hidden': hiddenSections.has('platforms'),
+									'reveal-visible': revealedSections.has('platforms')
+								}
+							]}
 						>
 							<img
 								src={tp.logo}
@@ -362,15 +370,20 @@
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
 			{#each features as feature, i (feature.href)}
-				{@const Icon = feature.icon}
+				{const Icon = $derived(feature.icon)}
 				<a
 					href={feature.href}
-					class:reveal-hidden={hiddenSections.has('features')}
-					class:reveal-visible={revealedSections.has('features')}
 					style={revealedSections.has('features')
 						? `transition-delay: ${i * 60}ms;`
 						: undefined}
-					class="group bg-base-100 hover:bg-base-100/80 border-base-content/10 still:transition-none flex h-full flex-col rounded-xl border p-6 transition-[background-color,border-color,transform] duration-150 active:scale-[0.99] {feature.border}"
+					class={[
+						'group bg-base-100 hover:bg-base-100/80 border-base-content/10 still:transition-none flex h-full flex-col rounded-xl border p-6 transition-[background-color,border-color,transform] duration-150 active:scale-[0.99]',
+						feature.border,
+						{
+							'reveal-hidden': hiddenSections.has('features'),
+							'reveal-visible': revealedSections.has('features')
+						}
+					]}
 				>
 					<div
 						class="still:transition-none mb-4 flex size-12 items-center justify-center rounded-lg transition-transform duration-180 group-hover:-translate-y-0.5 {feature.badge}"
@@ -417,14 +430,19 @@
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
 			{#each whyFeatures as feature, i (feature.titleKey)}
-				{@const Icon = feature.icon}
+				{const Icon = $derived(feature.icon)}
 				<div
-					class:reveal-hidden={hiddenSections.has('why')}
-					class:reveal-visible={revealedSections.has('why')}
 					style={revealedSections.has('why')
 						? `transition-delay: ${i * 50}ms;`
 						: undefined}
-					class="group bg-base-200 border-base-content/10 still:transition-none rounded-xl border p-6 text-center transition-colors duration-180 {feature.border}"
+					class={[
+						'group bg-base-200 border-base-content/10 still:transition-none rounded-xl border p-6 text-center transition-colors duration-180',
+						feature.border,
+						{
+							'reveal-hidden': hiddenSections.has('why'),
+							'reveal-visible': revealedSections.has('why')
+						}
+					]}
 				>
 					<div class="mb-4 flex justify-center">
 						<div
@@ -456,9 +474,13 @@
 
 		<div class="mx-auto max-w-6xl space-y-6">
 			<div
-				class:reveal-hidden={hiddenSections.has('providers')}
-				class:reveal-visible={revealedSections.has('providers')}
-				class="bg-base-100 border-base-content/10 rounded-xl border p-6 md:p-8"
+				class={[
+					'bg-base-100 border-base-content/10 rounded-xl border p-6 md:p-8',
+					{
+						'reveal-hidden': hiddenSections.has('providers'),
+						'reveal-visible': revealedSections.has('providers')
+					}
+				]}
 			>
 				<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
 					<div class="space-y-3">
@@ -517,10 +539,14 @@
 			</div>
 
 			<div
-				class:reveal-hidden={hiddenSections.has('providers')}
-				class:reveal-visible={revealedSections.has('providers')}
 				style={revealedSections.has('providers') ? 'transition-delay: 80ms;' : undefined}
-				class="bg-base-100 border-base-content/10 space-y-3 rounded-xl border p-6 text-center md:p-8"
+				class={[
+					'bg-base-100 border-base-content/10 space-y-3 rounded-xl border p-6 text-center md:p-8',
+					{
+						'reveal-hidden': hiddenSections.has('providers'),
+						'reveal-visible': revealedSections.has('providers')
+					}
+				]}
 			>
 				<h3 class="text-base-content text-xl font-semibold md:text-2xl">
 					{$_('landing.providers.apis.title')}
@@ -559,14 +585,19 @@
 
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			{#each contributeOptions as option, i (option.url)}
-				{@const Icon = option.icon}
+				{const Icon = $derived(option.icon)}
 				<div
-					class:reveal-hidden={hiddenSections.has('contribute')}
-					class:reveal-visible={revealedSections.has('contribute')}
 					style={revealedSections.has('contribute')
 						? `transition-delay: ${i * 60}ms;`
 						: undefined}
-					class="group bg-base-200 border-base-content/10 still:transition-none flex flex-col items-center rounded-xl border p-6 text-center transition-colors duration-180 {option.border}"
+					class={[
+						'group bg-base-200 border-base-content/10 still:transition-none flex flex-col items-center rounded-xl border p-6 text-center transition-colors duration-180',
+						option.border,
+						{
+							'reveal-hidden': hiddenSections.has('contribute'),
+							'reveal-visible': revealedSections.has('contribute')
+						}
+					]}
 				>
 					<div
 						class="still:transition-none mb-4 flex size-12 items-center justify-center rounded-lg transition-transform duration-180 group-hover:-translate-y-0.5 {option.badge}"

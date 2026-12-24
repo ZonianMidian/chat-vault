@@ -170,7 +170,7 @@
 		</p>
 	{/if}
 
-	<div class:animate-tab-in={isActive}>
+	<div class={{ 'animate-tab-in': isActive }}>
 		<ImageGrid
 			items={pageChannels}
 			providerKey="platform"

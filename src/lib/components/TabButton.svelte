@@ -25,8 +25,7 @@
 </script>
 
 <label
-	class="tab press min-h-11 sm:min-h-10"
-	class:cursor-progress={isPlaceholder}
+	class={['tab press min-h-11 sm:min-h-10', { 'cursor-progress': isPlaceholder }]}
 	aria-hidden={isPlaceholder ? 'true' : undefined}
 	aria-busy={isPlaceholder || undefined}
 >
@@ -58,7 +57,7 @@
 		{:else}
 			<div class="skeleton inline-block h-4 w-4"></div>
 		{/if}
-		<span class:hidden={!isActive} class:md:flex={!isActive} class="items-center gap-1">
+		<span class={['items-center gap-1', { 'hidden md:flex': !isActive }]}>
 			{#if !label}
 				<span class="skeleton inline-block h-3 w-16"></span>
 			{:else}

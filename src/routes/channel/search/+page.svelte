@@ -284,7 +284,7 @@
 					aria-label={$_('filters.platforms')}
 				>
 					{#each channelPlatforms as name (name)}
-						{@const selected = options.platforms.includes(name)}
+						{const selected = $derived(options.platforms.includes(name))}
 						<button
 							type="button"
 							class="btn press btn-sm min-h-11 sm:min-h-8 {selected
@@ -331,7 +331,7 @@
 				{@render section(true)}
 			{/snippet}
 			{#snippet ready(result)}
-				{@const total = result.channels.length + more.length}
+				{const total = $derived(result.channels.length + more.length)}
 
 				<p class="sr-only" role="status" aria-live="polite">
 					{$_('search.results', { values: { count: total } })}

@@ -59,7 +59,7 @@
 		onNextPage={() => (currentPage = Math.min(maxPage, currentPage + 1))}
 	/>
 
-	<div class:animate-tab-in={isActive}>
+	<div class={{ 'animate-tab-in': isActive }}>
 		<ImageGrid
 			{logo}
 			linkPrefix={type}
