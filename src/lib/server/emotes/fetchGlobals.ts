@@ -1,7 +1,7 @@
 import type { Emotes } from '#lib/types/common.ts';
 
-import { inRecordOrder, removedEmotes } from '../metadata/records';
-import { withImageMotion } from '#lib/server/metadata/files.ts';
+import { withRecordedMotion, inRecordOrder, removedEmotes } from '../metadata/records';
+import { withEmoteMotion } from '#lib/server/metadata/files.ts';
 import { withEmoteDates, globalDates } from '../metadata/dates';
 import { withoutChannelCount } from '../metadata/usage';
 import { collectGlobals } from '../providers/globals';
@@ -15,9 +15,8 @@ export async function fetchGlobalEmotes(provider: string): Promise<Emotes[]> {
 	const [emotes, dates] = await Promise.all([
 		entry
 			.globalEmotes()
-			.then((emotes) =>
-				entry.meta.detectMotion?.includes('emote') ? withImageMotion(emotes) : emotes
-			),
+			.then((emotes) => withRecordedMotion(provider, emotes))
+			.then((emotes) => withEmoteMotion(provider, emotes)),
 		globalDates('globalEmotes', [provider])
 	]);
 
@@ -32,7 +31,8 @@ export function fetchAllGlobalEmotes(): Promise<Emotes[]> {
 export function fetchGlobalEmoteArchive(): Promise<Emotes[]> {
 	return collectGlobals('Global Emotes', async ({ id }) => {
 		const emotes = await fetchGlobalEmotes(id);
-		const all = [...emotes, ...(await removedEmotes(id, emotes))];
+		const removed = await withEmoteMotion(id, await removedEmotes(id, emotes));
+		const all = [...emotes, ...removed];
 		return inRecordOrder('emotes', id, all, (emote) => emote.id);
 	});
 }
@@ -40,7 +40,8 @@ export function fetchGlobalEmoteArchive(): Promise<Emotes[]> {
 export async function findGlobalEmote(emoteId: string, provider: string): Promise<Emotes | null> {
 	try {
 		const emotes = await getServerProvider(provider)?.globalEmotes();
-		return emotes?.find((item) => item.id === emoteId) ?? null;
+		const emote = emotes?.find((item) => item.id === emoteId);
+		return emote ? (await withRecordedMotion(provider, [emote]))[0] : null;
 	} catch {
 		return null;
 	}

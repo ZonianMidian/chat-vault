@@ -25,9 +25,9 @@ export type DateIndex = Record<string, string>;
 /** Times used, by emote ID, or by `setId/version` for badges */
 export type UsageCounts = Record<string, number>;
 
-export type RecordKind = 'emotes' | 'badges';
+export type RecordKind = 'emotes' | 'badges' | 'specials';
 
-/** Bundled data of a global emote or badge, kept after the provider removes it */
+/** Bundled data of a global or special item, kept after the provider removes it */
 export interface GlobalRecord {
 	emoteName?: string;
 	badgeName?: string | null;
@@ -40,6 +40,9 @@ export interface GlobalRecord {
 	animated?: boolean;
 	/** Needed when it can't be worked out from the ID, `null` when the file is gone */
 	image?: string | null;
+	/** Of a special emote: what it comes from and its set */
+	type?: string;
+	setId?: string;
 	source?: string;
 	history?: {
 		/** `renamed`, `redrawn`, `removed` or `restored` */
@@ -74,6 +77,8 @@ export interface LiveChannels<C = unknown> {
 export interface ServerProvider {
 	emote(id: string, context: EmoteContext): Promise<Emote>;
 	globalEmotes(): Promise<Emotes[]>;
+	/** Emotes people unlock instead of having them all: events, drops, rewards, hidden ones... */
+	specialEmotes?(): Promise<Emotes[]>;
 	set?(id: string): Promise<Set>;
 	searchEmotes?(options: EmoteSearchOptions, page: PageRequest): Promise<SearchPage>;
 	emoteChannels?(id: string, page: number, before: string | null): Promise<Channels>;
@@ -111,7 +116,9 @@ export interface ServerProvider {
 		local?: Partial<Record<RecordKind, Record<string, GlobalRecord>>>;
 		/** Kinds whose records list everything, so they are kept up to date with the global list */
 		track?: RecordKind[];
-		/** When a new global emote was uploaded. Default: `globalEmotes`, then when it was first seen */
+		/** Kinds whose list can miss available items: the records complete it and nothing counts as removed */
+		partial?: RecordKind[];
+		/** When a new global or special emote was uploaded. Default: `globalEmotes`, then when it was first seen */
 		emoteAdded?(id: string): Promise<string | null>;
 		globalEmotes?(): Promise<DateIndex>;
 		globalBadges?(): Promise<DateIndex>;
@@ -147,6 +154,7 @@ export interface ServerProvider {
 export type CachedCapability =
 	| 'emote'
 	| 'globalEmotes'
+	| 'specialEmotes'
 	| 'set'
 	| 'searchEmotes'
 	| 'emoteChannels'

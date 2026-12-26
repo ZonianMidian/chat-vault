@@ -1,4 +1,5 @@
 <script module lang="ts">
+	/** Tiles shown in the lists of the pages left behind, to restore the scroll on return */
 	const expanded: Record<string, number> = {};
 </script>
 
@@ -10,9 +11,9 @@
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { channelLogin, getCheerName } from '#lib/utils/index.ts';
 	import { Shredder, Layers2, EyeOff } from '@lucide/svelte';
-	import { animated, appear } from '#lib/tools/motion.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
-	import { flip } from 'svelte/animate';
+	import { appear, glide } from '#lib/tools/motion.ts';
+	import { beforeNavigate } from '$app/navigation';
 	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 	import { browser } from '$app/env';
@@ -64,6 +65,12 @@
 
 	const shown = $derived(items.length > limit ? items.slice(0, limit) : items);
 
+	let grid = $state<HTMLElement>();
+	$effect.pre(() => {
+		void shown;
+		if (grid) glide(grid);
+	});
+
 	const keys = $derived.by(() => {
 		const seen: Record<string, true> = Object.create(null);
 
@@ -73,6 +80,14 @@
 			seen[key] = true;
 			return key;
 		});
+	});
+
+	// Only for coming back to the page: a new search or filter starts from the first batch
+	beforeNavigate(() => {
+		if (memory) expanded[memory] = limit;
+	});
+	$effect(() => {
+		if (memory) delete expanded[memory];
 	});
 
 	const showLogo = $derived(logo && preferences.logos);
@@ -85,7 +100,6 @@
 
 	function showMore() {
 		limit += batch;
-		if (memory) expanded[memory] = limit;
 	}
 
 	function field(item: Item, key: string): string {
@@ -275,7 +289,7 @@
 	{/if}
 {/snippet}
 
-<div class="grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7 xl:grid-cols-9">
+<div bind:this={grid} class="grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-7 xl:grid-cols-9">
 	{#if isLoading}
 		{#each Array.from({ length: placeholderCount }, (_, i) => i) as index (index)}
 			<div class="bg-base-200 flex flex-col items-center rounded-lg px-2 py-5">
@@ -285,11 +299,7 @@
 		{/each}
 	{:else}
 		{#each shown as item, index (keys[index])}
-			<div
-				class="grid-tile stagger min-w-0"
-				style:--i={batch > 0 ? index % batch : index}
-				animate:flip={{ duration: animated() ? 200 : 0 }}
-			>
+			<div class="grid-tile stagger min-w-0" style:--i={batch > 0 ? index % batch : index}>
 				{#if linkPrefix}
 					<a
 						href={getHref(item)}

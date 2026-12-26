@@ -5,8 +5,10 @@ import type { GlobalRecord } from './types';
 
 export interface EmoteContext {
 	global: Emotes | null;
+	/** Set when it is one of the provider's `specialEmotes` */
+	special?: Emotes | null;
 	origins: Data[];
-	/** Its record, when it was a global emote and no longer is */
+	/** Its record, when it was a global or special emote and no longer is */
 	removed?: GlobalRecord | null;
 }
 

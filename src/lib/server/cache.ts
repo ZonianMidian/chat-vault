@@ -22,6 +22,7 @@ export interface CachePolicy {
 
 export const policies = {
 	globals: { ttl: config.cache.staleAfter, retention: 7 * DAY },
+	specials: { ttl: 6 * HOUR, retention: 7 * DAY, allowEmpty: true },
 	origins: { ttl: 2 * config.cache.staleAfter, retention: 7 * DAY },
 	entity: { ttl: config.cache.staleAfter, retention: 3 * DAY },
 	live: { ttl: MINUTE, retention: DAY, allowEmpty: true },

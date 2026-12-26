@@ -1,12 +1,19 @@
 import type { YouTubeLiveCursor } from './search.server';
 
 import {
+	getYouTubeSpecialEmotes,
+	getYouTubeGlobalEmotes,
+	getYouTubeEmote,
+	getYouTubeBadge
+} from './emotes.server';
+import {
 	resolveYouTubeChannelId,
 	getYouTubeLiveChannels,
 	searchYouTubeChannel
 } from './search.server';
-import { getYouTubeGlobalEmotes, getYouTubeEmote, getYouTubeBadge } from './emotes.server';
 import { defineServerProvider } from '#lib/server/providers/types.ts';
+import SpecialDates from './data/special-emote-dates.json';
+import EmoteDates from './data/global-emote-dates.json';
 import { getYouTubeChannel } from './channel.server';
 
 const isCursor = (value: unknown): value is YouTubeLiveCursor =>
@@ -16,6 +23,7 @@ const isCursor = (value: unknown): value is YouTubeLiveCursor =>
 export default defineServerProvider({
 	emote: getYouTubeEmote,
 	globalEmotes: getYouTubeGlobalEmotes,
+	specialEmotes: getYouTubeSpecialEmotes,
 	badge: getYouTubeBadge,
 
 	channel: getYouTubeChannel,
@@ -26,5 +34,11 @@ export default defineServerProvider({
 		page: (cursor: YouTubeLiveCursor | null, count: number) =>
 			cursor ? getYouTubeLiveChannels(cursor, count) : getYouTubeLiveChannels(),
 		isCursor
+	},
+
+	dates: {
+		local: { emotes: EmoteDates, specials: SpecialDates },
+		track: ['emotes', 'specials'],
+		partial: ['specials']
 	}
 });

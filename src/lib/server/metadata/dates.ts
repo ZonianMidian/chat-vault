@@ -15,10 +15,14 @@ const DATES_DEADLINE = 1500;
 export type RemoteDates = Record<string, DateIndex | null>;
 
 function indexLocal(): Record<RecordKind, Map<string, string>> {
-	const index = { emotes: new Map<string, string>(), badges: new Map<string, string>() };
+	const index = {
+		emotes: new Map<string, string>(),
+		badges: new Map<string, string>(),
+		specials: new Map<string, string>()
+	};
 
 	for (const { id, dates } of providers) {
-		for (const kind of ['emotes', 'badges'] as const) {
+		for (const kind of ['emotes', 'badges', 'specials'] as const) {
 			for (const [itemId, entry] of Object.entries(dates?.local?.[kind] ?? {})) {
 				const added = toIsoDate(entry?.addedAt);
 				if (added) index[kind].set(`${id}:${itemId}`, added);
@@ -94,6 +98,7 @@ export const withEmoteDates = <T extends Emotes>(
 		return (
 			idDate(provider, id) ??
 			local.emotes.get(`${provider}:${base}`) ??
+			local.specials.get(`${provider}:${base}`) ??
 			remote?.[provider]?.[base]
 		);
 	});

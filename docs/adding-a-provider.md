@@ -86,6 +86,7 @@ List the image kinds whose CDN sends no CORS headers in `images.noCors`. Preview
 | ------------------------------------ | ------------------------------------------------------------------------------ |
 | `emote(id, context)`                 | `/emote/<id>/<emote>`                                                          |
 | `globalEmotes()`                     | `/emote/global`                                                                |
+| `specialEmotes()`                    | `/emote/special`, see [Special emotes](#special-emotes)                        |
 | `set(id)`                            | `/set/<id>/<set>`                                                              |
 | `searchEmotes(options, page)`        | `/emote/search`. Use `fetchRange` and `toOffset` from `server/emotes/pages.ts` |
 | `emoteChannels(id, page, before)`    | The Channels tab of an emote                                                   |
@@ -108,8 +109,9 @@ Optional hooks add metadata from outside sources:
 | Hook                                       | Adds                                                                                                                                       |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `dates.local`                              | Bundled records of emotes and badges, see [Global records](#global-records)                                                                |
-| `dates.track`                              | Kinds (`emotes`, `badges`) whose records are kept up to date with the global list                                                          |
-| `dates.emoteAdded(id)`                     | When a new global emote was uploaded                                                                                                       |
+| `dates.track`                              | Kinds (`emotes`, `badges`, `specials`) whose records are kept up to date with the list                                                     |
+| `dates.partial`                            | Kinds whose list can miss available items: nothing in them counts as removed                                                               |
+| `dates.emoteAdded(id)`                     | When a new global or special emote was uploaded                                                                                            |
 | `dates.globalEmotes`, `dates.globalBadges` | Remote dates for global lists. `dates.globalSet` names the set that gets them                                                              |
 | `usage.channel(channelId, page)`           | One page of chat usage counts (`{ counts, more }`) for channel tabs and sets, most used first; `potatChannelUsage(code)` covers PotatBotat |
 | `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                                                                          |
@@ -138,11 +140,17 @@ If the global emotes belong to sets that `set(id)` can open, give each one its `
 
 ## Global records
 
-`dates.local` holds what is known about a provider's global `emotes` and `badges`, bundled as `data/global-emote-dates.json` and `data/global-badge-dates.json`. Emotes are keyed by ID and badges by `<id>`, or `<id>~<version>` for any version but `1`. Each entry is a `GlobalRecord` from [types.ts](../src/lib/server/providers/types.ts): `addedAt` is the oldest known date, `removedAt` the latest one, and `removed: true` marks a removal without a known date. Numeric IDs go in ascending order, except the ones much older than the IDs below them, which go by date. The rest follow by `addedAt`, with the undated ones first. The default order of the global lists follows it.
+`dates.local` holds what is known about a provider's global `emotes` and `badges`, bundled as `data/global-emote-dates.json` and `data/global-badge-dates.json`. Emotes are keyed by ID and badges by `<id>`, or `<id>~<version>` for any version but `1`. Each entry is a `GlobalRecord` from [types.ts](../src/lib/server/providers/types.ts): `addedAt` is the oldest known date, `removedAt` the latest one, and `removed: true` marks a removal without a known date. Write `animated` in every record, `true` or `false`, so its file is never read to find out; new records get it on their own. Numeric IDs go in ascending order, except the ones much older than the IDs below them, which go by date. The rest follow by `addedAt`, with the undated ones first. The default order of the global lists follows it.
 
 List a kind in `dates.track` when its file has every current item, or all the missing ones count as new. [records.ts](../src/lib/server/metadata/records.ts) then compares the global list with the records on every background refresh. New and restored items count at once; removals, new names and new badge images must last two hours, and a list that lost more than a quarter of its items is ignored. The changes show up on the site right away, and with `git.publishEmotes` or `git.publishBadges` they are also committed to the file. The date of a new item comes from `dates.emoteAdded`, then `dates.globalEmotes` or `dates.globalBadges`, then the time it was first seen.
 
 `/emote/global` and `/badge/global` list removed items under their status filter, so they need an image. Emotes get it from `emoteImage` in the metadata, badges from `image` in the record. When the original file is gone, set `image` to a copy, or to `null` to leave the item out of the list. If no endpoint lists the badges, the records can be the list itself, as in Kick, and then every badge needs an `image`.
+
+## Special emotes
+
+`specialEmotes()` lists the emotes that are neither global nor of a channel and that people unlock: events, drops, Hype Trains, collectibles, or hidden ones that only work by typing their name. An emote is in one list only, so leave them out of `globalEmotes()`.
+
+Their records are the `specials` kind, bundled as `data/special-emote-dates.json`, with the same rules as the [global records](#global-records). An emote that can no longer be earned but still works is not removed. When the provider does not answer, the page shows the records. Give each one its `type` when the name or the provider tells it: a new record keeps it, and the `type` written in the file wins. If no endpoint lists them all, return the ones you can find and add the kind to `dates.partial`, as in Kick: the records complete the list.
 
 ## Animation
 

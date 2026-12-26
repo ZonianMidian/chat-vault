@@ -99,8 +99,9 @@ async function buildExtras(emote: Emote): Promise<Extras> {
 	const entry = getServerProvider(provider);
 	const emoteId = baseEmoteId(provider, emote.id);
 
-	const [records, origins, info] = await Promise.all([
+	const [globals, specials, origins, info] = await Promise.all([
 		globalRecords('emotes', provider),
+		globalRecords('specials', provider),
 		getOrigins(),
 		entry?.extras?.emote?.(emote, emoteId).catch((err: unknown) => {
 			log.error('Emote', `Could not get the history of ${provider}/${emote.id}`, err);
@@ -108,7 +109,7 @@ async function buildExtras(emote: Emote): Promise<Extras> {
 		})
 	]);
 
-	const record = records?.[emoteId];
+	const record = globals?.[emoteId] ?? specials?.[emoteId];
 	result.createdAt = record?.addedAt ? new Date(record.addedAt) : null;
 	result.deletedAt = record?.removedAt ? new Date(record.removedAt) : null;
 

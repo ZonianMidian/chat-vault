@@ -50,7 +50,7 @@ const TIMEOUT = 5000;
 const catalogue: Record<string, KickBadgeFile> = Object.fromEntries(
 	Object.entries(BadgeRecords as Record<string, GlobalRecord>).flatMap(([key, record]) =>
 		record.image && !record.removedAt && !record.removed
-			? [[key, { image: record.image, animated: false }]]
+			? [[key, { image: record.image, animated: !!record.animated }]]
 			: []
 	)
 );

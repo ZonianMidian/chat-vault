@@ -92,6 +92,7 @@ export const capabilities = (entry: ServerEntry) => ({
 	badge: !!entry.badge,
 	badgeUsers: !!entry.badgeUsers,
 	globalBadges: !!entry.globalBadges,
+	specialEmotes: !!entry.specialEmotes,
 	paint: !!entry.paint,
 	paintUsers: !!entry.paintUsers,
 	globalPaints: !!entry.globalPaints,

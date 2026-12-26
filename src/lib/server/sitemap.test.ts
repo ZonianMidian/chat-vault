@@ -24,6 +24,18 @@ vi.mock('./emotes/fetchGlobals', () => ({
 		}
 	]
 }));
+vi.mock('./emotes/fetchSpecials', () => ({
+	fetchAllSpecialEmotes: async (): Promise<Emotes[]> => [
+		{
+			id: '3',
+			name: 'Special',
+			provider: 'twitch',
+			owner: null,
+			image: '/3.png',
+			createdAt: '2023-04-03T10:00:00Z'
+		}
+	]
+}));
 vi.mock('./badges/fetchGlobals', () => ({
 	fetchAllGlobalBadges: async (): Promise<Badges[]> => {
 		throw new Error('unavailable');
@@ -43,6 +55,8 @@ describe('sitemap', () => {
 
 		expect(byPath.get('/emote/twitch/1')).toBe('2024-05-01');
 		expect(byPath.get('/emote/global')).toBe('2025-06-02');
+		expect(byPath.get('/emote/special')).toBe('2023-04-03');
+		expect(byPath.get('/emote/twitch/3')).toBe('2023-04-03');
 		expect(byPath.has('/paint/7tv/p')).toBe(true);
 		expect(byPath.get('/badge/global')).toBeUndefined();
 		expect(byPath.size).toBe(entries.length);

@@ -3,12 +3,11 @@
 	import type { Paints } from '#lib/types/common.ts';
 
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
-	import { animated, appear } from '#lib/tools/motion.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { appear, glide } from '#lib/tools/motion.ts';
 	import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 	import { paintCss } from '#lib/utils/paints.ts';
-	import { flip } from 'svelte/animate';
 	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
 
@@ -40,6 +39,12 @@
 
 	const shown = $derived(items.slice(0, limit));
 
+	let grid = $state<HTMLElement>();
+	$effect.pre(() => {
+		void shown;
+		if (grid) glide(grid);
+	});
+
 	function getTooltip(paint: Paints): TooltipContent {
 		const noteParts: TooltipPart[] = [];
 		const created = paint.createdAt ? new Date(paint.createdAt) : null;
@@ -64,7 +69,7 @@
 
 <PaintFilters styles={shown.map((paint) => paint.style)} />
 
-<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+<div bind:this={grid} class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 	{#if isLoading}
 		{#each Array.from({ length: placeholderCount }, (_, i) => i) as index (index)}
 			<div class="bg-base-200 flex flex-col items-center rounded-lg px-3 py-6">
@@ -74,11 +79,7 @@
 		{/each}
 	{:else}
 		{#each shown as paint, index (`${paint.provider}:${paint.id}`)}
-			<div
-				class="grid-tile stagger min-w-0"
-				style:--i={index % BATCH}
-				animate:flip={{ duration: animated() ? 200 : 0 }}
-			>
+			<div class="grid-tile stagger min-w-0" style:--i={index % BATCH}>
 				<a
 					href={resolve('/paint/[provider]/[id]', {
 						provider: paint.provider,

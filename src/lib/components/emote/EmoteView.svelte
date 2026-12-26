@@ -92,9 +92,11 @@
 		{ name: $_('navbar.emotes'), path: '/emote' },
 		emote.global
 			? { name: $_('global.emote'), path: '/emote/global' }
-			: emote.owner?.username
-				? { name: emote.owner.username, path: getChannelPath(emote.owner) }
-				: null,
+			: emote.special
+				? { name: $_('special.emote'), path: '/emote/special' }
+				: emote.owner?.username
+					? { name: emote.owner.username, path: getChannelPath(emote.owner) }
+					: null,
 		{ name: emote.name }
 	].filter((crumb) => crumb !== null)}
 	datePublished={createdAt}

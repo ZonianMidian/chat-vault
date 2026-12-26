@@ -80,6 +80,7 @@ paths:
                                                   badge: true
                                                   badgeUsers: false
                                                   globalBadges: true
+                                                  specialEmotes: true
                                                   paint: false
                                                   paintUsers: false
                                                   globalPaints: false
@@ -165,6 +166,75 @@ paths:
                 '429': { $ref: '#/components/responses/RateLimited' }
                 '500': { $ref: '#/components/responses/InternalError' }
                 '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/special:
+        get:
+            tags: [Emotes]
+            operationId: listSpecialEmotes
+            summary: List special emotes
+            description: 'Emotes people unlock, like the ones of events, drops, Hype Trains, Prime and Turbo, the Kick collectibles and the hidden YouTube emotes. Combines all available providers and omits failed catalogs.'
+            parameters:
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List special emotes
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalEmotes' }
+                            examples:
+                                specials:
+                                    value:
+                                        emotes:
+                                            - id: '5747938'
+                                              name: collectiblesWaiting
+                                              image: https://files.kick.com/emotes/5747938/fullsize
+                                              owner: null
+                                              type: COLLECTIONS
+                                              animated: false
+                                              createdAt: '2026-06-29T04:15:59.000Z'
+                                              provider: kick
+                '304': { $ref: '#/components/responses/NotModified' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
+    /api/emote/special/{provider}:
+        get:
+            tags: [Emotes]
+            operationId: listProviderSpecialEmotes
+            summary: List special emotes from one provider
+            description: 'Empty for providers whose `supports.specialEmotes` is false in `/api/providers`.'
+            parameters:
+                - $ref: '#/components/parameters/provider'
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: List special emotes from one provider
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/GlobalEmotes' }
+                            examples:
+                                twitch:
+                                    value:
+                                        emotes:
+                                            - id: '303550178'
+                                              name: FallGuysFall
+                                              image: https://static-cdn.jtvnw.net/emoticons/v2/303550178/default/dark/3.0
+                                              owner: null
+                                              setId: '302177316'
+                                              animated: false
+                                              createdAt: '2020-09-04T18:55:36.982Z'
+                                              provider: twitch
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
 
     /api/emote/search:
         get:
@@ -1373,6 +1443,7 @@ components:
                     badge,
                     badgeUsers,
                     globalBadges,
+                    specialEmotes,
                     paint,
                     paintUsers,
                     globalPaints,
@@ -1386,6 +1457,7 @@ components:
                 badge: { type: boolean }
                 badgeUsers: { type: boolean }
                 globalBadges: { type: boolean }
+                specialEmotes: { type: boolean }
                 paint: { type: boolean }
                 paintUsers: { type: boolean }
                 globalPaints: { type: boolean }
@@ -1575,6 +1647,9 @@ components:
                 tier: { anyOf: [{ type: number }, { type: 'null' }] }
                 cost: { anyOf: [{ type: number }, { type: 'null' }] }
                 global: { type: boolean }
+                special:
+                    type: boolean
+                    description: 'True for special emotes, omitted otherwise.'
                 deleted: { type: boolean }
         Variant:
             type: object

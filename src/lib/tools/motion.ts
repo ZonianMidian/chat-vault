@@ -1,5 +1,6 @@
 import { prefersReducedMotion } from 'svelte/motion';
 import { scale, fade, fly } from 'svelte/transition';
+import { untrack, tick } from 'svelte';
 
 const POPOVER_MS = 160;
 const EXPAND_MS = 180;
@@ -8,6 +9,7 @@ const LEAVE_MS = 120;
 const POP_MS = 200;
 const SLIDE_MS = 220;
 const RISE_MS = 320;
+const GLIDE_MS = 200;
 const STAGGER_MS = 30;
 /** Matches the `stagger` CSS utility: the delay stops growing after six items */
 const MAX_STAGGER = 6;
@@ -68,6 +70,55 @@ export const rise = (node: Element, { index = 0 }: { index?: number } = {}) =>
 				easing: easeOut
 			})
 		: { duration: 0 };
+
+function onScreen(list: HTMLElement): Map<Element, DOMRect> {
+	const { children } = list;
+	let first = 0;
+	let end = children.length;
+	while (first < end) {
+		const middle = (first + end) >> 1;
+		if (children[middle].getBoundingClientRect().bottom < 0) first = middle + 1;
+		else end = middle;
+	}
+
+	const rects = new Map<Element, DOMRect>();
+	for (let index = first; index < children.length; index++) {
+		const rect = children[index].getBoundingClientRect();
+		if (rect.top > innerHeight) break;
+		rects.set(children[index], rect);
+	}
+	return rects;
+}
+
+/**
+ * Slides the items of a grid to their new place, called from `$effect.pre` when its items change.
+ * `animate:flip` measures every item, which blocks the page for seconds with thousands of them
+ */
+export function glide(list: HTMLElement): void {
+	if (!untrack(animated)) return;
+	const before = onScreen(list);
+
+	void tick().then(() => {
+		const moves = [...before].flatMap(([node, from]) => {
+			if (!node.isConnected) return [];
+			for (const animation of node.getAnimations()) {
+				if (animation.id === 'glide') animation.cancel();
+			}
+			const to = node.getBoundingClientRect();
+			const x = from.left - to.left;
+			const y = from.top - to.top;
+			return x || y ? [{ node, x, y }] : [];
+		});
+
+		for (const { node, x, y } of moves) {
+			node.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], {
+				id: 'glide',
+				duration: GLIDE_MS,
+				easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+			});
+		}
+	});
+}
 
 export const pop = (node: Element) =>
 	animated() ? scale(node, { start: 0.6, duration: POP_MS, easing: easeOut }) : { duration: 0 };

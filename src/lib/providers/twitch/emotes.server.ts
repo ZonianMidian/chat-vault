@@ -125,7 +125,10 @@ export async function getTwitchEmote(emoteId: string, ctx: EmoteContext): Promis
 	let userName;
 	let userId;
 	let ownerAvatar = data.ownerAvatar;
-	if (data.emoteSetID === '0' || (data.emoteType === 'GLOBALS' && !data.channelID)) {
+	if (
+		data.emoteSetID === '0' ||
+		(!data.channelID && (data.emoteType === 'GLOBALS' || ctx.special || ctx.removed))
+	) {
 		userName = 'Twitch';
 		userId = TWITCH_ID;
 		ownerAvatar = await twitchAvatar({ id: TWITCH_ID });

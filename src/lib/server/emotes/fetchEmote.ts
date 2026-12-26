@@ -3,8 +3,9 @@ import type { Emote } from '#lib/types/common.ts';
 
 import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
 import { getOrigins } from '#lib/server/sources/supibot/index.ts';
-import { globalRecords, isRemoved } from '../metadata/records';
+import { removedEmoteRecord } from '../metadata/records';
 import { RequestError } from '#lib/server/http.ts';
+import { findSpecialEmote } from './fetchSpecials';
 import { findGlobalEmote } from './fetchGlobals';
 import { getServerProvider } from '../providers';
 
@@ -24,15 +25,20 @@ export async function fetchEmote({ provider, id }: EmoteRef): Promise<Emote> {
 	const entry = getServerProvider(provider);
 	if (!entry) throw new RequestError(400, 'error.provider');
 
-	const [global, origins] = await Promise.all([
+	const [global, special, origins] = await Promise.all([
 		findGlobalEmote(id, provider),
+		findSpecialEmote(id, provider),
 		entry.origins?.context ? getOrigins() : []
 	]);
 
-	const record = global ? undefined : (await globalRecords('emotes', provider))?.[id];
-	const removed = record && isRemoved(record) ? record : null;
+	const removed = global || special ? null : await removedEmoteRecord(provider, id);
 
-	const emote = await entry.emote(id, { global, origins, removed });
+	const emote = await entry.emote(id, { global, special, origins, removed });
 	const setId = emote.setId ?? global?.setId;
-	return { ...emote, ...(setId && { setId }), ...(removed && { deleted: true }) };
+	return {
+		...emote,
+		...(setId && { setId }),
+		...(special && { special: true }),
+		...(removed && { deleted: true })
+	};
 }

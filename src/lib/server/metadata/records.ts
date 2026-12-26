@@ -35,8 +35,27 @@ export interface TrackedRecords {
 }
 
 const kinds = {
-	emotes: { name: 'emoteName', noun: 'emote', label: 'global emote', scope: 'Emote' },
-	badges: { name: 'badgeName', noun: 'badge', label: 'badge', scope: 'Badge' }
+	emotes: {
+		name: 'emoteName',
+		noun: 'emote',
+		label: 'global emote',
+		scope: 'Emote',
+		file: 'global-emote-dates'
+	},
+	badges: {
+		name: 'badgeName',
+		noun: 'badge',
+		label: 'badge',
+		scope: 'Badge',
+		file: 'global-badge-dates'
+	},
+	specials: {
+		name: 'emoteName',
+		noun: 'emote',
+		label: 'special emote',
+		scope: 'Emote',
+		file: 'special-emote-dates'
+	}
 } as const;
 
 const policy: CachePolicy = { ...policies.files, allowEmpty: true };
@@ -65,7 +84,7 @@ const sameState = (kind: RecordKind, a: GlobalRecord | undefined, b: GlobalRecor
 	a.image === b.image &&
 	isRemoved(a) === isRemoved(b);
 
-/** Every global item a provider has had, `null` when that kind is not recorded */
+/** Every global or special item a provider has had, `null` when that kind is not recorded */
 export async function globalRecords(
 	kind: RecordKind,
 	provider: string
@@ -99,12 +118,13 @@ async function removedRecords(kind: RecordKind, provider: string, live: Set<stri
 	);
 }
 
-/** The recorded emotes that are no longer in `live` */
-export async function removedEmotes(provider: string, live: Emotes[]): Promise<Emotes[]> {
-	const meta = getServerProvider(provider)?.meta;
-	const removed = await removedRecords('emotes', provider, new Set(live.map(({ id }) => id)));
+type EmoteKind = Exclude<RecordKind, 'badges'>;
 
-	return removed.flatMap(([id, record]) => {
+function recordedEmotes(provider: string, records: [string, GlobalRecord][]): Emotes[] {
+	const meta = getServerProvider(provider)?.meta;
+	const still = meta?.detectMotion?.includes('emote') ? undefined : false;
+
+	return records.flatMap(([id, record]) => {
 		const image = record.image === undefined ? meta?.emoteImage?.(id) : record.image;
 		if (!image || meta?.emoteIdScore?.(id) === 0) return [];
 
@@ -114,12 +134,55 @@ export async function removedEmotes(provider: string, live: Emotes[]): Promise<E
 			image,
 			owner: null,
 			provider,
-			animated: !!record.animated,
-			deleted: true,
+			animated: record.animated ?? still,
 			createdAt: record.addedAt,
-			deletedAt: record.removedAt
+			...(record.type && { type: record.type }),
+			...(record.setId && { setId: record.setId }),
+			...(isRemoved(record) && { deleted: true, deletedAt: record.removedAt })
 		};
 	});
+}
+
+/** Fills `animated` from the records, so the files of known emotes are not read */
+export async function withRecordedMotion(provider: string, emotes: Emotes[]): Promise<Emotes[]> {
+	const records = await globalRecords('emotes', provider);
+	if (!records) return emotes;
+	return emotes.map((emote) => ({
+		...emote,
+		animated: emote.animated ?? records[emote.id]?.animated
+	}));
+}
+
+/** The recorded emotes that are no longer in `live` */
+export const removedEmotes = async (
+	provider: string,
+	live: Emotes[],
+	kind: EmoteKind = 'emotes'
+): Promise<Emotes[]> =>
+	recordedEmotes(
+		provider,
+		await removedRecords(kind, provider, new Set(live.map(({ id }) => id)))
+	);
+
+/** The recorded emotes that are still available */
+export async function availableEmotes(provider: string, kind: EmoteKind): Promise<Emotes[]> {
+	const records = Object.entries((await globalRecords(kind, provider)) ?? {});
+	return recordedEmotes(
+		provider,
+		records.filter(([, record]) => !isRemoved(record))
+	);
+}
+
+/** The record of an emote that was global or special and no longer is */
+export async function removedEmoteRecord(
+	provider: string,
+	id: string
+): Promise<GlobalRecord | null> {
+	for (const kind of ['emotes', 'specials'] as const) {
+		const record = (await globalRecords(kind, provider))?.[id];
+		if (record && isRemoved(record)) return record;
+	}
+	return null;
 }
 
 /** The recorded badges that are no longer in `live` */
@@ -154,7 +217,8 @@ export function compareRecords(
 	live: RecordedItem[],
 	records: GlobalRecords,
 	pending: TrackedRecords['pending'],
-	now: Date
+	now: Date,
+	partial = false
 ): TrackedRecords {
 	const field = kinds[kind].name;
 	const date = now.toISOString();
@@ -162,9 +226,9 @@ export function compareRecords(
 	const result: TrackedRecords = { changes: {}, pending: {} };
 
 	const active = Object.keys(records).filter((id) => !isRemoved(records[id]));
-	const missing = active.filter((id) => !present.has(id));
+	const missing = partial ? [] : active.filter((id) => !present.has(id));
 	if (missing.length > active.length * MAX_MISSING)
-		throw new Error(`${missing.length} of ${active.length} global ${kind} are missing`);
+		throw new Error(`${missing.length} of ${active.length} ${kinds[kind].label}s are missing`);
 
 	const confirmed = (id: string, state: string | null): string | null => {
 		const seen = pending[id]?.state === state ? pending[id] : { since: date, state };
@@ -187,12 +251,15 @@ export function compareRecords(
 			continue;
 		}
 
+		const oldImage = record.image;
+		const redrawn = !!image && !!oldImage && oldImage !== image;
 		const history = [...(record.history ?? [])];
 		if (isRemoved(record)) {
 			history.push({ type: 'removed', date: record.removedAt }, { type: 'restored', date });
 			result.changes[id] = {
 				...record,
 				...current,
+				...(redrawn && { animated: undefined }),
 				removedAt: null,
 				removed: undefined,
 				history
@@ -201,8 +268,6 @@ export function compareRecords(
 		}
 
 		const oldName = record[field] ?? null;
-		const oldImage = record.image;
-		const redrawn = !!image && !!oldImage && oldImage !== image;
 		if (oldName === name && !redrawn) continue;
 
 		const since = confirmed(id, `${name}\n${image ?? ''}`);
@@ -210,7 +275,12 @@ export function compareRecords(
 		if (oldName !== name)
 			history.push({ type: 'renamed', date: since, from: oldName, to: name });
 		if (redrawn) history.push({ type: 'redrawn', date: since, from: oldImage, to: image });
-		result.changes[id] = { ...record, ...current, history };
+		result.changes[id] = {
+			...record,
+			...current,
+			...(redrawn && { animated: undefined }),
+			history
+		};
 	}
 
 	return result;
@@ -219,18 +289,22 @@ export function compareRecords(
 interface Live extends RecordedItem {
 	file: string;
 	animated?: boolean;
+	type?: string | null;
+	setId?: string;
 	/** Key in the remote dates */
 	dateKey: string;
 }
 
 async function liveItems(kind: RecordKind, entry: ServerEntry): Promise<Live[]> {
-	if (kind === 'emotes') {
-		return (await entry.globalEmotes()).map(({ id, name, image, animated }) => ({
+	if (kind !== 'badges') {
+		const emotes = await (kind === 'specials' ? entry.specialEmotes?.() : entry.globalEmotes());
+		return (emotes ?? []).map(({ id, name, image, animated, type, setId }) => ({
 			id,
 			name,
 			...(!entry.meta.emoteImage && { image }),
 			file: image,
 			animated,
+			...(kind === 'specials' && { type, setId }),
 			dateKey: id
 		}));
 	}
@@ -260,33 +334,48 @@ async function track(kind: RecordKind, entry: ServerEntry): Promise<TrackedRecor
 	);
 
 	const live = await liveItems(kind, entry);
+
 	const found = compareRecords(
 		kind,
 		live,
 		{ ...bundled, ...changes },
 		previous?.pending ?? {},
-		new Date()
+		new Date(),
+		dates?.partial?.includes(kind)
 	);
 
 	const added = live.filter(({ id }) => found.changes[id] && !bundled[id] && !changes[id]);
 	if (added.length) {
-		const remote = kind === 'emotes' ? dates?.globalEmotes : dates?.globalBadges;
+		const remote = { emotes: dates?.globalEmotes, badges: dates?.globalBadges, specials: null }[
+			kind
+		];
 		const index = await remote?.().catch(() => null);
 		await Promise.all(
-			added.map(async ({ id, file, animated, dateKey }) => {
+			added.map(async ({ id, type, setId, dateKey }) => {
 				const record = found.changes[id];
 				const uploaded =
-					(kind === 'emotes' && (await dates?.emoteAdded?.(id).catch(() => null))) ||
+					(kind !== 'badges' && (await dates?.emoteAdded?.(id).catch(() => null))) ||
 					index?.[dateKey];
 				if (uploaded && uploaded < record.addedAt!) record.addedAt = uploaded;
-				if (animated ?? (await imageAnimated(file))) record.animated = true;
+				if (type) record.type = type;
+				if (setId) record.setId = setId;
 				record.source = meta.name;
 			})
 		);
 	}
 
 	Object.assign(changes, found.changes);
-	const publish = kind === 'emotes' ? config.git.publishEmotes : config.git.publishBadges;
+	// New items and images, and the ones whose file could not be read before
+	await Promise.all(
+		live.map(async ({ id, file, animated }) => {
+			const record = changes[id];
+			if (!record || record.animated != null) return;
+			const motion = animated ?? (await imageAnimated(file));
+			if (motion != null) changes[id] = { ...record, animated: motion };
+		})
+	);
+
+	const publish = kind === 'badges' ? config.git.publishBadges : config.git.publishEmotes;
 	if (publish && Object.keys(changes).length) {
 		publishRecords(kind, provider, meta.name, changes).then(
 			(title) => title && log.info(scope, `Published "${title}"`),
@@ -298,7 +387,7 @@ async function track(kind: RecordKind, entry: ServerEntry): Promise<TrackedRecor
 	return { changes, pending: found.pending };
 }
 
-/** Compares a provider's global items with its records, at most every `maxAge` ms */
+/** Compares a provider's global or special items with its records, at most every `maxAge` ms */
 export const trackRecords = (kind: RecordKind, entry: ServerEntry, maxAge: number) =>
 	revalidate(cacheKey(kind, entry.id), policy, () => track(kind, entry), { maxAge });
 
@@ -326,7 +415,7 @@ export function recordsCommitMessage(
 	const describe = ({ type, name, from }: Change) =>
 		type === 'renamed' ? `${from} to ${name}` : name;
 	const label = `${kinds[kind].label}${changes.length === 1 ? '' : 's'}`;
-	const prefix = `${changes.some(({ type }) => type === 'added') ? 'feat' : 'chore'}(${kind}): `;
+	const prefix = `${changes.some(({ type }) => type === 'added') ? 'feat' : 'chore'}(${kinds[kind].noun}s): `;
 	const groups = changeTypes.flatMap((type) => {
 		const count = changes.filter((change) => change.type === type).length;
 		return count ? [{ type, count }] : [];
@@ -366,8 +455,8 @@ export function publishRecords(
 	changes: GlobalRecords,
 	cwd?: string
 ): Promise<string | null> {
-	const { name, noun } = kinds[kind];
-	const path = `src/lib/providers/${provider}/data/global-${noun}-dates.json`;
+	const { name, file: fileName } = kinds[kind];
+	const path = `src/lib/providers/${provider}/data/${fileName}.json`;
 
 	return publishJson(
 		[path],

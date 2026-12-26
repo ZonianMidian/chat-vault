@@ -8,7 +8,7 @@ Explores channels and chat content, such as emotes, badges and emote sets, acros
 - Search emotes across 7TV, BetterTTV, FrankerFaceZ and Twitch, or paste an emote link to open it.
 - Add `?hl=<language>` to any page to open it in that language, e.g. `/?hl=es`. The visitor's own language does not change.
 - Open `/emote/<provider>/<id>` to see an emote's images, owner, variants, origin and the channels that use it.
-- Browse global emotes at `/emote/global` and global badges at `/badge/global`.
+- Browse global emotes at `/emote/global`, special ones at `/emote/special` and global badges at `/badge/global`.
 - Search channels on Twitch, Kick and YouTube, or open `/channel/<platform>/<login>` to see a channel's profile and emotes from every provider.
 - Open `/set/<provider>/<id>` to see an emote set.
 - Emote and badge lists include upload dates and, where [PotatBotat](https://potat.app) tracks them, how often each emote is used in chat.
@@ -66,14 +66,14 @@ Omitted keys, at any depth, use the values in [example_config.json](example_conf
 | `cache.globalsMaxAge`  | Seconds global emote and badge lists may age before a background refresh. `0` turns it off.     |
 | `http.timeout`         | Upstream request timeout in milliseconds.                                                       |
 | `http.userAgent`       | `User-Agent` sent to upstream APIs. Empty keeps the default one.                                |
-| `git.publishEmotes`    | Commits global emotes that are added, removed or renamed and pushes them.                       |
+| `git.publishEmotes`    | Commits global and special emotes that are added, removed or renamed and pushes them.           |
 | `git.publishBadges`    | The same for Twitch and Kick global badges.                                                     |
 | `youtube.apiKey`       | Optional YouTube Data API v3 key, used when the keyless API fails.                              |
 | `youtube.invidious`    | Optional Invidious instance (domain or address) used as another fallback.                       |
 | `youtube.cookie`       | Optional `Cookie` header of a signed-in youtube.com session, for data YouTube hides from bots.  |
 | `auth.betterttv`       | Optional BetterTTV token. Shows the additional sets of its account and the channels it edits.   |
 | `twitch.clientId`      | Client-Id for Twitch GraphQL. The default one, from the Twitch website, works without a token.  |
-| `twitch.oauth`         | Optional OAuth token sent to Twitch GraphQL. Leave empty unless Twitch starts rejecting guests. |
+| `twitch.oauth`         | Optional OAuth token of that client ID. Without it the special emotes are just the bundled set. |
 | `log.level`            | Minimum log level (`debug`, `info`, `warn` or `error`). `debug` logs every upstream request.    |
 | `log.slowRequest`      | Milliseconds before an upstream request counts as slow.                                         |
 

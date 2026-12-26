@@ -1,3 +1,4 @@
+import { fetchAllSpecialEmotes } from './emotes/fetchSpecials';
 import { fetchAllGlobalBadges } from './badges/fetchGlobals';
 import { fetchAllGlobalEmotes } from './emotes/fetchGlobals';
 import { fetchAllGlobalPaints } from './paints/fetchPaints';
@@ -37,17 +38,20 @@ const newest = (entries: SitemapEntry[]): string | undefined =>
 
 /** Canonical, indexable pages only: never a redirect or a page that asks not to be indexed */
 export async function sitemapEntries(): Promise<SitemapEntry[]> {
-	const [emotes, badges, paints] = await Promise.all([
+	const [emotes, specials, badges, paints] = await Promise.all([
 		settle('Global emotes', fetchAllGlobalEmotes()),
+		settle('Special emotes', fetchAllSpecialEmotes()),
 		settle('Global badges', fetchAllGlobalBadges(createTranslator(defaultLocale))),
 		settle('Global paints', fetchAllGlobalPaints())
 	]);
 
-	const emotePages = emotes.map((item) => ({
-		path: itemPath('emote', item),
-		image: item.image,
-		lastmod: toLastmod(item.createdAt)
-	}));
+	const [emotePages, specialPages] = [emotes, specials].map((list) =>
+		list.map((item) => ({
+			path: itemPath('emote', item),
+			image: item.image,
+			lastmod: toLastmod(item.createdAt)
+		}))
+	);
 	const badgePages = badges.map((item) => ({
 		path: itemPath('badge', item),
 		image: item.image,
@@ -63,11 +67,13 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
 		{ path: '/api' },
 		{ path: '/emote' },
 		{ path: '/emote/global', lastmod: newest(emotePages) },
+		{ path: '/emote/special', lastmod: newest(specialPages) },
 		{ path: '/emote/search' },
 		{ path: '/badge/global', lastmod: newest(badgePages) },
 		{ path: '/paint/global', lastmod: newest(paintPages) },
 		{ path: '/channel/search' },
 		...emotePages,
+		...specialPages,
 		...badgePages,
 		...paintPages
 	];

@@ -12,7 +12,21 @@ interface Sample {
 	badges: BadgeSample[];
 }
 
-export async function readComments(videoId: string): Promise<Sample | null> {
+interface CommentSample extends Sample {
+	/** Emojis that load with the page but are not in the picker, so only their name brings them up */
+	hidden: unknown[];
+}
+
+export function hiddenEmojis(emojis: unknown[], header: unknown): unknown[] {
+	const listed = new Set(
+		[...descend(header, 'emojiPickerCategoryRenderer')].flatMap((category) =>
+			list(category, 'emojiIds')
+		)
+	);
+	return listed.size ? emojis.filter((emoji) => !listed.has(stringAt(emoji, 'emojiId'))) : [];
+}
+
+export async function readComments(videoId: string): Promise<CommentSample | null> {
 	const source = '[YouTube] Comments';
 
 	try {
@@ -38,7 +52,8 @@ export async function readComments(videoId: string): Promise<Sample | null> {
 				return url ? [[stringAt(author, 'sponsorBadgeA11y') ?? '', url]] : [];
 			}
 		);
-		return { emojis: list(header, 'customEmojis'), badges };
+		const emojis = list(header, 'customEmojis');
+		return { emojis, hidden: hiddenEmojis(emojis, header), badges };
 	} catch (err) {
 		log.debug('YouTube', `Could not read the comments of ${videoId}`, err);
 		return null;

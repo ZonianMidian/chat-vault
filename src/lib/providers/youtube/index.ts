@@ -7,6 +7,7 @@ export default defineProvider({
 	order: 1,
 	kind: 'platform',
 	aliases: ['yt'],
+	emoteImage: (id) => `https://yt3.ggpht.com/${id}=s48-c`,
 
 	channel: {
 		hosts: ['youtube.com', 'youtu.be'],

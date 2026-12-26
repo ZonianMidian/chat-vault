@@ -55,6 +55,9 @@
 		"emotes": {
 			"description": "Explora los emotes globales o busca un emote por nombre o enlace. Consulta sus imágenes, quién lo creó y qué canales lo usan."
 		},
+		"special_emotes": {
+			"description": "Explora los emotes especiales que se consiguen en eventos, drops, Hype Trains, Prime, Turbo y nuevos coleccionables, incluidos los retirados."
+		},
 		"emoteResults": "Busca emotes que coincidan con «{query}» en plataformas de streaming y extensiones de chat. Abre un emote para ver sus imágenes y quién lo creó.",
 		"channelResults": "Busca canales que coincidan con «{query}» en {providers}. Explora sus emotes, insignias y ventajas de suscripción.",
 		"api": {
@@ -169,6 +172,9 @@
 		"badge": "Insignias Globales",
 		"paint": "Pinturas Globales"
 	},
+	"special": {
+		"emote": "Emotes Especiales"
+	},
 	"search": {
 		"label": "Buscar",
 		"set": "Buscar conjuntos...",
@@ -222,7 +228,9 @@
 				"2fa": "Autenticación de Dos Factores",
 				"limited_time": "Tiempo Limitado",
 				"hype_train": "Tren del Hype",
-				"collections": "Colecciones"
+				"collections": "Colecciones",
+				"hidden": "Oculto",
+				"levels": "Niveles"
 			}
 		},
 		"variants": {

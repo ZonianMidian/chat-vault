@@ -23,6 +23,8 @@ export interface Emote {
 	tier?: number | null;
 	cost?: number | null;
 	global: boolean;
+	/** Unlocked by people, in the list of special emotes */
+	special?: boolean;
 	deleted: boolean;
 }
 
@@ -44,7 +46,7 @@ export interface Emotes {
 	uses?: number | null;
 	/** Channels that added it */
 	channelCount?: number | null;
-	/** No longer a global emote, only in global lists */
+	/** No longer a global or special emote, only in those lists */
 	deleted?: boolean;
 	deletedAt?: string | null;
 	/** Set of the provider that holds it, only in global lists */
@@ -336,6 +338,8 @@ export const typeLabels: Record<string, string> = {
 	MEMBERS: 'badge.youtube.member',
 	CHANNEL: 'channel.label',
 	GLOBALS: 'set.global',
+	HIDDEN: 'emote.info.type.hidden',
+	LEVELS: 'emote.info.type.levels',
 	PRIME: 'emote.info.type.prime',
 	TURBO: 'emote.info.type.turbo',
 	FLAIR: 'common.flair'

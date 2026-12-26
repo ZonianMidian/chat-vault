@@ -14,7 +14,7 @@ const MIN_FOLLOWERS = 100;
 export function isEmoteIndexable(emote: Emote, extras: Extras | null = null): boolean {
 	// Recoloured and flipped copies (`25_SG`) are variants listed in the page of their base emote
 	if (baseEmoteId(emote.provider, emote.id) !== emote.id) return false;
-	if (emote.global) return true;
+	if (emote.global || emote.special) return true;
 	if (emote.approved === false) return false;
 	// Its history is written nowhere else
 	if (extras?.origin.length) return true;

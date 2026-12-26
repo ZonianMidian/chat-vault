@@ -16,6 +16,7 @@ import {
 export const capabilityPolicies: Record<CachedCapability, CachePolicy> = {
 	emote: policies.entity,
 	globalEmotes: policies.globals,
+	specialEmotes: policies.specials,
 	set: policies.entity,
 	searchEmotes: policies.list,
 	emoteChannels: policies.list,
@@ -108,6 +109,7 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		...server,
 		emote: wrap('emote', server.emote, (id) => id)!,
 		globalEmotes: wrap('globalEmotes', server.globalEmotes, () => 'all')!,
+		specialEmotes: wrap('specialEmotes', server.specialEmotes, () => 'all'),
 		set: wrap('set', server.set, (id) => id),
 		searchEmotes: wrap('searchEmotes', server.searchEmotes, searchKey, (options) =>
 			options.query ? policies.list : policies.trending

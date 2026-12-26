@@ -1,5 +1,5 @@
+import type { Emotes, Paints } from '#lib/types/common.ts';
 import type { ImageKind } from '#lib/providers/types.ts';
-import type { Paints } from '#lib/types/common.ts';
 
 import { getProvider } from '#lib/providers/index.ts';
 import { policies, cached } from '../cache';
@@ -177,6 +177,10 @@ export function withImageMotion<T extends { image: string; animated?: boolean }>
 		)
 	);
 }
+
+/** Only for the providers that declare `emote` in `detectMotion`, the others send the flag */
+export const withEmoteMotion = async (provider: string, emotes: Emotes[]): Promise<Emotes[]> =>
+	getProvider(provider)?.detectMotion?.includes('emote') ? withImageMotion(emotes) : emotes;
 
 const bytes = (value: null | string | undefined): null | number => {
 	const count = Number(value);

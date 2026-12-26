@@ -106,6 +106,16 @@ describe('compareRecords', () => {
 		});
 	});
 
+	it('counts nothing as removed when the list is partial', () => {
+		const list = live({ '1': 'One', '7': 'Seven' });
+		const { changes, pending } = compareRecords('specials', list, records, {}, noon, true);
+
+		expect(pending).toEqual({});
+		expect(changes).toEqual({
+			'7': { emoteName: 'Seven', addedAt: noon.toISOString(), removedAt: null }
+		});
+	});
+
 	it('rejects a list that lost too many emotes', () => {
 		expect(() => compareRecords('emotes', live({ '1': 'One' }), records, {}, noon)).toThrow(
 			'missing'
@@ -146,6 +156,12 @@ it('names the emotes in the title while they fit', () => {
 		])
 	).toBe(
 		'feat(emotes): update Kick global emotes (1 added, 1 removed)\n\n- added: A\n- removed: B'
+	);
+});
+
+it('tells special emotes apart from the global ones', () => {
+	expect(recordsCommitMessage('specials', 'Twitch', [{ type: 'added', name: 'GoalHype' }])).toBe(
+		'feat(emotes): add new Twitch special emote GoalHype'
 	);
 });
 

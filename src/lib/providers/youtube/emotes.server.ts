@@ -13,36 +13,52 @@ import {
 import { membershipName, toBadgeList, toEmoteList, findPerks, toEmotes } from './perks.server';
 import { TAB_VIDEOS, listVideos, aired } from './videos.server';
 import { ProviderError, exists } from '#lib/server/http.ts';
+import SpecialDates from './data/special-emote-dates.json';
+import GlobalDates from './data/global-emote-dates.json';
 import { readComments } from './samples.server';
 import { log } from '#lib/server/logger.ts';
-import Globals from './data/globals.json';
+
+const specialType = (name: string): string =>
+	name.startsWith(':levels_') ? 'LEVELS' : 'LIMITED_TIME';
+
+function emoteType(ctx: EmoteContext, membership: boolean): string {
+	const { global, special, removed } = ctx;
+	if (global) return 'GLOBALS';
+	if (special) return special.type ?? specialType(special.name);
+	if (removed) return removed.type ?? 'GLOBALS';
+	return membership ? 'MEMBERS' : 'CHANNEL';
+}
 
 async function requireImage(source: string, url: string): Promise<void> {
 	if (!(await exists(url))) throw new ProviderError(source, 404);
 }
 
 export async function getYouTubeEmote(emoteId: string, ctx: EmoteContext): Promise<Emote> {
-	const { global } = ctx;
+	const { global, special, removed } = ctx;
+	const listed = global ?? special;
+	const official = !!listed || !!removed;
 
-	const perks = global ? null : await findPerks(emoteId);
+	const perks = official ? null : await findPerks(emoteId);
 	const known = perks?.emotes.find((emote) => emote.id === emoteId);
 
-	if (!global && !known) await requireImage('[YouTube] Emote', emoteImage(emoteId, 48));
+	if (!official && !known) await requireImage('[YouTube] Emote', emoteImage(emoteId, 48));
 
-	const owner = global ? youtubeOwner : known && perks ? perks.channel : null;
+	const owner = official ? youtubeOwner : known && perks ? perks.channel : null;
 
 	return {
 		id: emoteId.toString(),
-		name: global?.name ?? known?.name ?? '',
+		name: listed?.name ?? removed?.emoteName ?? known?.name ?? '',
 		provider: 'youtube',
 		tags: [],
 		artist: null,
 		owner,
-		images: [24, 48, 96].map((size) => emoteImage(emoteId, size)),
-		source: owner?.id && !global ? `${channelUrl(owner.id)}/join` : 'https://youtube.com',
+		images: removed?.image
+			? [removed.image]
+			: [24, 48, 96].map((size) => emoteImage(emoteId, size)),
+		source: owner?.id && !official ? `${channelUrl(owner.id)}/join` : 'https://youtube.com',
 		createdAt: null,
 		approved: true,
-		type: global ? 'GLOBALS' : known ? 'MEMBERS' : 'CHANNEL',
+		type: emoteType(ctx, !!known),
 		public: true,
 		animated: false,
 		global: !!global,
@@ -55,29 +71,50 @@ export async function getYouTubeEmote(emoteId: string, ctx: EmoteContext): Promi
 }
 
 function bundledGlobalEmotes(): Emotes[] {
-	return Globals.map((emoji) => ({
-		id: emoji.id.toString(),
-		name: emoji.name,
-		image: emoji.image,
-		owner: null,
-		provider: 'youtube',
-		animated: false
-	}));
+	const listed = Object.entries(GlobalDates).filter(([, { removedAt }]) => !removedAt);
+	return toEmoteList(listed.map(([id, { emoteName }]) => ({ id, name: emoteName })));
 }
 
-/** Throws when YouTube is unreachable, so the cache keeps serving the last list it read */
-export async function getYouTubeGlobalEmotes(): Promise<Emotes[]> {
+interface OfficialEmotes {
+	global: Emotes[];
+	hidden: Emotes[];
+}
+
+async function readOfficialEmotes(): Promise<OfficialEmotes | null> {
 	const videos = await listVideos(YOUTUBE_CHANNEL, TAB_VIDEOS);
 
 	for (const videoId of aired(videos).slice(0, COMMENT_VIDEOS)) {
 		const comments = await readComments(videoId);
 		const emotes = toEmoteList(toEmotes(comments?.emojis ?? [], GLOBAL_EMOJIS));
+		if (!emotes.length) continue;
 
-		if (emotes.length) return emotes;
+		const hidden = new Set(toEmotes(comments?.hidden ?? [], GLOBAL_EMOJIS).map(({ id }) => id));
+		const special = (id: string) => hidden.has(id) || id in SpecialDates;
+
+		return {
+			global: emotes.filter(({ id }) => !special(id)),
+			hidden: emotes
+				.filter(({ id }) => special(id))
+				.map((emote) => ({ ...emote, type: specialType(emote.name) }))
+		};
 	}
+	return null;
+}
+
+/** Throws when YouTube is unreachable, so the cache keeps serving the last list it read */
+export async function getYouTubeGlobalEmotes(): Promise<Emotes[]> {
+	const emotes = await readOfficialEmotes();
+	if (emotes) return emotes.global;
 
 	log.warn('YouTube', 'The global emojis were not listed, using the bundled copy');
 	return bundledGlobalEmotes();
+}
+
+/** The ones missing from the emoji picker, the records add the ones that come back every year */
+export async function getYouTubeSpecialEmotes(): Promise<Emotes[]> {
+	const emotes = await readOfficialEmotes();
+	if (!emotes) throw new ProviderError('[YouTube] Special Emotes', 502);
+	return emotes.hidden;
 }
 
 export async function getYouTubeBadge(badgeId: string, ctx: BadgeContext): Promise<Badge> {
