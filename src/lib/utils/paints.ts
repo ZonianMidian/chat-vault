@@ -1,3 +1,5 @@
+import { checkOpacity } from '#lib/tools/opaque-images.ts';
+
 export interface PaintMotion {
 	/** ms per loop, repeated forever */
 	duration: number;
@@ -55,10 +57,21 @@ export function motionKeyframes(styles: PaintStyle[]): string {
 	return [...rules].map(([name, frames]) => `@keyframes ${name}{${frames}}`).join('');
 }
 
+/** The name color, or none once Firefox knows that the paint's only image hides it */
+function baseColor({ image, layout }: PaintStyle, color: string): string {
+	const url = image.match(/^url\("([^"]+)"\)$/)?.[1];
+	const fills = !layout || layout.repeat === 'repeat' || layout.size === 'cover';
+	if (!url || !fills) return color;
+
+	const variable = `--opaque-${hash(url)}`;
+	checkOpacity(url, variable);
+	return `var(${variable}, ${color})`;
+}
+
 /** Inline style for `.paint-text`. `color` is the name color some paints blend with */
 export function paintCss(style: PaintStyle, color = 'var(--color-base-content)'): string {
 	const { image, filter, opacity, repeat, layout, motion, outline } = style;
-	const rules = [`--user-color: ${color}`, `background-color: ${color}`];
+	const rules = [`--user-color: ${color}`, `background-color: ${baseColor(style, color)}`];
 	const filters = [outline && `url(#${outlineId(outline)})`, filter].filter(Boolean);
 
 	if (image) rules.push(`background-image: ${image}`);
