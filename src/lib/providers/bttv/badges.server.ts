@@ -1,8 +1,8 @@
 import type { Channels, Badges } from '#lib/types/common.ts';
 import type { Translator } from '#lib/server/i18n.ts';
 
-import { getProBadges } from '#lib/server/sources/streamnook/index.ts';
-import { twitchUserPage } from '#lib/providers/twitch/users.server.ts';
+import { getBTTVBadgeUserIds, getBTTVProBadges } from '#lib/server/sources/lilb/index.ts';
+import { twitchUserPage, twitchIdPage } from '#lib/providers/twitch/users.server.ts';
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { policies, cached } from '#lib/server/cache.ts';
 import { getImageSizes } from '#lib/utils/images.ts';
@@ -59,13 +59,16 @@ const memberBadges = () => cached('source:bttv:badges', policies.globals, member
 
 export async function getBTTVBadgeUsers(id: string, page: number): Promise<Channels> {
 	const entry = (await memberBadges()).find(({ badge }) => badge.id === id);
-	if (!entry) throw new ProviderError('[BetterTTV] Member Badge', 404);
-	return twitchUserPage('ids', entry.ids, page);
+	if (entry) return twitchUserPage('ids', entry.ids, page);
+
+	const pro = await getBTTVProBadges();
+	if (!pro.some((badge) => badge.id === id)) throw new ProviderError('[BetterTTV] Badge', 404);
+	return twitchIdPage((...args) => getBTTVBadgeUserIds(id, ...args), page);
 }
 
 async function proBadges(i18n: Translator): Promise<Badges[]> {
-	const badges = await getProBadges();
-	return badges.map(({ id, url, tier }) => ({
+	const badges = await getBTTVProBadges();
+	return badges.map(({ id, tier, count }) => ({
 		id,
 		title: i18n.t('badge.bttv_pro', { tier }),
 		label: 'BetterTTV Pro',
@@ -74,7 +77,8 @@ async function proBadges(i18n: Translator): Promise<Badges[]> {
 		provider: 'bttv',
 		type: 'GLOBALS',
 		description: null,
-		image: url
+		image: `https://cdn.betterttv.net/badges/pro/${id}.webp`,
+		uses: count
 	}));
 }
 

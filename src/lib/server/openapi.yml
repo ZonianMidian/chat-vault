@@ -1435,7 +1435,7 @@ components:
                     description: 'Date from the provider, the badge ULID, the bundled date list or StreamDatabase.'
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners, 7TV owners counted by LilB, or Twitch chatters observed by PotatBotat.'
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners, 7TV and BetterTTV Pro owners counted by LilB, or Twitch chatters observed by PotatBotat.'
         User:
             type: object
             required: [username, source, platform]
@@ -1604,7 +1604,7 @@ components:
                 color: { type: string, description: 'Badge background color in hexadecimal.' }
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners or 7TV owners counted by LilB.'
+                    description: 'Users listed by BetterTTV or FrankerFaceZ, JilTV owners, or 7TV and BetterTTV Pro owners counted by LilB.'
                 description: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickAction: { anyOf: [{ type: string }, { type: 'null' }] }
                 clickURL: { anyOf: [{ type: string }, { type: 'null' }] }
@@ -1679,7 +1679,7 @@ components:
                 createdAt: { anyOf: [{ type: string, format: date-time }, { type: 'null' }] }
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'JilTV owners or 7TV owners counted by LilB. Missing when unknown.'
+                    description: 'JilTV owners, or 7TV and BetterTTV owners counted by LilB. Missing when unknown.'
         PaintDetail:
             type: object
             required: [provider, id, paint]
@@ -1705,7 +1705,7 @@ components:
                     description: 'Additional paint designers, excluding the owner.'
                 uses:
                     anyOf: [{ type: integer, minimum: 0 }, { type: 'null' }]
-                    description: 'JilTV owners or 7TV owners counted by LilB.'
+                    description: 'JilTV owners, or 7TV and BetterTTV owners counted by LilB.'
                 createdAt: { anyOf: [{ type: string }, { type: 'null' }] }
                 global: { type: boolean }
                 source: { type: 'null' }
