@@ -24,8 +24,30 @@ export type DateIndex = Record<string, string>;
 /** Times used, by emote ID, or by `setId/version` for badges */
 export type UsageCounts = Record<string, number>;
 
-/** Bundled dates by ID, for items the upstream does not date */
-export type LocalDates = Record<string, { addedAt: string | null; removedAt: string | null }>;
+export type RecordKind = 'emotes' | 'badges';
+
+/** Bundled data of a global emote or badge, kept after the provider removes it */
+export interface GlobalRecord {
+	emoteName?: string;
+	badgeName?: string | null;
+	/** The oldest known date */
+	addedAt: string | null;
+	/** The latest one, `null` while it is available */
+	removedAt: string | null;
+	/** Removed on an unknown date */
+	removed?: boolean;
+	animated?: boolean;
+	/** Needed when it can't be worked out from the ID, `null` when the file is gone */
+	image?: string | null;
+	source?: string;
+	history?: {
+		/** `renamed`, `redrawn`, `removed` or `restored` */
+		type: string;
+		date: string | null;
+		from?: string | null;
+		to?: string;
+	}[];
+}
 
 /** Dates and history of one emote or badge from an outside source */
 export interface ExtraInfo {
@@ -84,7 +106,12 @@ export interface ServerProvider {
 		badge?(badge: Badge, badgeId: string): Promise<ExtraInfo | null>;
 	};
 	dates?: {
-		local?: { emotes?: LocalDates; badges?: LocalDates };
+		/** Bundled records by ID, badges by `<id>~<version>` past version 1 */
+		local?: Partial<Record<RecordKind, Record<string, GlobalRecord>>>;
+		/** Kinds whose records list everything, so they are kept up to date with the global list */
+		track?: RecordKind[];
+		/** When a new global emote was uploaded. Default: `globalEmotes`, then when it was first seen */
+		emoteAdded?(id: string): Promise<string | null>;
 		globalEmotes?(): Promise<DateIndex>;
 		globalBadges?(): Promise<DateIndex>;
 		/** Set that holds the global emotes, it gets the `globalEmotes` dates */

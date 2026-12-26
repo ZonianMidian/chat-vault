@@ -76,7 +76,7 @@ describe('startRefresher', () => {
 
 		expect(after).toHaveBeenCalledTimes(1);
 		expect(log.warn).toHaveBeenCalledWith('Refresh', 'broken failed', expect.any(Error));
-		expect(log.info).toHaveBeenCalledWith('Refresh', 'Refreshed healthy');
+		expect(log.debug).toHaveBeenCalledWith('Refresh', 'Refreshed healthy');
 
 		jobs.mockImplementationOnce(() => {
 			throw new Error('no jobs');

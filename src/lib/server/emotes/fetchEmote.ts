@@ -3,6 +3,7 @@ import type { Emote } from '#lib/types/common.ts';
 
 import { resolveProvider, canonicalId } from '#lib/providers/index.ts';
 import { getOrigins } from '#lib/server/sources/supibot/index.ts';
+import { globalRecords, isRemoved } from '../metadata/records';
 import { RequestError } from '#lib/server/http.ts';
 import { findGlobalEmote } from './fetchGlobals';
 import { getServerProvider } from '../providers';
@@ -28,7 +29,10 @@ export async function fetchEmote({ provider, id }: EmoteRef): Promise<Emote> {
 		entry.origins?.context ? getOrigins() : []
 	]);
 
-	const emote = await entry.emote(id, { global, origins });
+	const record = global ? undefined : (await globalRecords('emotes', provider))?.[id];
+	const removed = record && isRemoved(record) ? record : null;
+
+	const emote = await entry.emote(id, { global, origins, removed });
 	const setId = emote.setId ?? global?.setId;
-	return setId ? { ...emote, setId } : emote;
+	return { ...emote, ...(setId && { setId }), ...(removed && { deleted: true }) };
 }

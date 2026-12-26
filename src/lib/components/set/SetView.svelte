@@ -39,7 +39,8 @@
 		name: (emote) => emote.name,
 		uses: (emote) => emote.uses,
 		channels: (emote) => emote.channelCount,
-		date: (emote) => emote.createdAt
+		date: (emote) => emote.createdAt,
+		id: (emote) => emote.id
 	};
 
 	let search = $state('');

@@ -22,6 +22,8 @@
 		"providers": "Providers",
 		"format": "Format",
 		"all": "All",
+		"active": "Active",
+		"removed": "Removed",
 		"animated": "Animated",
 		"static": "Static",
 		"personal": "Personal use",
@@ -302,6 +304,7 @@
 			"vip": "VIP",
 			"kick_founder22": "KICK Founder 22",
 			"kick_whale": "KICK Whale",
+			"kicks_gifter": "KICKs Gifter (Level {count})",
 			"early_follower": "Early Follower",
 			"Pioneer": "Pioneer",
 			"level": "Level {count}"

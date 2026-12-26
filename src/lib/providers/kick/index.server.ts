@@ -3,7 +3,9 @@ import { defineServerProvider } from '#lib/server/providers/types.ts';
 import { searchKickChannel, getKickChannel } from './channel.server';
 import { getKickGlobalBadges, getKickBadge } from './badges.server';
 import { getKickGlobalEmotes, getKickEmote } from './emotes.server';
-import BadgeDates from './data/badge-dates.json';
+import EmoteDates from './data/global-emote-dates.json';
+import BadgeDates from './data/global-badge-dates.json';
+import { emoteUploadDate } from './emotes.server';
 
 export default defineServerProvider({
 	emote: getKickEmote,
@@ -16,5 +18,9 @@ export default defineServerProvider({
 	searchChannels: searchKickChannel,
 	liveChannels: lurkologyLive('kick'),
 
-	dates: { local: { badges: BadgeDates } }
+	dates: {
+		local: { emotes: EmoteDates, badges: BadgeDates },
+		track: ['emotes'],
+		emoteAdded: emoteUploadDate
+	}
 });

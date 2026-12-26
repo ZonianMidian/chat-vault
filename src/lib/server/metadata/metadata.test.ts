@@ -38,23 +38,23 @@ describe('emote dates', () => {
 		const list = [
 			emote('ffz', '1', { createdAt: '2020-01-01T00:00:00.000Z' }),
 			emote('bttv', '54fa8f1401e468494b85b537'),
-			emote('twitch', '39'),
-			emote('twitch', '39_SG'),
+			emote('twitch', '41'),
+			emote('twitch', '41_SG'),
 			emote('twitch', 'emotesv2_new'),
 			emote('kick', 'emotesv2_new')
 		];
 
 		const [ffz, bttv, local, modified, remote, kick] = withEmoteDates(list, {
 			twitch: {
-				'39': '2001-01-01T00:00:00.000Z',
+				'41': '2001-01-01T00:00:00.000Z',
 				emotesv2_new: '2025-09-04T13:59:52.383Z'
 			}
 		});
 
 		expect(ffz).toBe(list[0]);
 		expect(bttv.createdAt).toBe('2015-03-07T05:39:32.000Z');
-		expect(local.createdAt).toBe('2012-12-19T23:00:00.000Z');
-		expect(modified.createdAt).toBe('2012-12-19T23:00:00.000Z');
+		expect(local.createdAt).toBe('2011-09-02T22:00:00.000Z');
+		expect(modified.createdAt).toBe('2011-09-02T22:00:00.000Z');
 		expect(remote.createdAt).toBe('2025-09-04T13:59:52.383Z');
 		expect(kick.createdAt).toBeUndefined();
 	});

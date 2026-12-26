@@ -1,0 +1,5049 @@
+{
+	"1": {
+		"emoteName": ":)",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"2": {
+		"emoteName": ":(",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"3": {
+		"emoteName": ":D",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"4": {
+		"emoteName": ">(",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"5": {
+		"emoteName": ":|",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"6": {
+		"emoteName": "O_o",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"7": {
+		"emoteName": "B)",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"8": {
+		"emoteName": ":O",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"9": {
+		"emoteName": "<3",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"10": {
+		"emoteName": ":/",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"11": {
+		"emoteName": ";)",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"12": {
+		"emoteName": ":P",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"13": {
+		"emoteName": ";P",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"14": {
+		"emoteName": "R)",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"15": {
+		"emoteName": "JKanStyle",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"16": {
+		"emoteName": "OptimizePrime",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"17": {
+		"emoteName": "StoneLightning",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"18": {
+		"emoteName": "TheRinger",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"19": {
+		"emoteName": "PazPazowitz",
+		"addedAt": null,
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Chat Logs"
+	},
+	"20": {
+		"emoteName": "EagleEye",
+		"addedAt": null,
+		"removedAt": "2017-07-09T02:24:14.000Z",
+		"source": "Supibot"
+	},
+	"21": {
+		"emoteName": "CougarHunt",
+		"addedAt": null,
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Chat Logs"
+	},
+	"22": {
+		"emoteName": "RedCoat",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"23": {
+		"emoteName": "BrokeBack",
+		"addedAt": null,
+		"removedAt": "2013-11-07T21:19:46.000Z",
+		"source": "Twitch"
+	},
+	"24": {
+		"emoteName": "BionicBunion",
+		"addedAt": null,
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Chat Logs"
+	},
+	"25": {
+		"emoteName": "Kappa",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2025-11-14T18:16:50.852Z"
+			},
+			{
+				"type": "restored",
+				"date": "2025-11-15T18:01:14.714Z"
+			}
+		]
+	},
+	"26": {
+		"emoteName": "JonCarnage",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"27": {
+		"emoteName": "PicoMause",
+		"addedAt": null,
+		"removedAt": "2016-07-05T16:47:39.000Z",
+		"source": "Chat Logs"
+	},
+	"28": {
+		"emoteName": "MrDestructoid",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"29": {
+		"emoteName": "MVGame",
+		"addedAt": null,
+		"removedAt": "2017-01-19T22:28:09.000Z",
+		"source": "Twitch"
+	},
+	"30": {
+		"emoteName": "BCWarrior",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"31": {
+		"emoteName": "SuperVinlin",
+		"addedAt": null,
+		"removedAt": "2016-10-12T02:13:32.000Z",
+		"source": "Twitch"
+	},
+	"32": {
+		"emoteName": "GingerPower",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"33": {
+		"emoteName": "DansGame",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"34": {
+		"emoteName": "SwiftRage",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"35": {
+		"emoteName": "BrainSlug",
+		"addedAt": null,
+		"removedAt": "2013-04-13T21:26:23.000Z",
+		"source": "Supibot"
+	},
+	"36": {
+		"emoteName": "PJSalt",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"37": {
+		"emoteName": "StrawBeary",
+		"addedAt": null,
+		"removedAt": "2016-09-22T00:33:48.000Z",
+		"source": "Twitch"
+	},
+	"38": {
+		"emoteName": "BlargNaut",
+		"addedAt": null,
+		"removedAt": "2016-09-20T23:23:44.000Z",
+		"source": "Twitch"
+	},
+	"39": {
+		"emoteName": "FreakinStinkin",
+		"addedAt": null,
+		"removedAt": "2016-10-07T20:53:56.000Z",
+		"source": "Twitch"
+	},
+	"40": {
+		"emoteName": "KevinTurtle",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"41": {
+		"emoteName": "Kreygasm",
+		"addedAt": "2011-09-02T22:00:00.000Z",
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"42": {
+		"emoteName": "FPSMarksman",
+		"addedAt": null,
+		"removedAt": "2017-01-03T23:42:32.000Z",
+		"source": "Supibot"
+	},
+	"43": {
+		"emoteName": "SoBayed",
+		"addedAt": null,
+		"removedAt": "2013-08-23T22:05:46.000Z",
+		"source": "Twitch"
+	},
+	"44": {
+		"emoteName": "NoNoSpot",
+		"addedAt": null,
+		"removedAt": "2017-01-03T23:42:32.000Z",
+		"source": "Supibot"
+	},
+	"45": {
+		"emoteName": "NinjaTroll",
+		"addedAt": null,
+		"removedAt": "2017-01-03T23:42:32.000Z",
+		"source": "Supibot"
+	},
+	"46": {
+		"emoteName": "SSSsss",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"47": {
+		"emoteName": "PunchTrees",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"48": {
+		"emoteName": "FunRun",
+		"addedAt": null,
+		"removedAt": "2018-11-12T11:52:11.000Z",
+		"source": "Supibot",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2014-11-21T01:14:12.000Z",
+				"from": "TehFunrun",
+				"to": "FunRun"
+			}
+		]
+	},
+	"49": {
+		"emoteName": "UleetBackup",
+		"addedAt": null,
+		"removedAt": "2017-01-03T23:42:32.000Z",
+		"source": "Supibot"
+	},
+	"50": {
+		"emoteName": "ArsonNoSexy",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"51": {
+		"emoteName": "SMSkull",
+		"addedAt": null,
+		"removedAt": "2016-09-28T18:47:31.000Z",
+		"source": "Chat Logs"
+	},
+	"52": {
+		"emoteName": "SMOrc",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"53": {
+		"emoteName": ":-?D",
+		"addedAt": null,
+		"removedAt": null,
+		"removed": true,
+		"source": "Twitch"
+	},
+	"54": {
+		"emoteName": "^;-?P",
+		"addedAt": null,
+		"removedAt": null,
+		"removed": true,
+		"source": "Twitch"
+	},
+	"55": {
+		"emoteName": "^:-?P",
+		"addedAt": null,
+		"removedAt": null,
+		"removed": true,
+		"source": "Twitch"
+	},
+	"65": {
+		"emoteName": "FrankerZ",
+		"addedAt": "2012-01-30T23:00:00.000Z",
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"66": {
+		"emoteName": "OneHand",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"67": {
+		"emoteName": "TinyFace",
+		"addedAt": null,
+		"removedAt": "2016-08-25T00:57:28.000Z",
+		"source": "Twitch"
+	},
+	"68": {
+		"emoteName": "HassanChop",
+		"addedAt": null,
+		"removedAt": "2020-09-04T10:32:21.000Z",
+		"image": "/images/emote/twitch/68_3x.png",
+		"source": "Emote Tracker"
+	},
+	"69": {
+		"emoteName": "BloodTrail",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"70": {
+		"emoteName": "TheTarFu",
+		"addedAt": null,
+		"removedAt": "2016-08-26T19:40:19.000Z",
+		"source": "Twitch"
+	},
+	"71": {
+		"emoteName": "UnSane",
+		"addedAt": null,
+		"removedAt": "2016-08-30T19:21:54.000Z",
+		"source": "Twitch"
+	},
+	"72": {
+		"emoteName": "EvilFetus",
+		"addedAt": null,
+		"removedAt": "2016-03-08T17:02:13.000Z",
+		"source": "Supibot"
+	},
+	"73": {
+		"emoteName": "DBstyle",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"74": {
+		"emoteName": "AsianGlow",
+		"addedAt": null,
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"86": {
+		"emoteName": "BibleThump",
+		"addedAt": null,
+		"removedAt": "2024-10-01T00:05:00.933Z",
+		"image": "/images/emote/twitch/86_3x.png",
+		"source": "Susgeebot"
+	},
+	"87": {
+		"emoteName": "ShazBotstix",
+		"addedAt": "2012-03-10T00:47:33.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"88": {
+		"emoteName": "PogChamp",
+		"addedAt": "2012-03-10T00:50:48.000Z",
+		"removedAt": "2021-01-07T02:12:32.000Z",
+		"image": "/images/emote/twitch/88_3x.png",
+		"source": "Emote Tracker"
+	},
+	"90": {
+		"emoteName": "Jebaited",
+		"addedAt": "2012-03-10T00:52:05.000Z",
+		"removedAt": "2016-09-21T20:08:30.000Z",
+		"source": "Twitch"
+	},
+	"91": {
+		"emoteName": "OMGScoots",
+		"addedAt": "2012-03-10T00:52:38.000Z",
+		"removedAt": "2017-02-16T23:12:01.000Z",
+		"source": "Twitch"
+	},
+	"92": {
+		"emoteName": "PMSTwin",
+		"addedAt": "2012-03-15T22:41:03.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"166": {
+		"emoteName": "Volcania",
+		"addedAt": "2012-06-29T22:52:57.000Z",
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Twitch"
+	},
+	"167": {
+		"emoteName": "WinWaker",
+		"addedAt": "2012-06-29T22:53:40.000Z",
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Twitch"
+	},
+	"168": {
+		"emoteName": "FuzzyOtterOO",
+		"addedAt": "2012-06-29T22:55:24.000Z",
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Twitch"
+	},
+	"169": {
+		"emoteName": "ItsBoshyTime",
+		"addedAt": "2012-06-29T22:56:10.000Z",
+		"removedAt": "2016-12-13T20:55:20.000Z",
+		"source": "Twitch"
+	},
+	"170": {
+		"emoteName": "DatSheffy",
+		"addedAt": "2012-06-29T22:57:04.000Z",
+		"removedAt": "2016-08-29T23:29:36.000Z",
+		"source": "Twitch"
+	},
+	"171": {
+		"emoteName": "TriHard",
+		"addedAt": "2012-06-29T22:57:30.000Z",
+		"removedAt": "2016-10-18T00:11:26.000Z",
+		"source": "Twitch"
+	},
+	"243": {
+		"emoteName": "BORT",
+		"addedAt": "2012-10-03T22:54:40.000Z",
+		"removedAt": "2016-11-17T19:02:53.000Z",
+		"source": "Twitch"
+	},
+	"244": {
+		"emoteName": "FUNgineer",
+		"addedAt": "2012-10-03T22:55:07.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"245": {
+		"emoteName": "ResidentSleeper",
+		"addedAt": "2012-10-03T22:55:50.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"354": {
+		"emoteName": "4Head",
+		"addedAt": "2012-12-13T19:50:40.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"355": {
+		"emoteName": "SoonerLater",
+		"addedAt": "2012-12-13T19:51:15.000Z",
+		"removedAt": "2016-12-18T06:05:37.000Z",
+		"source": "Twitch"
+	},
+	"356": {
+		"emoteName": "OpieOP",
+		"addedAt": "2012-12-13T19:51:35.000Z",
+		"removedAt": "2016-06-01T01:42:08.000Z",
+		"source": "Twitch"
+	},
+	"357": {
+		"emoteName": "HotPokket",
+		"addedAt": "2012-12-13T19:52:00.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"358": {
+		"emoteName": "Poooound",
+		"addedAt": "2012-12-13T19:54:19.000Z",
+		"removedAt": "2016-10-07T01:36:52.000Z",
+		"source": "Twitch"
+	},
+	"359": {
+		"emoteName": "TooSpicy",
+		"addedAt": "2012-12-13T19:54:38.000Z",
+		"removedAt": "2016-09-21T21:23:30.000Z",
+		"source": "Twitch"
+	},
+	"360": {
+		"emoteName": "FailFish",
+		"addedAt": "2012-12-13T19:55:00.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"361": {
+		"emoteName": "RuleFive",
+		"addedAt": "2012-12-13T19:55:27.000Z",
+		"removedAt": "2016-07-22T19:52:33.000Z",
+		"source": "Twitch"
+	},
+	"881": {
+		"emoteName": "BrainSlug",
+		"addedAt": "2013-04-13T21:26:23.000Z",
+		"removedAt": "2016-09-25T13:46:15.000Z",
+		"source": "Twitch"
+	},
+	"973": {
+		"emoteName": "DAESuppy",
+		"addedAt": "2013-05-31T01:47:53.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1896": {
+		"emoteName": "WholeWheat",
+		"addedAt": "2013-08-23T21:57:01.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1897": {
+		"emoteName": "WTRuck",
+		"addedAt": "2013-08-23T21:59:43.000Z",
+		"removedAt": "2016-09-21T21:45:21.000Z",
+		"source": "Twitch"
+	},
+	"1898": {
+		"emoteName": "ThunBeast",
+		"addedAt": "2013-08-23T22:00:12.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1899": {
+		"emoteName": "TF2John",
+		"addedAt": "2013-08-23T22:00:27.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1900": {
+		"emoteName": "RalpherZ",
+		"addedAt": "2013-08-23T22:00:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1901": {
+		"emoteName": "Kippa",
+		"addedAt": "2013-08-23T22:01:06.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1902": {
+		"emoteName": "Keepo",
+		"addedAt": "2013-08-23T22:01:21.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1903": {
+		"emoteName": "DogFace",
+		"addedAt": "2013-08-23T22:01:33.000Z",
+		"removedAt": "2016-09-21T20:08:02.000Z",
+		"source": "Twitch"
+	},
+	"1904": {
+		"emoteName": "BigBrother",
+		"addedAt": "2013-08-23T22:01:53.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"1905": {
+		"emoteName": "BatChest",
+		"addedAt": "2013-08-23T22:04:48.000Z",
+		"removedAt": "2016-09-25T13:58:11.000Z",
+		"source": "Twitch"
+	},
+	"1906": {
+		"emoteName": "SoBayed",
+		"addedAt": "2013-08-23T22:05:46.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"3412": {
+		"emoteName": "PeoplesChamp",
+		"addedAt": "2013-10-18T18:44:48.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"3632": {
+		"emoteName": "GrammarKing",
+		"addedAt": "2013-10-24T20:54:00.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"3665": {
+		"emoteName": "NightLight",
+		"addedAt": "2013-10-25T18:50:15.000Z",
+		"removedAt": "2013-11-24T05:46:39.000Z",
+		"source": "Twitch"
+	},
+	"3666": {
+		"emoteName": "UncleNox",
+		"addedAt": "2013-10-25T18:50:51.000Z",
+		"removedAt": "2016-09-21T22:33:52.000Z",
+		"source": "Twitch"
+	},
+	"3668": {
+		"emoteName": "PanicVis",
+		"addedAt": "2013-10-25T19:53:37.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"3792": {
+		"emoteName": "ANELE",
+		"addedAt": "2013-10-30T23:49:42.000Z",
+		"removedAt": null,
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2014-11-25T23:00:00.000Z",
+				"from": "aneleanele",
+				"to": "ANELE"
+			}
+		]
+	},
+	"4057": {
+		"emoteName": "BrokeBack",
+		"addedAt": "2013-11-07T21:19:46.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"4240": {
+		"emoteName": "PipeHype",
+		"addedAt": "2013-11-13T23:15:18.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"4337": {
+		"emoteName": "YouWHY",
+		"addedAt": "2013-11-17T05:38:21.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"4338": {
+		"emoteName": "RitzMitz",
+		"addedAt": "2013-11-17T05:38:47.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"4339": {
+		"emoteName": "EleGiggle",
+		"addedAt": "2013-11-17T05:39:07.000Z",
+		"removedAt": "2024-12-20T17:28:00.359Z",
+		"source": "Twitch"
+	},
+	"5248": {
+		"emoteName": "KZassault",
+		"addedAt": "2013-12-17T20:06:29.000Z",
+		"removedAt": "2015-03-04T18:01:45.000Z",
+		"source": "Twitch"
+	},
+	"5249": {
+		"emoteName": "KZcover",
+		"addedAt": "2013-12-17T20:06:47.000Z",
+		"removedAt": "2015-03-04T18:01:45.000Z",
+		"source": "Twitch"
+	},
+	"5250": {
+		"emoteName": "KZguerilla",
+		"addedAt": "2013-12-17T20:06:59.000Z",
+		"removedAt": "2015-03-04T18:01:45.000Z",
+		"source": "Twitch"
+	},
+	"5251": {
+		"emoteName": "KZhelghast",
+		"addedAt": "2013-12-17T20:07:14.000Z",
+		"removedAt": "2015-03-04T18:01:45.000Z",
+		"source": "Twitch"
+	},
+	"5252": {
+		"emoteName": "KZowl",
+		"addedAt": "2013-12-17T20:07:24.000Z",
+		"removedAt": "2015-03-04T18:01:45.000Z",
+		"source": "Twitch"
+	},
+	"5253": {
+		"emoteName": "KZskull",
+		"addedAt": "2013-12-17T20:07:36.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"7427": {
+		"emoteName": "TheThing",
+		"addedAt": "2014-02-03T20:39:40.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"9800": {
+		"emoteName": "AtIvy",
+		"addedAt": "2014-03-14T02:26:26.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9801": {
+		"emoteName": "AtWW",
+		"addedAt": "2014-03-14T02:26:26.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9802": {
+		"emoteName": "GasJoker",
+		"addedAt": "2014-03-14T02:26:26.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9803": {
+		"emoteName": "KAPOW",
+		"addedAt": "2014-03-14T02:26:37.000Z",
+		"removedAt": "2016-12-14T01:52:46.000Z",
+		"source": "Twitch"
+	},
+	"9804": {
+		"emoteName": "MechaSupes",
+		"addedAt": "2014-03-14T02:26:50.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9805": {
+		"emoteName": "NightBat",
+		"addedAt": "2014-03-14T02:27:08.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9806": {
+		"emoteName": "shazamicon",
+		"addedAt": "2014-03-14T02:26:26.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9807": {
+		"emoteName": "Shazam",
+		"addedAt": "2014-03-14T02:27:36.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9808": {
+		"emoteName": "PJHarley",
+		"addedAt": "2014-03-14T02:27:50.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"9809": {
+		"emoteName": "AtGL",
+		"addedAt": "2014-03-14T02:26:26.000Z",
+		"removedAt": "2016-01-21T03:14:04.000Z",
+		"source": "Twitch"
+	},
+	"13084": {
+		"emoteName": "noScope420",
+		"addedAt": "2014-05-12T22:02:11.000Z",
+		"removedAt": "2015-07-07T06:10:51.000Z",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "renamed",
+				"date": null,
+				"from": "noScope420",
+				"to": "noScope"
+			},
+			{
+				"type": "renamed",
+				"date": "2015-04-08T03:57:05.000Z",
+				"from": "noScope",
+				"to": "noScope420"
+			}
+		]
+	},
+	"14706": {
+		"emoteName": "SriHead",
+		"addedAt": "2014-06-05T22:33:35.000Z",
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Twitch"
+	},
+	"20225": {
+		"emoteName": "HassaanChop",
+		"addedAt": "2014-08-06T07:12:47.000Z",
+		"removedAt": null,
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2015-04-01T18:13:03.000Z",
+				"from": "HassaanChop",
+				"to": "DatHass"
+			},
+			{
+				"type": "renamed",
+				"date": "2016-01-28T20:41:29.000Z",
+				"from": "DatHass",
+				"to": "HassaanChop"
+			}
+		]
+	},
+	"22639": {
+		"emoteName": "BabyRage",
+		"addedAt": "2014-08-29T23:13:13.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"22998": {
+		"emoteName": "panicBasket",
+		"addedAt": "2014-09-03T15:04:03.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"27301": {
+		"emoteName": "HumbleLife",
+		"addedAt": "2014-10-18T00:23:16.000Z",
+		"removedAt": "2015-04-16T22:27:40.000Z",
+		"source": "Twitch"
+	},
+	"27509": {
+		"emoteName": "PermaSmug",
+		"addedAt": "2014-10-20T22:06:30.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"27602": {
+		"emoteName": "BuddhaBar",
+		"addedAt": "2014-10-21T22:21:30.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"27679": {
+		"emoteName": "RaccAttack",
+		"addedAt": "2014-10-22T21:28:16.000Z",
+		"removedAt": "2016-09-21T23:46:30.000Z",
+		"source": "Twitch"
+	},
+	"27903": {
+		"emoteName": "ShibeZ",
+		"addedAt": "2014-10-24T20:51:57.000Z",
+		"removedAt": "2016-07-02T11:25:31.000Z",
+		"source": "Twitch"
+	},
+	"28087": {
+		"emoteName": "WutFace",
+		"addedAt": "2014-10-27T17:43:44.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"28328": {
+		"emoteName": "PRChase",
+		"addedAt": "2014-10-30T16:42:46.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"29695": {
+		"emoteName": "DendiFaceold",
+		"addedAt": "2014-11-18T00:03:21.000Z",
+		"removedAt": "2015-05-02T07:27:02.000Z",
+		"source": "Twitch"
+	},
+	"30134": {
+		"emoteName": "Mau5",
+		"addedAt": "2014-11-24T05:30:51.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"30252": {
+		"emoteName": "PuppeyFace",
+		"addedAt": "2014-11-25T20:08:20.000Z",
+		"removedAt": "2015-05-02T07:27:02.000Z",
+		"source": "Twitch"
+	},
+	"30259": {
+		"emoteName": "HeyGuys",
+		"addedAt": "2014-11-25T21:06:48.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"30260": {
+		"emoteName": "FlowerPower",
+		"addedAt": "2014-11-25T21:07:38.000Z",
+		"removedAt": "2015-01-15T03:11:43.000Z",
+		"source": "Twitch"
+	},
+	"32035": {
+		"emoteName": "AthenaPMS",
+		"addedAt": "2014-12-15T23:31:47.000Z",
+		"removedAt": "2016-11-17T19:02:53.000Z",
+		"source": "Twitch"
+	},
+	"34875": {
+		"emoteName": "NotATK",
+		"addedAt": "2015-01-15T03:11:43.000Z",
+		"removedAt": null,
+		"source": "TwitchEmotes"
+	},
+	"35063": {
+		"emoteName": "mcaT",
+		"addedAt": "2015-01-19T15:36:28.000Z",
+		"removedAt": null,
+		"source": "TwitchEmotes"
+	},
+	"38436": {
+		"emoteName": "TTours",
+		"addedAt": "2015-02-11T23:00:00.000Z",
+		"removedAt": null,
+		"source": "Supibot"
+	},
+	"38586": {
+		"emoteName": "PraiseIt",
+		"addedAt": "2015-02-14T12:29:12.000Z",
+		"removedAt": null,
+		"source": "TwitchEmotes"
+	},
+	"40863": {
+		"emoteName": "tbQuesarito",
+		"addedAt": "2015-03-04T18:01:45.000Z",
+		"removedAt": "2015-07-05T21:56:35.000Z",
+		"image": null,
+		"source": "TwitchEmotes"
+	},
+	"40864": {
+		"emoteName": "tbSpicy",
+		"addedAt": "2015-03-04T18:01:45.000Z",
+		"removedAt": "2015-07-05T21:56:35.000Z",
+		"image": null,
+		"source": "TwitchEmotes"
+	},
+	"40871": {
+		"emoteName": "tbSriracha",
+		"addedAt": "2015-03-04T18:01:45.000Z",
+		"removedAt": "2015-07-05T21:56:35.000Z",
+		"image": null,
+		"source": "TwitchEmotes"
+	},
+	"44498": {
+		"emoteName": "tbChickenBiscuit",
+		"addedAt": "2015-03-24T14:57:11.000Z",
+		"removedAt": "2015-07-05T21:56:35.000Z",
+		"image": null,
+		"source": "Chat Logs"
+	},
+	"44499": {
+		"emoteName": "tbBaconBiscuit",
+		"addedAt": "2015-03-24T14:57:11.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"44500": {
+		"emoteName": "tbSausageBiscuit",
+		"addedAt": "2015-03-24T14:57:11.000Z",
+		"removedAt": "2015-07-05T21:56:35.000Z",
+		"image": null,
+		"source": "Chat Logs"
+	},
+	"45403": {
+		"emoteName": "Kappa",
+		"addedAt": "2015-04-01T18:13:00.000Z",
+		"removedAt": "2015-04-03T16:53:17.000Z",
+		"source": "TwitchEmotes"
+	},
+	"46248": {
+		"emoteName": "deIlluminati",
+		"addedAt": "2015-04-08T17:43:00.000Z",
+		"removedAt": "2017-01-31T21:44:32.000Z",
+		"source": "Chat Logs"
+	},
+	"46249": {
+		"emoteName": "deExcite",
+		"addedAt": "2015-04-08T17:45:05.000Z",
+		"removedAt": "2016-08-27T12:08:00.000Z",
+		"source": "Chat Logs"
+	},
+	"46250": {
+		"emoteName": "deShade",
+		"addedAt": "2015-04-08T17:52:16.000Z",
+		"removedAt": "2015-07-06T15:42:36.000Z",
+		"image": null,
+		"source": "Chat Logs"
+	},
+	"46881": {
+		"emoteName": "HumbleLife",
+		"addedAt": "2015-04-16T22:27:40.000Z",
+		"removedAt": "2020-06-01T23:00:03.000Z",
+		"source": "TwitchEmotes"
+	},
+	"47005": {
+		"emoteName": "OSbeaver",
+		"addedAt": "2015-04-15T11:25:35.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47007": {
+		"emoteName": "OSdeo",
+		"addedAt": "2015-04-15T11:25:35.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47008": {
+		"emoteName": "OSfrog",
+		"addedAt": "2015-04-15T11:02:39.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47010": {
+		"emoteName": "OSkomodo",
+		"addedAt": "2015-04-15T11:02:39.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47011": {
+		"emoteName": "OSsloth",
+		"addedAt": "2015-04-15T11:02:39.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47302": {
+		"emoteName": "OSrob",
+		"addedAt": "2015-04-17T18:23:47.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"47331": {
+		"emoteName": "KeydFace",
+		"addedAt": "2015-04-18T00:08:00.000Z",
+		"removedAt": "2015-04-21T00:30:28.000Z",
+		"source": "Chat Logs"
+	},
+	"47420": {
+		"emoteName": "OSbury",
+		"addedAt": "2015-04-17T18:23:47.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"49106": {
+		"emoteName": "CorgiDerp",
+		"addedAt": "2015-05-05T11:02:34.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"50901": {
+		"emoteName": "TheKing",
+		"addedAt": "2015-05-20T21:34:42.000Z",
+		"removedAt": "2016-02-13T20:51:00.000Z",
+		"source": "Chat Logs"
+	},
+	"51768": {
+		"emoteName": "Fsociety",
+		"addedAt": "2015-05-27T11:17:31.000Z",
+		"removedAt": "2015-07-10T13:47:18.000Z",
+		"source": "Chat Logs"
+	},
+	"51769": {
+		"emoteName": "MrRobot",
+		"addedAt": "2015-05-27T11:16:45.000Z",
+		"removedAt": "2015-07-10T13:47:18.000Z",
+		"source": "Chat Logs"
+	},
+	"51785": {
+		"emoteName": "HelloFriend",
+		"addedAt": "2015-05-27T11:15:34.000Z",
+		"removedAt": "2015-07-10T13:47:18.000Z",
+		"source": "Chat Logs"
+	},
+	"51838": {
+		"emoteName": "ArgieB8",
+		"addedAt": "2015-05-27T21:09:11.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"52492": {
+		"emoteName": "ShadyLulu",
+		"addedAt": "2015-06-02T19:46:29.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"54089": {
+		"emoteName": "DOOMGuy",
+		"addedAt": "2015-06-14T21:28:01.000Z",
+		"removedAt": "2016-09-27T01:12:21.000Z",
+		"source": "Chat Logs"
+	},
+	"54090": {
+		"emoteName": "VaultBoy",
+		"addedAt": "2015-06-14T21:23:32.000Z",
+		"removedAt": "2016-09-27T01:12:21.000Z",
+		"source": "Chat Logs"
+	},
+	"54091": {
+		"emoteName": "Phines",
+		"addedAt": "2015-06-15T11:24:49.000Z",
+		"removedAt": "2015-07-10T13:47:18.000Z",
+		"source": "Chat Logs"
+	},
+	"55338": {
+		"emoteName": "KappaPride",
+		"addedAt": "2015-06-26T18:19:39.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"56879": {
+		"emoteName": "tbChickenBiscuit",
+		"addedAt": "2015-07-11T12:56:55.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"56880": {
+		"emoteName": "tbSriracha",
+		"addedAt": "2015-07-11T12:56:55.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"56881": {
+		"emoteName": "tbSausageBiscuit",
+		"addedAt": "2015-07-11T12:56:55.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"56882": {
+		"emoteName": "tbSpicy",
+		"addedAt": "2015-07-11T12:56:55.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"56883": {
+		"emoteName": "tbQuesarito",
+		"addedAt": "2015-07-11T12:56:55.000Z",
+		"removedAt": "2016-01-20T12:23:11.000Z",
+		"source": "Chat Logs"
+	},
+	"58127": {
+		"emoteName": "CoolCat",
+		"addedAt": "2015-07-22T20:31:49.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"58135": {
+		"emoteName": "DendiFace",
+		"addedAt": "2015-07-22T18:55:33.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"58136": {
+		"emoteName": "PuppeyFace",
+		"addedAt": "2015-07-22T21:36:27.000Z",
+		"removedAt": "2017-01-06T23:00:00.000Z",
+		"source": "Chat Logs"
+	},
+	"58765": {
+		"emoteName": "NotLikeThis",
+		"addedAt": "2015-07-28T09:17:50.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"62833": {
+		"emoteName": "riPepperonis",
+		"addedAt": "2015-08-29T02:49:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"62834": {
+		"emoteName": "duDudu",
+		"addedAt": "2015-08-29T10:30:09.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"62835": {
+		"emoteName": "bleedPurple",
+		"addedAt": "2015-08-29T10:38:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"62836": {
+		"emoteName": "twitchRaid",
+		"addedAt": "2015-08-29T10:28:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"64138": {
+		"emoteName": "SeemsGood",
+		"addedAt": "2015-09-08T22:49:09.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"68856": {
+		"emoteName": "MingLee",
+		"addedAt": "2015-10-16T17:50:27.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"70433": {
+		"emoteName": "KappaRoss",
+		"addedAt": "2015-10-29T13:07:31.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"72748": {
+		"emoteName": "PeteZaroll",
+		"addedAt": "2015-11-13T19:41:54.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"72749": {
+		"emoteName": "PeteZarollTie",
+		"addedAt": "2015-11-13T19:41:54.000Z",
+		"removedAt": "2016-01-20T01:27:45.000Z",
+		"source": "Chat Logs"
+	},
+	"72750": {
+		"emoteName": "Stormtrooper",
+		"addedAt": "2015-11-16T18:57:28.000Z",
+		"removedAt": "2016-01-20T21:37:23.000Z",
+		"source": "Chat Logs"
+	},
+	"72751": {
+		"emoteName": "Sullustan",
+		"addedAt": "2015-11-16T18:57:28.000Z",
+		"removedAt": "2016-01-20T21:37:23.000Z",
+		"source": "Chat Logs"
+	},
+	"72752": {
+		"emoteName": "Ackbar",
+		"addedAt": "2015-11-16T19:02:36.000Z",
+		"removedAt": "2016-01-20T21:37:23.000Z",
+		"source": "Chat Logs"
+	},
+	"72753": {
+		"emoteName": "ItsATrap",
+		"addedAt": "2015-11-16T18:59:37.000Z",
+		"removedAt": "2016-01-20T21:37:23.000Z",
+		"source": "Chat Logs"
+	},
+	"74361": {
+		"emoteName": "tgaTrophy",
+		"addedAt": "2015-12-03T12:31:42.000Z",
+		"removedAt": "2015-12-15T22:18:21.000Z",
+		"source": "Chat Logs"
+	},
+	"74510": {
+		"emoteName": "KappaClaus",
+		"addedAt": "2015-12-03T21:27:17.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"76171": {
+		"emoteName": "PartyTime",
+		"addedAt": "2015-12-15T23:23:25.000Z",
+		"removedAt": "2016-12-22T10:23:13.000Z",
+		"source": "Chat Logs"
+	},
+	"80370": {
+		"emoteName": "TBup",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80371": {
+		"emoteName": "TBdown",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80372": {
+		"emoteName": "TBleft",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80374": {
+		"emoteName": "TBright",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80375": {
+		"emoteName": "TBselect",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80377": {
+		"emoteName": "KappaBlitz",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80378": {
+		"emoteName": "TouchdownBlitz",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-19T19:10:28.000Z",
+		"source": "Chat Logs"
+	},
+	"80379": {
+		"emoteName": "TBa",
+		"addedAt": "2016-01-15T18:51:49.000Z",
+		"removedAt": "2016-01-16T12:17:31.000Z",
+		"source": "Chat Logs"
+	},
+	"80380": {
+		"emoteName": "TBx",
+		"addedAt": "2016-01-15T18:50:33.000Z",
+		"removedAt": "2016-01-16T12:17:31.000Z",
+		"source": "Chat Logs"
+	},
+	"80381": {
+		"emoteName": "TBy",
+		"addedAt": "2016-01-15T18:51:51.000Z",
+		"removedAt": "2016-01-16T12:17:31.000Z",
+		"source": "Chat Logs"
+	},
+	"81103": {
+		"emoteName": "OhMyDog",
+		"addedAt": "2016-01-20T00:42:02.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"81243": {
+		"emoteName": "PeteZaroll",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"81244": {
+		"emoteName": "PeteZarollTie",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"81248": {
+		"emoteName": "OSFrog",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": null,
+		"source": "Chat Logs",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2017-12-07T22:00:06.000Z",
+				"from": "OSfrog",
+				"to": "OPFrog"
+			},
+			{
+				"type": "renamed",
+				"date": "2018-04-13T17:38:39.000Z",
+				"from": "OPFrog",
+				"to": "OSFrog"
+			}
+		]
+	},
+	"81249": {
+		"emoteName": "SeriousSloth",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": null,
+		"source": "Chat Logs",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2017-12-07T22:00:06.000Z",
+				"from": "OSsloth",
+				"to": "SeriousSloth"
+			}
+		]
+	},
+	"81273": {
+		"emoteName": "KomodoHype",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": null,
+		"source": "Chat Logs",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2017-12-07T22:00:06.000Z",
+				"from": "OSkomodo",
+				"to": "KomodoHype"
+			}
+		]
+	},
+	"81274": {
+		"emoteName": "VoHiYo",
+		"addedAt": "2016-01-20T22:24:43.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"81636": {
+		"emoteName": "MikeHogu",
+		"addedAt": "2016-01-23T11:26:07.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"81997": {
+		"emoteName": "KappaWealth",
+		"addedAt": "2016-01-25T16:57:32.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"83536": {
+		"emoteName": "BCouch",
+		"addedAt": "2016-02-03T23:33:06.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"84608": {
+		"emoteName": "cmonBruh",
+		"addedAt": "2016-02-10T02:49:40.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"89945": {
+		"emoteName": "SmoocherZ",
+		"addedAt": "2016-03-14T19:48:46.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"90075": {
+		"emoteName": "NomNom",
+		"addedAt": "2016-03-15T13:12:53.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"90076": {
+		"emoteName": "StinkyCheese",
+		"addedAt": "2016-03-15T13:11:42.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"90129": {
+		"emoteName": "ChefFrank",
+		"addedAt": "2016-03-15T22:47:07.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"94038": {
+		"emoteName": "TBTacoLeft",
+		"addedAt": "2016-04-09T21:06:03.000Z",
+		"removedAt": "2017-05-31T23:26:26.000Z",
+		"source": "Chat Logs"
+	},
+	"94039": {
+		"emoteName": "TBCheesePull",
+		"addedAt": "2016-04-09T21:06:03.000Z",
+		"removedAt": "2017-05-31T23:26:26.000Z",
+		"source": "Chat Logs"
+	},
+	"94040": {
+		"emoteName": "TBTacoRight",
+		"addedAt": "2016-04-09T21:06:03.000Z",
+		"removedAt": "2017-05-31T23:26:26.000Z",
+		"source": "Chat Logs"
+	},
+	"96824": {
+		"emoteName": "BiersDerp",
+		"addedAt": "2016-04-29T16:30:44.000Z",
+		"removedAt": "2016-09-01T13:28:48.000Z",
+		"source": "Chat Logs"
+	},
+	"96848": {
+		"emoteName": "DalLOVE",
+		"addedAt": "2016-04-29T18:51:25.000Z",
+		"removedAt": "2016-08-04T20:41:01.000Z",
+		"source": "Chat Logs"
+	},
+	"97855": {
+		"emoteName": "BudBlast",
+		"addedAt": "2016-05-08T18:20:33.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"97856": {
+		"emoteName": "BudStar",
+		"addedAt": "2016-05-08T18:18:29.000Z",
+		"removedAt": "2017-12-07T22:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"98562": {
+		"emoteName": "FutureMan",
+		"addedAt": "2016-05-13T19:06:26.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"99263": {
+		"emoteName": "AMPEnergy",
+		"addedAt": "2016-05-17T14:25:12.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"99265": {
+		"emoteName": "AMPEnergyCherry",
+		"addedAt": "2016-05-17T14:25:12.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"100590": {
+		"emoteName": "OpieOP",
+		"addedAt": "2016-06-01T01:42:08.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"102157": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-06-08T22:34:55.000Z",
+		"removedAt": "2016-07-06T15:22:02.000Z",
+		"source": "Chat Logs"
+	},
+	"102242": {
+		"emoteName": "DoritosChip",
+		"addedAt": "2016-06-09T21:02:16.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"102324": {
+		"emoteName": "MKXRaiden",
+		"addedAt": "2016-06-10T16:19:19.000Z",
+		"removedAt": "2016-08-30T21:13:57.000Z",
+		"source": "Chat Logs"
+	},
+	"102325": {
+		"emoteName": "MKXScorpion",
+		"addedAt": "2016-06-10T16:19:19.000Z",
+		"removedAt": "2016-08-30T21:13:57.000Z",
+		"source": "Chat Logs"
+	},
+	"102556": {
+		"emoteName": "PJSugar",
+		"addedAt": "2016-06-12T18:45:15.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"104765": {
+		"emoteName": "GDQclap",
+		"addedAt": "2016-07-01T22:22:35.000Z",
+		"removedAt": "2016-07-02T22:27:12.000Z",
+		"source": "Chat Logs"
+	},
+	"104766": {
+		"emoteName": "GDQtime",
+		"addedAt": "2016-07-01T22:21:52.000Z",
+		"removedAt": "2016-07-02T22:27:12.000Z",
+		"source": "Chat Logs"
+	},
+	"104768": {
+		"emoteName": "TehUrn",
+		"addedAt": "2016-07-01T22:21:52.000Z",
+		"removedAt": "2016-07-02T22:27:12.000Z",
+		"source": "Chat Logs"
+	},
+	"105271": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-07-06T15:22:02.000Z",
+		"removedAt": "2016-08-04T23:52:20.000Z",
+		"source": "Twitch"
+	},
+	"106290": {
+		"emoteName": "RNCelephant",
+		"addedAt": "2016-07-15T22:45:12.000Z",
+		"removedAt": "2016-08-02T20:31:17.000Z",
+		"source": "Chat Logs"
+	},
+	"106291": {
+		"emoteName": "DNCbell",
+		"addedAt": "2016-07-15T22:45:12.000Z",
+		"removedAt": "2016-08-02T20:31:17.000Z",
+		"source": "Chat Logs"
+	},
+	"106292": {
+		"emoteName": "KappaVotes",
+		"addedAt": "2016-07-15T22:45:12.000Z",
+		"removedAt": "2016-08-02T20:31:17.000Z",
+		"source": "Chat Logs"
+	},
+	"106293": {
+		"emoteName": "VoteYea",
+		"addedAt": "2016-07-15T22:45:12.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"106294": {
+		"emoteName": "VoteNay",
+		"addedAt": "2016-07-15T22:45:12.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"107030": {
+		"emoteName": "RuleFive",
+		"addedAt": "2016-07-22T19:52:33.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"108619": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-08-04T23:52:20.000Z",
+		"removedAt": "2016-09-01T16:01:31.000Z",
+		"source": "Twitch"
+	},
+	"110009": {
+		"emoteName": "NervousMonkey",
+		"addedAt": "2016-08-16T19:56:26.000Z",
+		"removedAt": "2016-11-23T05:04:26.000Z",
+		"source": "Chat Logs"
+	},
+	"110734": {
+		"emoteName": "DxCat",
+		"addedAt": "2016-08-22T18:17:58.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"110735": {
+		"emoteName": "DxAbomb",
+		"addedAt": "2016-08-22T18:08:38.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Chat Logs"
+	},
+	"110785": {
+		"emoteName": "DrinkPurple",
+		"addedAt": "2016-08-23T00:07:57.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Chat Logs",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2017-12-07T22:00:06.000Z",
+				"from": "AMPTropPunch",
+				"to": "DrinkPurple"
+			}
+		]
+	},
+	"111119": {
+		"emoteName": "TinyFace",
+		"addedAt": "2016-08-25T00:57:28.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"111300": {
+		"emoteName": "PicoMause",
+		"addedAt": "2016-08-26T07:49:37.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"111351": {
+		"emoteName": "TheTarFu",
+		"addedAt": "2016-08-26T19:40:19.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"111700": {
+		"emoteName": "DatSheffy",
+		"addedAt": "2016-08-29T23:29:36.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"111792": {
+		"emoteName": "UnSane",
+		"addedAt": "2016-08-30T19:21:54.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"112107": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-09-01T16:01:31.000Z",
+		"removedAt": "2016-10-10T13:22:23.000Z",
+		"source": "Twitch"
+	},
+	"112288": {
+		"emoteName": "copyThis",
+		"addedAt": "2016-09-02T20:48:38.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"112289": {
+		"emoteName": "pastaThat",
+		"addedAt": "2016-09-02T20:48:38.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"112290": {
+		"emoteName": "imGlitch",
+		"addedAt": "2016-09-02T20:48:38.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"112291": {
+		"emoteName": "GivePLZ",
+		"addedAt": "2016-09-02T20:48:38.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"112292": {
+		"emoteName": "TakeNRG",
+		"addedAt": "2016-09-02T20:48:38.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"114025": {
+		"emoteName": "KingMe",
+		"addedAt": "2016-09-15T15:47:35.000Z",
+		"removedAt": "2016-10-22T18:53:56.000Z",
+		"source": "Chat Logs"
+	},
+	"114738": {
+		"emoteName": "BlargNaut",
+		"addedAt": "2016-09-20T23:23:44.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114835": {
+		"emoteName": "DogFace",
+		"addedAt": "2016-09-21T20:08:02.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114836": {
+		"emoteName": "Jebaited",
+		"addedAt": "2016-09-21T20:08:30.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114846": {
+		"emoteName": "TooSpicy",
+		"addedAt": "2016-09-21T21:23:30.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114847": {
+		"emoteName": "WTRuck",
+		"addedAt": "2016-09-21T21:45:21.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114856": {
+		"emoteName": "UncleNox",
+		"addedAt": "2016-09-21T22:33:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114870": {
+		"emoteName": "RaccAttack",
+		"addedAt": "2016-09-21T23:46:30.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"114876": {
+		"emoteName": "StrawBeary",
+		"addedAt": "2016-09-22T00:33:48.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"115075": {
+		"emoteName": "PrimeMe",
+		"addedAt": "2016-09-23T22:18:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"115087": {
+		"emoteName": "GOWSkull",
+		"addedAt": "2016-09-24T00:48:34.000Z",
+		"removedAt": "2016-09-26T21:57:46.000Z",
+		"source": "TwitchMetrics"
+	},
+	"115233": {
+		"emoteName": "BrainSlug",
+		"addedAt": "2016-09-25T13:46:15.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"115234": {
+		"emoteName": "BatChest",
+		"addedAt": "2016-09-25T13:58:11.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"116625": {
+		"emoteName": "CurseLit",
+		"addedAt": "2016-10-04T19:20:55.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"116942": {
+		"emoteName": "GOWSkull",
+		"addedAt": "2016-10-05T17:00:00.000Z",
+		"removedAt": "2017-09-18T16:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"117484": {
+		"emoteName": "Poooound",
+		"addedAt": "2016-10-07T01:36:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"117701": {
+		"emoteName": "FreakinStinkin",
+		"addedAt": "2016-10-07T20:53:56.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"118336": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-10-10T13:22:23.000Z",
+		"removedAt": "2016-10-31T12:44:53.000Z",
+		"source": "Twitch"
+	},
+	"118772": {
+		"emoteName": "SuperVinlin",
+		"addedAt": "2016-10-12T02:13:32.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"120232": {
+		"emoteName": "TriHard",
+		"addedAt": "2016-10-18T00:11:26.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"123171": {
+		"emoteName": "CoolStoryBob",
+		"addedAt": "2016-10-28T19:58:47.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"123329": {
+		"emoteName": "SGlemon",
+		"addedAt": "2016-10-29T16:18:28.000Z",
+		"removedAt": "2016-12-08T19:09:24.000Z",
+		"source": "Chat Logs"
+	},
+	"123330": {
+		"emoteName": "SGmouth",
+		"addedAt": "2016-10-29T15:55:39.000Z",
+		"removedAt": "2016-12-08T19:09:24.000Z",
+		"source": "Chat Logs"
+	},
+	"123331": {
+		"emoteName": "SGrasp",
+		"addedAt": "2016-10-29T16:08:08.000Z",
+		"removedAt": "2016-12-08T19:09:24.000Z",
+		"source": "Chat Logs"
+	},
+	"123669": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-10-31T12:44:53.000Z",
+		"removedAt": "2016-12-05T06:55:52.000Z",
+		"source": "Chat Logs"
+	},
+	"124535": {
+		"emoteName": "NerfRedBlaster",
+		"addedAt": "2016-11-03T03:43:22.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Twitch"
+	},
+	"124537": {
+		"emoteName": "NerfBlueBlaster",
+		"addedAt": "2016-11-03T03:44:17.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "Twitch"
+	},
+	"128886": {
+		"emoteName": "Clarmy",
+		"addedAt": "2016-11-22T23:26:48.000Z",
+		"removedAt": "2017-01-01T17:19:07.000Z",
+		"source": "Twitch"
+	},
+	"131724": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2016-12-05T06:55:52.000Z",
+		"removedAt": "2017-01-17T16:55:11.000Z",
+		"source": "Chat Logs"
+	},
+	"133468": {
+		"emoteName": "ItsBoshyTime",
+		"addedAt": "2016-12-13T20:55:20.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"133537": {
+		"emoteName": "KAPOW",
+		"addedAt": "2016-12-14T01:52:46.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"134254": {
+		"emoteName": "YouDontSay",
+		"addedAt": "2016-12-16T21:53:20.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"134255": {
+		"emoteName": "UWot",
+		"addedAt": "2016-12-16T21:53:20.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"134256": {
+		"emoteName": "RlyTho",
+		"addedAt": "2016-12-16T21:53:20.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"134472": {
+		"emoteName": "SoonerLater",
+		"addedAt": "2016-12-18T06:05:37.000Z",
+		"removedAt": "2019-03-15T18:46:14.000Z",
+		"source": "Twitch"
+	},
+	"135393": {
+		"emoteName": "PartyTime",
+		"addedAt": "2016-12-22T10:23:13.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"138325": {
+		"emoteName": "NinjaGrumpy",
+		"addedAt": "2017-01-06T04:30:37.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"141421": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2017-01-17T16:55:11.000Z",
+		"removedAt": "2017-02-17T17:34:22.000Z",
+		"source": "Chat Logs"
+	},
+	"142140": {
+		"emoteName": "MVGame",
+		"addedAt": "2017-01-19T22:28:09.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"143490": {
+		"emoteName": "TBAngel",
+		"addedAt": "2017-01-24T21:53:24.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"145315": {
+		"emoteName": "TheIlluminati",
+		"addedAt": "2017-01-31T21:44:32.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"150238": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2017-02-17T17:34:22.000Z",
+		"removedAt": "2017-05-17T16:19:04.000Z",
+		"source": "Twitch"
+	},
+	"153556": {
+		"emoteName": "BlessRNG",
+		"addedAt": "2017-03-02T02:11:24.000Z",
+		"removedAt": "2020-06-25T02:00:04.000Z",
+		"source": "Chat Logs"
+	},
+	"155210": {
+		"emoteName": "SmugShrug",
+		"addedAt": "2017-03-08T19:00:06.000Z",
+		"removedAt": "2017-04-10T20:47:05.000Z",
+		"source": "Chat Logs"
+	},
+	"156617": {
+		"emoteName": "IronFistJWong",
+		"addedAt": "2017-03-14T16:07:48.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "TwitchMetrics"
+	},
+	"156619": {
+		"emoteName": "IronFistDaigo",
+		"addedAt": "2017-03-14T16:07:48.000Z",
+		"removedAt": "2017-04-19T02:41:33.000Z",
+		"source": "TwitchMetrics"
+	},
+	"156633": {
+		"emoteName": "TestCubeDelta",
+		"addedAt": "2017-03-15T20:31:45.000Z",
+		"removedAt": "2017-03-15T22:01:25.000Z",
+		"source": "Chat Logs"
+	},
+	"156634": {
+		"emoteName": "TestCubeEcho",
+		"addedAt": "2017-03-15T20:31:24.000Z",
+		"removedAt": "2017-03-15T20:58:52.000Z",
+		"source": "Chat Logs"
+	},
+	"156640": {
+		"emoteName": "TestCubeFoxtrot",
+		"addedAt": "2017-03-15T20:48:08.000Z",
+		"removedAt": "2017-03-15T21:48:39.000Z",
+		"source": "Chat Logs"
+	},
+	"156787": {
+		"emoteName": "MorphinTime",
+		"addedAt": "2017-03-16T16:14:25.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"159498": {
+		"emoteName": "RITA",
+		"addedAt": "2017-03-27T14:04:25.000Z",
+		"removedAt": "2017-03-31T01:57:27.000Z",
+		"source": "Chat Logs"
+	},
+	"159500": {
+		"emoteName": "GreenRanger",
+		"addedAt": "2017-03-27T14:04:25.000Z",
+		"removedAt": "2017-03-31T01:57:27.000Z",
+		"source": "Chat Logs"
+	},
+	"160392": {
+		"emoteName": "ThankEgg",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160393": {
+		"emoteName": "ArigatoNas",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": "2020-01-21T22:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"160394": {
+		"emoteName": "BegWan",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160395": {
+		"emoteName": "BigPhish",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160396": {
+		"emoteName": "InuyoFace",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160397": {
+		"emoteName": "Kappu",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160400": {
+		"emoteName": "KonCha",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160401": {
+		"emoteName": "PunOko",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160402": {
+		"emoteName": "SabaPing",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160403": {
+		"emoteName": "TearGlove",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"160404": {
+		"emoteName": "TehePelo",
+		"addedAt": "2017-03-30T19:39:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"166263": {
+		"emoteName": "TwitchLit",
+		"addedAt": "2017-04-24T20:57:58.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"166266": {
+		"emoteName": "CarlSmile",
+		"addedAt": "2017-04-24T20:57:58.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"191313": {
+		"emoteName": "CrreamAwk",
+		"addedAt": "2017-05-17T00:07:35.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"191747": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2017-05-17T16:19:04.000Z",
+		"removedAt": "2018-07-26T17:00:07.000Z",
+		"source": "Twitch"
+	},
+	"191758": {
+		"emoteName": "OSblob",
+		"addedAt": "2017-05-17T16:45:09.000Z",
+		"removedAt": "2017-09-03T16:14:00.000Z",
+		"source": "Chat Logs"
+	},
+	"191762": {
+		"emoteName": "Squid1",
+		"addedAt": "2017-05-17T16:56:59.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"191763": {
+		"emoteName": "Squid2",
+		"addedAt": "2017-05-17T16:56:59.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"191764": {
+		"emoteName": "Squid3",
+		"addedAt": "2017-05-17T16:57:01.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"191767": {
+		"emoteName": "Squid4",
+		"addedAt": "2017-05-17T16:56:59.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"192724": {
+		"emoteName": "SPKWave",
+		"addedAt": "2017-05-19T15:51:33.000Z",
+		"removedAt": "2017-07-09T02:24:14.000Z",
+		"source": "Chat Logs"
+	},
+	"192726": {
+		"emoteName": "SPKFace",
+		"addedAt": "2017-05-19T15:51:54.000Z",
+		"removedAt": "2017-07-09T02:24:14.000Z",
+		"source": "Chat Logs"
+	},
+	"196892": {
+		"emoteName": "TwitchUnity",
+		"addedAt": "2017-05-26T15:17:08.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"200208": {
+		"emoteName": "TBCrunchy",
+		"addedAt": "2017-05-31T23:26:26.000Z",
+		"removedAt": "2018-01-19T17:00:08.000Z",
+		"source": "Twitch"
+	},
+	"200211": {
+		"emoteName": "TBTacoBag",
+		"addedAt": "2017-05-31T23:26:44.000Z",
+		"removedAt": "2018-01-19T17:00:08.000Z",
+		"source": "Twitch"
+	},
+	"200212": {
+		"emoteName": "TBTacoProps",
+		"addedAt": "2017-05-31T23:27:05.000Z",
+		"removedAt": "2018-01-19T17:00:08.000Z",
+		"source": "Twitch"
+	},
+	"206490": {
+		"emoteName": "VaultBoy",
+		"addedAt": "2017-06-12T04:10:16.000Z",
+		"removedAt": "2018-01-16T18:00:07.000Z",
+		"source": "Twitch"
+	},
+	"206494": {
+		"emoteName": "QuadDamage",
+		"addedAt": "2017-06-12T04:15:52.000Z",
+		"removedAt": "2018-01-16T18:00:07.000Z",
+		"source": "Twitch"
+	},
+	"206495": {
+		"emoteName": "BJBlazkowicz",
+		"addedAt": "2017-06-12T04:16:27.000Z",
+		"removedAt": "2018-01-16T18:00:07.000Z",
+		"source": "Twitch"
+	},
+	"323914": {
+		"emoteName": "TPcrunchyroll",
+		"addedAt": "2017-07-18T16:34:22.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"376765": {
+		"emoteName": "EntropyWins",
+		"addedAt": "2017-08-08T03:13:13.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"407847": {
+		"emoteName": "TheTick",
+		"addedAt": "2017-08-22T22:47:00.000Z",
+		"removedAt": "2017-09-20T23:00:03.000Z",
+		"source": "Chat Logs"
+	},
+	"425618": {
+		"emoteName": "LUL",
+		"addedAt": "2017-09-01T19:31:16.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"425671": {
+		"emoteName": "PowerUpR",
+		"addedAt": "2017-09-01T19:32:08.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"425688": {
+		"emoteName": "PowerUpL",
+		"addedAt": "2017-09-01T19:31:16.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"444567": {
+		"emoteName": "HSLight",
+		"addedAt": "2017-09-11T18:33:59.000Z",
+		"removedAt": "2018-03-13T22:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"444568": {
+		"emoteName": "HSVoid",
+		"addedAt": "2017-09-11T18:33:59.000Z",
+		"removedAt": "2018-03-13T22:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"444572": {
+		"emoteName": "HSCheers",
+		"addedAt": "2017-09-11T18:33:59.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"446979": {
+		"emoteName": "HSWP",
+		"addedAt": "2017-09-12T17:15:51.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"461298": {
+		"emoteName": "DarkMode",
+		"addedAt": "2017-09-18T19:31:30.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"479745": {
+		"emoteName": "TwitchVotes",
+		"addedAt": "2017-09-26T21:00:04.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"508650": {
+		"emoteName": "TPFufun",
+		"addedAt": "2017-10-09T17:33:05.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2017-10-11T22:00:05.000Z",
+				"from": "TPMagao",
+				"to": "TPFufun"
+			}
+		]
+	},
+	"508740": {
+		"emoteName": "TotinosRing",
+		"addedAt": "2017-10-09T18:21:40.000Z",
+		"removedAt": "2018-01-30T20:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"508741": {
+		"emoteName": "TotinosRecruit",
+		"addedAt": "2017-10-09T18:21:40.000Z",
+		"removedAt": "2018-01-30T20:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"508742": {
+		"emoteName": "PeteZaroll",
+		"addedAt": "2017-10-09T18:21:40.000Z",
+		"removedAt": "2018-01-30T20:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"530888": {
+		"emoteName": "RedTeam",
+		"addedAt": "2017-10-20T18:54:58.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Chat Logs"
+	},
+	"530890": {
+		"emoteName": "GreenTeam",
+		"addedAt": "2017-10-20T18:54:58.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Chat Logs"
+	},
+	"536876": {
+		"emoteName": "XboxElite",
+		"addedAt": "2017-10-24T15:47:28.000Z",
+		"removedAt": "2018-03-14T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"536878": {
+		"emoteName": "XboxBlack",
+		"addedAt": "2017-10-24T15:47:28.000Z",
+		"removedAt": "2018-03-14T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"551865": {
+		"emoteName": "HappyJack",
+		"addedAt": "2017-11-02T16:00:05.000Z",
+		"removedAt": "2019-04-29T20:00:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"551866": {
+		"emoteName": "AngryJack",
+		"addedAt": "2017-11-02T16:00:05.000Z",
+		"removedAt": "2019-04-29T20:00:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"606616": {
+		"emoteName": "GoHam",
+		"addedAt": "2017-11-29T19:00:07.000Z",
+		"removedAt": "2017-11-29T21:00:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"606620": {
+		"emoteName": "SlyJeremy",
+		"addedAt": "2017-11-29T19:00:07.000Z",
+		"removedAt": "2017-11-29T21:00:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"606624": {
+		"emoteName": "MayDay",
+		"addedAt": "2017-11-29T19:00:07.000Z",
+		"removedAt": "2017-12-13T05:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"606859": {
+		"emoteName": "GoHam",
+		"addedAt": "2017-11-29T21:00:00.000Z",
+		"removedAt": "2017-12-13T05:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"606861": {
+		"emoteName": "SlyJeremy",
+		"addedAt": "2017-11-29T21:00:00.000Z",
+		"removedAt": "2017-12-13T05:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"607026": {
+		"emoteName": "GTChimp",
+		"addedAt": "2017-11-29T22:00:04.000Z",
+		"removedAt": "2017-12-22T05:00:08.000Z",
+		"source": "Emote Tracker"
+	},
+	"609205": {
+		"emoteName": "RED",
+		"addedAt": "2017-11-30T19:27:50.000Z",
+		"removedAt": "2017-12-13T05:00:07.000Z",
+		"source": "Chat Logs"
+	},
+	"624501": {
+		"emoteName": "PurpleStar",
+		"addedAt": "2017-12-07T01:54:32.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Twitch"
+	},
+	"626792": {
+		"emoteName": "FBaway",
+		"addedAt": "2017-12-08T00:25:39.000Z",
+		"removedAt": "2017-12-14T18:00:09.000Z",
+		"source": "Twitch"
+	},
+	"626794": {
+		"emoteName": "FBhome",
+		"addedAt": "2017-12-08T00:25:39.000Z",
+		"removedAt": "2017-12-14T18:00:09.000Z",
+		"source": "Twitch"
+	},
+	"626795": {
+		"emoteName": "FBtouchdown",
+		"addedAt": "2017-12-08T00:25:39.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"626797": {
+		"emoteName": "FBpenalty",
+		"addedAt": "2017-12-08T00:26:04.000Z",
+		"removedAt": "2018-02-28T22:00:05.000Z",
+		"source": "Twitch"
+	},
+	"641680": {
+		"emoteName": "FBhome",
+		"addedAt": "2017-12-14T18:00:09.000Z",
+		"removedAt": "2017-12-22T00:40:32.000Z",
+		"source": "Emote Tracker"
+	},
+	"641681": {
+		"emoteName": "FBaway",
+		"addedAt": "2017-12-14T18:00:09.000Z",
+		"removedAt": "2017-12-22T00:40:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"641687": {
+		"emoteName": "FBfirst",
+		"addedAt": "2017-12-14T18:00:09.000Z",
+		"removedAt": "2018-02-28T22:00:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"657179": {
+		"emoteName": "FBaway",
+		"addedAt": "2017-12-22T00:40:05.000Z",
+		"removedAt": "2018-02-28T22:00:05.000Z",
+		"source": "Twitch"
+	},
+	"657180": {
+		"emoteName": "FBhome",
+		"addedAt": "2017-12-22T00:40:32.000Z",
+		"removedAt": "2018-02-28T22:00:05.000Z",
+		"source": "Twitch"
+	},
+	"724216": {
+		"emoteName": "PopCorn",
+		"addedAt": "2018-01-18T22:00:04.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"777313": {
+		"emoteName": "EatPizza",
+		"addedAt": "2018-02-09T08:00:06.000Z",
+		"removedAt": "2018-02-10T08:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"777314": {
+		"emoteName": "BestPizza",
+		"addedAt": "2018-02-09T08:00:06.000Z",
+		"removedAt": "2018-02-10T08:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"777316": {
+		"emoteName": "OkayestPizza",
+		"addedAt": "2018-02-09T08:00:06.000Z",
+		"removedAt": "2018-02-10T08:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"791132": {
+		"emoteName": "r6rekt",
+		"addedAt": "2018-02-15T00:23:16.000Z",
+		"removedAt": "2018-04-04T16:00:05.000Z",
+		"source": "Twitch"
+	},
+	"791133": {
+		"emoteName": "r6deal",
+		"addedAt": "2018-02-15T00:23:16.000Z",
+		"removedAt": "2018-04-04T16:00:05.000Z",
+		"source": "Twitch"
+	},
+	"791134": {
+		"emoteName": "r6salute",
+		"addedAt": "2018-02-15T00:23:16.000Z",
+		"removedAt": "2018-04-04T16:00:05.000Z",
+		"source": "Twitch"
+	},
+	"839053": {
+		"emoteName": "SC20protoss",
+		"addedAt": "2018-03-06T19:40:09.000Z",
+		"removedAt": "2018-03-06T21:00:00.000Z",
+		"source": "Chat Logs"
+	},
+	"839054": {
+		"emoteName": "SC20terran",
+		"addedAt": "2018-03-06T19:40:09.000Z",
+		"removedAt": "2018-03-06T21:00:00.000Z",
+		"source": "Chat Logs"
+	},
+	"839055": {
+		"emoteName": "SC20zerg",
+		"addedAt": "2018-03-06T19:40:09.000Z",
+		"removedAt": "2018-03-06T21:00:00.000Z",
+		"source": "Chat Logs"
+	},
+	"839281": {
+		"emoteName": "SC20zerg",
+		"addedAt": "2018-03-06T22:00:00.000Z",
+		"removedAt": "2018-04-24T16:00:12.000Z",
+		"source": "Emote Tracker"
+	},
+	"839282": {
+		"emoteName": "SC20protoss",
+		"addedAt": "2018-03-06T22:00:00.000Z",
+		"removedAt": "2018-04-24T16:00:12.000Z",
+		"source": "Emote Tracker"
+	},
+	"839283": {
+		"emoteName": "SC20terran",
+		"addedAt": "2018-03-06T22:00:00.000Z",
+		"removedAt": "2018-04-24T16:00:12.000Z",
+		"source": "Emote Tracker"
+	},
+	"846361": {
+		"emoteName": "SnickersHype",
+		"addedAt": "2018-03-09T21:00:03.000Z",
+		"removedAt": "2018-04-24T03:03:29.000Z",
+		"source": "Emote Tracker"
+	},
+	"848256": {
+		"emoteName": "SOTshark",
+		"addedAt": "2018-03-10T18:12:32.000Z",
+		"removedAt": "2018-07-30T11:42:00.000Z",
+		"source": "Chat Logs"
+	},
+	"848260": {
+		"emoteName": "SOTahoy",
+		"addedAt": "2018-03-10T18:12:32.000Z",
+		"removedAt": "2018-07-30T11:42:00.000Z",
+		"source": "Chat Logs"
+	},
+	"858268": {
+		"emoteName": "BestPi",
+		"addedAt": "2018-03-14T17:34:30.000Z",
+		"removedAt": "2018-03-23T16:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"858289": {
+		"emoteName": "WorstPi",
+		"addedAt": "2018-03-14T17:34:30.000Z",
+		"removedAt": "2018-03-23T16:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"858489": {
+		"emoteName": "EatPi",
+		"addedAt": "2018-03-14T19:00:03.000Z",
+		"removedAt": "2018-03-23T16:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"864205": {
+		"emoteName": "TombRaid",
+		"addedAt": "2018-03-17T01:13:17.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"880277": {
+		"emoteName": "WinnerWinner",
+		"addedAt": "2018-03-23T16:00:06.000Z",
+		"removedAt": "2018-03-26T21:00:04.000Z",
+		"source": "Emote Tracker"
+	},
+	"918524": {
+		"emoteName": "OSSmooth",
+		"addedAt": "2018-04-07T00:24:55.000Z",
+		"removedAt": "2018-07-20T16:34:48.000Z",
+		"source": "Chat Logs"
+	},
+	"941362": {
+		"emoteName": "TeamTWD",
+		"addedAt": "2018-04-15T17:57:57.000Z",
+		"removedAt": "2018-04-23T11:43:58.000Z",
+		"source": "Chat Logs"
+	},
+	"941365": {
+		"emoteName": "TeamFearTWD",
+		"addedAt": "2018-04-15T17:57:57.000Z",
+		"removedAt": "2018-04-23T11:43:58.000Z",
+		"source": "Chat Logs"
+	},
+	"953283": {
+		"emoteName": "GOWAtreus",
+		"addedAt": "2018-04-19T20:42:49.000Z",
+		"removedAt": "2018-07-30T11:42:00.000Z",
+		"source": "Chat Logs"
+	},
+	"953285": {
+		"emoteName": "GOWKratos",
+		"addedAt": "2018-04-19T20:42:49.000Z",
+		"removedAt": "2018-07-30T11:42:00.000Z",
+		"source": "Chat Logs"
+	},
+	"959018": {
+		"emoteName": "EarthDay",
+		"addedAt": "2018-04-22T00:39:37.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"965738": {
+		"emoteName": "PartyHat",
+		"addedAt": "2018-04-24T15:58:44.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1003187": {
+		"emoteName": "MercyWing1",
+		"addedAt": "2018-05-08T20:22:23.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1003189": {
+		"emoteName": "MercyWing2",
+		"addedAt": "2018-05-08T20:22:23.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1003190": {
+		"emoteName": "PinkMercy",
+		"addedAt": "2018-05-08T20:22:23.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1064987": {
+		"emoteName": "BisexualPride",
+		"addedAt": "2018-06-01T15:51:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1064988": {
+		"emoteName": "LesbianPride",
+		"addedAt": "2018-06-01T15:51:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1064991": {
+		"emoteName": "GayPride",
+		"addedAt": "2018-06-01T15:51:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1064995": {
+		"emoteName": "TransgenderPride",
+		"addedAt": "2018-06-01T15:51:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1130348": {
+		"emoteName": "AsexualPride",
+		"addedAt": "2018-06-25T20:56:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1130349": {
+		"emoteName": "PansexualPride",
+		"addedAt": "2018-06-25T20:56:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1220086": {
+		"emoteName": "TwitchRPG",
+		"addedAt": "2018-07-26T17:00:07.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1221184": {
+		"emoteName": "IntersexPride",
+		"addedAt": "2018-07-27T00:00:00.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"1290325": {
+		"emoteName": "MaxLOL",
+		"addedAt": "2018-08-15T20:00:06.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1297279": {
+		"emoteName": "NonBinaryPride",
+		"addedAt": "2018-08-17T17:43:02.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1297281": {
+		"emoteName": "GenderFluidPride",
+		"addedAt": "2018-08-17T17:43:02.000Z",
+		"removedAt": "2021-05-24T19:05:00.000Z",
+		"source": "Chat Logs"
+	},
+	"1368542": {
+		"emoteName": "SnickersGoal",
+		"addedAt": "2018-09-07T15:52:12.000Z",
+		"removedAt": "2018-11-30T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1368546": {
+		"emoteName": "SnickersBoom",
+		"addedAt": "2018-09-07T15:52:12.000Z",
+		"removedAt": "2018-11-30T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1428081": {
+		"emoteName": "ChipotleChip",
+		"addedAt": "2018-09-24T18:29:35.000Z",
+		"removedAt": "2018-11-15T19:00:04.000Z",
+		"source": "Chat Logs"
+	},
+	"1441250": {
+		"emoteName": "FBVikings",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": "2018-10-02T08:48:35.000Z",
+		"source": "Emote Tracker"
+	},
+	"1441253": {
+		"emoteName": "FBRams",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": "2018-10-02T08:48:35.000Z",
+		"source": "Emote Tracker"
+	},
+	"1441261": {
+		"emoteName": "FBRun",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441271": {
+		"emoteName": "FBPass",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441273": {
+		"emoteName": "FBSpiral",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441276": {
+		"emoteName": "FBBlock",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441281": {
+		"emoteName": "FBCatch",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441285": {
+		"emoteName": "FBChallenge",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1441289": {
+		"emoteName": "FBPenalty",
+		"addedAt": "2018-09-26T23:00:08.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1457735": {
+		"emoteName": "WeAreVenom",
+		"addedAt": "2018-10-01T17:00:05.000Z",
+		"removedAt": "2018-11-05T14:59:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"1470023": {
+		"emoteName": "FBColts",
+		"addedAt": "2018-10-04T16:11:44.000Z",
+		"removedAt": "2018-10-15T10:11:24.000Z",
+		"source": "Chat Logs"
+	},
+	"1470024": {
+		"emoteName": "FBPatriots",
+		"addedAt": "2018-10-04T16:11:44.000Z",
+		"removedAt": "2018-10-15T10:11:24.000Z",
+		"source": "Chat Logs"
+	},
+	"1470035": {
+		"emoteName": "PeteZaroll",
+		"addedAt": "2018-10-04T16:11:44.000Z",
+		"removedAt": "2019-06-03T17:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"1470037": {
+		"emoteName": "PeteZarollOdyssey",
+		"addedAt": "2018-10-04T16:11:44.000Z",
+		"removedAt": "2019-06-03T17:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"1490265": {
+		"emoteName": "FBEagles",
+		"addedAt": "2018-10-10T18:39:32.000Z",
+		"removedAt": "2018-10-22T09:35:44.000Z",
+		"source": "Chat Logs"
+	},
+	"1490267": {
+		"emoteName": "FBGiants",
+		"addedAt": "2018-10-10T18:39:32.000Z",
+		"removedAt": "2018-10-22T09:35:44.000Z",
+		"source": "Chat Logs"
+	},
+	"1515546": {
+		"emoteName": "FBCardinals",
+		"addedAt": "2018-10-18T16:00:06.000Z",
+		"removedAt": "2018-11-05T14:59:19.000Z",
+		"source": "Emote Tracker"
+	},
+	"1515578": {
+		"emoteName": "FBBroncos",
+		"addedAt": "2018-10-18T16:00:06.000Z",
+		"removedAt": "2018-11-05T14:59:19.000Z",
+		"source": "Emote Tracker"
+	},
+	"1537462": {
+		"emoteName": "FBDolphins",
+		"addedAt": "2018-10-25T16:00:06.000Z",
+		"removedAt": "2018-11-05T14:59:19.000Z",
+		"source": "Emote Tracker"
+	},
+	"1537464": {
+		"emoteName": "FBTexans",
+		"addedAt": "2018-10-25T16:00:06.000Z",
+		"removedAt": "2018-11-05T14:59:19.000Z",
+		"source": "Emote Tracker"
+	},
+	"1547903": {
+		"emoteName": "PixelBob",
+		"addedAt": "2018-10-29T16:00:05.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"1558285": {
+		"emoteName": "FB49ers",
+		"addedAt": "2018-11-01T16:00:06.000Z",
+		"removedAt": "2018-11-10T20:50:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"1558294": {
+		"emoteName": "FBRaiders",
+		"addedAt": "2018-11-01T16:00:06.000Z",
+		"removedAt": "2018-11-10T20:50:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"1581834": {
+		"emoteName": "FBPanthers",
+		"addedAt": "2018-11-08T00:00:05.000Z",
+		"removedAt": "2018-11-13T19:00:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"1581837": {
+		"emoteName": "FBSteelers",
+		"addedAt": "2018-11-08T00:00:05.000Z",
+		"removedAt": "2018-11-13T19:00:05.000Z",
+		"source": "Emote Tracker"
+	},
+	"1584743": {
+		"emoteName": "GunRun",
+		"addedAt": "2018-11-08T21:00:05.000Z",
+		"removedAt": "2025-07-24T23:12:14.881Z",
+		"source": "Emote Tracker"
+	},
+	"1608336": {
+		"emoteName": "FBPackers",
+		"addedAt": "2018-11-15T18:00:05.000Z",
+		"removedAt": "2018-11-19T20:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"1608337": {
+		"emoteName": "FBSeahawks",
+		"addedAt": "2018-11-15T18:00:05.000Z",
+		"removedAt": "2018-11-19T20:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"1645866": {
+		"emoteName": "JC4rico",
+		"addedAt": "2018-11-26T20:31:12.000Z",
+		"removedAt": "2019-01-03T19:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"1645870": {
+		"emoteName": "JC4gabriela",
+		"addedAt": "2018-11-26T20:31:12.000Z",
+		"removedAt": "2019-01-03T19:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"1645874": {
+		"emoteName": "JC4hook",
+		"addedAt": "2018-11-26T20:31:12.000Z",
+		"removedAt": "2019-01-03T19:00:06.000Z",
+		"source": "Chat Logs"
+	},
+	"1657235": {
+		"emoteName": "FBSaints",
+		"addedAt": "2018-11-29T17:48:02.000Z",
+		"removedAt": "2018-12-03T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1657237": {
+		"emoteName": "FBCowboys",
+		"addedAt": "2018-11-29T17:48:02.000Z",
+		"removedAt": "2018-12-03T18:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1686278": {
+		"emoteName": "FBJaguars",
+		"addedAt": "2018-12-06T18:00:05.000Z",
+		"removedAt": "2018-12-10T18:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"1686279": {
+		"emoteName": "FBTitans",
+		"addedAt": "2018-12-06T18:00:05.000Z",
+		"removedAt": "2018-12-10T18:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"1710408": {
+		"emoteName": "FBChargers",
+		"addedAt": "2018-12-13T18:37:28.000Z",
+		"removedAt": "2018-12-20T17:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1710410": {
+		"emoteName": "FBChiefs",
+		"addedAt": "2018-12-13T18:37:28.000Z",
+		"removedAt": "2018-12-20T17:00:05.000Z",
+		"source": "Chat Logs"
+	},
+	"1713813": {
+		"emoteName": "HolidayCookie",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1713816": {
+		"emoteName": "HolidayLog",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1713818": {
+		"emoteName": "HolidayOrnament",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Chat Logs"
+	},
+	"1713819": {
+		"emoteName": "HolidayPresent",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1713822": {
+		"emoteName": "HolidaySanta",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1713825": {
+		"emoteName": "HolidayTree",
+		"addedAt": "2018-12-14T18:20:54.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"1733163": {
+		"emoteName": "AquamanGG",
+		"addedAt": "2018-12-20T18:00:05.000Z",
+		"removedAt": "2018-12-20T19:00:00.000Z",
+		"source": "Emote Tracker"
+	},
+	"1733216": {
+		"emoteName": "AquamanGG",
+		"addedAt": "2018-12-20T19:00:00.000Z",
+		"removedAt": "2019-03-21T18:00:04.000Z",
+		"source": "Emote Tracker"
+	},
+	"2113050": {
+		"emoteName": "SoonerLater",
+		"addedAt": "2019-03-15T18:46:14.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"300116344": {
+		"emoteName": "TwitchSings",
+		"addedAt": "2019-04-12T17:00:00.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"300116349": {
+		"emoteName": "SingsMic",
+		"addedAt": "2019-04-12T17:00:00.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"300116350": {
+		"emoteName": "SingsNote",
+		"addedAt": "2019-04-12T17:00:00.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"300745158": {
+		"emoteName": "PorscheWIN",
+		"addedAt": "2019-08-28T20:00:05.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Emote Tracker"
+	},
+	"300949540": {
+		"emoteName": "PartyPoro",
+		"addedAt": "2019-10-15T17:35:49.000Z",
+		"removedAt": "2020-01-02T08:00:04.000Z",
+		"source": "Chat Logs"
+	},
+	"301428702": {
+		"emoteName": "BOP",
+		"addedAt": "2020-02-04T17:00:06.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"555555557": {
+		"emoteName": ":-)",
+		"addedAt": "2020-03-26T00:23:34.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555558": {
+		"emoteName": ":(",
+		"addedAt": "2020-03-26T00:23:35.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555559": {
+		"emoteName": ":-(",
+		"addedAt": "2020-03-26T00:23:36.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555560": {
+		"emoteName": ":D",
+		"addedAt": "2020-03-26T00:23:36.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555561": {
+		"emoteName": ":-D",
+		"addedAt": "2020-03-26T00:23:37.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555562": {
+		"emoteName": ">(",
+		"addedAt": "2020-03-26T00:23:38.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555563": {
+		"emoteName": ":|",
+		"addedAt": "2020-03-26T00:23:39.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555564": {
+		"emoteName": ":-|",
+		"addedAt": "2020-03-26T00:23:39.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555565": {
+		"emoteName": ":z",
+		"addedAt": "2020-03-26T00:23:40.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555566": {
+		"emoteName": ":-z",
+		"addedAt": "2020-03-26T00:23:41.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555567": {
+		"emoteName": ":Z",
+		"addedAt": "2020-03-26T00:23:42.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555568": {
+		"emoteName": ":-Z",
+		"addedAt": "2020-03-26T00:23:43.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555569": {
+		"emoteName": "O_o",
+		"addedAt": "2020-03-26T00:23:43.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555570": {
+		"emoteName": "O.o",
+		"addedAt": "2020-03-26T00:23:44.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555571": {
+		"emoteName": "O_O",
+		"addedAt": "2020-03-26T00:23:45.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555572": {
+		"emoteName": "O.O",
+		"addedAt": "2020-03-26T00:23:46.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555573": {
+		"emoteName": "o_O",
+		"addedAt": "2020-03-26T00:23:47.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555574": {
+		"emoteName": "o.O",
+		"addedAt": "2020-03-26T00:23:47.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555575": {
+		"emoteName": "o_o",
+		"addedAt": "2020-03-26T00:23:48.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555576": {
+		"emoteName": "o.o",
+		"addedAt": "2020-03-26T00:23:49.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555577": {
+		"emoteName": "B)",
+		"addedAt": "2020-03-26T00:23:50.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555578": {
+		"emoteName": "B-)",
+		"addedAt": "2020-03-26T00:23:50.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555579": {
+		"emoteName": "8-)",
+		"addedAt": "2020-03-26T00:23:51.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555580": {
+		"emoteName": ":O",
+		"addedAt": "2020-03-26T00:23:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555581": {
+		"emoteName": ":-O",
+		"addedAt": "2020-03-26T00:23:52.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555582": {
+		"emoteName": ":o",
+		"addedAt": "2020-03-26T00:23:53.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555583": {
+		"emoteName": ":-o",
+		"addedAt": "2020-03-26T00:23:54.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555584": {
+		"emoteName": "<3",
+		"addedAt": "2020-03-26T00:23:54.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555585": {
+		"emoteName": ":/",
+		"addedAt": "2020-03-26T00:23:55.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555586": {
+		"emoteName": ":-/",
+		"addedAt": "2020-03-26T00:23:56.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555587": {
+		"emoteName": ":\\",
+		"addedAt": "2020-03-26T00:23:57.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555588": {
+		"emoteName": ":-\\",
+		"addedAt": "2020-03-26T00:23:57.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555589": {
+		"emoteName": ";)",
+		"addedAt": "2020-03-26T00:23:58.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555590": {
+		"emoteName": ";-)",
+		"addedAt": "2020-03-26T00:24:00.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555591": {
+		"emoteName": ":P",
+		"addedAt": "2020-03-26T00:24:01.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555592": {
+		"emoteName": ":-P",
+		"addedAt": "2020-03-26T00:24:01.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555593": {
+		"emoteName": ":p",
+		"addedAt": "2020-03-26T00:24:02.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555594": {
+		"emoteName": ":-p",
+		"addedAt": "2020-03-26T00:24:03.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555595": {
+		"emoteName": ";P",
+		"addedAt": "2020-03-26T00:24:04.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555596": {
+		"emoteName": ";-P",
+		"addedAt": "2020-03-26T00:24:05.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555597": {
+		"emoteName": ";p",
+		"addedAt": "2020-03-26T00:24:05.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555598": {
+		"emoteName": ";-p",
+		"addedAt": "2020-03-26T00:24:07.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555599": {
+		"emoteName": "R)",
+		"addedAt": "2020-03-26T00:24:08.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"555555600": {
+		"emoteName": "R-)",
+		"addedAt": "2020-03-26T00:24:09.000Z",
+		"removedAt": null,
+		"source": "Twitch"
+	},
+	"301696583": {
+		"emoteName": "VirtualHug",
+		"addedAt": "2020-03-27T22:00:05.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302342310": {
+		"emoteName": "ExtraLife",
+		"addedAt": "2020-06-01T22:00:07.000Z",
+		"removedAt": "2020-06-09T22:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"302349683": {
+		"emoteName": "VALJett",
+		"addedAt": "2020-06-02T16:19:18.000Z",
+		"removedAt": "2020-07-03T01:00:08.000Z",
+		"source": "Chat Logs"
+	},
+	"302349698": {
+		"emoteName": "VALPhoenix",
+		"addedAt": "2020-06-02T16:19:18.000Z",
+		"removedAt": "2020-07-03T01:00:08.000Z",
+		"source": "Chat Logs"
+	},
+	"302426269": {
+		"emoteName": "ExtraLife",
+		"addedAt": "2020-06-09T22:00:07.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302537250": {
+		"emoteName": "BlackLivesMatter",
+		"addedAt": "2020-06-19T01:00:04.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302628600": {
+		"emoteName": "FootBall",
+		"addedAt": "2020-06-26T14:00:07.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302628613": {
+		"emoteName": "FootYellow",
+		"addedAt": "2020-06-26T14:00:07.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302628617": {
+		"emoteName": "FootGoal",
+		"addedAt": "2020-06-26T14:00:07.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"302698578": {
+		"emoteName": "VALRadiant",
+		"addedAt": "2020-07-01T22:00:04.000Z",
+		"removedAt": "2020-08-01T00:00:04.000Z",
+		"source": "Emote Tracker"
+	},
+	"302955885": {
+		"emoteName": "CTC",
+		"addedAt": "2020-07-20T17:00:07.000Z",
+		"removedAt": "2020-10-20T20:00:06.000Z",
+		"source": "Emote Tracker"
+	},
+	"303564554": {
+		"emoteName": "ShowOfHands",
+		"addedAt": "2020-09-03T22:00:04.000Z",
+		"removedAt": "2021-11-16T23:59:59.000Z",
+		"source": "Emote Tracker"
+	},
+	"303746661": {
+		"emoteName": "GoVote",
+		"addedAt": "2020-09-18T17:00:06.000Z",
+		"removedAt": "2020-09-21T20:00:08.000Z",
+		"source": "Emote Tracker"
+	},
+	"303785275": {
+		"emoteName": "ALLINTOVOTE",
+		"addedAt": "2020-09-21T20:00:08.000Z",
+		"removedAt": "2020-11-04T20:00:07.000Z",
+		"source": "Emote Tracker"
+	},
+	"304486301": {
+		"emoteName": "GlitchCat",
+		"addedAt": "2020-11-14T19:23:22.193Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"304486324": {
+		"emoteName": "StinkyGlitch",
+		"addedAt": "2020-11-14T19:38:57.429Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"304489128": {
+		"emoteName": "GlitchLit",
+		"addedAt": "2020-11-15T00:00:09.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"304489309": {
+		"emoteName": "GlitchNRG",
+		"addedAt": "2020-11-15T00:00:09.000Z",
+		"removedAt": null,
+		"source": "Emote Tracker"
+	},
+	"304845766": {
+		"emoteName": "Awwdible",
+		"addedAt": "2020-12-09T10:00:07.000Z",
+		"removedAt": "2021-02-09T17:00:08.000Z",
+		"source": "Emote Tracker"
+	},
+	"305271599": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-08T16:57:45.000Z",
+		"removedAt": "2021-01-09T16:57:03.000Z",
+		"source": "Chat Logs"
+	},
+	"305289452": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-09T16:57:03.000Z",
+		"removedAt": "2021-01-10T16:57:24.000Z",
+		"source": "Chat Logs"
+	},
+	"305306915": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-10T16:57:24.000Z",
+		"removedAt": "2021-01-11T16:53:22.000Z",
+		"source": "Chat Logs"
+	},
+	"305324288": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-11T16:53:22.000Z",
+		"removedAt": "2021-01-12T16:56:11.000Z",
+		"source": "Chat Logs"
+	},
+	"305342045": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-12T16:56:11.000Z",
+		"removedAt": "2021-01-13T16:49:29.000Z",
+		"source": "Chat Logs"
+	},
+	"305360096": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-13T16:49:29.000Z",
+		"removedAt": "2021-01-14T16:55:04.000Z",
+		"source": "Chat Logs"
+	},
+	"305377321": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-14T16:55:04.000Z",
+		"removedAt": "2021-01-15T16:56:16.000Z",
+		"source": "Chat Logs"
+	},
+	"305395423": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-15T16:56:16.000Z",
+		"removedAt": "2021-01-16T16:55:35.000Z",
+		"source": "Chat Logs"
+	},
+	"305413292": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-16T16:55:35.000Z",
+		"removedAt": "2021-01-17T16:47:47.000Z",
+		"source": "Chat Logs"
+	},
+	"305430588": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-17T16:47:47.000Z",
+		"removedAt": "2021-01-18T16:55:47.000Z",
+		"source": "Chat Logs"
+	},
+	"305448861": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-18T16:55:47.000Z",
+		"removedAt": "2021-01-19T16:47:41.000Z",
+		"source": "Chat Logs"
+	},
+	"305467699": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-19T16:47:41.000Z",
+		"removedAt": "2021-01-20T16:46:05.000Z",
+		"source": "Chat Logs"
+	},
+	"305485946": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-20T16:46:05.000Z",
+		"removedAt": "2021-01-21T16:55:10.000Z",
+		"source": "Chat Logs"
+	},
+	"305504416": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-21T16:55:10.000Z",
+		"removedAt": "2021-01-22T16:55:31.000Z",
+		"source": "Chat Logs"
+	},
+	"305523088": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-22T16:55:31.000Z",
+		"removedAt": "2021-01-23T16:55:55.000Z",
+		"source": "Chat Logs"
+	},
+	"305540145": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-23T16:55:55.000Z",
+		"removedAt": "2021-01-24T16:50:43.000Z",
+		"source": "Chat Logs"
+	},
+	"305556990": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-24T16:50:43.000Z",
+		"removedAt": "2021-01-25T17:08:39.000Z",
+		"source": "Chat Logs"
+	},
+	"305574557": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-25T17:08:39.000Z",
+		"removedAt": "2021-01-26T16:55:44.000Z",
+		"source": "Chat Logs"
+	},
+	"305592449": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-26T16:55:44.000Z",
+		"removedAt": "2021-01-27T16:56:30.000Z",
+		"source": "Chat Logs"
+	},
+	"305619884": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-27T16:56:30.000Z",
+		"removedAt": "2021-01-28T16:54:40.000Z",
+		"source": "Chat Logs"
+	},
+	"305642825": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-28T16:54:40.000Z",
+		"removedAt": "2021-01-29T16:55:19.000Z",
+		"source": "Chat Logs"
+	},
+	"305664617": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-29T16:55:19.000Z",
+		"removedAt": "2021-01-30T16:55:19.000Z",
+		"source": "Chat Logs"
+	},
+	"305685148": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-30T16:55:19.000Z",
+		"removedAt": "2021-01-31T16:42:19.000Z",
+		"source": "Chat Logs"
+	},
+	"305705528": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-01-31T16:42:19.000Z",
+		"removedAt": "2021-02-01T17:08:05.000Z",
+		"source": "Chat Logs"
+	},
+	"305726953": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-01T17:08:05.000Z",
+		"removedAt": "2021-02-02T16:55:52.000Z",
+		"source": "Chat Logs"
+	},
+	"305748917": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-02T16:55:52.000Z",
+		"removedAt": "2021-02-03T16:57:03.000Z",
+		"source": "Chat Logs"
+	},
+	"305770108": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-03T16:57:03.000Z",
+		"removedAt": "2021-02-04T16:56:58.000Z",
+		"source": "Chat Logs"
+	},
+	"305790825": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-04T16:56:58.000Z",
+		"removedAt": "2021-02-05T16:58:08.000Z",
+		"source": "Chat Logs"
+	},
+	"305811843": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-05T16:58:08.000Z",
+		"removedAt": "2021-02-06T16:51:57.000Z",
+		"source": "Chat Logs"
+	},
+	"305831482": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-06T16:51:57.000Z",
+		"removedAt": "2021-02-07T16:54:45.000Z",
+		"source": "Chat Logs"
+	},
+	"305850350": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-07T16:54:45.000Z",
+		"removedAt": "2021-02-08T16:52:36.000Z",
+		"source": "Chat Logs"
+	},
+	"305869626": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-08T16:52:36.000Z",
+		"removedAt": "2021-02-09T16:54:00.000Z",
+		"source": "Chat Logs"
+	},
+	"305890261": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-09T16:54:00.000Z",
+		"removedAt": "2021-02-10T16:55:35.000Z",
+		"source": "Chat Logs"
+	},
+	"305910966": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-10T16:55:35.000Z",
+		"removedAt": "2021-02-11T16:55:37.000Z",
+		"source": "Chat Logs"
+	},
+	"305930655": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-11T16:55:37.000Z",
+		"removedAt": "2021-02-12T18:00:00.000Z",
+		"source": "Chat Logs"
+	},
+	"305954156": {
+		"emoteName": "PogChamp",
+		"addedAt": "2021-02-12T20:39:16.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307763444": {
+		"emoteName": "NewRecord",
+		"addedAt": "2021-05-20T17:12:29.958Z",
+		"removedAt": "2022-12-19T20:37:28.706Z",
+		"source": "Chat Logs"
+	},
+	"307827267": {
+		"emoteName": "AsexualPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827313": {
+		"emoteName": "BisexualPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827321": {
+		"emoteName": "GayPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827326": {
+		"emoteName": "GenderFluidPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827332": {
+		"emoteName": "IntersexPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827340": {
+		"emoteName": "LesbianPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827356": {
+		"emoteName": "NonbinaryPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827370": {
+		"emoteName": "PansexualPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"307827377": {
+		"emoteName": "TransgenderPride",
+		"addedAt": "2021-05-24T19:05:00.000Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"emotesv2_e2e64d2fea8b472bae71d6a1c6379590": {
+		"emoteName": "PoroChop",
+		"addedAt": "2021-07-13T17:19:31.838Z",
+		"removedAt": "2021-07-27T11:23:11.040Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_535e40afa0b34a9481997627b1b47d96": {
+		"emoteName": "HungryPaimon",
+		"addedAt": "2021-07-21T16:12:37.814Z",
+		"removedAt": "2026-01-07T20:29:06.105Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_0ebc590ba68447269831af61d8bc9e0d": {
+		"emoteName": "RyuChamp",
+		"addedAt": "2021-08-03T21:36:16.712Z",
+		"removedAt": "2026-01-07T20:29:06.105Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_89f3f0761c7b4f708061e9e4be3b7d17": {
+		"emoteName": "FamilyMan",
+		"addedAt": "2021-08-03T21:36:16.712Z",
+		"removedAt": "2026-01-07T20:29:06.105Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_3ee7a4872e4a46449884c5cef4c1d944": {
+		"emoteName": "YordleShred",
+		"addedAt": "2021-09-07T15:48:21.000Z",
+		"removedAt": "2021-09-15T17:10:14.916Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_4c9207a2b9f342d388df4ccf8a4beb54": {
+		"emoteName": "Gimme5",
+		"addedAt": "2021-10-13T16:19:41.030Z",
+		"removedAt": "2022-01-06T01:12:50.540Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_d9567e500d78441793bee538dcabc1da": {
+		"emoteName": "DarkKnight",
+		"addedAt": "2021-10-15T17:06:02.340Z",
+		"removedAt": "2026-01-07T20:29:06.105Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_8b0ac3eee4274a75868e3d0686d7b6f7": {
+		"emoteName": "HarleyWink",
+		"addedAt": "2021-10-15T17:17:07.011Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_1fda4a1b40094c93af334f8b60868a7c": {
+		"emoteName": "WhySoSerious",
+		"addedAt": "2021-10-15T17:19:03.320Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_87498ed5f0614fa199f1f9504753af9b": {
+		"emoteName": "MegaphoneZ",
+		"addedAt": "2021-10-28T17:59:25.790Z",
+		"removedAt": "2021-11-09T17:02:55.000Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_7c5d25facc384c47963d25a5057a0b40": {
+		"emoteName": "KEKHeim",
+		"addedAt": "2021-11-05T16:57:49.576Z",
+		"removedAt": "2026-01-07T22:57:46.347Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_4c39207000564711868f3196cc0a8748": {
+		"emoteName": "PoroSad",
+		"addedAt": "2021-11-05T16:57:49.576Z",
+		"removedAt": "2026-01-07T22:57:46.347Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_4acac638cffb4db49f376059f7077dae": {
+		"emoteName": "CaitlynS",
+		"addedAt": "2021-11-05T16:57:49.576Z",
+		"removedAt": "2026-01-07T22:57:46.347Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_30050f4353aa4322b25b6b044703e5d1": {
+		"emoteName": "PogBones",
+		"addedAt": "2021-11-05T16:58:55.510Z",
+		"removedAt": "2026-01-07T22:57:46.347Z",
+		"source": "Chat Logs"
+	},
+	"emotesv2_22fe983f1fa648f1a3a6efe4d847caf0": {
+		"emoteName": "JW2Roar",
+		"addedAt": "2021-11-05T20:00:28.000Z",
+		"removedAt": "2021-12-08T17:05:01.581Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_031bf329c21040a897d55ef471da3dd3": {
+		"emoteName": "Jebasted",
+		"addedAt": "2021-11-17T16:57:37.826Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_2e0f78f68ef94d6da575318c5786e06a": {
+		"emoteName": "WheelLight",
+		"addedAt": "2021-11-19T09:41:21.528Z",
+		"removedAt": "2021-12-20T17:14:38.460Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_50216bea724a4c27b5f565cde194ca36": {
+		"emoteName": "WheelDark",
+		"addedAt": "2021-11-19T09:42:51.535Z",
+		"removedAt": "2021-12-20T17:14:38.460Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_38217728ee1b4570878cc26a5d976268": {
+		"emoteName": "WheelLight",
+		"addedAt": "2021-12-20T19:30:13.710Z",
+		"removedAt": "2021-12-20T22:39:13.483Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_9ead7b2835bf41ad8e9228d41bea1a8a": {
+		"emoteName": "WheelDark",
+		"addedAt": "2021-12-20T19:30:13.710Z",
+		"removedAt": "2021-12-20T22:39:13.483Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_e02650251d204198923de93a0c62f5f5": {
+		"emoteName": "PotFriend",
+		"addedAt": "2022-02-24T15:07:07.664Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_a2dfbbbbf66f4a75b0f53db841523e6c": {
+		"emoteName": "ModLove",
+		"addedAt": "2022-03-31T14:56:08.613Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_ecb0bfd49b3c4325864b948d46c8152b": {
+		"emoteName": "LaundryBasket",
+		"addedAt": "2022-04-01T15:47:59.651Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_f202746ed88f4e7c872b50b1f7fd78cc": {
+		"emoteName": "PizzaTime",
+		"addedAt": "2022-04-01T15:49:15.882Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_c0c9c932c82244ff920ad2134be90afb": {
+		"emoteName": "MyAvatar",
+		"addedAt": "2022-04-01T15:49:15.882Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_819621bcb8f44566a1bd8ea63d06c58f": {
+		"emoteName": "Shush",
+		"addedAt": "2022-04-01T15:49:15.882Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_b0c6ccb3b12b4f99a9cc83af365a09f1": {
+		"emoteName": "ImTyping",
+		"addedAt": "2022-04-01T15:50:32.157Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_0be25a1663bd472495b91e0302cec166": {
+		"emoteName": "MechaRobot",
+		"addedAt": "2022-06-03T23:28:58.349Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_dee4ecfb7f0940bead9765da02c57ca9": {
+		"emoteName": "FallWinning",
+		"addedAt": "2022-06-21T17:39:18.326Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_2734f1a85677416a9d8f846a2d1b4721": {
+		"emoteName": "FallCry",
+		"addedAt": "2022-06-21T17:40:43.497Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_7f9b025d534544afaf679e13fbd47b88": {
+		"emoteName": "FallHalp",
+		"addedAt": "2022-06-21T17:40:43.497Z",
+		"removedAt": "2026-01-07T20:28:39.648Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_ec588fb0f6a24faba4792f26027a6312": {
+		"emoteName": "Butterfinger",
+		"addedAt": "2022-06-28T18:35:49.802Z",
+		"removedAt": "2022-07-29T00:23:10.592Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_9abbfdd690b8416e8049fb1e295e8a4c": {
+		"emoteName": "PikaWorlds",
+		"addedAt": "2022-08-17T15:50:18.460Z",
+		"removedAt": "2022-08-22T16:06:14.746Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_fcbeed664f7c47d6ba3b57691275ef51": {
+		"emoteName": "SUBprise",
+		"addedAt": "2022-09-01T18:41:17.756Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_28b01a124ce343488be7c7062c2e9b3b": {
+		"emoteName": "MegaphoneZ",
+		"addedAt": "2022-09-08T14:47:28.141Z",
+		"removedAt": "2022-09-12T16:14:10.283Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_7257aedab9534339994deafbbebe154c": {
+		"emoteName": "GiannisLaugh",
+		"addedAt": "2022-09-19T16:44:04.078Z",
+		"removedAt": "2022-09-19T18:18:41.548Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_e7952fb253404859824e7af7fadf0e9e": {
+		"emoteName": "GiannisLaugh",
+		"addedAt": "2022-09-19T18:19:44.441Z",
+		"removedAt": "2022-11-03T00:05:22.052Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_bb4da7d0004144b19dec12d6b47622f3": {
+		"emoteName": "SoSpooky",
+		"addedAt": "2022-09-30T17:41:47.675Z",
+		"removedAt": "2022-11-03T00:05:22.052Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_291135bb36d24d33bf53860128b5095c": {
+		"emoteName": "Getcamped",
+		"addedAt": "2022-11-03T00:05:22.052Z",
+		"removedAt": "2026-01-07T20:28:13.331Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_87ad7a37b22b4ae1afbe5434d1a91bd6": {
+		"emoteName": "Lechonk",
+		"addedAt": "2022-11-17T17:58:30.629Z",
+		"removedAt": "2022-11-17T18:00:56.301Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_665235901db747b1bd395a5f1c0ab8a9": {
+		"emoteName": "Lechonk",
+		"addedAt": "2022-11-18T04:50:15.819Z",
+		"removedAt": "2026-01-07T20:28:13.331Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_d29854e38d054e9894f1ed1fb0a0e608": {
+		"emoteName": "Awwdible",
+		"addedAt": "2022-11-28T17:20:06.777Z",
+		"removedAt": "2023-04-01T01:31:07.257Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_53f6a6af8b0e453d874bbefee49b3e73": {
+		"emoteName": "NewRecord",
+		"addedAt": "2022-12-19T20:38:39.920Z",
+		"removedAt": null,
+		"source": "Apulxd"
+	},
+	"emotesv2_adfadf0ae06a4258adc865761746b227": {
+		"emoteName": "LionOfYara",
+		"addedAt": "2023-04-19T08:31:34.179Z",
+		"removedAt": "2026-01-07T20:27:41.661Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_1f524be9838146e3bc9e529c17f797d3": {
+		"emoteName": "NiceTry",
+		"addedAt": "2023-06-02T00:05:46.426Z",
+		"removedAt": "2026-01-07T20:27:41.661Z",
+		"source": "Apulxd"
+	},
+	"emotesv2_dcd06b30a5c24f6eb871e8f5edbd44f7": {
+		"emoteName": "DinoDance",
+		"addedAt": "2023-07-17T17:09:49.394Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"emotesv2_a25ad7124e584c949e2f63917e3d747a": {
+		"emoteName": "PikaRamen",
+		"addedAt": "2023-08-10T19:27:55.390Z",
+		"removedAt": "2026-01-07T20:27:41.661Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_0cb91e8a01c741fe9d4a0607f70395db": {
+		"emoteName": "FlawlessVictory",
+		"addedAt": "2023-09-14T16:17:43.263Z",
+		"removedAt": "2026-01-07T20:27:41.661Z",
+		"source": "Spanixbot"
+	},
+	"emotesv2_d67dee6d955642ecab8282b8ef7bbe24": {
+		"emoteName": "PopNemo",
+		"addedAt": "2023-09-14T23:58:04.257Z",
+		"removedAt": "2023-09-22T22:51:44.410Z",
+		"animated": true,
+		"source": "Spanixbot"
+	},
+	"emotesv2_5d523adb8bbb4786821cd7091e47da21": {
+		"emoteName": "PopNemo",
+		"addedAt": "2023-09-23T00:16:58.504Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"emotesv2_d0d72de2c28840d39a628314f483f521": {
+		"emoteName": "BlowTheWhistle",
+		"addedAt": "2023-09-27T17:04:24.165Z",
+		"removedAt": "2023-12-14T22:10:00.340Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_13b6dd7f3a3146ef8dc10f66d8b42a96": {
+		"emoteName": "TwitchConHYPE",
+		"addedAt": "2023-10-20T18:27:46.576Z",
+		"removedAt": null,
+		"source": "Spanixbot"
+	},
+	"emotesv2_d93dd4f2388640c4a5f83d2bfd685fca": {
+		"emoteName": "JonesyW",
+		"addedAt": "2023-11-03T15:50:00.636Z",
+		"removedAt": "2023-12-01T17:00:00.331Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_db3385fb0ea54913bf58fa5554edfdf2": {
+		"emoteName": "ForSigmar",
+		"addedAt": "2023-11-17T16:10:00.344Z",
+		"removedAt": "2026-01-07T20:27:41.661Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_c1f4899e65cf4f53b2fd98e15733973a": {
+		"emoteName": "GoldPLZ",
+		"addedAt": "2023-11-28T16:20:00.308Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_1e31de3d785545b2b32502e7b7bdbc91": {
+		"emoteName": "GoatEmotey",
+		"addedAt": "2023-12-08T16:50:00.384Z",
+		"removedAt": "2023-12-08T20:11:32.548Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_e41e4d6808224f25ae1fb625aa26de63": {
+		"emoteName": "GoatEmotey",
+		"addedAt": "2023-12-08T20:11:32.548Z",
+		"removedAt": null,
+		"source": "Chat Logs"
+	},
+	"emotesv2_ce92acf5e7e842c299e385577a37d693": {
+		"emoteName": "GTAFist",
+		"addedAt": "2023-12-15T17:10:00.339Z",
+		"removedAt": "2024-01-03T17:50:01.856Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_a62f8dec04654aa692f3888edc068fc4": {
+		"emoteName": "GTACamera",
+		"addedAt": "2023-12-15T17:10:00.344Z",
+		"removedAt": "2024-01-03T17:50:00.360Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_6e599213ae7042c48690a828d74ad8ff": {
+		"emoteName": "GalaxyUnpacked",
+		"addedAt": "2024-01-17T19:30:00.389Z",
+		"removedAt": "2024-04-17T16:50:00.896Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_0e0a3592d8334ef5a1cfcae6f3e76acb": {
+		"emoteName": "ChewyYAY",
+		"addedAt": "2024-05-02T16:10:00.345Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_533b8c4a9f6e4bfbb528ad39974e3481": {
+		"emoteName": "KingWorldCup",
+		"addedAt": "2024-05-29T18:20:00.418Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_cff32f43571543828847738e27acf4ef": {
+		"emoteName": "PopGhost",
+		"addedAt": "2024-06-07T16:10:00.351Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_e0523276a4c34cf4bbd562b6179c822e": {
+		"emoteName": "KingEH30",
+		"addedAt": "2024-06-11T19:00:00.417Z",
+		"removedAt": "2024-06-25T19:30:00.400Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_5083a0106af94d95884c652372e5d5b4": {
+		"emoteName": "SpiritEel",
+		"addedAt": "2024-06-21T16:10:00.624Z",
+		"removedAt": "2024-07-19T22:13:00.340Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_f9feac06649548448b3127dd9bd7710e": {
+		"emoteName": "BangbooBounce",
+		"addedAt": "2024-06-27T20:50:00.350Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"animated": true,
+		"source": "Susgeebot"
+	},
+	"emotesv2_b5751982f59347b78f51691f2b08d445": {
+		"emoteName": "BunnyCharge",
+		"addedAt": "2024-07-01T16:10:00.349Z",
+		"removedAt": "2024-09-30T16:20:00.381Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_73e100586fe240f3a12ace797c50c7ac": {
+		"emoteName": "VeladaYosoyplex",
+		"addedAt": "2024-07-12T16:10:00.332Z",
+		"removedAt": "2024-07-15T16:38:00.344Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_27b71703817a499d8d2de618e6a5614e": {
+		"emoteName": "VeladaShelao",
+		"addedAt": "2024-07-12T16:10:00.623Z",
+		"removedAt": "2024-07-15T16:38:00.655Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_f9f7520e8c4b4725a196d5e851956a8c": {
+		"emoteName": "VeladaViruzz",
+		"addedAt": "2024-07-12T16:10:00.873Z",
+		"removedAt": "2024-07-15T16:38:00.910Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_c7a1e80cc4334a82a49e8dd738f73001": {
+		"emoteName": "VeladaAmablitz",
+		"addedAt": "2024-07-12T16:10:01.128Z",
+		"removedAt": "2024-07-15T16:38:01.173Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_53b6ed6b110e48a0b3a80ed4f7ce62a6": {
+		"emoteName": "VeladaAlana",
+		"addedAt": "2024-07-12T16:10:01.566Z",
+		"removedAt": "2024-07-15T16:38:01.425Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_23a69e1251a148aa9b5c91519a6a5391": {
+		"emoteName": "VeladaNissaxter",
+		"addedAt": "2024-07-12T16:10:01.841Z",
+		"removedAt": "2024-07-15T16:38:01.684Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_b8da50cf64b349e98e6e22aedba5624c": {
+		"emoteName": "VeladaZeling",
+		"addedAt": "2024-07-12T16:10:02.096Z",
+		"removedAt": "2024-07-15T16:38:02.007Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_216b765f19954ff497c5950ef0751b13": {
+		"emoteName": "VeladaLaCobra",
+		"addedAt": "2024-07-12T16:10:02.361Z",
+		"removedAt": "2024-07-15T16:38:02.404Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_e6a6f7600ac54edf8baf569c103718a3": {
+		"emoteName": "VeladaAgustin51",
+		"addedAt": "2024-07-12T16:10:02.610Z",
+		"removedAt": "2024-07-15T16:38:02.665Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_af5fb61f23634ae0a80b6e83a5256814": {
+		"emoteName": "VeladaCarreraaa",
+		"addedAt": "2024-07-12T16:10:02.870Z",
+		"removedAt": "2024-07-15T16:38:02.942Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_49343121f10241c0a02ac22b3c2c967c": {
+		"emoteName": "VeladaGUANYAR",
+		"addedAt": "2024-07-12T16:20:00.372Z",
+		"removedAt": "2024-07-15T16:38:03.220Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_da7c36730dcd46b38e87d43a477b726c": {
+		"emoteName": "VeladaElMariana",
+		"addedAt": "2024-07-12T16:20:00.957Z",
+		"removedAt": "2024-07-15T16:38:03.476Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_9eade28238d64e83b0219a9025d4692d": {
+		"emoteName": "AnotherRecord",
+		"addedAt": "2024-07-13T17:09:00.379Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_cb05fb473a3a44ed9441db2b62e84cd9": {
+		"emoteName": "TheOne",
+		"addedAt": "2024-07-26T16:20:00.386Z",
+		"removedAt": "2024-10-25T16:10:00.489Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_b2ec930373a84a50846d14413e86cfac": {
+		"emoteName": "MizFight",
+		"addedAt": "2024-08-23T17:25:00.340Z",
+		"removedAt": "2025-03-03T18:08:00.882Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_e22d77c256c246948731bb76d59bd1cc": {
+		"emoteName": "MizPunch",
+		"addedAt": "2024-08-23T17:35:00.326Z",
+		"removedAt": "2024-08-26T17:25:00.366Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_43aeed484b3f420b9cd0d60b0e686224": {
+		"emoteName": "SUBtember",
+		"addedAt": "2024-08-27T20:10:00.328Z",
+		"removedAt": "2024-08-27T22:55:00.342Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_bfb533e2253044f3a77d0032b2354c0b": {
+		"emoteName": "SUBtember",
+		"addedAt": "2024-08-29T19:00:00.309Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_b6511674ab234d39bb7a6d68ed8e7fd5": {
+		"emoteName": "MegaphoneZ",
+		"addedAt": "2024-09-05T16:30:00.428Z",
+		"removedAt": "2024-09-09T21:15:00.494Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_6e4f3c72da7c420a94a85d92548861d5": {
+		"emoteName": "4KLimon",
+		"addedAt": "2024-09-16T17:15:00.625Z",
+		"removedAt": "2024-10-15T18:55:00.295Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_5fa0f9da251941988f31b6d7632c021c": {
+		"emoteName": "TWITH",
+		"addedAt": "2024-09-20T16:30:00.642Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_973cf33af6e14a92b7c5b970a9d55afd": {
+		"emoteName": "GRASSLORD",
+		"addedAt": "2024-09-20T16:35:00.354Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_ed53f0877c984ddcadfa500347b1fd0c": {
+		"emoteName": "AndalusianCrush",
+		"addedAt": "2024-09-23T17:15:00.735Z",
+		"removedAt": "2026-01-07T22:50:23.458Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_db3cd788399347a8b2ebfb8a85f5badb": {
+		"emoteName": "BigSad",
+		"addedAt": "2024-10-01T00:05:01.259Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_f2fd474fbe964964b2570671575b39ea": {
+		"emoteName": "BratChat",
+		"addedAt": "2024-10-10T15:35:00.437Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_a9d7138efebd40d9b667adde70e51610": {
+		"emoteName": "OnlyYou",
+		"addedAt": "2024-10-10T15:35:00.814Z",
+		"removedAt": "2024-11-11T17:20:00.352Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_21baaf76fd3e4d258e5c0110614724bd": {
+		"emoteName": "CerberusDog",
+		"addedAt": "2024-10-21T16:05:00.288Z",
+		"removedAt": "2025-01-13T17:11:00.360Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_b52ad1af97c7419c93462befa705edd4": {
+		"emoteName": "DwightDBD",
+		"addedAt": "2024-10-28T21:45:01.299Z",
+		"removedAt": "2024-11-04T17:15:00.340Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_71d34f0ce86d4ae98e53e2310903bfba": {
+		"emoteName": "KaiMafia2",
+		"addedAt": "2024-10-31T16:15:00.289Z",
+		"removedAt": "2024-12-02T17:09:00.355Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_4e1c5651219a462894aefa8b6720efc5": {
+		"emoteName": "JinxLUL",
+		"addedAt": "2024-11-08T18:12:00.372Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_4b51b45f35df4dd8ad45a611c9a9ec35": {
+		"emoteName": "FeelsVi",
+		"addedAt": "2024-11-08T18:12:00.628Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_d351c5d5e9084402b30bc39eaa3d92ae": {
+		"emoteName": "Cinheimer",
+		"addedAt": "2024-11-08T18:12:00.635Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_50b3304bc0884c6792f13615db072a5c": {
+		"emoteName": "CaitThinking",
+		"addedAt": "2024-11-08T18:12:00.635Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_db169cf5364e4634b529eef8b0616d94": {
+		"emoteName": "EkkoChest",
+		"addedAt": "2024-11-08T18:12:00.659Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_a829c76ca15f49a2bf71e1270f83fe83": {
+		"emoteName": "AmbessaLove",
+		"addedAt": "2024-11-08T18:12:00.662Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_1121ab0d5010476aabb6497d42b6dc22": {
+		"emoteName": "SplashTail",
+		"addedAt": "2024-12-06T11:02:00.376Z",
+		"removedAt": "2025-01-14T17:14:00.805Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_26c64502bbc64247bef6f2a712be8028": {
+		"emoteName": "WoTJason",
+		"addedAt": "2024-12-06T11:02:00.390Z",
+		"removedAt": "2025-01-14T17:09:00.403Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_a210974bdc0547e5883815d49ed3b841": {
+		"emoteName": "TSAClappa",
+		"addedAt": "2024-12-06T17:07:00.384Z",
+		"removedAt": "2024-12-09T18:57:00.517Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_626028519ae749859c697f37bfd8126f": {
+		"emoteName": "BeastGames",
+		"addedAt": "2024-12-18T17:06:00.398Z",
+		"removedAt": "2025-01-13T17:11:00.444Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_587405136a8147148c77df74baaa1bf4": {
+		"emoteName": "PewPewPew",
+		"addedAt": "2024-12-20T17:02:00.371Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_6581608ddd89425eb4374a34b6b4337e": {
+		"emoteName": "SimsPlumbob",
+		"addedAt": "2025-02-04T19:23:00.354Z",
+		"removedAt": "2025-02-06T17:10:00.354Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_724a8fce86c345488638b545e7caffda": {
+		"emoteName": "ShareTheHug",
+		"addedAt": "2025-02-14T17:49:00.514Z",
+		"removedAt": "2025-02-28T17:08:00.547Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_dfb329d0b6c942fdb8ed837a49adea94": {
+		"emoteName": "ShareTheLO",
+		"addedAt": "2025-02-14T17:49:00.718Z",
+		"removedAt": "2025-02-28T17:08:00.556Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_63a6315078fb4d5d9649587e09fd92e3": {
+		"emoteName": "ShareTheVE",
+		"addedAt": "2025-02-14T17:49:00.721Z",
+		"removedAt": "2025-02-28T17:08:00.350Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_607246977bfd4c53bc85d8b755c52cf7": {
+		"emoteName": "LoveSmash",
+		"addedAt": "2025-02-14T17:54:00.398Z",
+		"removedAt": "2025-02-28T17:08:00.570Z",
+		"animated": true,
+		"source": "Susgeebot"
+	},
+	"emotesv2_13afd2c89c094ec8b526530c522df998": {
+		"emoteName": "AndTime",
+		"addedAt": "2025-02-27T01:06:00.414Z",
+		"removedAt": "2025-03-03T18:08:00.746Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_55928b5c957b4fff86934bafae150d9c": {
+		"emoteName": "MizFight",
+		"addedAt": "2025-02-28T17:08:01.184Z",
+		"removedAt": "2025-03-03T18:05:52.507Z",
+		"animated": true,
+		"source": "Susgeebot"
+	},
+	"emotesv2_6e73db88c8a44efcba8fb77d9a4f8cd0": {
+		"emoteName": "SplitFictionJosef",
+		"addedAt": "2025-03-05T19:00:00.383Z",
+		"removedAt": "2025-03-12T00:24:00.380Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_a7ab2c184e334d4a9784e6e5d51947f7": {
+		"emoteName": "WeDidThat",
+		"addedAt": "2025-03-07T17:57:00.351Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_634d9f10a8bf4776ad46df1bb2c9a7ca": {
+		"emoteName": "ClixHuh",
+		"addedAt": "2025-03-17T16:34:00.380Z",
+		"removedAt": "2025-04-07T17:08:00.511Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_e0a34fe8504e49c189454c681448897e": {
+		"emoteName": "ACShadows",
+		"addedAt": "2025-03-20T16:07:00.466Z",
+		"removedAt": "2025-03-28T22:01:00.348Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_2babf8f02c9e480dad8ced0e6e266d4a": {
+		"emoteName": "INZOIPsyCat",
+		"addedAt": "2025-03-27T16:01:00.416Z",
+		"removedAt": "2025-04-11T19:26:00.341Z",
+		"animated": true,
+		"source": "Susgeebot"
+	},
+	"emotesv2_8e1771f1d00840d0b0e681a4b30b60e5": {
+		"emoteName": "McDZombieHamburglar",
+		"addedAt": "2025-04-01T15:11:00.603Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_3ac080e51cb94396a083a9855a357677": {
+		"emoteName": "BAFTAGames",
+		"addedAt": "2025-04-08T16:48:00.346Z",
+		"removedAt": "2025-04-08T20:30:00.364Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_fc2f39b6a62c4d7e832993eab17547d2": {
+		"emoteName": "FeverFighter",
+		"addedAt": "2025-04-17T16:11:00.402Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_bd02ce011d11477cba6b2753e19fbd55": {
+		"emoteName": "ZLANsup",
+		"addedAt": "2025-04-18T15:40:41.108Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_589565a59ed6486db82b38fe2f043b69": {
+		"emoteName": "Oops25",
+		"addedAt": "2025-05-16T15:00:00.591Z",
+		"removedAt": "2025-05-19T15:01:05.356Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_300bb38420034c489c99c9d32d07f298": {
+		"emoteName": "FaZe",
+		"addedAt": "2025-05-23T16:10:00.481Z",
+		"removedAt": "2025-06-01T11:04:00.356Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_0815281d279e4fa5a63da5ad847c0de7": {
+		"emoteName": "StreamerU",
+		"addedAt": "2025-05-23T18:03:58.688Z",
+		"removedAt": "2026-01-07T20:26:38.373Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_d1f3a59775454943b4e2c6a6db8892a2": {
+		"emoteName": "DarthJarJar",
+		"addedAt": "2025-05-28T12:30:00.365Z",
+		"removedAt": "2026-01-07T20:26:06.670Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_5225d2d5cbf1407494a98adeb455f112": {
+		"emoteName": "PBMMixtape",
+		"addedAt": "2025-05-29T16:05:00.385Z",
+		"removedAt": "2025-05-30T16:04:00.335Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_37e6845ef2f14499904b9ef99e7039be": {
+		"emoteName": "NRWylder",
+		"addedAt": "2025-05-30T07:40:00.372Z",
+		"removedAt": "2026-01-07T20:26:06.670Z",
+		"source": "Susgeebot"
+	},
+	"emotesv2_cb0cec2c9975497fa093be1c3276dd92": {
+		"emoteName": "EleGiggle",
+		"addedAt": "2025-06-09T17:42:00.341Z",
+		"removedAt": null,
+		"source": "Susgeebot"
+	},
+	"emotesv2_4bedc043ba724298871173f3052f0e21": {
+		"emoteName": "EWCcrush",
+		"addedAt": "2025-06-16T19:02:00.402Z",
+		"removedAt": "2025-09-01T09:40:02.695Z",
+		"animated": true,
+		"source": "Susgeebot"
+	},
+	"emotesv2_4a709e77c64a4856b6e104d31b9b0d32": {
+		"emoteName": "MechaCharge",
+		"addedAt": "2025-07-02T08:34:22.335Z",
+		"removedAt": "2025-09-30T09:20:53.088Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_35143e47feb64878bf49d84c2f4d59c7": {
+		"emoteName": "VelocityRun",
+		"addedAt": "2025-07-07T19:10:57.723Z",
+		"removedAt": "2025-07-15T20:20:25.882Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_37ad50015ca34bf79c440808fd9657e0": {
+		"emoteName": "VeladaAbby",
+		"addedAt": "2025-07-24T15:40:38.822Z",
+		"removedAt": "2025-07-28T09:57:45.725Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_8d4b53fd5f2f4b9bb327542509ae4abb": {
+		"emoteName": "VeladaAlana",
+		"addedAt": "2025-07-24T15:40:38.822Z",
+		"removedAt": "2025-07-28T09:57:45.725Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_05b93be780e94a029f1db507a39a7240": {
+		"emoteName": "VeladaAndoni",
+		"addedAt": "2025-07-24T15:40:55.260Z",
+		"removedAt": "2025-07-28T09:57:35.090Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_be0dcce31fec447e806742c9ec0471a9": {
+		"emoteName": "VeladaArigeli",
+		"addedAt": "2025-07-24T15:40:55.260Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_ebe55cb4a4064c109aad7ff28465bf50": {
+		"emoteName": "VeladaCarlos",
+		"addedAt": "2025-07-24T15:41:11.739Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_236e202c00244e3eb3ee7045c19e2907": {
+		"emoteName": "VeladaRivaldios",
+		"addedAt": "2025-07-24T15:44:39.002Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b15b5f9a8fa24314a81af6a936f86f35": {
+		"emoteName": "VeladaGrefg",
+		"addedAt": "2025-07-24T15:44:39.002Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_c349619ceb5b4155a963e2ed0a454fb1": {
+		"emoteName": "VeladaGaspi",
+		"addedAt": "2025-07-24T15:44:39.002Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_1fd771348feb4f69b76d7338a1a10706": {
+		"emoteName": "VeladaRoro",
+		"addedAt": "2025-07-24T15:45:39.391Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_276aa11f80da4d2989aa8ae99e37f961": {
+		"emoteName": "VeladaTomas",
+		"addedAt": "2025-07-24T15:45:39.391Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_9a3301a00b9a4536ba0b2a648599bb45": {
+		"emoteName": "VeladaViruzz",
+		"addedAt": "2025-07-24T15:45:39.391Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_f95c139732b9499cb3bebbbb590a288a": {
+		"emoteName": "VeladaWestcol",
+		"addedAt": "2025-07-24T15:45:39.391Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_2aec2b1d8bcf4e379baaf8ffbc9b2100": {
+		"emoteName": "VeladaPeereira",
+		"addedAt": "2025-07-24T15:50:50.155Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b3304483992d425e81240178eb11241d": {
+		"emoteName": "VeladaPerxitaa",
+		"addedAt": "2025-07-24T15:50:50.155Z",
+		"removedAt": "2025-07-28T09:57:24.688Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_af733ade48134f0ba333dfc780a2844c": {
+		"emoteName": "BossCleared",
+		"addedAt": "2025-08-01T11:45:03.309Z",
+		"removedAt": "2025-08-29T15:24:04.856Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_1f69252c2562422bb4601110e927e0e3": {
+		"emoteName": "PsyCatNod",
+		"addedAt": "2025-08-15T00:14:55.362Z",
+		"removedAt": "2025-08-29T16:11:01.356Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_9bfe7d5290f4493bab89d3b65fda59bf": {
+		"emoteName": "SnakeInBox",
+		"addedAt": "2025-08-21T00:02:57.540Z",
+		"removedAt": "2025-11-20T01:03:21.641Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_d90b16b6a30443d08f745edc4b3646e7": {
+		"emoteName": "Mafiathon3",
+		"addedAt": "2025-09-01T15:06:38.609Z",
+		"removedAt": "2026-01-05T17:47:46.705Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_02d2524c3f5e47c6a0266e645740cb6a": {
+		"emoteName": "SpaceShake",
+		"addedAt": "2025-09-04T13:59:52.383Z",
+		"removedAt": "2025-09-09T10:34:46.727Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_1b870724ff634b599d4a4643195ca98c": {
+		"emoteName": "MegaphoneZ",
+		"addedAt": "2025-09-04T14:03:41.427Z",
+		"removedAt": "2026-01-07T20:25:45.349Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_0d5dbcb1507c4234a0dcfa310faeee6c": {
+		"emoteName": "FC26GOOOAL",
+		"addedAt": "2025-09-15T16:14:33.613Z",
+		"removedAt": "2026-01-07T16:50:23.399Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b6f559e4515f4813b0aa01236061ac30": {
+		"emoteName": "CasitaPR",
+		"addedAt": "2025-09-21T01:22:28.027Z",
+		"removedAt": "2025-09-22T12:11:31.226Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_5b532b5935db4387bb0b018c40bc00c2": {
+		"emoteName": "Fast52",
+		"addedAt": "2025-09-26T11:37:44.359Z",
+		"removedAt": "2025-09-29T11:40:45.867Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_68f7bf63920141f1876ea658b16b93b5": {
+		"emoteName": "DPFortnite",
+		"addedAt": "2025-09-26T23:36:19.321Z",
+		"removedAt": "2025-09-29T11:40:29.855Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_290c2cc5d9d047e9999daba6321fb374": {
+		"emoteName": "KaiMillion",
+		"addedAt": "2025-09-28T05:24:47.118Z",
+		"removedAt": "2025-10-01T17:07:38.568Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_312a6e75e0884b348d5f55cbcb62adb4": {
+		"emoteName": "FaZe",
+		"addedAt": "2025-10-01T19:17:55.890Z",
+		"removedAt": "2025-11-04T17:09:22.484Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_e1ca071275e84878a5814e677aa9ec66": {
+		"emoteName": "BF6Hype",
+		"addedAt": "2025-10-10T15:54:27.719Z",
+		"removedAt": "2025-10-27T18:03:09.548Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_7de6575583e44682af236d819e106b86": {
+		"emoteName": "KappaReplacer",
+		"addedAt": "2025-11-14T18:16:50.852Z",
+		"removedAt": "2025-12-15T17:01:10.115Z",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2025-11-15T18:00:16.591Z",
+				"from": "Kappa",
+				"to": "KappaReplacer"
+			}
+		]
+	},
+	"emotesv2_54c53ae67ad746d2bc866b6fc779183c": {
+		"emoteName": "IronmouseLuv",
+		"addedAt": "2025-11-17T08:00:50.228Z",
+		"removedAt": "2026-01-05T17:05:07.189Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_53491a9cf73749ab99c46776fa084d7a": {
+		"emoteName": "GotWicked",
+		"addedAt": "2025-11-17T08:02:00.731Z",
+		"removedAt": "2025-12-03T15:57:05.690Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_5d0771d7a54d442fbc49c3965fe33c90": {
+		"emoteName": "GotGood",
+		"addedAt": "2025-11-17T08:02:08.196Z",
+		"removedAt": "2025-12-03T15:57:05.690Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_ba5ae4be5c724ca59d649fa713ff0730": {
+		"emoteName": "SipTime",
+		"addedAt": "2025-11-19T20:02:32.243Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b1c5f2a287454bbf9e8889090d6400a8": {
+		"emoteName": "Chimera7",
+		"addedAt": "2025-11-21T18:09:30.050Z",
+		"removedAt": "2026-02-04T18:34:44.720Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_8e13364cf4054fd2a36b550d38ef578b": {
+		"emoteName": "DeafeSports",
+		"addedAt": "2025-11-26T15:00:31.908Z",
+		"removedAt": "2026-02-02T16:28:25.469Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b38f7e758a0f4b7f96fe2c0754c8a814": {
+		"emoteName": "TSAClappa",
+		"addedAt": "2025-12-06T17:17:44.940Z",
+		"removedAt": "2025-12-08T07:02:31.759Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_33a4d3059d66411cbc0a7d4d5635ec74": {
+		"emoteName": "BaguetteBreak",
+		"addedAt": "2025-12-11T18:30:19.827Z",
+		"removedAt": "2025-12-15T22:58:49.575Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_4abd6e1d94a34899818e683a1853b95d": {
+		"emoteName": "ParisHype",
+		"addedAt": "2025-12-11T18:30:19.827Z",
+		"removedAt": "2025-12-15T22:58:49.575Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_de2cc5fc92c645a29d0a4f40a9e7cde5": {
+		"emoteName": "Yagoo",
+		"addedAt": "2026-01-08T16:00:01.650Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_3ffb1454600e4a33bd99a8b6894e6737": {
+		"emoteName": "WoWMidnight",
+		"addedAt": "2026-01-18T16:01:09.299Z",
+		"removedAt": "2026-03-23T20:51:33.894Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_5148800ae75540ad9db9430bbda206a4": {
+		"emoteName": "NowField",
+		"addedAt": "2026-01-21T08:00:17.732Z",
+		"removedAt": "2026-01-21T08:59:54.001Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_3db6b02aabee45c69aefe85337569035": {
+		"emoteName": "NowField",
+		"addedAt": "2026-01-21T08:59:54.001Z",
+		"removedAt": "2026-04-21T10:05:59.748Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_dc3b3821baad41b8a0d9f79237c114bb": {
+		"emoteName": "RobloxCheer",
+		"addedAt": "2026-02-05T08:59:43.135Z",
+		"removedAt": "2026-03-02T17:32:31.289Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_a5df0e09382c4fc592daf99559a54335": {
+		"emoteName": "Fit2Win",
+		"addedAt": "2026-02-07T22:59:53.074Z",
+		"removedAt": "2026-02-09T08:57:58.954Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_764745bbad634590a939bf69f1575922": {
+		"emoteName": "RedNoseDay26",
+		"addedAt": "2026-03-05T16:12:17.581Z",
+		"removedAt": "2026-04-01T12:30:45.935Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_09a0aeda7a6b4722b97429ddb591e028": {
+		"emoteName": "VhagarChamp",
+		"addedAt": "2026-06-10T16:10:45.846Z",
+		"removedAt": "2026-07-13T16:47:14.912Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_fb917d6006634582a55e51d842ff0c7d": {
+		"emoteName": "FNMongraal",
+		"addedAt": "2026-06-26T15:03:38.937Z",
+		"removedAt": "2026-06-29T16:49:19.781Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_91417441b2f24a5299ed7b2a1ce8e7b9": {
+		"emoteName": "EWCcrush",
+		"addedAt": "2026-07-08T17:42:31.502Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b1cf540b59614b7da75cad7b123c5b25": {
+		"emoteName": "StreamerU2026",
+		"addedAt": "2026-07-15T13:02:34.835Z",
+		"removedAt": "2026-08-17T20:01:58.131Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_793cba27fbc344ee829f04c9ea0f0c73": {
+		"emoteName": "VeladaAngie",
+		"addedAt": "2026-07-23T21:57:00.992Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_7f6a48b2bb10413181efb3798c888ac3": {
+		"emoteName": "VeladaAlondrissa",
+		"addedAt": "2026-07-23T21:57:00.992Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_bcdd147b934e4ce587171ac2e8ac28aa": {
+		"emoteName": "VeladaClersss",
+		"addedAt": "2026-07-23T21:59:10.481Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_ad0c62eeb1b847d58703bb16f5a3e236": {
+		"emoteName": "VeladaEdu",
+		"addedAt": "2026-07-23T22:02:14.798Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_26fb346b66094d638c9099b08f7ce65b": {
+		"emoteName": "VeladaFernanfloo",
+		"addedAt": "2026-07-23T22:03:18.579Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_353cf267f3d742fc8b4b0b7972f4fae5": {
+		"emoteName": "VeladaGero",
+		"addedAt": "2026-07-23T22:03:18.579Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b46052d6eda941f08a1b3c2e6274f61d": {
+		"emoteName": "VeladaGrefg",
+		"addedAt": "2026-07-23T22:03:18.579Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_bf8ff2dca27b441a90443bf305e0d5e1": {
+		"emoteName": "VeladaFabiana",
+		"addedAt": "2026-07-23T22:03:18.579Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_e41a1a95f0024de68cb81ceda66b6db7": {
+		"emoteName": "VeladaGaston",
+		"addedAt": "2026-07-23T22:03:18.579Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_288d2e3f73de4d79bcb026c9a0e7608b": {
+		"emoteName": "VeladaIllojuan",
+		"addedAt": "2026-07-23T22:04:38.742Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_459fb201a322489b824cf01236f1004d": {
+		"emoteName": "VeladaKiddkeo",
+		"addedAt": "2026-07-23T22:07:42.268Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_e7c3b3e09a8a45a79c55d736017c6754": {
+		"emoteName": "VeladaLaparce",
+		"addedAt": "2026-07-23T22:07:42.268Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_3d72dab95d464af39a632a12ca3228e2": {
+		"emoteName": "VeladaPlex",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_50df168b39234d979862f3ce411ff574": {
+		"emoteName": "VeladaRivers",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_56cb698f434041f0a9ae40a32bf06fdc": {
+		"emoteName": "VeladaMarta",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_93185e0649b44e0680b240c7774180ab": {
+		"emoteName": "VeladaRoro",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_93fa44d596bd4a0cbfa874556f76e9d9": {
+		"emoteName": "VeladaNatalia",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_a183c61ba02a40ffb59c711021ab7743": {
+		"emoteName": "VeladaLitkillah",
+		"addedAt": "2026-07-23T22:08:54.266Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_7dd9d655dc9c4bc9b3ddbc6c518edd46": {
+		"emoteName": "VeladaViruzz",
+		"addedAt": "2026-07-23T22:10:14.878Z",
+		"removedAt": "2026-07-29T20:14:10.807Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_e98d60be679a4678b0d70158716e2cf2": {
+		"emoteName": "VeladaTatiana",
+		"addedAt": "2026-07-23T22:10:14.878Z",
+		"removedAt": "2026-07-29T20:16:11.431Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_24af7cfb832b4e8791f1fe7ffffad081": {
+		"emoteName": "SpideyThwip",
+		"addedAt": "2026-07-25T02:01:01.246Z",
+		"removedAt": "2026-08-24T15:39:10.276Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_06c7261b3e054eb69a3ad2b629d233af": {
+		"emoteName": "LangBuddha",
+		"addedAt": "2026-09-08T07:01:21.600Z",
+		"removedAt": "2026-09-16T07:02:39.821Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_2860539e1c67458a9037cff847fcc2ef": {
+		"emoteName": "TrooperSoze",
+		"addedAt": "2026-09-08T07:01:21.600Z",
+		"removedAt": "2026-09-16T07:02:39.821Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_f3607c515be64f7c876919a62d5e3326": {
+		"emoteName": "EarnedIt",
+		"addedAt": "2026-09-08T07:01:21.600Z",
+		"removedAt": "2026-09-16T07:01:39.608Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_84b6968623de43d780e56bdf9b6363bf": {
+		"emoteName": "CODMW4",
+		"addedAt": "2026-10-13T23:14:45.907Z",
+		"removedAt": "2026-12-07T17:16:52.156Z",
+		"source": "StreamDatabase"
+	},
+	"emotesv2_bea88a2caa044e409c1b32ee0850b825": {
+		"emoteName": "YappingDuck",
+		"addedAt": "2026-10-28T16:33:38.632Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_e455cf70a96e44db9da533b89d40f062": {
+		"emoteName": "HmmFace",
+		"addedAt": "2026-10-28T16:33:38.632Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_688a35afcf564c7597940322074c73dd": {
+		"emoteName": "WhoaFace",
+		"addedAt": "2026-10-28T16:33:38.632Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_cb4c93c8bef44ae6888cf239f98754b7": {
+		"emoteName": "ClapHands",
+		"addedAt": "2026-10-28T16:33:38.632Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_78e97af8c91b4564b67dfb44bd4fe2cb": {
+		"emoteName": "UNOWild",
+		"addedAt": "2026-11-03T19:26:16.526Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_42bfaeaef5524da18a103fb556ead0f9": {
+		"emoteName": "UNOReverse",
+		"addedAt": "2026-11-03T19:26:16.526Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_3205787cb443439cbeb4dd83740f47c7": {
+		"emoteName": "TakisAllIntense",
+		"addedAt": "2026-11-09T17:02:52.120Z",
+		"removedAt": "2026-12-18T17:01:58.197Z",
+		"animated": true,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_a3ae70fe6d3048928c6fea2ce4f72e31": {
+		"emoteName": "UnInstalled",
+		"addedAt": "2026-11-20T23:08:25.773Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_29eb26cf7c154bb9ab6ae0a65e0121f0": {
+		"emoteName": "SawThat",
+		"addedAt": "2026-11-20T23:13:34.206Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_186c139761c74c3a8e42cae76486e149": {
+		"emoteName": "TrustNoOne",
+		"addedAt": "2026-11-25T18:27:57.130Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_46d3c66a10be4c12b007933fbee554c9": {
+		"emoteName": "MyBad",
+		"addedAt": "2026-11-25T18:58:45.268Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	},
+	"emotesv2_b146c0188c6d4a5081543938394d2390": {
+		"emoteName": "FamilyFriendly",
+		"addedAt": "2026-11-26T02:39:43.243Z",
+		"removedAt": null,
+		"source": "StreamDatabase"
+	}
+}

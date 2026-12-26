@@ -5,9 +5,10 @@ import { potatChannelUsage, getBadgeUsage } from '#lib/server/sources/potat/inde
 import { searchTwitchChannel, searchTwitchEmotes } from './search.server';
 import { lurkologyLive } from '#lib/server/sources/lurkology/index.ts';
 import { defineServerProvider } from '#lib/server/providers/types.ts';
+import BadgeDates from './data/global-badge-dates.json';
+import EmoteDates from './data/global-emote-dates.json';
 import { getTwitchVariants } from './variants.server';
 import { getTwitchChannel } from './channel.server';
-import EmoteDates from './data/emote-dates.json';
 import { TWITCH_ID } from './shared.server';
 import { extras } from './extras.server';
 
@@ -28,7 +29,8 @@ export default defineServerProvider({
 
 	extras,
 	dates: {
-		local: { emotes: EmoteDates },
+		local: { emotes: EmoteDates, badges: BadgeDates },
+		track: ['emotes', 'badges'],
 		globalEmotes: () => fetchStreamDatabaseDates('global-emotes'),
 		globalBadges: () => fetchStreamDatabaseDates('global-badges'),
 		globalSet: '0'

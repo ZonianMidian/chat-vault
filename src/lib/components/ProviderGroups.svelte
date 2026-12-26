@@ -6,6 +6,7 @@
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
 	import { groupByProvider } from '#lib/utils/index.ts';
+	import { withStatus } from '#lib/utils/filters.ts';
 	import { appear } from '#lib/tools/motion.ts';
 	import { locale, _ } from 'svelte-i18n';
 	import { page } from '$app/state';
@@ -46,12 +47,13 @@
 		name: (item) => String((item as unknown as Record<string, unknown>)[nameKey] ?? ''),
 		uses: (item) => item.uses,
 		channels: (item) => ('channelCount' in item ? item.channelCount : undefined),
-		date: (item) => item.createdAt
+		date: (item) => item.createdAt,
+		id: (item) => item.id
 	};
 
 	const searching = $derived(search.trim().length > 0);
-	const all = $derived(items ?? []);
-	const options = $derived(view.options(all, fields));
+	const options = $derived(view.options(items ?? [], fields));
+	const all = $derived(withStatus(items ?? [], options.filters));
 
 	const providers = $derived(Object.entries(groupByProvider(all)));
 	const groups = $derived(

@@ -9,6 +9,7 @@ export default defineProvider({
 
 	// Emotes outside the globals are only found through their channel: `<id>/<channel>`
 	emoteIdPattern: /^\d+(\/[\w-]+)?$/,
+	emoteImage: (id) => `https://files.kick.com/emotes/${id}/fullsize`,
 	emoteLinks: [{ hosts: ['kick.com'], path: /^\/emotes\/(\d+)/ }],
 
 	channel: {

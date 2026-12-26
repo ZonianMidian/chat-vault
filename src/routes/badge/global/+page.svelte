@@ -4,6 +4,7 @@
 	import { collectionSchema, movingCard, cardImage } from '#lib/seo.ts';
 	import { withLateUses, badgeKey } from '#lib/utils/usage.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
+	import { withStatus } from '#lib/utils/filters.ts';
 	import { filterBadges } from '#lib/utils/index.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
@@ -19,7 +20,7 @@
 	const late = pending<LateCounts>(() => data.usage, {});
 	const schema = $derived(
 		Array.isArray(data.badges)
-			? collectionSchema(data.badges, {
+			? collectionSchema(withStatus(data.badges, []), {
 					origin: page.data.origin,
 					url: `${page.data.origin}/badge/global`,
 					name: $_('global.badge'),

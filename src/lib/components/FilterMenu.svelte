@@ -2,6 +2,7 @@
 	import {
 		type FilterDimension,
 		filterDimensions,
+		defaultLabels,
 		filterLabels,
 		dimensionOf,
 		type Filter
@@ -72,10 +73,12 @@
 			{const [on, off] = $derived(filterDimensions[dimension])}
 			<div
 				role="radiogroup"
-				aria-label="{$_(filterLabels[on])} / {$_(filterLabels[off])}"
+				aria-label={[defaultLabels[dimension], filterLabels[on], filterLabels[off]]
+					.flatMap((label) => (label ? $_(label) : []))
+					.join(' / ')}
 				class="join w-full"
 			>
-				{@render option(dimension, null, $_('filters.all'))}
+				{@render option(dimension, null, $_(defaultLabels[dimension] ?? 'filters.all'))}
 				{@render option(dimension, on, $_(filterLabels[on]))}
 				{@render option(dimension, off, $_(filterLabels[off]))}
 			</div>

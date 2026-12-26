@@ -4,6 +4,7 @@ import type { ServerEntry } from './index';
 import { supportedLocales, defaultLocale } from '#lib/i18n/index.ts';
 import { submitNewPages, checkIndexNow } from '../indexnow';
 import { createTranslator, loadAllLocales } from '../i18n';
+import { trackRecords } from '../metadata/records';
 import { revalidator } from './cache';
 import { building } from '$app/env';
 import { providers } from './index';
@@ -13,7 +14,7 @@ import { log } from '../logger';
 /** ms a global list may age before the background refresh fetches it again */
 export const GLOBALS_MAX_AGE = config.cache.globalsMaxAge * 1000;
 /** ms between checks, each check only fetches the lists past `GLOBALS_MAX_AGE` */
-export const GLOBALS_CHECK_INTERVAL = 5 * 60 * 1000;
+export const GLOBALS_CHECK_INTERVAL = 60 * 1000;
 
 export interface RefreshJob {
 	name: string;
@@ -80,7 +81,7 @@ export function startRefresher(
 			(done[outcome] ??= []).push(job.name);
 		}
 
-		if (done.refreshed) log.info('Refresh', `Refreshed ${done.refreshed.join(', ')}`);
+		if (done.refreshed) log.debug('Refresh', `Refreshed ${done.refreshed.join(', ')}`);
 		if (done.failed) log.warn('Refresh', `Could not refresh ${done.failed.join(', ')}`);
 		if (done.down) log.debug('Refresh', `Left ${done.down.join(', ')} to their outage retries`);
 	};
@@ -99,6 +100,15 @@ export function startRefresher(
 	return { run, stop: () => clearInterval(timer) };
 }
 
+let submittedAt = 0;
+
+/** Building the sitemap on every check would be wasted, the lists change less often */
+async function submitDuePages(): Promise<Revalidation> {
+	if (Date.now() - submittedAt < GLOBALS_MAX_AGE) return 'skipped';
+	submittedAt = Date.now();
+	return submitNewPages();
+}
+
 const state = globalThis as typeof globalThis & { __chatVaultRefresher?: Refresher };
 
 /** Keeps global emote and badge lists warm. Off in builds, tests and with `globalsMaxAge: 0` */
@@ -113,8 +123,15 @@ export function startGlobalRefresh(): void {
 		await loadAllLocales();
 		return [
 			...globalJobs(providers, GLOBALS_MAX_AGE),
+			// After the lists they compare
+			...providers.flatMap((entry) =>
+				(entry.dates?.track ?? []).map((kind) => ({
+					name: `${entry.id}:track:${kind}`,
+					run: () => trackRecords(kind, entry, GLOBALS_MAX_AGE)
+				}))
+			),
 			// Last, so it sees the lists the other jobs just refreshed
-			{ name: 'indexnow', run: submitNewPages }
+			{ name: 'indexnow', run: submitDuePages }
 		];
 	}, GLOBALS_CHECK_INTERVAL);
 

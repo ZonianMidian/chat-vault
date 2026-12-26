@@ -9,9 +9,9 @@
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { channelLogin, getCheerName } from '#lib/utils/index.ts';
+	import { Shredder, Layers2, EyeOff } from '@lucide/svelte';
 	import { animated, appear } from '#lib/tools/motion.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
-	import { Layers2, EyeOff } from '@lucide/svelte';
 	import { flip } from 'svelte/animate';
 	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
@@ -139,12 +139,16 @@
 		return 'value' in item && item.value && linkPrefix ? item.value : undefined;
 	}
 
-	function getCreated(item: Item): string | undefined {
-		const created = extra(item, 'createdAt');
-		const time = created ? new Date(created) : null;
+	function getDate(
+		item: Item,
+		key: 'createdAt' | 'deletedAt',
+		label: string
+	): string | undefined {
+		const value = extra(item, key);
+		const time = value ? new Date(value) : null;
 		if (!time || Number.isNaN(time.getTime())) return undefined;
 
-		return `${$_('common.info.created')} ${$date(time, { format: 'medium' })}`;
+		return `${$_(label)} ${$date(time, { format: 'medium' })}`;
 	}
 
 	// One counter per item: uses win over channel counts
@@ -171,7 +175,10 @@
 		if (owner) subtitleParts.push({ text: owner, tone: 'info' });
 		if (value) subtitleParts.push({ text: value, tone: 'value' });
 
-		const created = getCreated(item);
+		const created = getDate(item, 'createdAt', 'common.info.created');
+		const removed = extra(item, 'deleted')
+			? (getDate(item, 'deletedAt', 'common.info.removed') ?? $_('emote.info.status.deleted'))
+			: undefined;
 		const noteParts: TooltipPart[] = [];
 		if (extra(item, 'zero_width')) {
 			noteParts.push({ text: $_('common.zero_width') });
@@ -180,6 +187,7 @@
 			noteParts.push({ text: $_('filters.unapproved'), tone: 'error' });
 		}
 		if (created) noteParts.push({ text: created });
+		if (removed) noteParts.push({ text: removed, tone: 'error' });
 
 		return {
 			title,
@@ -222,6 +230,12 @@
 			<span class="text-overlay">
 				<Layers2 class="h-5 w-5 p-0.5" aria-hidden="true" />
 				<span class="sr-only">{$_('common.zero_width')}</span>
+			</span>
+		{/if}
+		{#if extra(item, 'deleted')}
+			<span class="text-ink-error">
+				<Shredder class="h-5 w-5 p-0.5" aria-hidden="true" />
+				<span class="sr-only">{$_('emote.info.status.deleted')}</span>
 			</span>
 		{/if}
 		{#if extra(item, 'approved') === false}

@@ -43,7 +43,10 @@ export interface AppConfig {
 		timeout: number;
 		userAgent: string;
 	};
-	kick: {
+	git: {
+		/** Commits changes in the global emotes to the default branch of `origin` */
+		publishEmotes: boolean;
+		/** The same for global badges */
 		publishBadges: boolean;
 	};
 	youtube: {

@@ -59,7 +59,8 @@
 	const fields: SortFields<Emotes | Badges> = {
 		name: (item) => ('name' in item ? item.name : [item.title, item.value].join(' ')),
 		uses: (item) => item.uses,
-		date: (item) => item.createdAt
+		date: (item) => item.createdAt,
+		id: (item) => item.id
 	};
 	const lists = $derived(groups.flatMap(({ value }) => [value.emotes, value.badges]));
 	const options = $derived.by(() => {

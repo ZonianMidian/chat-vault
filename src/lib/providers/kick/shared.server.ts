@@ -1,6 +1,8 @@
 import type { User } from '#lib/types/common.ts';
 import type { KickEmotes } from './types';
 
+import { request } from '#lib/server/http.ts';
+
 export const getAvatar = (id: number): string =>
 	`https://kick.com/img/default-profile-pictures/default-avatar-${(id % 6) + 1}.webp`;
 
@@ -12,7 +14,14 @@ export const kickOwner: User = {
 	platform: 'kick'
 };
 
-export const BADGE_CDN = 'https://ext.cdn.kick.com/chat/badges/';
+/** `Last-Modified` of a file, `undefined` when it can't be reached */
+export async function uploadDate(url: string): Promise<string | null | undefined> {
+	const res = await request(url, { method: 'HEAD', timeout: 5000 }).catch(() => null);
+	if (!res?.ok) return undefined;
+
+	const modified = Date.parse(res.headers.get('last-modified') ?? '');
+	return Number.isNaN(modified) ? null : new Date(modified).toISOString();
+}
 
 export const emoteImage = (id: string | number): string =>
 	`https://files.kick.com/emotes/${id}/fullsize`;

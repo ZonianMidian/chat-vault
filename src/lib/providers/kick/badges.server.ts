@@ -1,6 +1,6 @@
 import type { BadgeContext } from '#lib/server/providers/context.ts';
+import type { GlobalRecord } from '#lib/server/providers/types.ts';
 import type { Badges, Badge, User } from '#lib/types/common.ts';
-import type { KickBadgeFile } from './globalBadges.server';
 import type { Translator } from '#lib/server/i18n.ts';
 import type { KickUser } from './types';
 
@@ -9,31 +9,11 @@ import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
 import { findGlobalBadge } from '#lib/server/providers/context.ts';
 import { compareName, sortBadges } from '#lib/utils/index.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
+import BadgeRecords from './data/global-badge-dates.json';
 import { kickBadgeFiles } from './globalBadges.server';
 import { getImageSizes } from '#lib/utils/images.ts';
-import DateData from './data/badge-dates.json';
 
-interface Dates {
-	badgeName: string | null;
-	addedAt: string | null;
-	removedAt: string | null;
-}
-
-const roleImages = Object.fromEntries(
-	Object.keys(
-		import.meta.glob('/static/images/badge/kick/*.svg', {
-			import: 'default',
-			query: 'url',
-			eager: true
-		})
-	).map((path) => {
-		const file = path.split('/').pop() ?? '';
-		return [
-			file.replace(/\.svg$/, ''),
-			{ image: `/images/badge/kick/${file}`, animated: false }
-		];
-	})
-);
+const records: Record<string, GlobalRecord> = BadgeRecords;
 
 const widths = getImageSizes('badge', 'kick').map(({ width }) => width);
 
@@ -41,19 +21,20 @@ const resized = (image: string, width: number): string =>
 	image.startsWith('/') ? image : `${image.split('?')[0]}?width=${width}`;
 
 export async function getKickGlobalBadges(i18n: Translator): Promise<Badges[]> {
-	const dates = DateData as Record<string, Dates>;
-	const files: Record<string, KickBadgeFile> = { ...(await kickBadgeFiles()), ...roleImages };
+	const files = await kickBadgeFiles();
 
 	return sortBadges(
 		Object.entries(files).map(([key, { image, createdAt, animated }]) => {
 			const [id, version] = key.split('~');
-			const added = createdAt ?? dates[key]?.addedAt;
+			const added = createdAt ?? records[key]?.addedAt;
+			// Without a version it is the first one, or any amount when that one is listed too
+			const count = version ?? (`${id}~1` in files ? '0' : '1');
 
 			return {
 				id,
 				title:
-					dates[id]?.badgeName ||
-					i18n.t(`badge.kick.${id}`, { count: version || '0' }, readableName(id)),
+					records[id]?.badgeName ||
+					i18n.t(`badge.kick.${id}`, { count }, readableName(id)),
 				type: id === 'subscriber' ? 'SUBSCRIPTIONS' : 'GLOBALS',
 				version: version || '1',
 				description: null,

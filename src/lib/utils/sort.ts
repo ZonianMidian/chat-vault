@@ -16,6 +16,7 @@ export interface SortFields<Item> {
 	uses?: (item: Item) => number | null | undefined;
 	channels?: (item: Item) => number | null | undefined;
 	date?: (item: Item) => string | Date | null | undefined;
+	id?: (item: Item) => string | null | undefined;
 }
 
 const withoutSeparators = (title: string): string =>
@@ -32,6 +33,10 @@ function timestamp(value: string | Date | null | undefined): number | undefined 
 
 export const parseSortMode = (value: string | null | undefined): SortMode =>
 	sortModes.find((mode) => mode === value) ?? 'default';
+
+/** Numeric IDs grow over time, the other formats came after them */
+const idOrder = (id: string | null | undefined): number =>
+	id && /^\d+$/.test(id) ? Number(id) : Infinity;
 
 type Field = 'uses' | 'channels' | 'date';
 
@@ -72,7 +77,10 @@ export function availableSortModes<Item>(
 export const effectiveSort = (mode: SortMode, available: readonly SortMode[]): SortMode =>
 	available.includes(mode) ? mode : 'default';
 
-/** Unknown values sort last in both directions, in the order of the provider. Names break ties */
+/**
+ * Unknown counts sort last in both directions, in the order of the provider. Items without a date
+ * count as the oldest ones, by ID. Names break ties
+ */
 export function sortItems<Item>(
 	items: readonly Item[],
 	mode: SortMode,
@@ -91,12 +99,18 @@ export function sortItems<Item>(
 	const read = reader(fieldOf(mode)!, fields);
 	const values = new Map(items.map((item) => [item, read(item)]));
 	const direction = mode.endsWith('asc') ? 1 : -1;
+	const dated = fieldOf(mode) === 'date';
+	const ids = new Map(dated ? items.map((item) => [item, idOrder(fields.id?.(item))]) : []);
 
 	return items.toSorted((a, b) => {
 		const x = values.get(a);
 		const y = values.get(b);
+		if (x === undefined && y === undefined) {
+			return dated ? direction * (ids.get(a)! - ids.get(b)!) || 0 : 0;
+		}
 		if (x === undefined || y === undefined) {
-			return Number(x === undefined) - Number(y === undefined);
+			const last = x === undefined ? 1 : -1;
+			return dated ? -direction * last : last;
 		}
 		return direction * (x - y) || byName(a, b);
 	});

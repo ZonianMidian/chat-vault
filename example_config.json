@@ -31,13 +31,14 @@
 	},
 	"cache": {
 		"staleAfter": 300,
-		"globalsMaxAge": 3600
+		"globalsMaxAge": 300
 	},
 	"http": {
 		"timeout": 15000,
 		"userAgent": "Chat Vault"
 	},
-	"kick": {
+	"git": {
+		"publishEmotes": false,
 		"publishBadges": false
 	},
 	"youtube": {

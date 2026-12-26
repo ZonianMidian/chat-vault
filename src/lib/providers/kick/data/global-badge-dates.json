@@ -1,0 +1,1238 @@
+{
+	"bot": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/bot.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~1": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~1.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~5": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~5.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~10": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~10.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~150": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~150.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~250": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~250.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~300": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~300.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~350": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~350.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~400": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~400.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~450": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~450.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~500": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~500.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~550": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~550.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~600": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~600.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~650": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~650.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~700": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~700.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~750": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~750.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~800": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~800.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~850": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~850.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~900": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~900.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~950": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~950.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~1000": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~1000.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~2000": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~2000.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~3000": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~3000.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~4000": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~4000.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~5000": {
+		"badgeName": null,
+		"addedAt": null,
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~5000.svg",
+		"source": "Kick"
+	},
+	"moderator": {
+		"badgeName": null,
+		"addedAt": "2022-11-27T15:28:14.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/moderator.svg",
+		"source": "Kick"
+	},
+	"broadcaster": {
+		"badgeName": null,
+		"addedAt": "2022-11-27T15:28:14.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/broadcaster.svg",
+		"source": "Kick"
+	},
+	"trainwreckstv": {
+		"badgeName": null,
+		"addedAt": "2022-12-06T18:20:46.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/trainwreckstv.svg",
+		"source": "Kick"
+	},
+	"og": {
+		"badgeName": null,
+		"addedAt": "2022-12-26T18:38:59.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/og.svg",
+		"source": "Kick"
+	},
+	"vip": {
+		"badgeName": null,
+		"addedAt": "2022-12-26T18:38:59.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/vip.svg",
+		"source": "Kick"
+	},
+	"subscriber": {
+		"badgeName": null,
+		"addedAt": "2023-01-29T03:08:49.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/subscriber.svg",
+		"source": "Kick"
+	},
+	"founder": {
+		"badgeName": null,
+		"addedAt": "2023-04-01T22:23:48.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/founder.svg",
+		"source": "X"
+	},
+	"verified": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/verified.svg",
+		"source": "Kick"
+	},
+	"staff": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/staff.svg",
+		"source": "Kick"
+	},
+	"sub_gifter": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~25": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~25.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~50": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~50.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~100": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~100.svg",
+		"source": "Kick"
+	},
+	"sub_gifter~200": {
+		"badgeName": null,
+		"addedAt": "2023-04-20T03:26:51.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sub_gifter~200.svg",
+		"source": "Kick"
+	},
+	"global_admin": {
+		"badgeName": "Global Admin",
+		"addedAt": "2023-07-26T14:38:38.000Z",
+		"removedAt": null,
+		"removed": true,
+		"image": "/images/badge/kick/global_admin.svg",
+		"source": "Kick"
+	},
+	"global_moderator": {
+		"badgeName": "Global Moderator",
+		"addedAt": "2023-07-26T14:38:38.000Z",
+		"removedAt": null,
+		"removed": true,
+		"image": "/images/badge/kick/global_moderator.svg",
+		"source": "Kick"
+	},
+	"sidekick": {
+		"badgeName": null,
+		"addedAt": "2023-08-23T22:05:05.000Z",
+		"removedAt": null,
+		"image": "/images/badge/kick/sidekick.svg",
+		"source": "X"
+	},
+	"level": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:10:58.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/1_17be7ee9-9ede-4f58-b6da-a2e1e4b1e56a.png",
+		"source": "Kick"
+	},
+	"level~2": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:10:58.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/2_766cec66-12c9-421d-afaa-9bbdbd4ed714.png",
+		"source": "Kick"
+	},
+	"level~3": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:10:59.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/3_59e3744a-6392-4f99-ad6a-804b7336d546.png",
+		"source": "Kick"
+	},
+	"level~4": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:00.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/4_f84754ee-17ab-49dc-ac78-734e429d7291.png",
+		"source": "Kick"
+	},
+	"level~5": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:00.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/5_62167108-f245-406a-9ff6-284bf314c535.png",
+		"source": "Kick"
+	},
+	"level~6": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:01.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/6_3a05b0c9-55bd-4719-9589-a7a27859e84b.png",
+		"source": "Kick"
+	},
+	"level~7": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:01.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/7_bce852c7-f8c0-43e9-bba1-5ae987199625.png",
+		"source": "Kick"
+	},
+	"level~8": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:02.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/8_47c056a6-e00e-41dd-a540-df0e10f98329.png",
+		"source": "Kick"
+	},
+	"level~9": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:02.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/9_4ae06e2e-2c0b-4047-be31-78d7ed0a8724.png",
+		"source": "Kick"
+	},
+	"level~10": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:03.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/10_804bf82a-c167-4184-a613-dfeb5f8bd1f0.png",
+		"source": "Kick"
+	},
+	"level~11": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:04.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/11_cc84e9ce-84df-4b5f-a92d-9e831ab347a5.png",
+		"source": "Kick"
+	},
+	"level~12": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:04.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/12_68faed31-5665-40e5-8f8d-0d3a42d8bf5f.png",
+		"source": "Kick"
+	},
+	"level~13": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:05.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/13_984e9f19-a4b7-44e2-8a39-3b240abeddc9.png",
+		"source": "Kick"
+	},
+	"level~14": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:05.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/14_eb93114d-ac72-4b51-b804-d77545652208.png",
+		"source": "Kick"
+	},
+	"level~15": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:06.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/15_61050dae-2221-4500-aca7-0d3793fe98e0.png",
+		"source": "Kick"
+	},
+	"level~16": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:07.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/16_d3bd37f4-2442-43cb-99b8-eeaec77d1e61.png",
+		"source": "Kick"
+	},
+	"level~17": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:07.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/17_085f1f8f-b158-4213-a1d0-ccc06d98b422.png",
+		"source": "Kick"
+	},
+	"level~18": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:08.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/18_cd2f7f82-87c8-418b-8758-93789e5d1a14.png",
+		"source": "Kick"
+	},
+	"level~19": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:08.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/19_5d6341dc-feee-4a6d-becd-1f9cdef30a53.png",
+		"source": "Kick"
+	},
+	"level~20": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:09.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/20_8778162c-8b1f-4b3a-88fe-4dbddb629d16.png",
+		"source": "Kick"
+	},
+	"level~21": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:10.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/21_45650ac2-eab5-4ec8-a295-a939b4ef9f0f.png",
+		"source": "Kick"
+	},
+	"level~22": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:10.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/22_f0dcac43-ed99-482b-a0ff-d9048b25475d.png",
+		"source": "Kick"
+	},
+	"level~23": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:11.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/23_9d2886b2-cddf-410f-9af5-424c72d7d4a9.png",
+		"source": "Kick"
+	},
+	"level~24": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:12.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/24_0aa9e9ff-8f0c-42cd-9d95-09b4800348ee.png",
+		"source": "Kick"
+	},
+	"level~25": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:12.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/25_f055d38e-8e80-4a99-8419-467bad3eb1ab.png",
+		"source": "Kick"
+	},
+	"level~26": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:13.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/26_963742d0-50b9-4a94-a723-d022ed87e50e.png",
+		"source": "Kick"
+	},
+	"level~27": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:13.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/27_16ee146e-5d16-4b52-8322-01208e28e5fb.png",
+		"source": "Kick"
+	},
+	"level~28": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:14.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/28_2a14f4f6-7793-431b-8ffc-79f045c425fc.png",
+		"source": "Kick"
+	},
+	"level~29": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/29_36298231-50cc-41fa-b3e6-5401d216386d.png",
+		"source": "Kick"
+	},
+	"level~30": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/30_019f35ce-4729-789b-8883-af0ad1702318.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:44.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/30_e48c466d-288a-407a-b120-81af86320df3.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/30_019f35ce-4729-789b-8883-af0ad1702318.png"
+			}
+		]
+	},
+	"level~36": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/36_019f35ce-472c-788f-b36a-dbedaa04d6c5.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:48.000Z"
+			}
+		]
+	},
+	"level~37": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/37_019f35ce-472c-749c-8e50-5f53afb1de7b.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:49.000Z"
+			}
+		]
+	},
+	"level~38": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/38_019f35ce-472d-7f0e-8f57-85ad80d14680.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:50.000Z"
+			}
+		]
+	},
+	"level~39": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:15.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/39_019f35ce-472d-7926-bc7d-bd31729b18bb.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:50.000Z"
+			}
+		]
+	},
+	"level~31": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:16.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/31_019f35ce-472a-74da-b3bc-69e3f2363639.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:45.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/31_681a49c8-cfaa-46e1-b6bf-6b9f35c53f20.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/31_019f35ce-472a-74da-b3bc-69e3f2363639.png"
+			}
+		]
+	},
+	"level~32": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:16.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/32_019f35ce-472a-79f1-b4cb-a5642144c710.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:46.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/32_e00d955b-9c86-4971-8526-da09451edca7.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/32_019f35ce-472a-79f1-b4cb-a5642144c710.png"
+			}
+		]
+	},
+	"level~33": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:17.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/33_019f35ce-472b-7d58-83fa-2675b04a99bc.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:46.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/33_888a822e-9aea-468f-b28a-82c4aae962ad.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/33_019f35ce-472b-7d58-83fa-2675b04a99bc.png"
+			}
+		]
+	},
+	"level~34": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:18.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/34_019f35ce-472b-7c85-b482-8e7b7ed343b1.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:47.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/34_25da0b4b-40f7-4082-9690-a1afa53d92c4.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/34_019f35ce-472b-7c85-b482-8e7b7ed343b1.png"
+			}
+		]
+	},
+	"level~35": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:18.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/35_019f35ce-472b-7696-9b84-ad0c5488a4e4.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:48.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/35_0cd5cdaa-a597-4972-84eb-86c739ddc339.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/35_019f35ce-472b-7696-9b84-ad0c5488a4e4.png"
+			}
+		]
+	},
+	"level~40": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:22.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/40_b719135d-a9a8-4994-8f51-a7cce555c41c.png",
+		"source": "Kick"
+	},
+	"level~41": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:22.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/41_77a3469a-f50f-4fcc-9e6f-634c5b6d1854.png",
+		"source": "Kick"
+	},
+	"level~42": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:23.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/42_226c6c94-f3c1-476a-80b5-f58e5e656a47.png",
+		"source": "Kick"
+	},
+	"level~43": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:24.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/43_385f1c39-bfd7-4f12-ba32-9cd8d7f7360d.png",
+		"source": "Kick"
+	},
+	"level~44": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:24.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/44_8c25d1e2-7f6b-45a6-8b37-87243e6f90b6.png",
+		"source": "Kick"
+	},
+	"level~45": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:25.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/45_82077115-61cb-4b5d-b036-31f13b96cfeb.png",
+		"source": "Kick"
+	},
+	"level~46": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:26.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/46_1629c3f5-cd67-4189-a508-be557265254d.png",
+		"source": "Kick"
+	},
+	"level~47": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:26.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/47_e248e5f0-25ec-4383-ac78-deb394b6111a.png",
+		"source": "Kick"
+	},
+	"level~48": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:27.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/48_1bb061b0-08bb-41fd-94f0-d88c151f164f.png",
+		"source": "Kick"
+	},
+	"level~49": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:27.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/49_a7fd0a08-7bf4-49a9-bc94-5d0e7a8d5c8f.png",
+		"source": "Kick"
+	},
+	"level~50": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:28.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/50_b83d144a-3f6f-4bbe-a50c-80aebc21420b.png",
+		"source": "Kick"
+	},
+	"level~51": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:29.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/51_e5f3239c-b268-48b9-8ce9-3a270fc07b91.png",
+		"source": "Kick"
+	},
+	"level~52": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:30.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/52_72872aa8-77d8-4688-a9d1-a68fb7b27feb.png",
+		"source": "Kick"
+	},
+	"level~53": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:30.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/53_5ab08f1d-5e24-4824-a4db-10ebb0af392d.png",
+		"source": "Kick"
+	},
+	"level~54": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:31.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/54_29009a6a-53b8-42ab-acae-9ff8df811110.png",
+		"source": "Kick"
+	},
+	"level~55": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:31.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/55_285f841d-6df5-443e-a9f7-bbaab31306e3.png",
+		"source": "Kick"
+	},
+	"level~56": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:32.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/56_6ec7fb59-2d91-40f4-886a-c2d540cb6d65.png",
+		"source": "Kick"
+	},
+	"level~57": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:33.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/57_ddc069ae-a702-456d-8f1b-7c737c6abf8a.png",
+		"source": "Kick"
+	},
+	"level~58": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:33.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/58_ca405a2b-b440-425c-9260-73d00559105a.png",
+		"source": "Kick"
+	},
+	"level~59": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/59_22f7a789-50e3-4d5c-8f3e-6bc318c89cb6.png",
+		"source": "Kick"
+	},
+	"level~60": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/60_019f35ce-472e-76eb-996c-0fe1ae7db948.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:51.000Z"
+			}
+		]
+	},
+	"level~61": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/61_019f35ce-472e-7776-a211-3be71da4657d.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:52.000Z"
+			}
+		]
+	},
+	"level~62": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/62_019f35ce-472f-7a55-82a2-7aff0f08194c.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:52.000Z"
+			}
+		]
+	},
+	"level~63": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/63_019f35ce-472f-7242-8c5d-51b133dd2307.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:53.000Z"
+			}
+		]
+	},
+	"level~64": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/64_019f35ce-4730-7012-a478-b79eabbe6a86.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:54.000Z"
+			}
+		]
+	},
+	"level~65": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/65_019f35ce-4730-7024-bec7-e046b6cf9a95.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:55.000Z"
+			}
+		]
+	},
+	"level~66": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/66_019f35ce-4731-70cf-99e4-3abfea77f245.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:55.000Z"
+			}
+		]
+	},
+	"level~67": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/67_019f35ce-4731-7fff-ae64-7042d94c1028.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:56.000Z"
+			}
+		]
+	},
+	"level~68": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/68_019f35ce-4731-7df2-a004-ddf4b0b81f60.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:57.000Z"
+			}
+		]
+	},
+	"level~69": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:34.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/69_019f35ce-4732-7331-8953-399420fdea28.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-06T05:06:58.000Z"
+			}
+		]
+	},
+	"level~70": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:41.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/70_04f19da3-a961-4024-89b0-5fc04519a3d5.png",
+		"source": "Kick"
+	},
+	"level~71": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:41.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/71_5e90ca6c-8c8b-4d59-93f9-45ff9af83a39.png",
+		"source": "Kick"
+	},
+	"level~72": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:42.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/72_35f7d57e-3033-47fd-8b48-6c90dd59fed2.png",
+		"source": "Kick"
+	},
+	"level~73": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:43.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/73_e62bbe2b-8294-4841-bad1-67a6a158fe8b.png",
+		"source": "Kick"
+	},
+	"level~74": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:43.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/74_e46d0ad3-5999-4422-b916-6752e787380a.png",
+		"source": "Kick"
+	},
+	"level~75": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:44.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/75_759af3ee-40e1-4970-aeae-9794eed0d802.png",
+		"source": "Kick"
+	},
+	"level~76": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:45.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/76_1465b2ca-f261-43c1-ae51-b6466dbfd955.png",
+		"source": "Kick"
+	},
+	"level~77": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:45.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/77_06ed1569-a6fc-433b-99f0-01521ae96c91.png",
+		"source": "Kick"
+	},
+	"level~78": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:46.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/78_59c5def5-646c-47b7-a2e8-68bb1202b20a.png",
+		"source": "Kick"
+	},
+	"GoldenK": {
+		"badgeName": "GoldenK",
+		"addedAt": "2026-06-29T07:23:13.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/GoldenK_019f591b-0a69-712f-836d-8cc8962acd0c.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-13T01:33:53.000Z",
+				"from": "https://ext.cdn.kick.com/chat/badges/GoldenK_019f123f-8bbb-718a-8bcd-f5823e1a3a25.png",
+				"to": "https://ext.cdn.kick.com/chat/badges/GoldenK_019f591b-0a69-712f-836d-8cc8962acd0c.png"
+			}
+		]
+	},
+	"Unikorn": {
+		"badgeName": "Unikorn",
+		"addedAt": "2026-06-29T07:30:26.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/Unikorn_019f123f-0684-7f62-8c5a-fe2b9f14a38a.png",
+		"source": "Kick"
+	},
+	"Flyby": {
+		"badgeName": "Flyby",
+		"addedAt": "2026-07-01T00:21:44.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/Flyby_019f591a-e1bb-7a1a-be0a-97d8d1ae1a91.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-13T01:33:50.000Z"
+			}
+		]
+	},
+	"GOAT": {
+		"badgeName": "GOAT",
+		"addedAt": "2026-07-01T00:21:44.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/GOAT_019f591b-30ae-7285-8377-293e708a5e30.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-07-13T01:33:51.000Z"
+			}
+		]
+	},
+	"StakeStaff": {
+		"badgeName": "Stake Staff",
+		"addedAt": "2026-07-16T07:14:00.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/StakeStaff_b4125080-aaf5-49f0-8b3c-e04a4021b345.jpg",
+		"source": "Kick"
+	},
+	"kick_whale": {
+		"badgeName": null,
+		"addedAt": "2026-07-20T05:16:53.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/kick_whale_e2388e11-5aa1-4de3-844a-aa14826cba5d.png",
+		"source": "Kick"
+	},
+	"kick_founder22": {
+		"badgeName": null,
+		"addedAt": "2026-07-20T06:30:51.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/kick_founder22_2a2d3875-276e-4d87-ab63-d7578d2e10c0.png",
+		"source": "Kick"
+	},
+	"rs_ags_blade": {
+		"badgeName": "RuneScape Armadyl Godsword",
+		"addedAt": "2026-07-23T06:13:21.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/rs_ags_blade_26f41c3c-aa8e-45da-af95-7c20633cd010.png",
+		"source": "Kick"
+	},
+	"early_follower": {
+		"badgeName": null,
+		"addedAt": "2026-07-29T04:09:11.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/early_follower_8c1abb5b-c712-4777-8aa7-ccfe2ae40163.png",
+		"source": "Kick"
+	},
+	"DEDsafioNutria": {
+		"badgeName": "DEDsafio Nutria",
+		"addedAt": "2026-09-23T02:02:40.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/DEDsafioNutria_01a0cbff-5134-75df-9dd4-8b073e36da21.png",
+		"source": "Kick"
+	},
+	"WorldofWarcraftForeverBeta": {
+		"badgeName": "World of Warcraft Forever Beta",
+		"addedAt": "2026-09-23T06:31:10.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/WorldofWarcraftForeverBeta_c4ae6085-8ec5-4905-bca5-23c56b9787d8.png",
+		"source": "Kick"
+	},
+	"Ghost": {
+		"badgeName": "Ghost",
+		"addedAt": "2026-10-07T00:55:11.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/Ghost_b3f35326-9908-409c-9e8c-13e35ca8ace1.png",
+		"source": "Kick"
+	},
+	"Pioneer": {
+		"badgeName": null,
+		"addedAt": "2026-10-27T02:41:24.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/Pioneer_251fe657-fdc7-4fea-bcd4-33e4df5701a8.png",
+		"source": "Kick"
+	},
+	"kicks_gifter": {
+		"badgeName": null,
+		"addedAt": "2026-10-29T06:02:39.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acb-c3c3-76ff-ae55-0c05fe8dd780.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-11-02T05:48:49.000Z",
+				"from": "https://content.kick.com/public/chat/badges/01a18640-66fc-737c-ae4d-6901b79b99d8.png",
+				"to": "https://content.kick.com/public/chat/badges/01a19acb-c3c3-76ff-ae55-0c05fe8dd780.png"
+			}
+		]
+	},
+	"kicks_gifter~2": {
+		"badgeName": null,
+		"addedAt": "2026-10-29T06:02:39.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-a482-7e3e-967c-9cc13155809a.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-11-02T05:49:05.000Z",
+				"from": "https://content.kick.com/public/chat/badges/01a18640-9aa6-7565-a1b6-b826e6201501.png",
+				"to": "https://content.kick.com/public/chat/badges/01a19acc-a482-7e3e-967c-9cc13155809a.png"
+			}
+		]
+	},
+	"kicks_gifter~3": {
+		"badgeName": null,
+		"addedAt": "2026-10-29T06:02:39.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-c6b8-7dc5-abb0-6f727b6e14a8.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-11-02T05:49:06.000Z",
+				"from": "https://content.kick.com/public/chat/badges/01a18640-b298-7c86-9826-14e06bf17e91.png",
+				"to": "https://content.kick.com/public/chat/badges/01a19acc-c6b8-7dc5-abb0-6f727b6e14a8.png"
+			}
+		]
+	},
+	"kicks_gifter~10": {
+		"badgeName": null,
+		"addedAt": "2026-10-29T06:05:01.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-15ba-75bd-bd4a-fe719caf95a7.png",
+		"source": "Kick",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2026-11-02T05:50:00.000Z",
+				"from": "https://content.kick.com/public/chat/badges/01a18642-c698-74ab-beb0-2afa1adbaeae.png",
+				"to": "https://content.kick.com/public/chat/badges/01a19acc-15ba-75bd-bd4a-fe719caf95a7.png"
+			}
+		]
+	},
+	"kicks_gifter~4": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:06.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-e15c-7ab9-aed2-89d5469a08d1.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~5": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:07.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acd-2f26-7ca4-b79a-09d509eb87cf.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~6": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:08.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acd-38e2-74e0-8c5d-90178260f035.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~7": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:09.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acd-458d-767b-8909-7d4e604d75fc.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~9": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:11.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acd-87c1-769d-8eff-e2a9268da14d.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~8": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:34.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acd-540d-74cf-8c9e-ab173a8af0c9.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~15": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:51.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-5141-73f4-b305-53dea6bd09f6.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~14": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:53.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-4712-74e8-b629-5bfec84a22dc.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~13": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:55.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-3da4-76b6-9eae-bf85886f4530.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~12": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:56.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-2462-7a8c-84f9-3d810f3f9b79.png",
+		"source": "Kick"
+	},
+	"kicks_gifter~11": {
+		"badgeName": null,
+		"addedAt": "2026-11-02T05:49:59.000Z",
+		"removedAt": null,
+		"image": "https://content.kick.com/public/chat/badges/01a19acc-1d91-7dea-a876-f6190d8a2eab.png",
+		"source": "Kick"
+	},
+	"GTAWheel": {
+		"badgeName": "GTA Wheel",
+		"addedAt": "2026-11-10T05:15:05.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/GTAWheel_c5129c59-3df1-4c5c-84c9-23ddaee4969d.png",
+		"source": "Kick"
+	},
+	"SunsetK": {
+		"badgeName": "Sunset K",
+		"addedAt": "2026-11-17T21:52:38.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/SunsetK_4ab04125-e435-4e8a-a322-9400c8803491.png",
+		"source": "Kick"
+	}
+}

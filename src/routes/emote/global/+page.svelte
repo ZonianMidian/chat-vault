@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { collectionSchema, movingCard, cardImage } from '#lib/seo.ts';
+	import { withStatus } from '#lib/utils/filters.ts';
 	import { filterEmotes } from '#lib/utils/index.ts';
 	import { page } from '$app/state';
 	import { _ } from 'svelte-i18n';
@@ -12,7 +13,7 @@
 	let { data } = $props();
 	const schema = $derived(
 		Array.isArray(data.emotes)
-			? collectionSchema(data.emotes, {
+			? collectionSchema(withStatus(data.emotes, []), {
 					origin: page.data.origin,
 					url: `${page.data.origin}/emote/global`,
 					name: $_('global.emote'),

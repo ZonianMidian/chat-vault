@@ -44,6 +44,9 @@ export interface Emotes {
 	uses?: number | null;
 	/** Channels that added it */
 	channelCount?: number | null;
+	/** No longer a global emote, only in global lists */
+	deleted?: boolean;
+	deletedAt?: string | null;
 	/** Set of the provider that holds it, only in global lists */
 	setId?: string;
 }
@@ -197,6 +200,9 @@ export interface Badges extends BadgeMetadata {
 	provider: string;
 	/** ISO date: provider data, bundled dates or StreamDatabase */
 	createdAt?: string | null;
+	/** No longer a global badge, only in global lists */
+	deleted?: boolean;
+	deletedAt?: string | null;
 }
 
 export interface Extras {
@@ -270,6 +276,7 @@ export interface Badge extends BadgeMetadata {
 	source: string | null;
 	type?: string | null;
 	global: boolean;
+	deleted?: boolean;
 	createdAt: Date | null;
 }
 

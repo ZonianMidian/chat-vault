@@ -85,7 +85,8 @@
 	const fields: SortFields<Emotes> = {
 		name: (emote) => emote.name,
 		uses: (emote) => emote.uses,
-		date: (emote) => emote.createdAt
+		date: (emote) => emote.createdAt,
+		id: (emote) => emote.id
 	};
 
 	const lists = $derived(

@@ -2,10 +2,15 @@ interface Flaggable {
 	zero_width?: boolean;
 	approved?: boolean;
 	animated?: boolean;
+	deleted?: boolean;
 }
 
-/** Opposite filters per dimension are mutually exclusive, dimensions combine with AND */
+/**
+ * Opposite filters per dimension are mutually exclusive, dimensions combine with AND. Without a
+ * status, removed items stay hidden
+ */
 export const filterDimensions = {
+	status: ['removed', 'any'],
 	'zero-width': ['zero-width', 'regular'],
 	approval: ['unapproved', 'approved'],
 	motion: ['animated', 'static']
@@ -18,6 +23,8 @@ const dimensions = Object.keys(filterDimensions) as FilterDimension[];
 const allFilters = dimensions.flatMap((dimension) => filterDimensions[dimension]) as Filter[];
 
 const matchers: Record<Filter, (item: Flaggable) => boolean> = {
+	removed: (item) => item.deleted === true,
+	any: () => true,
 	'zero-width': (item) => item.zero_width === true,
 	regular: (item) => item.zero_width !== true,
 	unapproved: (item) => item.approved === false,
@@ -76,15 +83,33 @@ export const activeFilters = (
 	available: readonly FilterDimension[]
 ): Filter[] => filters.filter((filter) => available.includes(dimensionOf(filter)));
 
+/** The items the status filter lets through, the available ones by default */
+export function withStatus<Item extends object>(
+	items: readonly Item[],
+	filters: readonly Filter[]
+): Item[] {
+	if (filters.includes('any')) return [...items];
+	const removed = filters.includes('removed');
+	return items.filter((item) => !!(item as Flaggable).deleted === removed);
+}
+
 export function applyFilters<Item extends object>(
 	items: readonly Item[],
 	filters: readonly Filter[]
 ): Item[] {
-	if (!filters.length) return [...items];
-	return items.filter((item) => filters.every((filter) => matchers[filter](item as Flaggable)));
+	const visible = withStatus(items, filters);
+	if (!filters.length) return visible;
+	return visible.filter((item) => filters.every((filter) => matchers[filter](item as Flaggable)));
 }
 
+/** What a dimension shows without a filter, when that is not everything */
+export const defaultLabels: Partial<Record<FilterDimension, string>> = {
+	status: 'filters.active'
+};
+
 export const filterLabels: Record<Filter, string> = {
+	removed: 'filters.removed',
+	any: 'filters.all',
 	'zero-width': 'common.zero_width',
 	regular: 'filters.regular',
 	unapproved: 'filters.unapproved',

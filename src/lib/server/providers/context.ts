@@ -1,10 +1,13 @@
 import type { Paints, Badges, Emotes } from '#lib/types/common.ts';
 import type { Translator } from '#lib/server/i18n.ts';
 import type { Data } from '../sources/supibot/types';
+import type { GlobalRecord } from './types';
 
 export interface EmoteContext {
 	global: Emotes | null;
 	origins: Data[];
+	/** Its record, when it was a global emote and no longer is */
+	removed?: GlobalRecord | null;
 }
 
 export interface BadgeContext {

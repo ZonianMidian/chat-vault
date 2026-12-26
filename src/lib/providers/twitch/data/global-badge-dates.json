@@ -1,0 +1,4885 @@
+{
+	"admin": {
+		"badgeName": "Admin",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9ef7e029-4cdf-4d4d-a0d5-e2b3fb2583fe/3",
+		"source": "StreamDatabase"
+	},
+	"broadcaster": {
+		"badgeName": "Broadcaster",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5527c58c-fb7d-422d-b71b-f309dcb85cc1/3",
+		"source": "StreamDatabase"
+	},
+	"moderator": {
+		"badgeName": "Moderator",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3267646d-33f0-4b17-b3df-f923a41db1d0/3",
+		"source": "StreamDatabase"
+	},
+	"overwatch-league-insider_2018B": {
+		"badgeName": "OWL All-Access Pass 2018",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/34ec1979-d9bb-4706-ad15-464de814a79d/3",
+		"source": "StreamDatabase"
+	},
+	"staff": {
+		"badgeName": "Staff",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d97c37bd-a6f5-4c38-8f57-4e4bef88af34/3",
+		"source": "StreamDatabase"
+	},
+	"subscriber": {
+		"badgeName": "Subscriber",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2017-07-01T05:21:00.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/19dd8673-124d-4f44-830c-b0f4f9d78635/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/3"
+			}
+		]
+	},
+	"subscriber~0": {
+		"badgeName": "Subscriber",
+		"addedAt": null,
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2017-06-30T21:09:42.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/19dd8673-124d-4f44-830c-b0f4f9d78635/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/5d9f2208-5dd8-11e7-8513-2ff4adfae661/3"
+			}
+		]
+	},
+	"turbo": {
+		"badgeName": "Turbo",
+		"addedAt": "2013-02-04T06:02:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bd444ec6-8f34-4bf9-91f4-af1e3428d80f/3",
+		"source": "Twitch"
+	},
+	"global_mod": {
+		"badgeName": "Global Moderator",
+		"addedAt": "2014-12-17T13:52:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9384c43e-4ce7-4e94-b2a1-b93656896eba/3",
+		"source": "Twitch"
+	},
+	"warcraft~alliance": {
+		"badgeName": "Alliance",
+		"addedAt": "2016-06-03T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c4816339-bad4-4645-ae69-d1ab2076a6b0/3",
+		"source": "Twitch"
+	},
+	"warcraft~horde": {
+		"badgeName": "Horde",
+		"addedAt": "2016-06-03T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/de8b26b6-fd28-4e6c-bc89-3d597343800d/3",
+		"source": "Twitch"
+	},
+	"bits": {
+		"badgeName": "cheer 1",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/73b5c3fb-24f9-4a82-a852-2f475b59411c/3",
+		"source": "Twitch"
+	},
+	"bits~100": {
+		"badgeName": "cheer 100",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/09d93036-e7ce-431c-9a9e-7044297133f2/3",
+		"source": "Twitch"
+	},
+	"bits~1000": {
+		"badgeName": "cheer 1000",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0d85a29e-79ad-4c63-a285-3acd2c66f2ba/3",
+		"source": "Twitch"
+	},
+	"bits~5000": {
+		"badgeName": "cheer 5000",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/57cd97fc-3e9e-4c6d-9d41-60147137234e/3",
+		"source": "Twitch"
+	},
+	"bits~10000": {
+		"badgeName": "cheer 10000",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/68af213b-a771-4124-b6e3-9bb6d98aa732/3",
+		"source": "Twitch"
+	},
+	"bits~100000": {
+		"badgeName": "cheer 100000",
+		"addedAt": "2016-06-27T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/96f0540f-aa63-49e1-a8b3-259ece3bd098/3",
+		"source": "Twitch"
+	},
+	"premium": {
+		"badgeName": "Prime Gaming",
+		"addedAt": "2016-09-30T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bbbe0db0-a598-423e-86d0-f9fb98ca1933/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2020-08-06T20:48:02.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/a1dd5073-19c3-4911-8cb4-c464a7bc1510/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/bbbe0db0-a598-423e-86d0-f9fb98ca1933/3"
+			}
+		]
+	},
+	"twitchbot": {
+		"badgeName": "AutoMod",
+		"addedAt": "2016-12-12T19:25:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/df9095f6-a8a0-4cc2-bb33-d908c0adffb8/3",
+		"source": "Twitch"
+	},
+	"bits~200000": {
+		"badgeName": "cheer 200000",
+		"addedAt": "2017-01-27T23:23:05.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4a0b90c4-e4ef-407f-84fe-36b14aebdbb6/3",
+		"source": "Twitch"
+	},
+	"bits~600000": {
+		"badgeName": "cheer 600000",
+		"addedAt": "2017-01-27T23:23:06.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4d908059-f91c-4aef-9acb-634434f4c32e/3",
+		"source": "Twitch"
+	},
+	"bits~800000": {
+		"badgeName": "cheer 800000",
+		"addedAt": "2017-01-27T23:23:08.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5ec2ee3e-5633-4c2a-8e77-77473fe409e6/3",
+		"source": "Twitch"
+	},
+	"bits~25000": {
+		"badgeName": "cheer 25000",
+		"addedAt": "2017-01-27T23:23:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/64ca5920-c663-4bd8-bfb1-751b4caea2dd/3",
+		"source": "Twitch"
+	},
+	"bits~900000": {
+		"badgeName": "cheer 900000",
+		"addedAt": "2017-01-27T23:23:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/088c58c6-7c38-45ba-8f73-63ef24189b84/3",
+		"source": "Twitch"
+	},
+	"bits~1000000": {
+		"badgeName": "cheer 1000000",
+		"addedAt": "2017-01-27T23:23:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/494d1c8e-c3b2-4d88-8528-baff57c9bd3f/3",
+		"source": "Twitch"
+	},
+	"bits~50000": {
+		"badgeName": "cheer 50000",
+		"addedAt": "2017-01-27T23:23:51.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/62310ba7-9916-4235-9eba-40110d67f85d/3",
+		"source": "Twitch"
+	},
+	"bits~700000": {
+		"badgeName": "cheer 700000",
+		"addedAt": "2017-01-27T23:24:02.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a1d2a824-f216-4b9f-9642-3de8ed370957/3",
+		"source": "Twitch"
+	},
+	"bits~400000": {
+		"badgeName": "cheer 400000",
+		"addedAt": "2017-01-27T23:24:14.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a8f393af-76e6-4aa2-9dd0-7dcc1c34f036/3",
+		"source": "Twitch"
+	},
+	"bits~300000": {
+		"badgeName": "cheer 300000",
+		"addedAt": "2017-01-27T23:24:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ac13372d-2e94-41d1-ae11-ecd677f69bb6/3",
+		"source": "Twitch"
+	},
+	"bits~75000": {
+		"badgeName": "cheer 75000",
+		"addedAt": "2017-01-27T23:24:39.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ce491fa4-b24f-4f3b-b6ff-44b080202792/3",
+		"source": "Twitch"
+	},
+	"bits~500000": {
+		"badgeName": "cheer 500000",
+		"addedAt": "2017-01-27T23:24:54.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f6932b57-6a6e-4062-a770-dfbd9f4302e5/3",
+		"source": "Twitch"
+	},
+	"anomaly-2_1": {
+		"badgeName": "Anomaly 2",
+		"addedAt": "2017-03-22T18:41:33.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d1d1ad54-40a6-492b-882e-dcbdce5fa81e/3",
+		"source": "Twitch"
+	},
+	"anomaly-warzone-earth_1": {
+		"badgeName": "Anomaly Warzone Earth",
+		"addedAt": "2017-03-22T18:41:33.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/858be873-fb1f-47e5-ad34-657f40d3d156/3",
+		"source": "Twitch"
+	},
+	"this-war-of-mine_1": {
+		"badgeName": "This War of Mine",
+		"addedAt": "2017-03-22T18:41:33.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6a20f814-cb2c-414e-89cc-f8dd483e1785/3",
+		"source": "Twitch"
+	},
+	"jackbox-party-pack_1": {
+		"badgeName": "Jackbox Party Pack",
+		"addedAt": "2017-03-22T21:37:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0f964fc1-f439-485f-a3c0-905294ee70e8/3",
+		"source": "Twitch"
+	},
+	"enter-the-gungeon_1": {
+		"badgeName": "Enter The Gungeon",
+		"addedAt": "2017-03-22T21:37:15.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/53c9af0b-84f6-4f9d-8c80-4bc51321a37d/3",
+		"source": "Twitch"
+	},
+	"1979-revolution_1": {
+		"badgeName": "1979 Revolution",
+		"addedAt": "2017-03-22T21:37:17.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7833bb6e-d20d-48ff-a58d-67fe827a4f84/3",
+		"source": "Twitch"
+	},
+	"broken-age_1": {
+		"badgeName": "Broken Age",
+		"addedAt": "2017-03-22T21:37:18.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/56885ed2-9a09-4c8e-8131-3eb9ec15af94/3",
+		"source": "Twitch"
+	},
+	"psychonauts_1": {
+		"badgeName": "Psychonauts",
+		"addedAt": "2017-03-22T21:37:20.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a9811799-dce3-475f-8feb-3745ad12b7ea/3",
+		"source": "Twitch"
+	},
+	"firewatch_1": {
+		"badgeName": "Firewatch",
+		"addedAt": "2017-03-22T21:37:22.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b6bf4889-4902-49e2-9658-c0132e71c9c4/3",
+		"source": "Twitch"
+	},
+	"okhlos_1": {
+		"badgeName": "Okhlos",
+		"addedAt": "2017-03-22T21:37:24.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dc088bd6-8965-4907-a1a2-c0ba83874a7d/3",
+		"source": "Twitch"
+	},
+	"kingdom-new-lands_1": {
+		"badgeName": "Kingdom: New Lands",
+		"addedAt": "2017-03-22T21:37:26.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e3c2a67e-ef80-4fe3-ae41-b933cd11788a/3",
+		"source": "Twitch"
+	},
+	"axiom-verge_1": {
+		"badgeName": "Axiom Verge",
+		"addedAt": "2017-03-22T21:37:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f209b747-45ee-42f6-8baf-ea7542633d10/3",
+		"source": "Twitch"
+	},
+	"heavy-bullets_1": {
+		"badgeName": "Heavy Bullets",
+		"addedAt": "2017-03-22T21:37:29.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fc83b76b-f8b2-4519-9f61-6faf84eef4cd/3",
+		"source": "Twitch"
+	},
+	"power-rangers": {
+		"badgeName": "Blue Ranger",
+		"addedAt": "2017-03-22T22:09:44.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1eeae8fe-5bc6-44ed-9c88-fb84d5e0df52/3",
+		"source": "Twitch"
+	},
+	"power-rangers~3": {
+		"badgeName": "Pink Ranger",
+		"addedAt": "2017-03-22T22:09:46.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5c58cb40-9028-4d16-af67-5bc0c18b745e/3",
+		"source": "Twitch"
+	},
+	"power-rangers~5": {
+		"badgeName": "White Ranger",
+		"addedAt": "2017-03-22T22:09:48.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/06c85e34-477e-4939-9537-fd9978976042/3",
+		"source": "Twitch"
+	},
+	"power-rangers~0": {
+		"badgeName": "Black Ranger",
+		"addedAt": "2017-03-22T22:09:49.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9edf3e7f-62e4-40f5-86ab-7a646b10f1f0/3",
+		"source": "Twitch"
+	},
+	"power-rangers~2": {
+		"badgeName": "Green Ranger",
+		"addedAt": "2017-03-22T22:09:50.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/21bbcd6d-1751-4d28-a0c3-0b72453dd823/3",
+		"source": "Twitch"
+	},
+	"power-rangers~4": {
+		"badgeName": "Red Ranger",
+		"addedAt": "2017-03-22T22:09:52.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8843d2de-049f-47d5-9794-b6517903db61/3",
+		"source": "Twitch"
+	},
+	"power-rangers~6": {
+		"badgeName": "Yellow Ranger",
+		"addedAt": "2017-03-22T22:09:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d6dca630-1ca4-48de-94e7-55ed0a24d8d1/3",
+		"source": "Twitch"
+	},
+	"tyranny_1": {
+		"badgeName": "Tyranny",
+		"addedAt": "2017-03-24T21:13:33.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0c79afdf-28ce-4b0b-9e25-4f221c30bfde/3",
+		"source": "Twitch"
+	},
+	"devilian_1": {
+		"badgeName": "Devilian",
+		"addedAt": "2017-03-24T21:13:34.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3cb92b57-1eef-451c-ac23-4d748128b2c5/3",
+		"source": "Twitch"
+	},
+	"darkest-dungeon_1": {
+		"badgeName": "Darkest Dungeon",
+		"addedAt": "2017-03-24T21:13:37.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/52a98ddd-cc79-46a8-9fe3-30f8c719bc2d/3",
+		"source": "Twitch"
+	},
+	"titan-souls_1": {
+		"badgeName": "Titan Souls",
+		"addedAt": "2017-03-24T21:13:39.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/092a7ce2-709c-434f-8df4-a6b075ef867d/3",
+		"source": "Twitch"
+	},
+	"brawlhalla_1": {
+		"badgeName": "Brawlhalla",
+		"addedAt": "2017-03-24T21:13:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bf6d6579-ab02-4f0a-9f64-a51c37040858/3",
+		"source": "Twitch"
+	},
+	"rift_1": {
+		"badgeName": "RIFT",
+		"addedAt": "2017-03-24T21:13:42.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f939686b-2892-46a4-9f0d-5f582578173e/3",
+		"source": "Twitch"
+	},
+	"partner": {
+		"badgeName": "Verified",
+		"addedAt": "2017-04-21T23:16:25.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d12a2e27-16f6-41d0-ab77-b780518f00a3/3",
+		"source": "Twitch"
+	},
+	"strafe_1": {
+		"badgeName": "Strafe",
+		"addedAt": "2017-05-04T18:06:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0051508d-2d42-4e4b-a328-c86b04510ca4/3",
+		"source": "Twitch"
+	},
+	"superhot_1": {
+		"badgeName": "Superhot",
+		"addedAt": "2017-05-04T18:06:32.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c5a06922-83b5-40cb-885f-bcffd3cd6c68/3",
+		"source": "Twitch"
+	},
+	"twitchcon2017": {
+		"badgeName": "TwitchCon 2017 - Long Beach",
+		"addedAt": "2017-06-27T05:48:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0964bed0-5c31-11e7-a90b-0739918f1d9b/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2017-06-28T18:39:37.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/40121c1e-4f05-4213-bb03-48fb437f270c/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/0964bed0-5c31-11e7-a90b-0739918f1d9b/3"
+			}
+		]
+	},
+	"hello_neighbor_1": {
+		"badgeName": "Hello Neighbor",
+		"addedAt": "2017-06-29T21:44:54.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/030cab2c-5d14-11e7-8d91-43a5a4306286/3",
+		"source": "Twitch"
+	},
+	"deceit_1": {
+		"badgeName": "Deceit",
+		"addedAt": "2017-07-11T18:36:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b14fef48-4ff9-4063-abf6-579489234fe9/3",
+		"source": "Twitch"
+	},
+	"samusoffer_beta~0": {
+		"badgeName": "beta_title1",
+		"addedAt": "2017-08-15T10:13:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/aa960159-a7b8-417e-83c1-035e4bc2deb5/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2017-09-30T00:44:52.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/ac34b3c8-d321-460b-a6e9-6c9d82e4fd9d/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/aa960159-a7b8-417e-83c1-035e4bc2deb5/3"
+			}
+		]
+	},
+	"H1Z1_1": {
+		"badgeName": "H1Z1",
+		"addedAt": "2017-08-22T00:09:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fc71386c-86cd-11e7-a55d-43f591dc0c71/3",
+		"source": "Twitch"
+	},
+	"raiden-v-directors-cut_1": {
+		"badgeName": "Raiden V",
+		"addedAt": "2017-09-26T17:52:21.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/441b50ae-a2e3-11e7-8a3e-6bff0c840878/3",
+		"source": "Twitch"
+	},
+	"cuphead_1": {
+		"badgeName": "Cuphead",
+		"addedAt": "2017-09-26T17:52:25.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4384659a-a2e3-11e7-a564-87f6b1288bab/3",
+		"source": "Twitch"
+	},
+	"the-surge_2": {
+		"badgeName": "The Surge",
+		"addedAt": "2017-10-04T21:42:55.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2c4d7e95-e138-4dde-a783-7956a8ecc408/3",
+		"source": "Twitch"
+	},
+	"the-surge_3": {
+		"badgeName": "The Surge",
+		"addedAt": "2017-10-04T21:42:55.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0a8fc2d4-3125-4ccb-88db-e970dfbee189/3",
+		"source": "Twitch"
+	},
+	"the-surge_1": {
+		"badgeName": "The Surge",
+		"addedAt": "2017-10-04T21:43:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c9f69d89-31c8-41aa-843b-fee956dfbe23/3",
+		"source": "Twitch"
+	},
+	"frozen-synapse_1": {
+		"badgeName": "Frozen Synapse",
+		"addedAt": "2017-10-04T21:46:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d4bd464d-55ea-4238-a11d-744f034e2375/3",
+		"source": "Twitch"
+	},
+	"frozen-cortext_1": {
+		"badgeName": "Frozen Cortext",
+		"addedAt": "2017-10-04T21:47:08.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2015f087-01b5-4a01-a2bb-ecb4d6be5240/3",
+		"source": "Twitch"
+	},
+	"glhf-pledge": {
+		"badgeName": "GLHF Pledge",
+		"addedAt": "2017-10-18T20:46:26.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3158e758-3cb4-43c5-94b3-7639810451c5/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2019-09-12T16:51:39.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/692eb566-b445-11e7-a71a-db11023b5cac/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/3158e758-3cb4-43c5-94b3-7639810451c5/3"
+			}
+		]
+	},
+	"bubsy-the-woolies_1": {
+		"badgeName": "Bubsy: The Woolies Strike Back",
+		"addedAt": "2017-10-30T18:51:10.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c8129382-1f4e-4d15-a8d2-48bdddba9b81/3",
+		"source": "Twitch"
+	},
+	"battlerite_1": {
+		"badgeName": "Battlerite",
+		"addedAt": "2017-11-08T05:38:19.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/484ebda9-f7fa-4c67-b12b-c80582f3cc61/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2017-11-10T22:45:34.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/2eb9a6ca-b78d-40a7-8b6b-cfdc3be9170d/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/484ebda9-f7fa-4c67-b12b-c80582f3cc61/3"
+			}
+		]
+	},
+	"starbound_1": {
+		"badgeName": "Starbound",
+		"addedAt": "2017-11-15T19:30:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e838e742-0025-4646-9772-18a87ba99358/3",
+		"source": "Twitch"
+	},
+	"battlechefbrigade_1": {
+		"badgeName": "Battle Chef Brigade",
+		"addedAt": "2017-12-02T20:43:45.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/24e32e67-33cd-4227-ad96-f0a7fc836107/3",
+		"source": "Twitch"
+	},
+	"battlechefbrigade_2": {
+		"badgeName": "Battle Chef Brigade",
+		"addedAt": "2017-12-02T20:43:45.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ef1e96e8-a0f9-40b6-87af-2977d3c004bb/3",
+		"source": "Twitch"
+	},
+	"battlechefbrigade_3": {
+		"badgeName": "Battle Chef Brigade",
+		"addedAt": "2017-12-02T20:43:45.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/107ebb20-4fcd-449a-9931-cd3f81b84c70/3",
+		"source": "Twitch"
+	},
+	"vga-champ-2017": {
+		"badgeName": "2017 VGA Champ",
+		"addedAt": "2017-12-08T22:43:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/03dca92e-dc69-11e7-ac5b-9f942d292dc7/3",
+		"source": "Twitch"
+	},
+	"getting-over-it_1": {
+		"badgeName": "Getting Over It",
+		"addedAt": "2018-01-03T21:55:21.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8d4e178c-81ec-4c71-af68-745b40733984/3",
+		"source": "Twitch"
+	},
+	"getting-over-it_2": {
+		"badgeName": "Getting Over It",
+		"addedAt": "2018-01-03T21:55:23.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bb620b42-e0e1-4373-928e-d4a732f99ccb/3",
+		"source": "Twitch"
+	},
+	"innerspace_1": {
+		"badgeName": "Innerspace",
+		"addedAt": "2018-01-17T18:44:51.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/97532ccd-6a07-42b5-aecf-3458b6b3ebea/3",
+		"source": "Twitch"
+	},
+	"innerspace_2": {
+		"badgeName": "Innerspace",
+		"addedAt": "2018-01-17T18:44:51.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fc7d6018-657a-40e4-9246-0acdc85886d1/3",
+		"source": "Twitch"
+	},
+	"clip-champ": {
+		"badgeName": "Power Clipper",
+		"addedAt": "2018-01-22T23:15:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f38976e0-ffc9-11e7-86d6-7f98b26a9d79/3",
+		"source": "Twitch"
+	},
+	"bits-leader": {
+		"badgeName": "Bits Leader 1",
+		"addedAt": "2018-01-25T19:13:54.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8bedf8c3-7a6d-4df2-b62f-791b96a5dd31/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2018-02-08T01:22:38.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/e2b8b0b0-0203-11e8-9e55-2fe8e0a4b726/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/8cd8857e-0c6e-11e8-817e-43b3708f4307/3"
+			},
+			{
+				"type": "redrawn",
+				"date": "2019-10-29T19:32:24.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/8cd8857e-0c6e-11e8-817e-43b3708f4307/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/8bedf8c3-7a6d-4df2-b62f-791b96a5dd31/3"
+			}
+		]
+	},
+	"bits-leader~2": {
+		"badgeName": "Bits Leader 2",
+		"addedAt": "2018-01-25T19:13:55.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f04baac7-9141-4456-a0e7-6301bcc34138/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2018-02-08T01:22:38.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/e355ac94-0203-11e8-89b8-9fb55783a551/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/8d374460-0c6e-11e8-8edf-db32960c541d/3"
+			},
+			{
+				"type": "redrawn",
+				"date": "2019-10-29T19:32:37.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/8d374460-0c6e-11e8-8edf-db32960c541d/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/f04baac7-9141-4456-a0e7-6301bcc34138/3"
+			}
+		]
+	},
+	"bits-leader~3": {
+		"badgeName": "Bits Leader 3",
+		"addedAt": "2018-01-25T19:13:56.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f1d2aab6-b647-47af-965b-84909cf303aa/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2018-02-08T01:22:39.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/e3dd3326-0203-11e8-a4b7-db4bf3e797c1/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/8d8f58a8-0c6e-11e8-b2b0-9b39baa15cdd/3"
+			},
+			{
+				"type": "redrawn",
+				"date": "2019-10-29T19:32:30.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/8d8f58a8-0c6e-11e8-b2b0-9b39baa15cdd/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/f1d2aab6-b647-47af-965b-84909cf303aa/3"
+			}
+		]
+	},
+	"treasure-adventure-world_1": {
+		"badgeName": "Treasure Adventure World",
+		"addedAt": "2018-02-01T22:55:03.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/59810027-2988-4b0d-b88d-fc414c751305/3",
+		"source": "Twitch"
+	},
+	"bits~5000000": {
+		"badgeName": "cheer 5000000",
+		"addedAt": "2018-02-06T02:50:09.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3f085f85-8d15-4a03-a829-17fca7bf1bc2/3",
+		"source": "Twitch"
+	},
+	"bits~2000000": {
+		"badgeName": "cheer 2000000",
+		"addedAt": "2018-02-06T02:50:12.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7ea89c53-1a3b-45f9-9223-d97ae19089f2/3",
+		"source": "Twitch"
+	},
+	"bits~4000000": {
+		"badgeName": "cheer 4000000",
+		"addedAt": "2018-02-06T02:50:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/79fe642a-87f3-40b1-892e-a341747b6e08/3",
+		"source": "Twitch"
+	},
+	"bits~1750000": {
+		"badgeName": "cheer 1750000",
+		"addedAt": "2018-02-06T02:50:16.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/183f1fd8-aaf4-450c-a413-e53f839f0f82/3",
+		"source": "Twitch"
+	},
+	"bits~4500000": {
+		"badgeName": "cheer 4500000",
+		"addedAt": "2018-02-06T02:50:19.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/736d4156-ac67-4256-a224-3e6e915436db/3",
+		"source": "Twitch"
+	},
+	"bits~3000000": {
+		"badgeName": "cheer 3000000",
+		"addedAt": "2018-02-06T02:50:23.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5671797f-5e9f-478c-a2b5-eb086c8928cf/3",
+		"source": "Twitch"
+	},
+	"bits~3500000": {
+		"badgeName": "cheer 3500000",
+		"addedAt": "2018-02-06T02:50:24.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c3d218f5-1e45-419d-9c11-033a1ae54d3a/3",
+		"source": "Twitch"
+	},
+	"bits~1500000": {
+		"badgeName": "cheer 1500000",
+		"addedAt": "2018-02-06T02:50:28.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c4eba5b4-17a7-40a1-a668-bc1972c1e24d/3",
+		"source": "Twitch"
+	},
+	"bits~1250000": {
+		"badgeName": "cheer 1250000",
+		"addedAt": "2018-02-06T02:50:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ce217209-4615-4bf8-81e3-57d06b8b9dc7/3",
+		"source": "Twitch"
+	},
+	"bits~2500000": {
+		"badgeName": "cheer 2500000",
+		"addedAt": "2018-02-06T02:50:34.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cf061daf-d571-4811-bcc2-c55c8792bc8f/3",
+		"source": "Twitch"
+	},
+	"devil-may-cry-hd_1": {
+		"badgeName": "Devil May Cry HD Collection",
+		"addedAt": "2018-02-16T20:20:14.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/633877d4-a91c-4c36-b75b-803f82b1352f/3",
+		"source": "Twitch"
+	},
+	"devil-may-cry-hd_2": {
+		"badgeName": "Devil May Cry HD Collection",
+		"addedAt": "2018-02-16T20:20:14.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/408548fe-aa74-4d53-b5e9-960103d9b865/3",
+		"source": "Twitch"
+	},
+	"devil-may-cry-hd_4": {
+		"badgeName": "Devil May Cry HD Collection",
+		"addedAt": "2018-02-16T20:20:19.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/af836b94-8ffd-4c0a-b7d8-a92fad5e3015/3",
+		"source": "Twitch"
+	},
+	"devil-may-cry-hd_3": {
+		"badgeName": "Devil May Cry HD Collection",
+		"addedAt": "2018-02-16T20:20:22.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/df84c5bf-8d66-48e2-b9fb-c014cc9b3945/3",
+		"source": "Twitch"
+	},
+	"60-seconds_1": {
+		"badgeName": "60 Seconds!",
+		"addedAt": "2018-02-27T18:25:46.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1e7252f9-7e80-4d3d-ae42-319f030cca99/3",
+		"source": "Twitch"
+	},
+	"60-seconds_2": {
+		"badgeName": "60 Seconds!",
+		"addedAt": "2018-02-27T18:25:47.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/64513f7d-21dd-4a05-a699-d73761945cf9/3",
+		"source": "Twitch"
+	},
+	"60-seconds_3": {
+		"badgeName": "60 Seconds!",
+		"addedAt": "2018-02-27T18:25:50.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f4306617-0f96-476f-994e-5304f81bcc6e/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_1": {
+		"badgeName": "OWL All-Access Pass 2018",
+		"addedAt": "2018-03-26T23:56:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/51e9e0aa-12e3-48ce-b961-421af0787dad/3",
+		"source": "Twitch"
+	},
+	"sub-gifter": {
+		"badgeName": "Sub Gifter",
+		"addedAt": "2018-03-31T21:12:27.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a5ef6c17-2e5b-4d8f-9b80-2779fd722414/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2019-06-28T17:17:14.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/4592e9ea-b4ca-4948-93b8-37ac198c0433/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/f1d8486f-eb2e-4553-b44f-4d614617afc1/3"
+			},
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:24.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/f1d8486f-eb2e-4553-b44f-4d614617afc1/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/a5ef6c17-2e5b-4d8f-9b80-2779fd722414/3"
+			}
+		]
+	},
+	"duelyst_1": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7d9c12f4-a2ac-4e88-8026-d1a330468282/3",
+		"source": "Twitch"
+	},
+	"duelyst_2": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1938acd3-2d18-471d-b1af-44f2047c033c/3",
+		"source": "Twitch"
+	},
+	"duelyst_3": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/344c07fc-1632-47c6-9785-e62562a6b760/3",
+		"source": "Twitch"
+	},
+	"duelyst_4": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/39e717a8-00bc-49cc-b6d4-3ea91ee1be25/3",
+		"source": "Twitch"
+	},
+	"duelyst_5": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/290419b6-484a-47da-ad14-a99d6581f758/3",
+		"source": "Twitch"
+	},
+	"duelyst_6": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c5e54a4b-0bf1-463a-874a-38524579aed0/3",
+		"source": "Twitch"
+	},
+	"duelyst_7": {
+		"badgeName": "Duelyst",
+		"addedAt": "2018-05-01T04:31:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cf508179-3183-4987-97e0-56ca44babb9f/3",
+		"source": "Twitch"
+	},
+	"eso_1": {
+		"badgeName": "Elder Scrolls Online",
+		"addedAt": "2018-05-15T23:02:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/18647a68-a35f-48d7-bf97-ae5deb6b277d/3",
+		"source": "Twitch"
+	},
+	"twitchcon2018": {
+		"badgeName": "TwitchCon 2018 - San Jose",
+		"addedAt": "2018-06-28T00:02:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e68164e4-087d-4f62-81da-d3557efae3cb/3",
+		"source": "Twitch"
+	},
+	"extension": {
+		"badgeName": "Extension",
+		"addedAt": "2018-08-27T21:05:05.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ea8b0f8c-aa27-11e8-ba0c-1370ffff3854/3",
+		"source": "Twitch"
+	},
+	"bits-charity": {
+		"badgeName": "Direct Relief - Charity 2018",
+		"addedAt": "2018-09-07T23:44:17.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a539dc18-ae19-49b0-98c4-8391a594332b/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2018-11-29T22:14:44.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/b561fb2d-2ce5-4eae-a4ff-d01eea0199de/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/a539dc18-ae19-49b0-98c4-8391a594332b/3"
+			}
+		]
+	},
+	"vip": {
+		"badgeName": "VIP",
+		"addedAt": "2018-11-13T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b817aba4-fad8-49e2-b88a-7cc744dfa6ec/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019B~2": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:15.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/75f05d4b-3042-415c-8b0b-e87620a24daf/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019B~3": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:20.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/765a0dcf-2a94-43ff-9b9c-ef6c209b90cd/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019B~4": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:24.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a8ae0ccd-783d-460d-93ee-57c485c558a6/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019A~2": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:31.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ab7fa7a7-c2d9-403f-9f33-215b29b43ce4/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019B~5": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/be87fd6d-1560-4e33-9ba4-2401b58d901f/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019B": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:46.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c5860811-d714-4413-9433-d6b1c9fc803c/3",
+		"source": "Twitch"
+	},
+	"overwatch-league-insider_2019A": {
+		"badgeName": "OWL All-Access Pass 2019",
+		"addedAt": "2019-01-12T00:08:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ca980da1-3639-48a6-95a3-a03b002eb0e5/3",
+		"source": "Twitch"
+	},
+	"anonymous-cheerer": {
+		"badgeName": "Anonymous Cheerer",
+		"addedAt": "2019-02-25T20:15:59.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ca3db7f7-18f5-487e-a329-cd0b538ee979/3",
+		"source": "Twitch"
+	},
+	"twitchconEU2019": {
+		"badgeName": "TwitchCon 2019 - Berlin",
+		"addedAt": "2019-03-02T09:46:50.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/590eee9e-f04d-474c-90e7-b304d9e74b32/3",
+		"source": "Chat logs"
+	},
+	"twitchconNA2019": {
+		"badgeName": "TwitchCon 2019 - San Diego",
+		"addedAt": "2019-04-17T03:41:29.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/569c829d-c216-4f56-a191-3db257ed657c/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2019-06-10T23:47:28.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/590eee9e-f04d-474c-90e7-b304d9e74b32/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/569c829d-c216-4f56-a191-3db257ed657c/3"
+			}
+		]
+	},
+	"sub-gifter~5": {
+		"badgeName": "5 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ee113e59-c839-4472-969a-1e16d20f3962/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:30.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/3e638e02-b765-4070-81bd-a73d1ae34965/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/ee113e59-c839-4472-969a-1e16d20f3962/3"
+			}
+		]
+	},
+	"sub-gifter~10": {
+		"badgeName": "10 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d333288c-65d7-4c7b-b691-cdd7b3484bf8/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:36.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/bffca343-9d7d-49b4-a1ca-90af2c6a1639/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/d333288c-65d7-4c7b-b691-cdd7b3484bf8/3"
+			}
+		]
+	},
+	"sub-gifter~25": {
+		"badgeName": "25 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/052a5d41-f1cc-455c-bc7b-fe841ffaf17f/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:41.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/17e09e26-2528-4a04-9c7f-8518348324d1/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/052a5d41-f1cc-455c-bc7b-fe841ffaf17f/3"
+			}
+		]
+	},
+	"sub-gifter~50": {
+		"badgeName": "50 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c4a29737-e8a5-4420-917a-314a447f083e/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:47.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/47308ed4-c979-4f3f-ad20-35a8ab76d85d/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/c4a29737-e8a5-4420-917a-314a447f083e/3"
+			}
+		]
+	},
+	"sub-gifter~100": {
+		"badgeName": "100 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8343ada7-3451-434e-91c4-e82bdcf54460/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:52.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/5056c366-7299-4b3c-a15a-a18573650bfb/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/8343ada7-3451-434e-91c4-e82bdcf54460/3"
+			}
+		]
+	},
+	"sub-gifter~250": {
+		"badgeName": "250 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cd479dc0-4a15-407d-891f-9fd2740bddda/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:12:58.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/df25dded-df81-408e-a2d3-40d48f0d529f/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/cd479dc0-4a15-407d-891f-9fd2740bddda/3"
+			}
+		]
+	},
+	"sub-gifter~500": {
+		"badgeName": "500 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/60e9504c-8c3d-489f-8a74-314fb195ad8d/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:13:03.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/f440decb-7468-4bf9-8666-98ba74f6eab5/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/60e9504c-8c3d-489f-8a74-314fb195ad8d/3"
+			}
+		]
+	},
+	"sub-gifter~1000": {
+		"badgeName": "1000 Gift Subs",
+		"addedAt": "2019-06-28T20:38:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bfb7399a-c632-42f7-8d5f-154610dede81/3",
+		"source": "Chat logs",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-04-28T22:10:54.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/b8c76744-c7e9-44be-90d0-08840a8f6e39/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/bfb7399a-c632-42f7-8d5f-154610dede81/3"
+			}
+		]
+	},
+	"founder~0": {
+		"badgeName": "Founder",
+		"addedAt": "2019-09-20T03:00:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2019-09-30T22:36:16.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/2547e0c1-d00a-4bc3-a966-a3d9f4a2e32c/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/511b78a9-ab37-472f-9569-457753bbe7d3/3"
+			}
+		]
+	},
+	"sub-gift-leader": {
+		"badgeName": "Gifter Leader 1",
+		"addedAt": "2019-10-30T13:37:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/21656088-7da2-4467-acd2-55220e1f45ad/3",
+		"source": "Chat logs"
+	},
+	"sub-gift-leader~2": {
+		"badgeName": "Gifter Leader 2",
+		"addedAt": "2019-10-30T13:37:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0d9fe96b-97b7-4215-b5f3-5328ebad271c/3",
+		"source": "Chat logs"
+	},
+	"sub-gift-leader~3": {
+		"badgeName": "Gifter Leader 3",
+		"addedAt": "2019-10-30T13:37:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4c6e4497-eed9-4dd3-ac64-e0599d0a63e5/3",
+		"source": "Chat logs"
+	},
+	"twitchconNA2020": {
+		"badgeName": "TwitchCon 2020 - North America",
+		"addedAt": "2020-01-09T00:09:25.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ed917c9a-1a45-4340-9c64-ca8be4348c51/3",
+		"source": "Twitch"
+	},
+	"twitchconAmsterdam2020": {
+		"badgeName": "TwitchCon 2020 - Amsterdam",
+		"addedAt": "2020-01-22T16:37:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ed917c9a-1a45-4340-9c64-ca8be4348c51/3",
+		"source": "Chat logs"
+	},
+	"hype-train": {
+		"badgeName": "Current Hype Train Conductor",
+		"addedAt": "2020-02-07T18:34:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fae4086c-3190-44d4-83c8-8ef0cbe1a515/3",
+		"source": "Twitch"
+	},
+	"hype-train~2": {
+		"badgeName": "Former Hype Train Conductor",
+		"addedAt": "2020-02-07T18:34:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9c8d038a-3a29-45ea-96d4-5031fb1a7a81/3",
+		"source": "Twitch"
+	},
+	"ambassador": {
+		"badgeName": "Twitch Ambassador",
+		"addedAt": "2020-10-27T21:29:48.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2cbc339f-34f4-488a-ae51-efdf74f4e323/3",
+		"source": "Twitch"
+	},
+	"glitchcon2020": {
+		"badgeName": "GlitchCon 2020",
+		"addedAt": "2020-11-12T20:43:09.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1d4b03b9-51ea-42c9-8f29-698e3c85be3d/3",
+		"source": "Chat logs"
+	},
+	"predictions~blue-1": {
+		"badgeName": "Predicted Blue (1)",
+		"addedAt": "2020-11-13T18:36:42.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e33d8b46-f63b-4e67-996d-4a7dcec0ad33/3",
+		"source": "Chat logs"
+	},
+	"predictions~blue-2": {
+		"badgeName": "Predicted Blue (2)",
+		"addedAt": "2020-11-13T18:36:42.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ffdda3fe-8012-4db3-981e-7a131402b057/3",
+		"source": "Chat logs"
+	},
+	"predictions~pink-1": {
+		"badgeName": "Predicted Pink (1)",
+		"addedAt": "2020-11-13T18:36:42.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/75e27613-caf7-4585-98f1-cb7363a69a4a/3",
+		"source": "Chat logs"
+	},
+	"predictions~pink-2": {
+		"badgeName": "Predicted Pink (2)",
+		"addedAt": "2020-11-13T18:36:42.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4b76d5f2-91cc-4400-adf2-908a1e6cfd1e/3",
+		"source": "Chat logs"
+	},
+	"predictions~gray-1": {
+		"badgeName": "Predicted Gray (1)",
+		"addedAt": "2021-02-18T18:32:16.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/144f77a2-e324-4a6b-9c17-9304fa193a27/3",
+		"source": "Twitch"
+	},
+	"predictions~gray-2": {
+		"badgeName": "Predicted Gray (2)",
+		"addedAt": "2021-02-18T18:33:37.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/097a4b14-b458-47eb-91b6-fe74d3dbb3f5/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-3": {
+		"badgeName": "Predicted Blue (3)",
+		"addedAt": "2021-06-22T20:13:04.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f2ab9a19-8ef7-4f9f-bd5d-9cf4e603f845/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-4": {
+		"badgeName": "Predicted Blue (4)",
+		"addedAt": "2021-06-22T20:21:46.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/df95317d-9568-46de-a421-a8520edb9349/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-5": {
+		"badgeName": "Predicted Blue (5)",
+		"addedAt": "2021-06-22T20:24:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/88758be8-de09-479b-9383-e3bb6d9e6f06/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-6": {
+		"badgeName": "Predicted Blue (6)",
+		"addedAt": "2021-06-22T20:27:04.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/46b1537e-d8b0-4c0d-8fba-a652e57b9df0/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-7": {
+		"badgeName": "Predicted Blue (7)",
+		"addedAt": "2021-06-22T20:28:44.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/07cd34b2-c6a1-45f5-8d8a-131e3c8b2279/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-8": {
+		"badgeName": "Predicted Blue (8)",
+		"addedAt": "2021-06-22T20:30:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4416dfd7-db97-44a0-98e7-40b4e250615e/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-9": {
+		"badgeName": "Predicted Blue (9)",
+		"addedAt": "2021-06-22T20:32:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fc74bd90-2b74-4f56-8e42-04d405e10fae/3",
+		"source": "Twitch"
+	},
+	"predictions~blue-10": {
+		"badgeName": "Predicted Blue (10)",
+		"addedAt": "2021-06-22T20:34:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/072ae906-ecf7-44f1-ac69-a5b2261d8892/3",
+		"source": "Twitch"
+	},
+	"user-anniversary": {
+		"badgeName": "Twitchiversary Badge",
+		"addedAt": "2021-06-28T12:51:39.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ccbbedaa-f4db-4d0b-9c2a-375de7ad947c/3",
+		"source": "Twitch"
+	},
+	"artist-badge": {
+		"badgeName": "Artist",
+		"addedAt": "2021-10-31T21:50:18.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4300a897-03dc-4e83-8c0e-c332fee7057f/3",
+		"source": "Twitch"
+	},
+	"moments": {
+		"badgeName": "Moments Badge - Tier 1",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bf370830-d79a-497b-81c6-a365b2b60dda/3",
+		"source": "Twitch"
+	},
+	"moments~2": {
+		"badgeName": "Moments Badge - Tier 2",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fc46b10c-5b45-43fd-81ad-d5cb0de6d2f4/3",
+		"source": "Twitch"
+	},
+	"moments~3": {
+		"badgeName": "Moments Badge - Tier 3",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d08658d7-205f-4f75-ad44-8c6e0acd8ef6/3",
+		"source": "Twitch"
+	},
+	"moments~4": {
+		"badgeName": "Moments Badge - Tier 4",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fe5b5ddc-93e7-4aaf-9b3e-799cd41808b1/3",
+		"source": "Twitch"
+	},
+	"moments~5": {
+		"badgeName": "Moments Badge - Tier 5",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c8a0d95a-856e-4097-9fc0-7765300a4f58/3",
+		"source": "Twitch"
+	},
+	"moments~6": {
+		"badgeName": "Moments Badge - Tier 6",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f9e3b4e4-200e-4045-bd71-3a6b480c23ae/3",
+		"source": "Twitch"
+	},
+	"moments~7": {
+		"badgeName": "Moments Badge - Tier 7",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a90a26a4-fdf7-4ac3-a782-76a413da16c1/3",
+		"source": "Twitch"
+	},
+	"moments~8": {
+		"badgeName": "Moments Badge - Tier 8",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f22286cd-6aa3-42ce-b3fb-10f5d18c4aa0/3",
+		"source": "Twitch"
+	},
+	"moments~9": {
+		"badgeName": "Moments Badge - Tier 9",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5cb2e584-1efd-469b-ab1d-4d1b59a944e7/3",
+		"source": "Twitch"
+	},
+	"moments~10": {
+		"badgeName": "Moments Badge - Tier 10",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9c13f2b6-69cd-4537-91b4-4a8bd8b6b1fd/3",
+		"source": "Twitch"
+	},
+	"moments~11": {
+		"badgeName": "Moments Badge - Tier 11",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7573e7a2-0f1f-4508-b833-d822567a1e03/3",
+		"source": "Twitch"
+	},
+	"moments~12": {
+		"badgeName": "Moments Badge - Tier 12",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f2c91d14-85c8-434b-a6c0-6d7930091150/3",
+		"source": "Twitch"
+	},
+	"moments~13": {
+		"badgeName": "Moments Badge - Tier 13",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/35eb3395-a1d3-4170-969a-86402ecfb11a/3",
+		"source": "Twitch"
+	},
+	"moments~14": {
+		"badgeName": "Moments Badge - Tier 14",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cb40eb03-1015-45ba-8793-51c66a24a3d5/3",
+		"source": "Twitch"
+	},
+	"moments~15": {
+		"badgeName": "Moments Badge - Tier 15",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b241d667-280b-4183-96ae-2d0053631186/3",
+		"source": "Twitch"
+	},
+	"moments~16": {
+		"badgeName": "Moments Badge - Tier 16",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5684d1bc-8132-4a4f-850c-18d3c5bd04f3/3",
+		"source": "Twitch"
+	},
+	"moments~17": {
+		"badgeName": "Moments Badge - Tier 17",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3b08c1ee-0f77-451b-9226-b5b22d7f023c/3",
+		"source": "Twitch"
+	},
+	"moments~18": {
+		"badgeName": "Moments Badge - Tier 18",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/14057e75-080c-42da-a412-6232c6f33b68/3",
+		"source": "Twitch"
+	},
+	"moments~19": {
+		"badgeName": "Moments Badge - Tier 19",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6100cc6f-6b4b-4a3d-a55b-a5b34edb5ea1/3",
+		"source": "Twitch"
+	},
+	"moments~20": {
+		"badgeName": "Moments Badge - Tier 20",
+		"addedAt": "2022-01-11T12:42:30.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/43399796-e74c-4741-a975-56202f0af30e/3",
+		"source": "Twitch"
+	},
+	"twitchconEU2022": {
+		"badgeName": "TwitchCon 2022 - Amsterdam",
+		"addedAt": "2022-04-17T20:50:05.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e4744003-50b7-4eb8-9b47-a7b1616a30c6/3",
+		"source": "Twitch"
+	},
+	"twitchconNA2022": {
+		"badgeName": "TwitchCon 2022 - San Diego",
+		"addedAt": "2022-04-17T20:50:05.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/344d429a-0b34-48e5-a84c-14a1b5772a3a/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~150": {
+		"badgeName": "150 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/514845ba-0fc3-4771-bce1-14d57e91e621/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~650": {
+		"badgeName": "650 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/eeabf43c-8e4c-448d-9790-4c2172c57944/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~700": {
+		"badgeName": "700 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4a9acdc7-30be-4dd1-9898-fc9e42b3d304/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~750": {
+		"badgeName": "750 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ca17277c-53e5-422b-8bb4-7c5dcdb0ac67/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~800": {
+		"badgeName": "800 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9c1fb96d-0579-43d7-ba94-94672eaef63a/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~850": {
+		"badgeName": "850 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cc924aaf-dfd4-4f3f-822a-f5a87eb24069/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-05-02T18:20:11.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/7b2eb1a1-206d-4980-8beb-39eb35902f3c/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/cc924aaf-dfd4-4f3f-822a-f5a87eb24069/3"
+			}
+		]
+	},
+	"sub-gifter~900": {
+		"badgeName": "900 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/193d86f6-83e1-428c-9638-d6ca9e408166/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-05-02T18:20:11.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/16568a0b-5a62-4f9b-bfc4-955b0b5fc4d8/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/193d86f6-83e1-428c-9638-d6ca9e408166/3"
+			}
+		]
+	},
+	"sub-gifter~950": {
+		"badgeName": "950 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7ce130bd-6f55-40cc-9231-e2a4cb712962/3",
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "redrawn",
+				"date": "2022-05-02T18:20:11.000Z",
+				"from": "https://static-cdn.jtvnw.net/badges/v1/27db87d4-b53f-4b51-9c4b-213d1a465d31/3",
+				"to": "https://static-cdn.jtvnw.net/badges/v1/7ce130bd-6f55-40cc-9231-e2a4cb712962/3"
+			}
+		]
+	},
+	"sub-gifter~2000": {
+		"badgeName": "2000 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4e8b3a32-1513-44ad-8a12-6c90232c77f9/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~3000": {
+		"badgeName": "3000 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b18852ba-65d2-4b84-97d2-aeb6c44a0956/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~4000": {
+		"badgeName": "4000 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/efbf3c93-ecfa-4b67-8d0a-1f732fb07397/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~5000": {
+		"badgeName": "5000 Gift Subs",
+		"addedAt": "2022-04-27T08:29:53.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d775275d-fd19-4914-b63a-7928a22135c3/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~200": {
+		"badgeName": "200 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c6b1893e-8059-4024-b93c-39c84b601732/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~300": {
+		"badgeName": "300 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9e1bb24f-d238-4078-871a-ac401b76ecf2/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~350": {
+		"badgeName": "350 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6c4783cd-0aba-4e75-a7a4-f48a70b665b0/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~400": {
+		"badgeName": "400 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6f4cab6b-def9-4d99-ad06-90b0013b28c8/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~450": {
+		"badgeName": "450 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b593d68a-f8fb-4516-a09a-18cce955402c/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~550": {
+		"badgeName": "550 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/024d2563-1794-43ed-b8dc-33df3efae900/3",
+		"source": "Twitch"
+	},
+	"sub-gifter~600": {
+		"badgeName": "600 Gift Subs",
+		"addedAt": "2022-05-02T18:20:11.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3ecc3aab-09bf-4823-905e-3a4647171fc1/3",
+		"source": "Twitch"
+	},
+	"no_audio": {
+		"badgeName": "Watching without audio",
+		"addedAt": "2022-05-19T20:57:58.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/aef2cd08-f29b-45a1-8c12-d44d7fd5e6f0/3",
+		"source": "Twitch"
+	},
+	"no_video": {
+		"badgeName": "Listening only",
+		"addedAt": "2022-05-19T20:57:58.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/199a0dba-58f3-494e-a7fc-1fa0a1001fb8/3",
+		"source": "Twitch"
+	},
+	"game-developer": {
+		"badgeName": "Game Developer",
+		"addedAt": "2022-08-06T02:24:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/85856a4a-eb7d-4e26-a43e-d204a977ade4/3",
+		"source": "Twitch"
+	},
+	"subscriber~2": {
+		"badgeName": "2-Month Subscriber",
+		"addedAt": "2022-09-28T18:39:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/25a03e36-2bb2-4625-bd37-d6d9d406238d/3",
+		"source": "Twitch"
+	},
+	"subscriber~3": {
+		"badgeName": "3-Month Subscriber",
+		"addedAt": "2022-09-28T18:39:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e8984705-d091-4e54-8241-e53b30a84b0e/3",
+		"source": "Twitch"
+	},
+	"subscriber~4": {
+		"badgeName": "6-Month Subscriber",
+		"addedAt": "2022-09-28T18:39:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2d2485f6-d19b-4daa-8393-9493b019156b/3",
+		"source": "Twitch"
+	},
+	"subscriber~5": {
+		"badgeName": "9-Month Subscriber",
+		"addedAt": "2022-09-28T18:39:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b4e6b13a-a76f-4c56-87e1-9375a7aaa610/3",
+		"source": "Twitch"
+	},
+	"subscriber~6": {
+		"badgeName": "6-Month Subscriber",
+		"addedAt": "2022-09-28T18:39:40.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ed51a614-2c44-4a60-80b6-62908436b43a/3",
+		"source": "Twitch"
+	},
+	"chatter-cs-go-2022": {
+		"badgeName": "CS:GO Week Brazil 2022",
+		"addedAt": "2022-10-29T14:14:22.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/57b6bd6b-a1b5-4204-9e6c-eb8ed5831603/3",
+		"source": "Twitch"
+	},
+	"creator-cs-go-2022": {
+		"badgeName": "CS:GO Week Brazil 2022",
+		"addedAt": "2022-10-29T14:14:22.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a2ea6df9-ac0a-4956-bfe9-e931f50b94fa/3",
+		"source": "Twitch"
+	},
+	"twitchconEU2023": {
+		"badgeName": "TwitchCon 2023 - Paris",
+		"addedAt": "2023-04-15T08:17:13.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a8f2084e-46b9-4bb9-ae5e-00d594aafc64/3",
+		"source": "Twitch"
+	},
+	"superultracombo-2023": {
+		"badgeName": "SuperUltraCombo 2023",
+		"addedAt": "2023-06-07T10:25:33.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5864739a-5e58-4623-9450-a2c0555ef90b/3",
+		"source": "Twitch"
+	},
+	"twitchconNA2023": {
+		"badgeName": "TwitchCon 2023 - Las Vegas",
+		"addedAt": "2023-07-19T19:48:06.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c90a753f-ab20-41bc-9c42-ede062485d2c/3",
+		"source": "Chat logs"
+	},
+	"rplace-2023": {
+		"badgeName": "r/place 2023 Cake",
+		"addedAt": "2023-07-24T20:22:03.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e33e0c67-c380-4241-828a-099c46e51c66/3",
+		"source": "Chat logs"
+	},
+	"twitch-intern-2023": {
+		"badgeName": "Twitch Intern 2023",
+		"addedAt": "2023-08-01T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e239e7e0-e373-4fdf-b95e-3469aec28485/3",
+		"source": "BadgeBase"
+	},
+	"gold-pixel-heart": {
+		"badgeName": "Gold Pixel Heart",
+		"addedAt": "2023-11-29T21:02:38.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1687873b-cf38-412c-aad3-f9a4ce17f8b6/3",
+		"source": "Chat logs"
+	},
+	"the-golden-predictor-of-the-game-awards-2023": {
+		"badgeName": "The Golden Predictor of the Game Awards 2023",
+		"addedAt": "2023-12-01T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c84c4dd7-9318-4e8b-9f01-1612d3f83dae/3",
+		"source": "BadgeBase"
+	},
+	"the-game-awards-2023": {
+		"badgeName": "The Game Awards 2023",
+		"addedAt": "2023-12-08T18:46:17.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/10cf46de-61e7-4a42-807a-7898408ce352/3",
+		"source": "Chat logs"
+	},
+	"twitch-recap-2023": {
+		"badgeName": "Twitch Recap 2023",
+		"addedAt": "2023-12-08T20:09:36.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4d9e9812-ba9b-48a6-8690-13f3f338ee65/3",
+		"source": "Chat logs"
+	},
+	"streamer-awards-2024": {
+		"badgeName": "Streamer Awards 2024",
+		"addedAt": "2024-02-15T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/efc07d3d-46e4-4738-827b-a5bf3508983a/3",
+		"source": "BadgeBase"
+	},
+	"twitchcon-2024---rotterdam": {
+		"badgeName": "TwitchCon 2024 - Rotterdam",
+		"addedAt": "2024-02-23T00:00:00.000Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/95b10c66-775c-4652-9b86-10bd3a709422/3",
+		"source": "BadgeBase"
+	},
+	"minecraft-15th-anniversary-celebration": {
+		"badgeName": "Minecraft 15th Anniversary Celebration",
+		"addedAt": "2024-05-28T17:21:51.188Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/178077b2-8b86-4f8d-927c-66ed6c1b025f/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-2024---san-diego": {
+		"badgeName": "TwitchCon 2024 - San Diego",
+		"addedAt": "2024-05-28T21:27:24.791Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6575f0d1-2dc2-4f45-a13f-a1a969dcf8fa/3",
+		"source": "StreamDatabase"
+	},
+	"destiny-2-final-shape-raid-race": {
+		"badgeName": "Destiny 2: The Final Shape Raid Race",
+		"addedAt": "2024-06-06T22:09:47.189Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e79ee64f-31f1-4485-9c81-b93957e69f8a/3",
+		"source": "StreamDatabase"
+	},
+	"destiny-2-the-final-shape-streamer": {
+		"badgeName": "Destiny 2: The Final Shape Streamer",
+		"addedAt": "2024-06-06T22:09:48.208Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b1bcaf3c-d7a2-442b-b407-03f2b8ff624d/3",
+		"source": "StreamDatabase"
+	},
+	"twitch-dj": {
+		"badgeName": "Twitch DJ",
+		"addedAt": "2024-06-13T18:05:55.002Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cf91bbc0-0332-413a-a7f3-e36bac08b624/3",
+		"source": "StreamDatabase"
+	},
+	"raging-wolf-helm": {
+		"badgeName": "Raging Wolf Helm",
+		"addedAt": "2024-06-20T18:10:36.483Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3ff668be-59a3-4e3e-96af-e6b2908b3171/3",
+		"source": "StreamDatabase"
+	},
+	"la-velada-iv": {
+		"badgeName": "La Velada del Año IV",
+		"addedAt": "2024-07-13T16:19:09.441Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/655dac77-0b2f-4b62-8871-6ae21f82b34e/3",
+		"source": "StreamDatabase"
+	},
+	"twitch-intern-2024": {
+		"badgeName": "Twitch Intern 2024",
+		"addedAt": "2024-08-23T20:21:31.924Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ae96ce48-e764-4232-aa48-d9abf9a5fdab/3",
+		"source": "StreamDatabase"
+	},
+	"dreamcon-2024": {
+		"badgeName": "Dream Con 2024",
+		"addedAt": "2024-08-28T21:00:06.004Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5dfbd056-8ac1-407f-bdf3-f83183fa97ae/3",
+		"source": "StreamDatabase"
+	},
+	"zevent-2024": {
+		"badgeName": "ZEVENT 2024",
+		"addedAt": "2024-09-07T00:35:49.658Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2040d479-b815-4617-8a55-9aed027e30d0/3",
+		"source": "StreamDatabase"
+	},
+	"subtember-2024": {
+		"badgeName": "SUBtember 2024",
+		"addedAt": "2024-09-26T01:05:12.972Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4149750c-9582-4515-9e22-da7d5437643b/3",
+		"source": "StreamDatabase"
+	},
+	"arcane-season-2-premiere": {
+		"badgeName": "Arcane Season 2 Premiere",
+		"addedAt": "2024-11-07T21:36:20.704Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1d833bde-edc7-4d23-b7b6-ad5a13296675/3",
+		"source": "StreamDatabase"
+	},
+	"gold-pixel-heart---together-for-good-24": {
+		"badgeName": "Gold Pixel Heart - Together For Good '24",
+		"addedAt": "2024-12-02T21:05:01.561Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/52c90eac-b7ec-4e24-b500-8fceecfe91e8/3",
+		"source": "StreamDatabase"
+	},
+	"purple-pixel-heart---together-for-good-24": {
+		"badgeName": "Purple Pixel Heart - Together For Good '24",
+		"addedAt": "2024-12-02T21:05:05.309Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1afb4b76-8c34-4b7b-8beb-75f7e5d2a1ab/3",
+		"source": "StreamDatabase"
+	},
+	"ruby-pixel-heart---together-for-good-24": {
+		"badgeName": "Ruby Pixel Heart - Together For Good '24",
+		"addedAt": "2024-12-02T21:05:08.481Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ca0aa8ce-b2a8-4582-a5de-4d5b6915dc47/3",
+		"source": "StreamDatabase"
+	},
+	"clip-the-halls": {
+		"badgeName": "Clip the Halls",
+		"addedAt": "2024-12-03T18:59:14.164Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ce9e266a-f490-4fb2-9989-aee20036bfa5/3",
+		"source": "StreamDatabase"
+	},
+	"twitch-recap-2024": {
+		"badgeName": "Twitch Recap 2024",
+		"addedAt": "2024-12-09T22:30:37.858Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/72f2a6ac-3d9b-4406-b9e9-998b27182f61/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-2025---rotterdam": {
+		"badgeName": "TwitchCon 2025",
+		"addedAt": "2025-02-10T20:02:25.285Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f4d97fd0-437f-4d8d-b4d3-4b6d18e4705b/3",
+		"source": "StreamDatabase"
+	},
+	"share-the-love": {
+		"badgeName": "Share the Love",
+		"addedAt": "2025-02-14T18:09:35.910Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2de71f4f-b152-4308-a426-127a4cf8003a/3",
+		"source": "StreamDatabase"
+	},
+	"speedons-5-badge": {
+		"badgeName": "Speedons 5 Badge",
+		"addedAt": "2025-02-24T22:34:48.673Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/81d89508-850c-45ae-b0e2-dbbe6e531b8d/3",
+		"source": "StreamDatabase"
+	},
+	"gone-bananas": {
+		"badgeName": "Gone Bananas Badge",
+		"addedAt": "2025-04-01T17:07:13.529Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e2ba99f4-6079-44d1-8c07-4ca6b58de61f/3",
+		"source": "StreamDatabase"
+	},
+	"marathon-reveal-runner": {
+		"badgeName": "Marathon Reveal Runner",
+		"addedAt": "2025-04-10T21:04:04.585Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ae1c6c62-c057-4fad-a1d4-663bf988701f/3",
+		"source": "StreamDatabase"
+	},
+	"twitchbot~2": {
+		"badgeName": "AutoMod",
+		"addedAt": "2025-04-10T22:14:12.733Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8dbdfef5-0901-457f-a644-afa77ba176e5/3",
+		"source": "StreamDatabase"
+	},
+	"clips-leader": {
+		"badgeName": "Clips Leader 1",
+		"addedAt": "2025-04-11T20:37:56.758Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/12f70951-efea-48c2-b42b-d5e2ea0d71f7/3",
+		"source": "StreamDatabase"
+	},
+	"clips-leader~2": {
+		"badgeName": "Clips Leader 2",
+		"addedAt": "2025-04-11T20:37:56.758Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9eddf7ab-aa46-4798-abe2-710db1043254/3",
+		"source": "StreamDatabase"
+	},
+	"clips-leader~3": {
+		"badgeName": "Clips Leader 3",
+		"addedAt": "2025-04-11T20:37:56.758Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fb838633-6ff6-46df-98b4-9e53fcff84f6/3",
+		"source": "StreamDatabase"
+	},
+	"elden-ring--nightreign-clip-badge---wylder": {
+		"badgeName": "Elden Ring  Nightreign Clip badge - Wylder",
+		"addedAt": "2025-05-29T16:31:33.897Z",
+		"removedAt": "2025-05-30T22:26:02.951Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5d5ab328-0916-4655-90b9-78b983ca4262/3",
+		"source": "StreamDatabase"
+	},
+	"elden-ring-superfan-badge---recluse": {
+		"badgeName": "Elden Ring SuperFan badge - Recluse",
+		"addedAt": "2025-05-29T16:31:33.897Z",
+		"removedAt": "2025-05-30T22:26:02.951Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5afadc6c-933b-4ede-b318-3752bbf267a9/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-referral-program-2025-bleedpurple": {
+		"badgeName": "TwitchCon Referral Program 2025 (bleedPurple)",
+		"addedAt": "2025-05-29T16:41:13.259Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/81952c7b-cfec-479c-a8f6-2bccc296786c/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-referral-program-2025-chrome-star": {
+		"badgeName": "TwitchCon Referral Program 2025 (Chrome Star)",
+		"addedAt": "2025-05-29T16:41:13.259Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d139bccf-8184-4fec-a970-cd8d81a7f51a/3",
+		"source": "StreamDatabase"
+	},
+	"elden-ring-recluse": {
+		"badgeName": "Elden Ring SuperFan badge - Recluse",
+		"addedAt": "2025-05-30T22:26:02.951Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5afadc6c-933b-4ede-b318-3752bbf267a9/3",
+		"source": "StreamDatabase"
+	},
+	"elden-ring-wylder": {
+		"badgeName": "Elden Ring Nightreign Clip badge - Wylder",
+		"addedAt": "2025-05-30T22:26:02.951Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5d5ab328-0916-4655-90b9-78b983ca4262/3",
+		"source": "StreamDatabase"
+	},
+	"bot-badge": {
+		"badgeName": "Chat Bot",
+		"addedAt": "2025-06-09T23:43:23.947Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3ffa9565-c35b-4cad-800b-041e60659cf2/3",
+		"source": "StreamDatabase"
+	},
+	"borderlands-4-badge---ripper": {
+		"badgeName": "Borderlands 4 Badge - Ripper",
+		"addedAt": "2025-06-20T22:01:18.225Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/098219cb-48d8-4945-96a6-80594c7a90dd/3",
+		"source": "StreamDatabase"
+	},
+	"borderlands-4-badge---vault-symbol": {
+		"badgeName": "Borderlands 4 Badge - Vault Symbol",
+		"addedAt": "2025-06-20T22:01:18.225Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/97eee27d-c87f-4afb-a020-04a9d04456df/3",
+		"source": "StreamDatabase"
+	},
+	"league-of-legends-mid-season-invitational-2025---purple": {
+		"badgeName": "League of Legends Mid Season Invitational 2025",
+		"addedAt": "2025-06-24T01:09:24.851Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0a99ba23-5e1a-46b7-8ff2-efbb9a6ea54c/3",
+		"source": "StreamDatabase"
+	},
+	"league-of-legends-mid-season-invitational-2025---grey": {
+		"badgeName": "League of Legends Mid Season Invitational 2025 Support a Streamer",
+		"addedAt": "2025-06-24T01:11:19.640Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/18a0b4ba-5f62-4e94-b6f1-481731608602/3",
+		"source": "StreamDatabase"
+	},
+	"legendus": {
+		"badgeName": "LEGENDUS",
+		"addedAt": "2025-06-28T06:15:55.776Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/55c355cf-ddbf-4f12-8369-6554a1f78b6f/3",
+		"source": "StreamDatabase"
+	},
+	"la-velada-v-badge": {
+		"badgeName": "La Velada V Badge",
+		"addedAt": "2025-07-23T19:35:38.725Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3f728095-b84d-4e7e-9eee-541ea02ddea0/3",
+		"source": "StreamDatabase"
+	},
+	"evo-2025": {
+		"badgeName": "Evo 2025",
+		"addedAt": "2025-07-31T17:20:48.280Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1469e9cf-14d9-4a48-a91c-81712d027439/3",
+		"source": "StreamDatabase"
+	},
+	"the-first-descendant-badge": {
+		"badgeName": "The First Descendant Badge",
+		"addedAt": "2025-08-07T15:27:05.089Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a56ef091-e8cd-49bd-9de9-7b342c9a7e7e/3",
+		"source": "StreamDatabase"
+	},
+	"touch-grass": {
+		"badgeName": "Touch Grass",
+		"addedAt": "2025-08-21T15:41:30.587Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/51f536c1-96ca-495b-bc11-150c857a6d54/3",
+		"source": "StreamDatabase"
+	},
+	"path-of-exile-ii": {
+		"badgeName": "Chaos Orb",
+		"addedAt": "2025-08-26T22:47:39.743Z",
+		"removedAt": "2025-08-27T22:41:47.536Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8bebe4ce-6c15-4746-8c33-42312c250ceb/3",
+		"source": "StreamDatabase"
+	},
+	"path-of-exile-2-badge": {
+		"badgeName": "Chaos Orb",
+		"addedAt": "2025-08-27T22:41:47.536Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8bebe4ce-6c15-4746-8c33-42312c250ceb/3",
+		"source": "StreamDatabase"
+	},
+	"gears-of-war-superfan-badge": {
+		"badgeName": "Gears of War Superfan Badge",
+		"addedAt": "2025-08-29T21:42:02.812Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/18b92728-aa7a-4e24-acb5-b14ea17c8b2b/3",
+		"source": "StreamDatabase"
+	},
+	"subtember-2025": {
+		"badgeName": "SUBtember 2025",
+		"addedAt": "2025-09-03T18:05:00.676Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a9c01f28-179e-486d-a4c7-2277e4f6adb4/3",
+		"source": "StreamDatabase"
+	},
+	"hornet": {
+		"badgeName": "Hornet",
+		"addedAt": "2025-09-03T19:38:41.174Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4dc7b047-8c59-4522-97f2-24fb63147f56/3",
+		"source": "StreamDatabase"
+	},
+	"zevent25": {
+		"badgeName": "ZEVENT25",
+		"addedAt": "2025-09-04T17:18:32.761Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7c39aa87-4659-4e8f-abaf-c29614cd8a29/3",
+		"source": "StreamDatabase"
+	},
+	"twitch-intern-2022": {
+		"badgeName": "Twitch Intern 2022",
+		"addedAt": "2025-09-10T17:15:47.935Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/91ed38ea-32fe-4f14-8db1-852537d19aa5/3",
+		"source": "StreamDatabase"
+	},
+	"vct-paris-2025": {
+		"badgeName": "VCT Paris 2025",
+		"addedAt": "2025-09-11T16:43:49.922Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/63c91cf1-53d1-4ee9-821f-b4d6e4144e8e/3",
+		"source": "StreamDatabase"
+	},
+	"video-games-day": {
+		"badgeName": "Video Games Day",
+		"addedAt": "2025-09-16T17:03:45.397Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/34a57a67-b058-45a9-b088-da681aebc83e/3",
+		"source": "StreamDatabase"
+	},
+	"social-sharing": {
+		"badgeName": "Social Media Badge",
+		"addedAt": "2025-09-22T18:00:12.735Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d2030c7e-c400-4605-a2cf-ce32bd06af8f/3",
+		"source": "StreamDatabase"
+	},
+	"social-sharing~2": {
+		"badgeName": "Social Media Badge",
+		"addedAt": "2025-09-22T18:17:50.263Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fcca0804-1da5-4d00-ab06-7677676d4d8e/3",
+		"source": "StreamDatabase"
+	},
+	"social-sharing~3": {
+		"badgeName": "Social Media Badge",
+		"addedAt": "2025-09-22T18:17:50.263Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/590698dd-2bc4-4401-817a-17c641f5e881/3",
+		"source": "StreamDatabase"
+	},
+	"gp-explorer-3": {
+		"badgeName": "GP Explorer 3",
+		"addedAt": "2025-09-23T21:37:48.860Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1e3b6965-2224-44d1-a67a-6d186c1fb17d/3",
+		"source": "StreamDatabase"
+	},
+	"mel": {
+		"badgeName": "Mel",
+		"addedAt": "2025-09-23T22:07:37.842Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8a7c1d1d-12bb-40d9-9be8-0a4fdf0d870c/3",
+		"source": "StreamDatabase"
+	},
+	"sonic-racing-crossworlds": {
+		"badgeName": "Sonic Racing",
+		"addedAt": "2025-09-24T22:02:37.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3c5a5ea0-714f-46da-b764-5e7ceba59fca/3",
+		"source": "StreamDatabase"
+	},
+	"gamerduo": {
+		"badgeName": "GamerDuo",
+		"addedAt": "2025-09-26T22:06:28.984Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/be750d4d-a3b9-4116-ae75-6ee4f3294a19/3",
+		"source": "StreamDatabase"
+	},
+	"gingko-leaf": {
+		"badgeName": "Gingko Leaf",
+		"addedAt": "2025-09-30T18:53:09.379Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/394abbbd-cc1d-427f-bc00-bce294353448/3",
+		"source": "StreamDatabase"
+	},
+	"the-onrys-mask": {
+		"badgeName": "The Onryō's Mask",
+		"addedAt": "2025-09-30T18:53:09.379Z",
+		"removedAt": "2025-10-01T00:32:39.544Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e0d21894-8d58-4266-9127-b1bd61177899/3",
+		"source": "StreamDatabase"
+	},
+	"the-onryos-mask": {
+		"badgeName": "The Onryō's Mask",
+		"addedAt": "2025-10-01T00:32:39.544Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e0d21894-8d58-4266-9127-b1bd61177899/3",
+		"source": "StreamDatabase"
+	},
+	"alone": {
+		"badgeName": "Alone",
+		"addedAt": "2025-10-07T18:17:28.810Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/10ba11a2-0171-42b6-9bba-8f2f14248172/3",
+		"source": "StreamDatabase"
+	},
+	"low": {
+		"badgeName": "Low",
+		"addedAt": "2025-10-07T18:42:25.533Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/58d48669-bfee-46e7-a83c-b65a30783400/3",
+		"source": "StreamDatabase"
+	},
+	"battlefield-6": {
+		"badgeName": "Battlefield 6",
+		"addedAt": "2025-10-09T20:15:24.838Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d7750af0-caca-47c5-b207-1af9be69ce1b/3",
+		"source": "StreamDatabase"
+	},
+	"the-man-without-fear": {
+		"badgeName": "The Man Without Fear",
+		"addedAt": "2025-10-09T21:46:11.419Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4ca893e7-6ee3-4437-acdd-071340913d3c/3",
+		"source": "StreamDatabase"
+	},
+	"lol-worlds-2025": {
+		"badgeName": "LoL Worlds 2025",
+		"addedAt": "2025-10-10T18:50:12.527Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4545b0b5-c825-487e-8958-ce5512eb6f84/3",
+		"source": "StreamDatabase"
+	},
+	"pokemon-legends-z-a-chikorita": {
+		"badgeName": "Pokémon Legends: Z-A Chikorita",
+		"addedAt": "2025-10-14T18:16:19.237Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f479e945-987b-423a-a901-7b1c3b3003fb/3",
+		"source": "StreamDatabase"
+	},
+	"pokemon-legends-z-a-tepig": {
+		"badgeName": "Pokémon Legends: Z-A Tepig",
+		"addedAt": "2025-10-14T18:16:19.237Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/34799f2e-e165-42a4-ae79-1c9c06cf1d55/3",
+		"source": "StreamDatabase"
+	},
+	"pokemon-legends-z-a-totodile": {
+		"badgeName": "Pokémon Legends: Z-A Totodile",
+		"addedAt": "2025-10-14T18:16:19.237Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0bdb6906-ba8f-4fb6-bc9e-3aca04d3d501/3",
+		"source": "StreamDatabase"
+	},
+	"sajam-slam-badge": {
+		"badgeName": "Sajam Slam Badge",
+		"addedAt": "2025-10-14T19:36:20.798Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9fd798d6-3d67-4458-a916-9fd5d7286159/3",
+		"source": "StreamDatabase"
+	},
+	"fright-fest-2025": {
+		"badgeName": "Fright Fest 2025",
+		"addedAt": "2025-10-29T17:16:49.557Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2ef2cd27-2210-4640-bbf8-69b5c4d9e302/3",
+		"source": "StreamDatabase"
+	},
+	"arc-raiders-launch-2025": {
+		"badgeName": "Arc Raiders Launch 2025",
+		"addedAt": "2025-10-29T20:12:06.185Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d4aa495f-a0e4-4ab4-b3eb-7c2ea573b03f/3",
+		"source": "StreamDatabase"
+	},
+	"black-ops-7-global-launch": {
+		"badgeName": "Black Ops 7 Global Launch",
+		"addedAt": "2025-11-05T03:20:48.252Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e225aad6-3780-4bdc-ae38-48d3ab7dc36e/3",
+		"source": "StreamDatabase"
+	},
+	"stream-for-humanity-2-2025": {
+		"badgeName": "Stream For Humanity 2",
+		"addedAt": "2025-11-12T19:20:11.248Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c02fbad3-aa4b-46d0-93a6-661719a19f1c/3",
+		"source": "StreamDatabase"
+	},
+	"together-for-good-25---good-badge": {
+		"badgeName": "Together for Good '25 - Good Badge",
+		"addedAt": "2025-11-14T18:00:53.624Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/192fb627-82b3-46e8-95d3-ac9feba4b1bc/3",
+		"source": "StreamDatabase"
+	},
+	"together-for-good-25---gooder-badge": {
+		"badgeName": "Together for Good '25 - Gooder Badge",
+		"addedAt": "2025-11-14T18:00:53.624Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/84a37e81-9d61-4c29-970e-64a32ec040c7/3",
+		"source": "StreamDatabase"
+	},
+	"together-for-good-25---goodest-badge": {
+		"badgeName": "Together for Good '25 - Goodest Badge",
+		"addedAt": "2025-11-14T18:00:53.624Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/928b8033-3777-49cb-a056-230135a08a62/3",
+		"source": "StreamDatabase"
+	},
+	"together-for-good-25---wicked-dub-badge": {
+		"badgeName": "Together for Good '25 - Wicked Dub Badge",
+		"addedAt": "2025-11-14T18:00:53.624Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9ddae219-6674-4fbc-add9-6e4e6572ea8e/3",
+		"source": "StreamDatabase"
+	},
+	"survival-cup-4": {
+		"badgeName": "Survival Cup 4",
+		"addedAt": "2025-11-18T17:18:35.127Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9ff55f50-2c2a-40c2-9863-158d5ac2d5fd/3",
+		"source": "StreamDatabase"
+	},
+	"dragonscimmy": {
+		"badgeName": "DragonScimmy",
+		"addedAt": "2025-11-24T21:26:04.251Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/da4c6554-4472-4949-b33b-e79164dbba0b/3",
+		"source": "StreamDatabase"
+	},
+	"rainbow-six-siege-x-10th-anniversary": {
+		"badgeName": "Rainbow Six Siege X 10th Anniversary",
+		"addedAt": "2025-11-26T18:06:02.932Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/00fc50e1-dea9-47a4-9db5-ff087e91dd0d/3",
+		"source": "StreamDatabase"
+	},
+	"ugly-sweater": {
+		"badgeName": "Ugly Sweater",
+		"addedAt": "2025-12-01T18:42:11.063Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8eddf4ab-68f8-4ee8-a07d-9d7e8520463e/3",
+		"source": "StreamDatabase"
+	},
+	"streamer-awards-tux": {
+		"badgeName": "Streamer Awards Tux",
+		"addedAt": "2025-12-01T22:57:03.793Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d52bd174-3509-460b-80ac-4a8d5840194b/3",
+		"source": "StreamDatabase"
+	},
+	"twitch-recap-2025": {
+		"badgeName": "Twitch Recap 2025",
+		"addedAt": "2025-12-01T23:27:03.115Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/48b26ab3-c9f1-4f16-b02d-fe877be389fd/3",
+		"source": "StreamDatabase"
+	},
+	"revedtv-streamawards-2025": {
+		"badgeName": "RevedTV StreamAwards 2025",
+		"addedAt": "2025-12-03T16:54:41.734Z",
+		"removedAt": "2025-12-03T22:31:00.842Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/03cb38fd-00cc-4ed8-8d24-ce53189ee1de/3",
+		"source": "StreamDatabase"
+	},
+	"total-war-anniversary": {
+		"badgeName": "Total War Anniversary",
+		"addedAt": "2025-12-03T18:24:40.193Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/17604bfd-aeb6-427d-bd0e-cae93bed6f36/3",
+		"source": "StreamDatabase"
+	},
+	"revedtv-stream-awards-2025": {
+		"badgeName": "RevedTV StreamAwards 2025",
+		"addedAt": "2025-12-03T22:31:00.842Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/03cb38fd-00cc-4ed8-8d24-ce53189ee1de/3",
+		"source": "StreamDatabase"
+	},
+	"rustmas-2025": {
+		"badgeName": "Rustmas 2025",
+		"addedAt": "2025-12-04T15:58:10.461Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5ec1bcd1-82fa-4c42-abf1-be5b64cb63ed/3",
+		"source": "StreamDatabase"
+	},
+	"k4sen-con-2025": {
+		"badgeName": "The K4SEN Con 2025",
+		"addedAt": "2025-12-05T00:55:54.403Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6ea537aa-bb9a-4410-a330-5820b7dd8a24/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-03-05T19:25:12.896Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-03-05T19:35:17.602Z"
+			}
+		]
+	},
+	"jeff-the-land-shark": {
+		"badgeName": "Jeff the Land Shark",
+		"addedAt": "2025-12-07T12:20:20.468Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ad51bd4c-2621-4d7c-8580-89243002bc8b/3",
+		"source": "StreamDatabase"
+	},
+	"lead-moderator": {
+		"badgeName": "Lead Moderator",
+		"addedAt": "2025-12-08T21:52:07.256Z",
+		"removedAt": "2025-12-08T23:17:59.986Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0822047b-65e0-46f2-94a9-d1091d685d33/3",
+		"source": "StreamDatabase"
+	},
+	"lead_moderator": {
+		"badgeName": "Lead Moderator",
+		"addedAt": "2025-12-08T23:17:59.986Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0822047b-65e0-46f2-94a9-d1091d685d33/3",
+		"source": "StreamDatabase"
+	},
+	"raider-icon-badge": {
+		"badgeName": "Raider Icon",
+		"addedAt": "2025-12-10T18:05:21.763Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5007f3e0-41d4-4bda-a605-8f72cfe8c2d4/3",
+		"source": "StreamDatabase"
+	},
+	"hunt-crosses": {
+		"badgeName": "Hunt Crosses",
+		"addedAt": "2025-12-10T19:35:36.236Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b1e77273-2fc0-4d36-873a-67a7c1647efe/3",
+		"source": "StreamDatabase"
+	},
+	"support-a-streamer-ho26-badge": {
+		"badgeName": "Support a Streamer HO'26",
+		"addedAt": "2025-12-10T19:54:59.439Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fe0814c3-87f9-40cb-95b5-d1e7453f289d/3",
+		"source": "StreamDatabase"
+	},
+	"frog-lantern": {
+		"badgeName": "Frog Lantern",
+		"addedAt": "2025-12-10T20:13:29.334Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dfc75f94-14f9-404b-b953-37eba481df37/3",
+		"source": "StreamDatabase"
+	},
+	"tft-paris-open": {
+		"badgeName": "TFT Paris Open",
+		"addedAt": "2025-12-10T23:27:39.295Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c5688799-c50c-4878-b451-de78f3ef6a56/3",
+		"source": "StreamDatabase"
+	},
+	"diana": {
+		"badgeName": "Diana",
+		"addedAt": "2025-12-12T17:14:46.639Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/38801cc6-4d01-40f6-8949-6b9f9d5334b8/3",
+		"source": "StreamDatabase"
+	},
+	"5-years-as-twitch-staff": {
+		"badgeName": "5 years as Twitch Staff",
+		"addedAt": "2025-12-12T23:52:12.413Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d53671d0-0ce0-4706-905f-7fe8b122a27a/3",
+		"source": "StreamDatabase"
+	},
+	"10-years-as-twitch-staff": {
+		"badgeName": "10 years as Twitch Staff",
+		"addedAt": "2025-12-12T23:52:12.413Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e48bfab8-6697-4c5b-84df-e64fb0150701/3",
+		"source": "StreamDatabase"
+	},
+	"15-years-as-twitch-staff": {
+		"badgeName": "15 years as Twitch Staff",
+		"addedAt": "2025-12-12T23:52:12.413Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/523802ec-086b-4dec-b441-90e28b0806d8/3",
+		"source": "StreamDatabase"
+	},
+	"fallout-season-2-ghoul": {
+		"badgeName": "Fallout Season 2 Ghoul",
+		"addedAt": "2025-12-15T18:19:32.604Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/815334c4-3123-489b-8854-2af0f4027b00/3",
+		"source": "StreamDatabase"
+	},
+	"purple-noob": {
+		"badgeName": "Purple Noob",
+		"addedAt": "2025-12-15T19:55:25.105Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a1fb3f16-14e8-4e2b-84f8-55e2b86878c8/3",
+		"source": "StreamDatabase"
+	},
+	"umbrella-corporation": {
+		"badgeName": "Umbrella Corporation",
+		"addedAt": "2026-01-13T21:13:28.751Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/995ff00f-c16c-4782-86ba-f2d7668dc6a2/3",
+		"source": "StreamDatabase"
+	},
+	"lamby": {
+		"badgeName": "Lamby",
+		"addedAt": "2026-01-19T16:32:02.102Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c0801fe9-3d54-49d1-801c-3c1fadde09cd/3",
+		"source": "StreamDatabase"
+	},
+	"bungie-foundation-ally": {
+		"badgeName": "Bungie Foundation Ally",
+		"addedAt": "2026-01-27T01:02:11.509Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f5f78a03-c73e-4ae4-86d3-a3bef7ceca6f/3",
+		"source": "StreamDatabase"
+	},
+	"bungie-foundation-supporter": {
+		"badgeName": "Bungie Foundation Supporter",
+		"addedAt": "2026-01-27T01:02:11.509Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/85cb4623-0dd6-4f41-b86e-765bc8ac367d/3",
+		"source": "StreamDatabase"
+	},
+	"kodama": {
+		"badgeName": "Kodama",
+		"addedAt": "2026-01-28T08:30:40.237Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/374ef606-cf25-475e-994b-f7d36b8acd43/3",
+		"source": "StreamDatabase"
+	},
+	"yellow-noob": {
+		"badgeName": "Yellow Noob",
+		"addedAt": "2026-02-04T01:28:27.849Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d87a78f5-76d9-451f-8f31-752a369e6045/3",
+		"source": "StreamDatabase"
+	},
+	"scampuss": {
+		"badgeName": "Scampuss",
+		"addedAt": "2026-02-04T02:39:09.092Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1ae8da3f-04ba-4cf1-93e8-a1f90e09aa45/3",
+		"source": "StreamDatabase"
+	},
+	"lost-ark-anniversary": {
+		"badgeName": "Lost Ark Anniversary",
+		"addedAt": "2026-02-04T05:59:11.949Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/77995962-b02e-48e3-92ab-b77a4b352fb3/3",
+		"source": "StreamDatabase"
+	},
+	"bingbonglove": {
+		"badgeName": "BingBongLove",
+		"addedAt": "2026-02-04T12:50:05.022Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4ffa02fc-ae89-4557-95ca-b9fc65909bd0/3",
+		"source": "StreamDatabase"
+	},
+	"diablo-30th-anniversary": {
+		"badgeName": "Diablo 30th Anniversary",
+		"addedAt": "2026-02-04T19:20:54.461Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2f98d79a-c78c-4c61-ac9e-7bc544d44619/3",
+		"source": "StreamDatabase"
+	},
+	"jasontheween-7-day-survival": {
+		"badgeName": "JasonTheWeen 7 Day Survival",
+		"addedAt": "2026-02-10T23:46:58.896Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f299577c-8b51-4cb1-ad7c-11faca0c32e9/3",
+		"source": "StreamDatabase"
+	},
+	"fischer": {
+		"badgeName": "Fischer",
+		"addedAt": "2026-02-13T20:45:16.169Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/50488ced-e1ee-4ea4-bb44-fb60d7d396c2/3",
+		"source": "StreamDatabase"
+	},
+	"the-deer": {
+		"badgeName": "The Deer",
+		"addedAt": "2026-02-15T22:17:10.848Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5f026869-a186-4f98-bb11-3eb148633d85/3",
+		"source": "StreamDatabase"
+	},
+	"seeks-eye": {
+		"badgeName": "Seek's Eye",
+		"addedAt": "2026-02-17T22:14:52.338Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2ff5095e-8b37-489c-9a53-336bf806dca2/3",
+		"source": "StreamDatabase"
+	},
+	"hypershot-celestial": {
+		"badgeName": "Hypershot Celestial",
+		"addedAt": "2026-02-19T18:55:00.198Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3ee3441d-92d4-4f00-b8b4-64cb3d97e17e/3",
+		"source": "StreamDatabase"
+	},
+	"aang": {
+		"badgeName": "Aang",
+		"addedAt": "2026-02-25T22:49:30.898Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dfc8243b-037c-4e5e-a8f3-87ad1f01850d/3",
+		"source": "StreamDatabase"
+	},
+	"marathon-silkworm": {
+		"badgeName": "Marathon Silkworm",
+		"addedAt": "2026-02-26T02:19:36.038Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/eabd1994-d054-4eb1-a740-7cce1ad4f0cb/3",
+		"source": "StreamDatabase"
+	},
+	"marathon-sub-burger": {
+		"badgeName": "Marathon Sub Burger",
+		"addedAt": "2026-02-26T02:19:36.038Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5bc8a500-12f5-42c4-86f7-a678d1f930a1/3",
+		"source": "StreamDatabase"
+	},
+	"toxic-zombie": {
+		"badgeName": "Toxic Zombie",
+		"addedAt": "2026-02-26T18:14:18.087Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ccdf9673-a0b8-4bc1-a40f-105b8b951f98/3",
+		"source": "StreamDatabase"
+	},
+	"mr-raccoon": {
+		"badgeName": "Mr. Raccoon",
+		"addedAt": "2026-02-26T21:56:29.149Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/057b7ef9-6b3d-4a9c-9f0c-ede0df1315db/3",
+		"source": "StreamDatabase"
+	},
+	"pokemon-30th-anniversary": {
+		"badgeName": "Pokémon 30th",
+		"addedAt": "2026-02-26T22:51:26.378Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c4c10b31-ad76-4600-a3cc-48c875e1f7c0/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-2026-europe-row-houses": {
+		"badgeName": "TwitchCon 2026 - Europe - Row Houses",
+		"addedAt": "2026-02-27T23:25:29.947Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4a354d32-ca7f-4d6f-815a-f80be9c7c088/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-03-03T20:15:20.037Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-03-04T01:06:44.112Z"
+			}
+		]
+	},
+	"twitchcon-2026-europe-windmill": {
+		"badgeName": "TwitchCon 2026 - Europe - Windmill",
+		"addedAt": "2026-02-27T23:25:29.947Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ed34b8e2-7c1c-4551-b4d7-63b44d61fb31/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-03-03T20:22:41.010Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-03-04T01:06:44.112Z"
+			}
+		]
+	},
+	"never-grave---witch-hat": {
+		"badgeName": "Never Grave - Witch Hat",
+		"addedAt": "2026-02-28T00:45:59.549Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fb752b70-4eb6-45dd-8ee1-1194c38d2ac3/3",
+		"source": "StreamDatabase"
+	},
+	"ditto": {
+		"badgeName": "Ditto",
+		"addedAt": "2026-03-04T23:19:07.460Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b577304e-7dc9-49f2-bee1-68caf56a91e6/3",
+		"source": "StreamDatabase"
+	},
+	"crimson-butterfly": {
+		"badgeName": "Crimson Butterfly",
+		"addedAt": "2026-03-11T20:57:04.279Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/63243824-6d43-45cf-8d21-fe0b06ab587f/3",
+		"source": "StreamDatabase"
+	},
+	"first-strike-2026-supporter": {
+		"badgeName": "First Stand 2026 Supporter",
+		"addedAt": "2026-03-11T23:07:06.641Z",
+		"removedAt": "2026-03-12T23:43:56.666Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ea899f87-f7f5-4d9d-9de9-173331341199/3",
+		"source": "StreamDatabase"
+	},
+	"first-strike-2026-viewer": {
+		"badgeName": "First Stand 2026 Viewer",
+		"addedAt": "2026-03-11T23:07:06.641Z",
+		"removedAt": "2026-03-12T23:43:56.666Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2ae99aac-ac5b-4d69-884b-3eb20621340d/3",
+		"source": "StreamDatabase"
+	},
+	"rudy": {
+		"badgeName": "Rudy",
+		"addedAt": "2026-03-12T21:35:08.647Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/309c197a-69ed-4c15-8226-a0992f1f5b68/3",
+		"source": "StreamDatabase"
+	},
+	"first-stand-2026-supporter": {
+		"badgeName": "First Stand 2026 Supporter",
+		"addedAt": "2026-03-12T23:43:56.666Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ea899f87-f7f5-4d9d-9de9-173331341199/3",
+		"source": "StreamDatabase"
+	},
+	"first-stand-2026-viewer": {
+		"badgeName": "First Stand 2026 Viewer",
+		"addedAt": "2026-03-12T23:43:56.666Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2ae99aac-ac5b-4d69-884b-3eb20621340d/3",
+		"source": "StreamDatabase"
+	},
+	"qsmp2": {
+		"badgeName": "QSMP2",
+		"addedAt": "2026-03-12T23:43:56.666Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2fa68fb9-fcdd-4795-bfab-f408e10efaef/3",
+		"source": "StreamDatabase"
+	},
+	"crimson-desert---crest": {
+		"badgeName": "Crimson Desert - Crest",
+		"addedAt": "2026-03-18T00:58:18.161Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2107571b-2db3-401b-b8e1-13b9e9696ea7/3",
+		"source": "StreamDatabase"
+	},
+	"borderlands-4---c4sh": {
+		"badgeName": "Borderlands 4 - C4SH",
+		"addedAt": "2026-03-23T17:55:34.656Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/42e19e2e-a07a-4446-862b-1b1567d344b8/3",
+		"source": "StreamDatabase"
+	},
+	"puacl2026-finals-charizard": {
+		"badgeName": "PUACL2026 FINALS Charizard",
+		"addedAt": "2026-03-26T19:14:44.480Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0ff76959-0c05-4406-b18a-779fd6debdd6/3",
+		"source": "StreamDatabase"
+	},
+	"star-force-mega-man": {
+		"badgeName": "Star Force Mega Man",
+		"addedAt": "2026-03-26T20:29:11.591Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ce4e940c-025b-42fa-99f0-776459c511e9/3",
+		"source": "StreamDatabase"
+	},
+	"nasa-artemis-ii": {
+		"badgeName": "NASA Artemis II",
+		"addedAt": "2026-03-30T16:17:27.388Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/52f0ea34-b35a-4bab-97a0-c7d354a27268/3",
+		"source": "StreamDatabase"
+	},
+	"bloom-badge": {
+		"badgeName": "Bloom Badge Level 1",
+		"addedAt": "2026-03-31T23:19:01.273Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6c119c4d-adb3-4199-a0cb-3e09d7bc14c3/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-04-01T17:49:57.143Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-17T17:28:01.941Z"
+			},
+			{
+				"type": "removed",
+				"date": "2026-04-17T19:48:01.319Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-27T18:11:47.402Z"
+			}
+		]
+	},
+	"bloom-badge~2": {
+		"badgeName": "Bloom Badge Level 2",
+		"addedAt": "2026-03-31T23:19:01.273Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/45eea8e2-e0b3-4560-a32f-4a4cb5b0a061/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-04-01T17:49:57.143Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-17T17:28:01.941Z"
+			},
+			{
+				"type": "removed",
+				"date": "2026-04-17T19:48:01.319Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-27T18:11:47.402Z"
+			}
+		]
+	},
+	"bloom-badge~3": {
+		"badgeName": "Bloom Badge Level 3",
+		"addedAt": "2026-03-31T23:19:01.273Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d7c40c24-02ca-4221-ae02-28402528a006/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-04-01T17:49:57.143Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-17T17:28:01.941Z"
+			},
+			{
+				"type": "removed",
+				"date": "2026-04-17T19:48:01.319Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-27T18:11:47.402Z"
+			}
+		]
+	},
+	"bloom-badge~4": {
+		"badgeName": "Bloom Badge Level 4",
+		"addedAt": "2026-03-31T23:19:01.273Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d52284fd-bf7a-4a94-85ad-e2f0427ec6db/3",
+		"source": "StreamDatabase",
+		"history": [
+			{
+				"type": "removed",
+				"date": "2026-04-01T17:49:57.143Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-17T17:28:01.941Z"
+			},
+			{
+				"type": "removed",
+				"date": "2026-04-17T19:48:01.319Z"
+			},
+			{
+				"type": "restored",
+				"date": "2026-04-27T18:11:47.402Z"
+			}
+		]
+	},
+	"baby-chick-chat-badge": {
+		"badgeName": "Baby Chick",
+		"addedAt": "2026-04-03T16:56:55.811Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/846a8d2c-b94e-4db6-8f8f-31885e3c187a/3",
+		"source": "StreamDatabase"
+	},
+	"cdawg-cyclethon-5-badge": {
+		"badgeName": "CDawg Cyclethon 5 Badge",
+		"addedAt": "2026-04-03T21:17:21.460Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bc969f36-b221-487f-ab5b-8ecb3a60ded2/3",
+		"source": "StreamDatabase"
+	},
+	"2026-bafta-games-awards-badge": {
+		"badgeName": "2026 BAFTA Games Awards badge",
+		"addedAt": "2026-04-08T16:46:45.796Z",
+		"removedAt": "2026-04-08T17:27:01.083Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/44244be0-bb62-470c-bb0f-d2f6fcac2864/3",
+		"source": "StreamDatabase"
+	},
+	"2026-bafta-games-awards": {
+		"badgeName": "2026 BAFTA Games Awards",
+		"addedAt": "2026-04-08T17:27:01.083Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/44244be0-bb62-470c-bb0f-d2f6fcac2864/3",
+		"source": "StreamDatabase"
+	},
+	"pogchamps-6-7": {
+		"badgeName": "PogChamps 6 7",
+		"addedAt": "2026-04-09T18:21:47.947Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/60ca34ba-9fb8-40f8-a58d-4e102dd793ad/3",
+		"source": "StreamDatabase"
+	},
+	"winston-overwatch": {
+		"badgeName": "Winston Overwatch",
+		"addedAt": "2026-04-13T15:01:11.793Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ca9f2cd1-ab84-4e45-9192-e7074cb001ea/3",
+		"source": "StreamDatabase"
+	},
+	"dodomogged": {
+		"badgeName": "Dodomogged",
+		"addedAt": "2026-04-13T22:31:28.394Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/82b74b78-7791-46db-abe6-f8acc08dde43/3",
+		"source": "StreamDatabase"
+	},
+	"clair-obscur-expedition-33-one-year-anniversary": {
+		"badgeName": "Clair Obscur: Expedition 33 One Year Anniversary",
+		"addedAt": "2026-04-16T14:21:51.254Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/44044991-46d1-436e-9ec8-d528a211f814/3",
+		"source": "StreamDatabase"
+	},
+	"cryana": {
+		"badgeName": "Cryana",
+		"addedAt": "2026-04-16T21:01:59.059Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a7dda6c4-4994-4d8d-99f4-525f06690329/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-eu---content-unlock-quest-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 EU - Content Unlock Quest Chat",
+		"addedAt": "2026-04-21T13:43:19.229Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/df82d637-1c58-4dd9-a439-b2518c5fbf5f/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-eu---moogle-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 EU - Moogle Chat",
+		"addedAt": "2026-04-21T13:43:19.229Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/96e02b5f-f444-48ba-889f-591c7ad18e59/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-na---fat-cat-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 NA - Fat Cat Chat",
+		"addedAt": "2026-04-21T13:43:19.229Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/82ff2bf7-45cf-4cfa-8eb0-253dc879c2a9/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-na---main-scenario-quest-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 NA - Main Scenario Quest Chat",
+		"addedAt": "2026-04-21T13:43:19.229Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/da897ed5-2676-4e90-a92e-fc7764bd7e45/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-jp---alpha-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 JP - Alpha Chat",
+		"addedAt": "2026-04-21T13:54:32.644Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1826cb5f-32a9-409a-9829-f6f47ea68239/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-jp---quest-complete-chat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 JP - Quest Complete Chat",
+		"addedAt": "2026-04-21T13:54:32.644Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e7d696ad-4479-4e44-bceb-5643f80bef38/3",
+		"source": "StreamDatabase"
+	},
+	"invincible-vs": {
+		"badgeName": "Invincible VS",
+		"addedAt": "2026-04-23T20:27:23.026Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5bec611b-d8a1-4da4-9218-341e8e46d847/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-na---fat-cat": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 NA - Fat Cat",
+		"addedAt": "2026-04-24T15:01:16.643Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dd9eae59-5dfd-499d-9cb2-f9e4440ef622/3",
+		"source": "StreamDatabase"
+	},
+	"final-fantasy-xiv-fan-festival-2026-na---main-scenario-quest-": {
+		"badgeName": "Final Fantasy XIV Fan Festival 2026 NA - Main Scenario Quest ",
+		"addedAt": "2026-04-24T18:02:36.433Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4629468f-897e-4466-8599-d828cf079cdc/3",
+		"source": "StreamDatabase"
+	},
+	"unicorn-tachanka": {
+		"badgeName": "Unicorn Tachanka",
+		"addedAt": "2026-05-01T20:50:14.779Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dc23d5e0-b9ec-4729-9d53-ca1a8328add0/3",
+		"source": "StreamDatabase"
+	},
+	"speedons-6": {
+		"badgeName": "SpeeDons 6",
+		"addedAt": "2026-05-05T21:05:07.548Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/00fff6f2-8ac0-4001-b736-c02654756697/3",
+		"source": "StreamDatabase"
+	},
+	"went-outside": {
+		"badgeName": "Went Outside",
+		"addedAt": "2026-05-06T10:41:19.284Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/544b6594-e11e-4230-8d42-d81c84002524/3",
+		"source": "StreamDatabase"
+	},
+	"crash": {
+		"badgeName": "CRASH",
+		"addedAt": "2026-05-06T20:25:23.564Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c194a433-5fb4-4f57-a5e7-64ff9f02bf24/3",
+		"source": "StreamDatabase"
+	},
+	"default-creator-campaign-reward": {
+		"badgeName": "Creator Campaign Reward",
+		"addedAt": "2026-05-06T23:39:28.638Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/072f22ee-9efb-486d-997c-2a5b575b4845/3",
+		"source": "StreamDatabase"
+	},
+	"hime": {
+		"badgeName": "Hime",
+		"addedAt": "2026-05-11T22:32:35.186Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/20098028-701d-49c5-a5b6-22763ce23dd9/3",
+		"source": "StreamDatabase"
+	},
+	"yuzu": {
+		"badgeName": "Yuzu",
+		"addedAt": "2026-05-11T22:32:35.186Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bc590afa-de5e-4202-96ff-fe4bdff3e04e/3",
+		"source": "StreamDatabase"
+	},
+	"waterslug": {
+		"badgeName": "Waterslug",
+		"addedAt": "2026-05-13T22:52:05.978Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7c98905d-49ed-44f0-886e-ab6983268db6/3",
+		"source": "StreamDatabase"
+	},
+	"brawlhallawoo": {
+		"badgeName": "BrawlhallAwoo",
+		"addedAt": "2026-05-14T18:37:40.707Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a3e4f5e7-a6c9-4458-b8c4-f83a0f725566/3",
+		"source": "StreamDatabase"
+	},
+	"civ-vii---test-of-time": {
+		"badgeName": "Civ VII - Test of Time",
+		"addedAt": "2026-05-14T23:07:47.802Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/eae24f68-7b45-4cf0-8854-d3e419006238/3",
+		"source": "StreamDatabase"
+	},
+	"007-gun-barrel": {
+		"badgeName": "007 Gun Barrel",
+		"addedAt": "2026-05-15T11:35:44.246Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6ae7ce40-99e6-4d83-8487-f8b990bf5f32/3",
+		"source": "StreamDatabase"
+	},
+	"skulls-10th-anniversary": {
+		"badgeName": "Skulls 10th Anniversary",
+		"addedAt": "2026-05-15T11:35:44.246Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/682bdd23-f49d-4c5b-bd82-2c00a65ea22a/3",
+		"source": "StreamDatabase"
+	},
+	"lego-batman-legacy-of-the-dark-knight": {
+		"badgeName": "LEGO® Batman™: Legacy of the Dark Knight",
+		"addedAt": "2026-05-15T17:55:59.434Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4d54795e-5f6c-4b5b-9a30-0d78e6d0d67b/3",
+		"source": "StreamDatabase"
+	},
+	"road-to-twitchcon-26": {
+		"badgeName": "RoadToTwitchCon26",
+		"addedAt": "2026-05-15T18:26:11.201Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/03eeb136-3249-49cc-b45a-569edea04907/3",
+		"source": "StreamDatabase"
+	},
+	"alterra-corporation": {
+		"badgeName": "Alterra Corporation",
+		"addedAt": "2026-05-19T18:33:38.691Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/18d8ad18-788e-4b47-9c9b-783a41c13ec3/3",
+		"source": "StreamDatabase"
+	},
+	"bubsy-4d": {
+		"badgeName": "Bubsy 4D!",
+		"addedAt": "2026-05-22T22:04:44.646Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0652a149-9fc6-4a9b-82c4-31793c0e384a/3",
+		"source": "StreamDatabase"
+	},
+	"wholesome-direct-2026": {
+		"badgeName": "Wholesome Direct 2026",
+		"addedAt": "2026-05-27T00:04:11.194Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/76c44199-6ad5-4bde-a1c7-65f13adf07d6/3",
+		"source": "StreamDatabase"
+	},
+	"mod-founder": {
+		"badgeName": "Mod Founder",
+		"addedAt": "2026-05-29T17:09:40.143Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b1d1da41-5616-42a5-b1fa-132753d29f8a/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-brazil": {
+		"badgeName": "Rematch Brazil",
+		"addedAt": "2026-06-04T15:23:46.864Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7ec48e22-597f-4900-81e9-a6daa817e78f/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-england": {
+		"badgeName": "Rematch England",
+		"addedAt": "2026-06-04T15:23:46.864Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/34f1ef71-41e7-440e-9f7e-ed3a56ff8bcc/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-france": {
+		"badgeName": "Rematch France",
+		"addedAt": "2026-06-04T15:23:46.864Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0c2bf01c-5f83-459c-804c-484d42bf278a/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-nations-cup": {
+		"badgeName": "Rematch Nations Cup",
+		"addedAt": "2026-06-04T15:23:46.864Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a0ee40aa-d779-4f2e-bfe4-850d10bf8eae/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-us": {
+		"badgeName": "Rematch US",
+		"addedAt": "2026-06-04T15:23:46.864Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8d7a5df0-b8ae-4192-bc5f-d4c443406238/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-nations-cup-eng": {
+		"badgeName": "Rematch Nations Cup ENG",
+		"addedAt": "2026-06-04T15:34:10.172Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/514cce91-edf6-4c20-9676-e1ba7431926f/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-dragon-dagger": {
+		"badgeName": "RuneScape Dragon Dagger",
+		"addedAt": "2026-06-05T16:33:10.605Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0a4afdfc-7b58-4674-beb4-631766208b6d/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-skull": {
+		"badgeName": "RuneScape Skull",
+		"addedAt": "2026-06-05T16:33:10.605Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7f382386-e3ce-4c3d-8c23-464851415321/3",
+		"source": "StreamDatabase"
+	},
+	"football-fest-2026": {
+		"badgeName": "Football Fest 2026",
+		"addedAt": "2026-06-08T23:54:57.584Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2b195857-8531-4487-a998-62fb9dbbe0e5/3",
+		"source": "StreamDatabase"
+	},
+	"you-got-this": {
+		"badgeName": "YOU GOT THIS",
+		"addedAt": "2026-06-10T15:53:41.117Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b1e71597-54d4-497e-9e2a-f63b01f4dc82/3",
+		"source": "StreamDatabase"
+	},
+	"dead-by-daylight-icon": {
+		"badgeName": "Dead by Daylight Icon",
+		"addedAt": "2026-06-10T18:23:38.412Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4f1be82e-d29e-4898-a4c7-29b3ce6ce807/3",
+		"source": "StreamDatabase"
+	},
+	"dead-by-daylight-x-jason-universe": {
+		"badgeName": "Dead by Daylight x Jason Universe",
+		"addedAt": "2026-06-10T18:23:38.412Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f54d7865-e97d-4e1a-8392-788ccbcd1199/3",
+		"source": "StreamDatabase"
+	},
+	"assassins-creed-black-flag-resynced": {
+		"badgeName": "Assassin's Creed Black Flag Resynced",
+		"addedAt": "2026-06-10T19:14:05.964Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/393bfb62-dca0-4133-9a63-eb53b031b404/3",
+		"source": "StreamDatabase"
+	},
+	"two-point-museum": {
+		"badgeName": "Two Point Museum",
+		"addedAt": "2026-06-16T19:50:01.142Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5008ac34-9165-4fc2-a87c-f7f2526c0509/3",
+		"source": "StreamDatabase"
+	},
+	"two-point-pickle": {
+		"badgeName": "Two Point Pickle",
+		"addedAt": "2026-06-16T19:50:01.142Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/42c77849-e591-48dc-84e4-556438f7c5c2/3",
+		"source": "StreamDatabase"
+	},
+	"blossom-badge": {
+		"badgeName": "Blossom Badge Level 1",
+		"addedAt": "2026-06-19T00:03:31.956Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c255cb27-7e04-4be1-9dee-434e85523638/3",
+		"source": "StreamDatabase"
+	},
+	"blossom-badge~2": {
+		"badgeName": "Blossom Badge Level 2",
+		"addedAt": "2026-06-19T00:07:37.771Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d045617b-c37f-4643-9170-df05222cacc3/3",
+		"source": "StreamDatabase"
+	},
+	"blossom-badge~3": {
+		"badgeName": "Blossom Badge Level 3",
+		"addedAt": "2026-06-19T00:07:37.771Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/75fd2129-b0d6-4290-83f6-41740d1b7825/3",
+		"source": "StreamDatabase"
+	},
+	"blossom-badge~4": {
+		"badgeName": "Blossom Badge Level 4",
+		"addedAt": "2026-06-19T00:07:37.771Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b00f8ff9-aeee-4c27-b974-5513f3abc91a/3",
+		"source": "StreamDatabase"
+	},
+	"detroit-android-triangle": {
+		"badgeName": "Detroit Android Triangle",
+		"addedAt": "2026-06-19T13:00:46.304Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/69bf153a-cfa9-4290-9d00-6b1edc4dbe43/3",
+		"source": "StreamDatabase"
+	},
+	"detroit-blue-led": {
+		"badgeName": "Detroit Blue LED",
+		"addedAt": "2026-06-19T13:00:46.304Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b3cc4258-07e4-4b3b-b37f-a9c9268853fb/3",
+		"source": "StreamDatabase"
+	},
+	"doa6lr-kasumi": {
+		"badgeName": "DOA6LR Kasumi",
+		"addedAt": "2026-06-24T07:26:37.935Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/709a8b0c-cdf3-4a49-9f93-911376a1cb2e/3",
+		"source": "StreamDatabase"
+	},
+	"evo-las-vegas-2026": {
+		"badgeName": "Evo Las Vegas 2026",
+		"addedAt": "2026-06-25T17:18:40.214Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6838631a-037c-4dc3-b0f5-1cc15367bd53/3",
+		"source": "StreamDatabase"
+	},
+	"msi-2026": {
+		"badgeName": "MSI 2026",
+		"addedAt": "2026-06-25T18:58:19.979Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8c36a423-f3f0-49c2-a886-ecec931b05cb/3",
+		"source": "StreamDatabase"
+	},
+	"grey-zone-warfare": {
+		"badgeName": "Grey Zone Warfare",
+		"addedAt": "2026-06-25T21:58:42.312Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7e1936c6-4e73-4aa5-8bd6-e5ae5ab8fcd5/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-bronze": {
+		"badgeName": "EWC 2026 (Bronze)",
+		"addedAt": "2026-07-07T18:00:20.819Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/40b8d131-61f0-4ae6-9f65-65a23b27c139/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-diamond": {
+		"badgeName": "EWC 2026 (Diamond)",
+		"addedAt": "2026-07-07T18:04:25.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cb874239-c790-4f58-93c2-319254d61d18/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-gold": {
+		"badgeName": "EWC 2026 (Gold)",
+		"addedAt": "2026-07-07T18:04:25.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/aa891ef7-b24b-49ff-ae08-13819621fc4b/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-platinum": {
+		"badgeName": "EWC 2026 (Platinum)",
+		"addedAt": "2026-07-07T18:04:25.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ccd6c0c5-7854-4bc1-b196-ad13e097f2da/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-silver": {
+		"badgeName": "EWC 2026 (Silver)",
+		"addedAt": "2026-07-07T18:04:25.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b58c52e5-ed3c-41e4-9cda-90b26aa1dbcb/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-ultraviolet": {
+		"badgeName": "EWC 2026 (Ultraviolet)",
+		"addedAt": "2026-07-07T18:04:25.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a3f5d70f-268f-498d-b0cc-db51bdf355a2/3",
+		"source": "StreamDatabase"
+	},
+	"cool-cattiva": {
+		"badgeName": "Cool Cattiva",
+		"addedAt": "2026-07-08T02:24:39.074Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e3d90ca4-f274-431f-bcc0-c0f8963e6624/3",
+		"source": "StreamDatabase"
+	},
+	"mint": {
+		"badgeName": "Mint",
+		"addedAt": "2026-07-08T03:11:07.305Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/835ca28b-5b99-4729-9c88-3dcd772b84f5/3",
+		"source": "StreamDatabase"
+	},
+	"relink-fabicon": {
+		"badgeName": "Relink Fabicon",
+		"addedAt": "2026-07-08T07:59:18.876Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fda40ef0-dbad-47ed-8293-789babaead05/3",
+		"source": "StreamDatabase"
+	},
+	"ayane": {
+		"badgeName": "Ayane",
+		"addedAt": "2026-07-08T16:34:37.905Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/471b7cc9-875f-445b-86f6-8009cee27843/3",
+		"source": "StreamDatabase"
+	},
+	"killer-inn": {
+		"badgeName": "Killer Inn",
+		"addedAt": "2026-07-08T16:34:37.905Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0900e6b7-23bf-4c64-b5c7-abfd7e9704e7/3",
+		"source": "StreamDatabase"
+	},
+	"perlica": {
+		"badgeName": "Perlica",
+		"addedAt": "2026-07-08T16:34:37.905Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c81d6782-6f5a-4c63-a00b-f041ac2cdcda/3",
+		"source": "StreamDatabase"
+	},
+	"meltan": {
+		"badgeName": "Meltan",
+		"addedAt": "2026-07-08T23:44:02.993Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bf3cca10-6aec-4143-96ce-c41d15feebf8/3",
+		"source": "StreamDatabase"
+	},
+	"jubilee": {
+		"badgeName": "Jubilee",
+		"addedAt": "2026-07-09T07:54:46.352Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9722b4f6-c818-4f7c-8cc3-c22c70d00c53/3",
+		"source": "StreamDatabase"
+	},
+	"dream-beyond": {
+		"badgeName": "Dream Beyond",
+		"addedAt": "2026-07-09T19:50:43.466Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2cbd5102-928f-4e99-819a-e38511752918/3",
+		"source": "StreamDatabase"
+	},
+	"team-valor": {
+		"badgeName": "Team Valor",
+		"addedAt": "2026-07-10T22:00:47.009Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8837af43-de4b-488b-b3f0-d6117b365196/3",
+		"source": "StreamDatabase"
+	},
+	"team-mystic": {
+		"badgeName": "Team Mystic",
+		"addedAt": "2026-07-11T16:13:04.923Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b927a7fe-13e4-4e00-9dd0-c060eb7b9ab1/3",
+		"source": "StreamDatabase"
+	},
+	"team-instinct": {
+		"badgeName": "Team Instinct",
+		"addedAt": "2026-07-13T02:10:24.784Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/53dd634e-9efd-46a9-9e5b-0d9da7262171/3",
+		"source": "StreamDatabase"
+	},
+	"hotline": {
+		"badgeName": "Hotline",
+		"addedAt": "2026-07-14T17:16:56.827Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/31d7dfb0-2687-486c-a3f4-b86d1e307fa5/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-2026---san-diego---beachball": {
+		"badgeName": "TwitchCon 2026 - San Diego - BeachBall",
+		"addedAt": "2026-07-15T18:41:51.293Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b3f69c97-a9a7-4360-bb9e-485ec8db72bb/3",
+		"source": "StreamDatabase"
+	},
+	"twitchcon-2026---san-diego---taco": {
+		"badgeName": "TwitchCon 2026 - San Diego - Taco",
+		"addedAt": "2026-07-15T18:41:51.293Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/aea5244a-3fb5-48f9-a17c-a377760df226/3",
+		"source": "StreamDatabase"
+	},
+	"dreamers": {
+		"badgeName": "Dreamers",
+		"addedAt": "2026-07-15T19:51:34.272Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fe2c830a-81d6-4915-b77d-f779bcfa121b/3",
+		"source": "StreamDatabase"
+	},
+	"meccha-chameleon": {
+		"badgeName": "Meccha Chameleon",
+		"addedAt": "2026-07-16T01:15:33.048Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/97f7f702-fde1-48a2-8992-ae0711e06819/3",
+		"source": "StreamDatabase"
+	},
+	"sand": {
+		"badgeName": "SAND",
+		"addedAt": "2026-07-16T18:39:17.980Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b732ba75-3f73-4ce9-b0d0-5bbe1fa3be7e/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-bronze": {
+		"badgeName": "EWC 2026 Co-Streamer (Bronze)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/22d9f0cd-02a2-41e7-8e3c-f5b2387a3a3e/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-diamond": {
+		"badgeName": "EWC 2026 Co-Streamer (Diamond)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a883985f-fd23-4365-bc80-28726a8cd735/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-gold": {
+		"badgeName": "EWC 2026 Co-Streamer (Gold)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/933df6d6-70bb-445a-8b85-c7b39af82ffd/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-platinum": {
+		"badgeName": "EWC 2026 Co-Streamer (Platinum)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fb93617f-b5fa-46c3-8354-6d1d3460b9d2/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-silver": {
+		"badgeName": "EWC 2026 Co-Streamer (Silver)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a17b6a0f-6a06-4ca2-a153-82ebb368edab/3",
+		"source": "StreamDatabase"
+	},
+	"ewc-2026-co-streamer-ultraviolet": {
+		"badgeName": "EWC 2026 Co-Streamer (Ultraviolet)",
+		"addedAt": "2026-07-21T17:55:38.641Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/548010ef-5b5b-497c-82dc-61fbb52738b5/3",
+		"source": "StreamDatabase"
+	},
+	"la-velada-vi": {
+		"badgeName": "La Velada VI",
+		"addedAt": "2026-07-22T20:56:20.123Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e767e17a-252a-4047-9365-910f4f05a883/3",
+		"source": "StreamDatabase"
+	},
+	"budz": {
+		"badgeName": "Budz",
+		"addedAt": "2026-07-22T21:25:44.607Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a7c72bfa-8758-4ba6-92ad-b31edcac1267/3",
+		"source": "StreamDatabase"
+	},
+	"spiderman": {
+		"badgeName": "Spiderman",
+		"addedAt": "2026-07-24T05:38:22.412Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/03ba20e2-11e1-481c-80d8-155e87afc724/3",
+		"source": "StreamDatabase"
+	},
+	"dead-by-daylight-pride-icon": {
+		"badgeName": "Dead by Daylight Pride Icon",
+		"addedAt": "2026-07-27T20:14:03.099Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/61aac75c-fb98-4f75-9fa8-4d843c5c545a/3",
+		"source": "StreamDatabase"
+	},
+	"egg": {
+		"badgeName": "Egg",
+		"addedAt": "2026-07-28T20:46:18.467Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/74c777c3-715f-4c40-b991-6a36239e6ef0/3",
+		"source": "StreamDatabase"
+	},
+	"hulk": {
+		"badgeName": "Hulk",
+		"addedAt": "2026-08-05T19:07:24.875Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b56139ed-b483-441f-9d89-70f5d0bca1b6/3",
+		"source": "StreamDatabase"
+	},
+	"enchantedbigboiboxers": {
+		"badgeName": "EnchantedBigBoiBoxers",
+		"addedAt": "2026-08-06T18:25:08.357Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/267664ac-261c-48e1-8dc3-dad180eb5146/3",
+		"source": "StreamDatabase"
+	},
+	"princessdonutbrown": {
+		"badgeName": "PrincessDonutBrown",
+		"addedAt": "2026-08-06T18:25:08.357Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/88264e40-69cf-4afb-8b12-3df0ba5ca460/3",
+		"source": "StreamDatabase"
+	},
+	"princessdonutpink": {
+		"badgeName": "PrincessDonutPink",
+		"addedAt": "2026-08-06T18:25:08.357Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c70f2113-d552-44be-9f8f-40550dbe5fdd/3",
+		"source": "StreamDatabase"
+	},
+	"league-of-legends-classic": {
+		"badgeName": "League of Legends Classic",
+		"addedAt": "2026-08-10T17:38:10.705Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4bd0a409-4313-4f21-8a5a-00b1bdb77d73/3",
+		"source": "StreamDatabase"
+	},
+	"the-blood-of-dawnwalker-launch": {
+		"badgeName": "The Blood of Dawnwalker Launch",
+		"addedAt": "2026-08-13T13:05:24.214Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1c04ddd1-6baa-4e5c-a685-976c621d5114/3",
+		"source": "StreamDatabase"
+	},
+	"the-blood-of-dawnwalker-supporter": {
+		"badgeName": "The Blood of Dawnwalker Supporter",
+		"addedAt": "2026-08-13T13:06:28.833Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/63076299-4910-4594-a05c-60899d32c765/3",
+		"source": "StreamDatabase"
+	},
+	"resonance-minotaur": {
+		"badgeName": "Resonance Minotaur",
+		"addedAt": "2026-08-13T18:10:12.544Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/63cf6329-f34c-449e-8f70-fafa1eb1de9e/3",
+		"source": "StreamDatabase"
+	},
+	"bulbasaur": {
+		"badgeName": "Bulbasaur",
+		"addedAt": "2026-08-17T16:05:41.845Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/68072d07-8648-4066-9694-3f9fb594eb3d/3",
+		"source": "StreamDatabase"
+	},
+	"charmander": {
+		"badgeName": "Charmander",
+		"addedAt": "2026-08-17T16:05:41.845Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/afe60f97-56d1-493d-a55c-2f1cec7aca7c/3",
+		"source": "StreamDatabase"
+	},
+	"pichu": {
+		"badgeName": "Pichu",
+		"addedAt": "2026-08-17T16:05:41.845Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/20f214cf-36b0-4b42-8992-3b769bcb0461/3",
+		"source": "StreamDatabase"
+	},
+	"squirtle": {
+		"badgeName": "Squirtle",
+		"addedAt": "2026-08-17T16:05:41.845Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6e19714e-571f-4737-bc8b-865ebfb3e2c7/3",
+		"source": "StreamDatabase"
+	},
+	"nasa-roman": {
+		"badgeName": "NASA Roman",
+		"addedAt": "2026-08-24T19:00:00.730Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c411b949-c736-4b1a-9769-d759e213923c/3",
+		"source": "StreamDatabase"
+	},
+	"dron-e": {
+		"badgeName": "DRON-E",
+		"addedAt": "2026-08-24T19:49:32.274Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/70e9e169-1fbf-4279-b23c-a714ccb0c9ef/3",
+		"source": "StreamDatabase"
+	},
+	"diablo": {
+		"badgeName": "Diablo",
+		"addedAt": "2026-08-24T21:19:07.750Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/12e66b34-5748-4eb0-8cf1-63d01e925b4f/3",
+		"source": "StreamDatabase"
+	},
+	"2026-worlds-costumed-pikachu": {
+		"badgeName": "2026 Worlds costumed Pikachu",
+		"addedAt": "2026-08-26T22:24:43.544Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bace09ab-0403-405a-b412-d9567738d210/3",
+		"source": "StreamDatabase"
+	},
+	"pokemonxp-costumed-pikachu": {
+		"badgeName": "PokémonXP costumed Pikachu",
+		"addedAt": "2026-08-26T22:24:43.544Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e3374139-6240-462e-b77d-d3ac00a4da23/3",
+		"source": "StreamDatabase"
+	},
+	"mouseathon": {
+		"badgeName": "Mouseathon",
+		"addedAt": "2026-08-27T21:27:46.689Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8bce8f4e-f53a-4922-b715-35167b0fae7b/3",
+		"source": "StreamDatabase"
+	},
+	"harley-mayhem": {
+		"badgeName": "Harley Mayhem",
+		"addedAt": "2026-08-31T18:11:30.950Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1d235db6-09cc-458f-9805-be2efc178e54/3",
+		"source": "StreamDatabase"
+	},
+	"sorcerer-rogier-elden-ring": {
+		"badgeName": "Sorcerer Rogier ELDEN RING",
+		"addedAt": "2026-08-31T19:42:00.846Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3d6ad3b0-0a0f-43ae-a969-c5215d8d5a06/3",
+		"source": "StreamDatabase"
+	},
+	"mootivation": {
+		"badgeName": "MOOtivation",
+		"addedAt": "2026-09-01T13:17:12.146Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9e1abb05-df79-49ee-bdb8-12869bb64f51/3",
+		"source": "StreamDatabase"
+	},
+	"wardog": {
+		"badgeName": "WARDOG",
+		"addedAt": "2026-09-01T17:23:24.367Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a00140ee-7c25-4cd1-95d9-54b9603f1f80/3",
+		"source": "StreamDatabase"
+	},
+	"warlord": {
+		"badgeName": "WARLORD",
+		"addedAt": "2026-09-01T17:23:24.367Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/233322a6-0c31-43e7-acfa-f10e732e87da/3",
+		"source": "StreamDatabase"
+	},
+	"zevent-2026": {
+		"badgeName": "ZEVENT 2026",
+		"addedAt": "2026-09-02T15:49:52.544Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/daea9c61-566f-41da-9b0a-1c520faf5c01/3",
+		"source": "StreamDatabase"
+	},
+	"onimusha-armament": {
+		"badgeName": "Onimusha Armament",
+		"addedAt": "2026-09-02T21:55:09.018Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/379bfc94-8276-4e9e-9a34-615e10c55baf/3",
+		"source": "StreamDatabase"
+	},
+	"nopixel-v-launch": {
+		"badgeName": "nopixel V Launch",
+		"addedAt": "2026-09-03T22:52:36.383Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6a34b65f-93f6-4ebd-8f75-898bdaff79e8/3",
+		"source": "StreamDatabase"
+	},
+	"subtember-2026": {
+		"badgeName": "SUBtember 2026",
+		"addedAt": "2026-09-04T17:05:46.220Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6ae639f0-a06d-40a9-ad16-7b7e7c18a323/3",
+		"source": "StreamDatabase"
+	},
+	"volume-up": {
+		"badgeName": "Volume Up",
+		"addedAt": "2026-09-04T19:06:05.617Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8d2a48c5-f188-4468-b165-d4771f539c24/3",
+		"source": "StreamDatabase"
+	},
+	"solasta-2-multiplayer": {
+		"badgeName": "Solasta II Multiplayer",
+		"addedAt": "2026-09-08T11:11:30.110Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e8430418-13e9-4325-b2ad-85664d2a4ddd/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-dragonwilds-eye": {
+		"badgeName": "RuneScape Dragonwilds Eye",
+		"addedAt": "2026-09-10T15:54:12.028Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a5b43a31-4534-4f9e-875b-b9f0d1be8f73/3",
+		"source": "StreamDatabase"
+	},
+	"chains": {
+		"badgeName": "Chains",
+		"addedAt": "2026-09-11T17:21:38.567Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/909fa1c7-8f4c-41c4-9910-ee936f7236d7/3",
+		"source": "StreamDatabase"
+	},
+	"dallas": {
+		"badgeName": "Dallas",
+		"addedAt": "2026-09-11T17:21:38.567Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a5ba44a9-2ccd-4b69-b5b8-9e28f1c887e7/3",
+		"source": "StreamDatabase"
+	},
+	"hoxton": {
+		"badgeName": "Hoxton",
+		"addedAt": "2026-09-11T17:21:38.567Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bce13ab6-e9ae-4d9a-bf52-8ea7ba3ce8c4/3",
+		"source": "StreamDatabase"
+	},
+	"wolf": {
+		"badgeName": "Wolf",
+		"addedAt": "2026-09-11T17:21:38.567Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/714081b8-aded-46d7-a6c3-14b2d79f19be/3",
+		"source": "StreamDatabase"
+	},
+	"wsci-2026": {
+		"badgeName": "WSCI 2026",
+		"addedAt": "2026-09-11T19:11:36.398Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e61d79be-7d9d-4de2-8571-41f00bf2081a/3",
+		"source": "StreamDatabase"
+	},
+	"joker-mayhem": {
+		"badgeName": "Joker Mayhem",
+		"addedAt": "2026-09-12T15:53:01.165Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7973c062-7a4f-41de-9a20-77d4b2edc56a/3",
+		"source": "StreamDatabase"
+	},
+	"marvels-wolverine": {
+		"badgeName": "Marvel's Wolverine",
+		"addedAt": "2026-09-14T03:31:35.114Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/55090800-82e4-4d31-8b3c-f9feb5e25557/3",
+		"source": "StreamDatabase"
+	},
+	"ultramarine": {
+		"badgeName": "Ultramarine",
+		"addedAt": "2026-09-16T17:11:15.718Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/12cb6b16-063b-4fcf-b312-c5c8f01e49ac/3",
+		"source": "StreamDatabase"
+	},
+	"blue-creeper-boss": {
+		"badgeName": "Blue Creeper Boss",
+		"addedAt": "2026-09-17T17:10:58.182Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e349e84d-1d91-4086-afda-e0c946717878/3",
+		"source": "StreamDatabase"
+	},
+	"homo-tenta": {
+		"badgeName": "Homo Tenta",
+		"addedAt": "2026-09-17T22:26:23.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3ec6f155-ebc7-4624-89d9-ead63122dc52/3",
+		"source": "StreamDatabase"
+	},
+	"koromaru": {
+		"badgeName": "Koromaru",
+		"addedAt": "2026-09-17T22:26:23.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d08bb5f3-7638-45c6-919a-9f2eb4ef505e/3",
+		"source": "StreamDatabase"
+	},
+	"morgana": {
+		"badgeName": "Morgana",
+		"addedAt": "2026-09-17T22:26:23.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a0c09111-b247-4b40-88a2-7ef1cfc60f65/3",
+		"source": "StreamDatabase"
+	},
+	"nahobiho": {
+		"badgeName": "Nahobiho",
+		"addedAt": "2026-09-17T22:26:23.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/adc8a831-4884-471b-9723-aad8bf3e05b8/3",
+		"source": "StreamDatabase"
+	},
+	"teddie": {
+		"badgeName": "Teddie",
+		"addedAt": "2026-09-17T22:26:23.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/80786dcb-bf5e-4069-ab13-32b4fa436c51/3",
+		"source": "StreamDatabase"
+	},
+	"ampersand": {
+		"badgeName": "Ampersand",
+		"addedAt": "2026-09-19T06:53:35.150Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b17f6b68-4a2d-4d2a-9967-aa8ff26012a0/3",
+		"source": "StreamDatabase"
+	},
+	"d20": {
+		"badgeName": "d20",
+		"addedAt": "2026-09-19T06:53:35.150Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/263a5bf1-c1ea-4f26-8bf8-db42ea2ebc7c/3",
+		"source": "StreamDatabase"
+	},
+	"seegson-synthetics": {
+		"badgeName": "SEEGSON Synthetics",
+		"addedAt": "2026-09-21T09:12:40.842Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4709f62b-9cd9-4759-8953-c096527401c7/3",
+		"source": "StreamDatabase"
+	},
+	"sevastopol-station": {
+		"badgeName": "Sevastopol Station",
+		"addedAt": "2026-09-21T09:12:40.842Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a6a681a9-3253-42de-b09a-7bda7c05c342/3",
+		"source": "StreamDatabase"
+	},
+	"dont-eat-the-mold": {
+		"badgeName": "Don't Eat The Mold",
+		"addedAt": "2026-09-21T14:06:42.212Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f1617a53-9e8f-4bd4-b440-ab44f6f8f650/3",
+		"source": "StreamDatabase"
+	},
+	"the-inverted-man": {
+		"badgeName": "The Inverted Man",
+		"addedAt": "2026-09-21T14:06:42.212Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/755022bc-26e1-47a4-8d6f-961224713355/3",
+		"source": "StreamDatabase"
+	},
+	"rematch-blue-lock": {
+		"badgeName": "Rematch Blue Lock",
+		"addedAt": "2026-09-22T10:26:59.240Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/13afe621-edd4-48b6-a09b-453a2dee52e9/3",
+		"source": "StreamDatabase"
+	},
+	"clipped-that": {
+		"badgeName": "Clipped That",
+		"addedAt": "2026-09-23T21:15:06.738Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5b648ccf-dc37-4233-a96e-c6e5d693a0ae/3",
+		"source": "StreamDatabase"
+	},
+	"big-walk": {
+		"badgeName": "Big Walk",
+		"addedAt": "2026-09-24T02:45:22.558Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3de5a89b-533b-483a-8db2-036f9f13b9bd/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-shrimp": {
+		"badgeName": "RuneScape Shrimp",
+		"addedAt": "2026-09-24T12:25:08.771Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/88a06333-48d6-43cd-ac7e-0b449b4a7b8a/3",
+		"source": "StreamDatabase"
+	},
+	"yellow-party-hat": {
+		"badgeName": "Yellow Party Hat",
+		"addedAt": "2026-09-25T11:54:20.471Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6325b96b-0187-4a60-90d0-8bb45efa3fff/3",
+		"source": "StreamDatabase"
+	},
+	"ace-combat-8-nugget": {
+		"badgeName": "ACE COMBAT 8 Nugget",
+		"addedAt": "2026-09-25T16:56:56.956Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8468fb6c-1d33-4482-85ef-fa1898288ee2/3",
+		"source": "StreamDatabase"
+	},
+	"wolf-medallion": {
+		"badgeName": "Wolf Medallion",
+		"addedAt": "2026-09-28T12:52:49.244Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3e008d8a-4a24-4858-9e8f-74e8a3808955/3",
+		"source": "StreamDatabase"
+	},
+	"bloody-finger-elden-ring": {
+		"badgeName": "Bloody Finger ELDEN RING",
+		"addedAt": "2026-09-30T21:27:59.606Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/12266c73-c6bc-433a-ab66-dc021bb8159f/3",
+		"source": "StreamDatabase"
+	},
+	"frekifriend": {
+		"badgeName": "FrekiFriend",
+		"addedAt": "2026-10-01T14:00:15.028Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2d1bfde9-94a9-4ed1-84a5-4aeb85911f1d/3",
+		"source": "StreamDatabase"
+	},
+	"thedragonsdogma": {
+		"badgeName": "TheDragonsDogma",
+		"addedAt": "2026-10-01T14:00:15.028Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f699b4ab-8952-46a1-88ff-a5515406f0a5/3",
+		"source": "StreamDatabase"
+	},
+	"dayz-yellow-king": {
+		"badgeName": "DayZ Yellow King",
+		"addedAt": "2026-10-05T11:30:38.546Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/739379da-c982-4294-9bfd-75c3cc4187d3/3",
+		"source": "StreamDatabase"
+	},
+	"vaultbreakers": {
+		"badgeName": "Vaultbreakers",
+		"addedAt": "2026-10-05T11:30:38.546Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cce20332-b825-4008-8a8c-9b75e7a67e79/3",
+		"source": "StreamDatabase"
+	},
+	"vaultbreakers-golden": {
+		"badgeName": "Vaultbreakers Golden",
+		"addedAt": "2026-10-05T11:36:55.524Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/29e7e185-e4c3-4cd4-ac5b-63e16c90d401/3",
+		"source": "StreamDatabase"
+	},
+	"gastly": {
+		"badgeName": "Gastly",
+		"addedAt": "2026-10-05T23:04:27.617Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/602335f3-4d73-40f9-b8e2-5c5e25f32d62/3",
+		"source": "StreamDatabase"
+	},
+	"gengar": {
+		"badgeName": "Gengar",
+		"addedAt": "2026-10-05T23:04:27.617Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/21c5d89c-bea4-4682-8080-96b22770d0f4/3",
+		"source": "StreamDatabase"
+	},
+	"haunter": {
+		"badgeName": "Haunter",
+		"addedAt": "2026-10-05T23:04:27.617Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ddfbf317-aa77-482e-a99d-eb975deb2fe7/3",
+		"source": "StreamDatabase"
+	},
+	"blastoise": {
+		"badgeName": "Blastoise",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2b975e12-fd49-4e54-85c4-6cc042453dbb/3",
+		"source": "StreamDatabase"
+	},
+	"charizard": {
+		"badgeName": "Charizard",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ac097350-add0-44c4-b405-e70aa746389b/3",
+		"source": "StreamDatabase"
+	},
+	"charmeleon": {
+		"badgeName": "Charmeleon",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d9698627-aff7-434c-8002-1351b2c59984/3",
+		"source": "StreamDatabase"
+	},
+	"ivysaur": {
+		"badgeName": "Ivysaur",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6de326e8-643f-4043-beb6-3ad135385708/3",
+		"source": "StreamDatabase"
+	},
+	"pikachu": {
+		"badgeName": "Pikachu",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b9dd6905-474f-45d1-a4ff-8ba138208afc/3",
+		"source": "StreamDatabase"
+	},
+	"venusaur": {
+		"badgeName": "Venusaur",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ad14f7e4-1ca6-476b-acaf-250da22388ec/3",
+		"source": "StreamDatabase"
+	},
+	"wartortle": {
+		"badgeName": "Wartortle",
+		"addedAt": "2026-10-06T01:34:54.242Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/15a0db5d-bef1-49bb-8594-e3925e1ec248/3",
+		"source": "StreamDatabase"
+	},
+	"witch-hat": {
+		"badgeName": "Witch Hat",
+		"addedAt": "2026-10-07T21:14:19.869Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/52fc3c6b-f177-4f68-8334-4172d0555923/3",
+		"source": "StreamDatabase"
+	},
+	"gold-stamp": {
+		"badgeName": "Gold Stamp",
+		"addedAt": "2026-10-07T21:15:25.599Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/94f4c9cb-de1d-44a0-a3fd-5e0b205451c0/3",
+		"source": "StreamDatabase"
+	},
+	"witchspire-logo": {
+		"badgeName": "Witchspire Logo",
+		"addedAt": "2026-10-07T21:15:25.599Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9be56234-70e5-414f-a6a0-78ec9cbb08f7/3",
+		"source": "StreamDatabase"
+	},
+	"crossworlds-world-championship-2026": {
+		"badgeName": "CrossWorlds World Championship 2026",
+		"addedAt": "2026-10-07T21:24:51.909Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/97062b99-1125-4f41-91df-b98687176d8e/3",
+		"source": "StreamDatabase"
+	},
+	"modern-warfare-4": {
+		"badgeName": "Modern Warfare 4",
+		"addedAt": "2026-10-10T19:30:44.301Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/41505da3-121e-4d81-985f-95185a79186c/3",
+		"source": "StreamDatabase"
+	},
+	"heartsteel-fan": {
+		"badgeName": "Heartsteel Fan",
+		"addedAt": "2026-10-13T22:45:28.789Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e97f6718-9d36-4b35-8a6f-a36545ab81ff/3",
+		"source": "StreamDatabase"
+	},
+	"kda-fan": {
+		"badgeName": "K/DA Fan",
+		"addedAt": "2026-10-13T22:45:28.789Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/cf6ff3ab-9153-483b-bdac-f07577e6e202/3",
+		"source": "StreamDatabase"
+	},
+	"pentakill-fan": {
+		"badgeName": "Pentakill Fan",
+		"addedAt": "2026-10-13T22:45:28.789Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/721fe947-d819-4b13-9b7a-92debcd9393b/3",
+		"source": "StreamDatabase"
+	},
+	"true-damage-fan": {
+		"badgeName": "True Damage Fan",
+		"addedAt": "2026-10-13T22:45:28.789Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/06c27674-9c56-479d-8acf-a3dfd5680425/3",
+		"source": "StreamDatabase"
+	},
+	"worlds-2026-supporter": {
+		"badgeName": "Worlds 2026 Supporter",
+		"addedAt": "2026-10-13T22:45:28.789Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/031a4882-d8e6-4dd6-97d8-40620f59d288/3",
+		"source": "StreamDatabase"
+	},
+	"castlevania-belmonts-curse": {
+		"badgeName": "Castlevania Belmont's Curse",
+		"addedAt": "2026-10-14T02:15:54.596Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e073c4ac-2d87-4f4b-8239-a2081f4a06e1/3",
+		"source": "StreamDatabase"
+	},
+	"flameborn-sigil": {
+		"badgeName": "Flameborn Sigil",
+		"addedAt": "2026-10-14T16:15:05.858Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/66ccfcbb-8b82-4746-8b61-2c38f69731c7/3",
+		"source": "StreamDatabase"
+	},
+	"streamer-awards-2026-vote": {
+		"badgeName": "Streamer Awards 2026 Vote",
+		"addedAt": "2026-10-14T20:55:30.621Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/941f3939-ae1c-4b47-a5fd-9adc53d3a4f4/3",
+		"source": "StreamDatabase"
+	},
+	"beagoldfish": {
+		"badgeName": "BeAGoldfish",
+		"addedAt": "2026-10-15T23:38:05.315Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fa5a8b25-f4e4-443b-98c6-623c65a89296/3",
+		"source": "StreamDatabase"
+	},
+	"believeinrichmond": {
+		"badgeName": "BelieveInRichmond",
+		"addedAt": "2026-10-15T23:38:05.315Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/07374c1e-6858-443f-8f57-cfbbe38364ca/3",
+		"source": "StreamDatabase"
+	},
+	"edgerunners-d": {
+		"badgeName": "Edgerunners D",
+		"addedAt": "2026-10-16T14:56:47.168Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/99095484-4036-40e6-a1f6-c451e93abdeb/3",
+		"source": "StreamDatabase"
+	},
+	"edgerunners-talia": {
+		"badgeName": "Edgerunners Talia",
+		"addedAt": "2026-10-16T14:56:47.168Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/37886d76-944e-46ed-81ee-348d43a17922/3",
+		"source": "StreamDatabase"
+	},
+	"edgerunners-weak": {
+		"badgeName": "Edgerunners Weak",
+		"addedAt": "2026-10-16T14:56:47.168Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/053062de-0527-4263-a595-740dc0ec2674/3",
+		"source": "StreamDatabase"
+	},
+	"gray-zone-warfare-gold": {
+		"badgeName": "Gray Zone Warfare (Gold)",
+		"addedAt": "2026-10-20T15:33:16.647Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/29bd60c0-72a3-4151-8bb8-73153add8f85/3",
+		"source": "StreamDatabase"
+	},
+	"the-mox": {
+		"badgeName": "The Mox",
+		"addedAt": "2026-10-20T21:45:19.800Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1b9b6fbf-9100-4b2c-9bdf-8be0f1456ff9/3",
+		"source": "StreamDatabase"
+	},
+	"hunt-red": {
+		"badgeName": "Hunt Red",
+		"addedAt": "2026-10-26T15:03:54.174Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3433db97-62af-4475-a76d-2cc97f3af012/3",
+		"source": "StreamDatabase"
+	},
+	"hunt-white": {
+		"badgeName": "Hunt White",
+		"addedAt": "2026-10-26T15:03:54.174Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/20dd1791-9c66-44a8-b077-fa97d0c8b88b/3",
+		"source": "StreamDatabase"
+	},
+	"dbd-halloween-2026": {
+		"badgeName": "DbD Halloween 2026",
+		"addedAt": "2026-10-27T18:56:17.451Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0f60fb82-232f-4e16-a6a8-549866f99873/3",
+		"source": "StreamDatabase"
+	},
+	"warrior-jar-alexander": {
+		"badgeName": "Warrior Jar Alexander",
+		"addedAt": "2026-10-30T16:59:24.446Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a080167b-6264-404b-b9b1-e5a68348299f/3",
+		"source": "StreamDatabase"
+	},
+	"alliance": {
+		"badgeName": "Alliance",
+		"addedAt": "2026-11-02T18:19:53.290Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/59d5bb2e-0d62-4116-a6bc-79cd5afe9246/3",
+		"source": "StreamDatabase"
+	},
+	"horde": {
+		"badgeName": "Horde",
+		"addedAt": "2026-11-02T18:19:53.290Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8dfb6f30-1ec1-497a-91e4-028a704b4f57/3",
+		"source": "StreamDatabase"
+	},
+	"clover": {
+		"badgeName": "Clover",
+		"addedAt": "2026-11-03T14:24:54.512Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1495822f-a2a6-46f7-8e0b-48db278621d9/3",
+		"source": "StreamDatabase"
+	},
+	"kawaiidozer": {
+		"badgeName": "KawaiiDozer",
+		"addedAt": "2026-11-03T14:24:54.512Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a1bf84a7-cebc-496b-acf2-411938b18d9f/3",
+		"source": "StreamDatabase"
+	},
+	"pearl": {
+		"badgeName": "Pearl",
+		"addedAt": "2026-11-03T14:24:54.512Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8346da26-6494-4edb-945d-63a50a6e416b/3",
+		"source": "StreamDatabase"
+	},
+	"joy": {
+		"badgeName": "Joy",
+		"addedAt": "2026-11-03T14:27:53.076Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e8ff781d-a445-4ed3-9790-9514a2eb45f0/3",
+		"source": "StreamDatabase"
+	},
+	"doom-the-dark-ages": {
+		"badgeName": "DOOM: The Dark Ages",
+		"addedAt": "2026-11-06T19:20:18.752Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/80e404b7-673b-4ca8-ab69-1779f9685eec/3",
+		"source": "StreamDatabase"
+	},
+	"gallica": {
+		"badgeName": "Gallica",
+		"addedAt": "2026-11-06T19:20:18.752Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d2adf631-2045-4246-9c34-201487e809ae/3",
+		"source": "StreamDatabase"
+	},
+	"jordan-x-space-jam": {
+		"badgeName": "Jordan x Space Jam",
+		"addedAt": "2026-11-10T19:25:03.579Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f7d0e088-2870-4b20-93e8-ab0fedfe50e4/3",
+		"source": "StreamDatabase"
+	},
+	"minecraft-golden-frog": {
+		"badgeName": "Minecraft Golden Frog",
+		"addedAt": "2026-11-13T02:51:31.314Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8d2de51b-76ac-4680-89c8-89e710663b09/3",
+		"source": "StreamDatabase"
+	},
+	"scored-big": {
+		"badgeName": "Scored Big",
+		"addedAt": "2026-11-13T17:56:52.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2acfc5b8-7907-4b05-9b30-e211a93ffc63/3",
+		"source": "StreamDatabase"
+	},
+	"welcome-2-miami": {
+		"badgeName": "Welcome 2 Miami",
+		"addedAt": "2026-11-13T17:56:52.100Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1c51d343-754e-4fee-a717-ec95cafb5482/3",
+		"source": "StreamDatabase"
+	},
+	"bleed-miami": {
+		"badgeName": "Bleed Miami",
+		"addedAt": "2026-11-13T18:00:36.855Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c7b8fc7d-7ebd-46e1-8f57-cc58ce51a9d1/3",
+		"source": "StreamDatabase"
+	},
+	"bronze-chain": {
+		"badgeName": "Bronze Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2e7cf17d-12ba-41cd-8f9d-4d96c5f69d45/3",
+		"source": "StreamDatabase"
+	},
+	"diamond-chain": {
+		"badgeName": "Diamond Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/7498db8a-8085-4262-ac9c-b2d13591b75f/3",
+		"source": "StreamDatabase"
+	},
+	"gold-chain": {
+		"badgeName": "Gold Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b7974da7-9af4-4ff6-8029-a9ca95b8b037/3",
+		"source": "StreamDatabase"
+	},
+	"golden-iguana": {
+		"badgeName": "Golden Iguana",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/62c3816a-87d6-4ca0-bce0-fca6bcfa719f/3",
+		"source": "StreamDatabase"
+	},
+	"miami-chain": {
+		"badgeName": "Miami Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/015f3db0-1a3f-4e4a-970d-bea3adb3a331/3",
+		"source": "StreamDatabase"
+	},
+	"purple-chain": {
+		"badgeName": "Purple Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/07fdf1d1-f160-4415-821e-391a90852db6/3",
+		"source": "StreamDatabase"
+	},
+	"silver-chain": {
+		"badgeName": "Silver Chain",
+		"addedAt": "2026-11-13T18:06:43.452Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b8b5b601-d707-41c9-9fb6-9610280285e6/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-bones": {
+		"badgeName": "RuneScape Bones",
+		"addedAt": "2026-11-18T12:45:18.831Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/95507c79-f87e-4a0d-9940-92af830b3b36/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-gnome-plush": {
+		"badgeName": "RuneScape Gnome Plush",
+		"addedAt": "2026-11-18T12:47:45.474Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8b5bf6d2-3f89-4c24-a6c2-c5eda04ce1e6/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-quest-icon": {
+		"badgeName": "RuneScape Quest Icon",
+		"addedAt": "2026-11-18T12:47:45.474Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bf75cdff-7b3a-4ba6-a1d5-e00563b9877e/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-sant-hat": {
+		"badgeName": "RuneScape Sant Hat",
+		"addedAt": "2026-11-18T12:47:45.474Z",
+		"removedAt": "2026-11-23T16:48:41.492Z",
+		"image": "https://static-cdn.jtvnw.net/badges/v1/044b64a3-3319-4749-973e-abc5e0dfe323/3",
+		"source": "StreamDatabase"
+	},
+	"runescape-santa-hat": {
+		"badgeName": "RuneScape Santa Hat",
+		"addedAt": "2026-11-18T13:04:35.680Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2bee9264-647c-4bdc-921f-cb5e651b1c64/3",
+		"source": "StreamDatabase"
+	},
+	"giving": {
+		"badgeName": "Giving",
+		"addedAt": "2026-11-30T19:06:35.020Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9c93e189-9078-42a4-8b76-a36fb964faa2/3",
+		"source": "StreamDatabase"
+	},
+	"givinger": {
+		"badgeName": "Giving-er",
+		"addedAt": "2026-11-30T19:06:35.020Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c7be81e7-dea7-4bb1-ab75-1a12e3fd2c7e/3",
+		"source": "StreamDatabase"
+	},
+	"givingest": {
+		"badgeName": "Giving-est",
+		"addedAt": "2026-11-30T19:06:35.020Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2707c6a5-51a4-4a9d-a726-8f53c964e76a/3",
+		"source": "StreamDatabase"
+	},
+	"fallout-76-world-pets": {
+		"badgeName": "Fallout 76: World Pets",
+		"addedAt": "2026-11-30T20:26:16.703Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/966e7cee-132a-408b-be36-6f3a28098177/3",
+		"source": "StreamDatabase"
+	},
+	"support-a-streamer-2027": {
+		"badgeName": "Support a Streamer 2027",
+		"addedAt": "2026-11-30T22:59:49.788Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/c36a1cee-b233-4e3a-8850-de5c5b87fd6b/3",
+		"source": "StreamDatabase"
+	},
+	"two-point-dino": {
+		"badgeName": "Two Point Dino",
+		"addedAt": "2026-12-01T10:20:42.996Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b950d645-267a-4517-9be6-f2249a4bd0f9/3",
+		"source": "StreamDatabase"
+	},
+	"two-point-pet-rock": {
+		"badgeName": "Two Point Pet Rock",
+		"addedAt": "2026-12-01T10:20:42.996Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dde17460-284c-43f8-b694-1766dfe3e1bb/3",
+		"source": "StreamDatabase"
+	},
+	"witcher-holidays-ciri": {
+		"badgeName": "Witcher Holidays Ciri",
+		"addedAt": "2026-12-01T11:10:34.717Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6384f1b7-ba6d-4caf-8b00-330182524219/3",
+		"source": "StreamDatabase"
+	},
+	"witcher-holidays-geralt": {
+		"badgeName": "Witcher Holidays Geralt",
+		"addedAt": "2026-12-01T11:10:34.717Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/36680bf1-6216-4261-ae66-9b4d1d2a0d4d/3",
+		"source": "StreamDatabase"
+	},
+	"dragonwilds-prayer-icon": {
+		"badgeName": "Dragonwilds Prayer Icon",
+		"addedAt": "2026-12-01T11:31:27.356Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ab888886-d15d-47d5-925a-69255dbc9fb4/3",
+		"source": "StreamDatabase"
+	},
+	"rustmas-2026": {
+		"badgeName": "Rustmas 2026",
+		"addedAt": "2026-12-01T12:11:31.636Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5901a8f4-a868-42db-89ab-4cfde32099c0/3",
+		"source": "StreamDatabase"
+	},
+	"festive-gift": {
+		"badgeName": "Festive Gift",
+		"addedAt": "2026-12-01T12:40:57.523Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5b63e522-4e0b-4051-bf00-fdeaa7681d0c/3",
+		"source": "StreamDatabase"
+	},
+	"festive-skull": {
+		"badgeName": "Festive Skull",
+		"addedAt": "2026-12-01T12:40:57.523Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/65dd8be5-ce43-4edb-b51e-6b2e4894746b/3",
+		"source": "StreamDatabase"
+	},
+	"extractionin": {
+		"badgeName": "Extraction_in",
+		"addedAt": "2026-12-01T15:20:39.962Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bb2454a9-57b8-42e5-8fa1-d5f34d13438b/3",
+		"source": "StreamDatabase"
+	},
+	"clixmas": {
+		"badgeName": "Clixmas",
+		"addedAt": "2026-12-01T16:54:21.461Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0ae5be58-e857-48be-bcba-79237374eee1/3",
+		"source": "StreamDatabase"
+	},
+	"santa-clix": {
+		"badgeName": "Santa Clix",
+		"addedAt": "2026-12-01T16:54:21.461Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/094fe97c-a0ae-4028-b172-4a843c02794b/3",
+		"source": "StreamDatabase"
+	},
+	"apex-sigil": {
+		"badgeName": "Apex Sigil",
+		"addedAt": "2026-12-01T18:23:00.713Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/990f5027-ad94-473b-88d9-7c9dd74b8edd/3",
+		"source": "StreamDatabase"
+	},
+	"predator-icon": {
+		"badgeName": "Predator Icon",
+		"addedAt": "2026-12-01T18:23:00.713Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e9ef330a-86fc-40fc-b171-a0773acb8f6c/3",
+		"source": "StreamDatabase"
+	},
+	"gold-recap": {
+		"badgeName": "Gold Recap",
+		"addedAt": "2026-12-01T20:38:31.412Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0256bae9-c609-46e6-ae1e-3ff95e98b63d/3",
+		"source": "StreamDatabase"
+	},
+	"purple-recap": {
+		"badgeName": "Purple Recap",
+		"addedAt": "2026-12-01T20:42:45.021Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dd99dfc1-45c1-4c38-a327-8e2986476b44/3",
+		"source": "StreamDatabase"
+	},
+	"silver-recap": {
+		"badgeName": "Silver Recap",
+		"addedAt": "2026-12-01T20:42:45.021Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1e7369dc-890d-4ca2-9462-5124c81ff1b3/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker": {
+		"badgeName": "Piñata Breaker 1",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d0ab8d1d-d0b1-409c-b937-7bab3a9ee35f/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker~5": {
+		"badgeName": "Piñata Breaker 5",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/2118f31e-dc67-46f0-bcc9-4eaae527f4ce/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker~10": {
+		"badgeName": "Piñata Breaker 10",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b063b0cc-a6b2-4530-8093-009e25fb2b34/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker~25": {
+		"badgeName": "Piñata Breaker 25",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/1dbea118-6d33-4d03-8162-b09bbe3e1934/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker~50": {
+		"badgeName": "Piñata Breaker 50",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/148c24bd-17f1-4b9b-945a-24e2057d10b4/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-breaker~100": {
+		"badgeName": "Piñata Breaker 100",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/bcf18642-0e0e-4dd9-bb54-9facebf49cf8/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp": {
+		"badgeName": "Piñata MVP 1",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8d86e708-cf99-4141-9d1f-46e68ab0504a/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp~5": {
+		"badgeName": "Piñata MVP 5",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e957174e-42f8-423e-ae49-576073174545/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp~10": {
+		"badgeName": "Piñata MVP 10",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/75a98ced-97b4-48b7-81f2-c6a2589ae7af/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp~25": {
+		"badgeName": "Piñata MVP 25",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b14b6ce3-0720-4dca-b5c6-0e377fde454f/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp~50": {
+		"badgeName": "Piñata MVP 50",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b66c3603-1373-4200-824c-3b7548aa288e/3",
+		"source": "StreamDatabase"
+	},
+	"pinata-mvp~100": {
+		"badgeName": "Piñata MVP 100",
+		"addedAt": "2026-12-01T23:09:12.542Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9f84e739-27b2-4d76-8e9d-d83647281b20/3",
+		"source": "StreamDatabase"
+	},
+	"empoleon": {
+		"badgeName": "Empoleon",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/fd111d6c-715a-4b52-8d83-28a438a7d3d1/3",
+		"source": "StreamDatabase"
+	},
+	"golduck": {
+		"badgeName": "Golduck",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/31e58b42-5431-4244-bc64-a0b0669576d3/3",
+		"source": "StreamDatabase"
+	},
+	"munchlax": {
+		"badgeName": "Munchlax",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4163706b-00b8-44ac-8421-e398a5f66f2a/3",
+		"source": "StreamDatabase"
+	},
+	"piplup": {
+		"badgeName": "Piplup",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/6e915083-f23b-4cd3-ab99-516e47b7229a/3",
+		"source": "StreamDatabase"
+	},
+	"prinplup": {
+		"badgeName": "Prinplup",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/0624b98c-a99c-41fa-8335-0d91e73ad104/3",
+		"source": "StreamDatabase"
+	},
+	"psyduck": {
+		"badgeName": "Psyduck",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/062343f5-b042-4347-b4e0-c488050eeecd/3",
+		"source": "StreamDatabase"
+	},
+	"slowbro": {
+		"badgeName": "Slowbro",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8fbead8b-3535-47b3-a938-8e49eb738a12/3",
+		"source": "StreamDatabase"
+	},
+	"slowpoke": {
+		"badgeName": "Slowpoke",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/5290dd39-b20b-466f-8bbf-3c5bf5f9e362/3",
+		"source": "StreamDatabase"
+	},
+	"snorlax": {
+		"badgeName": "Snorlax",
+		"addedAt": "2026-12-02T00:19:48.966Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/482e3561-7121-4392-be67-c49d496ae670/3",
+		"source": "StreamDatabase"
+	},
+	"st-trina": {
+		"badgeName": "St Trina",
+		"addedAt": "2026-12-02T00:29:05.783Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b7fd4adc-12f3-4813-b65d-fb5c22f820a9/3",
+		"source": "StreamDatabase"
+	},
+	"ace-combat-8-tasha": {
+		"badgeName": "ACE COMBAT 8 Tasha",
+		"addedAt": "2026-12-02T01:09:18.473Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8f276a6e-7c1a-4563-bab5-9adfdc70d13a/3",
+		"source": "StreamDatabase"
+	},
+	"jeff-pool": {
+		"badgeName": "Jeff-Pool",
+		"addedAt": "2026-12-02T11:50:09.345Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/116f319d-a955-464e-bf5f-583c355c0277/3",
+		"source": "StreamDatabase"
+	},
+	"fast53": {
+		"badgeName": "Fast53",
+		"addedAt": "2026-12-02T23:50:27.166Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4a6680d9-aa36-4b90-ae9a-55a696bc4499/3",
+		"source": "StreamDatabase"
+	},
+	"chijiko": {
+		"badgeName": "Chijiko",
+		"addedAt": "2026-12-03T02:10:22.570Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/ec4cdf6c-b33a-4add-b3a5-3300793ea43f/3",
+		"source": "StreamDatabase"
+	},
+	"aion-2": {
+		"badgeName": "Aion 2",
+		"addedAt": "2026-12-03T02:30:27.092Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e7e38c47-21b8-4d2f-ab02-43ca47fa43c8/3",
+		"source": "StreamDatabase"
+	},
+	"mega-man": {
+		"badgeName": "Mega Man",
+		"addedAt": "2026-12-03T05:20:57.152Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/a26e8324-4b69-47ae-9624-71c6e8d639ee/3",
+		"source": "StreamDatabase"
+	},
+	"merlies": {
+		"badgeName": "Merlies",
+		"addedAt": "2026-12-03T16:06:44.912Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/73fdb5b6-59dc-41ff-8557-8f09144415b2/3",
+		"source": "StreamDatabase"
+	},
+	"brysko": {
+		"badgeName": "Brysko",
+		"addedAt": "2026-12-04T20:16:00.714Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/9d82910c-9391-42b5-b60b-de4f243e1c48/3",
+		"source": "StreamDatabase"
+	},
+	"dnd-mimic": {
+		"badgeName": "D&D Mimic",
+		"addedAt": "2026-12-04T20:16:00.714Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/f98071e7-39cd-40d0-9379-38af48edcb3b/3",
+		"source": "StreamDatabase"
+	},
+	"dnd-red-dragon": {
+		"badgeName": "D&D Red Dragon",
+		"addedAt": "2026-12-04T20:16:00.714Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/8efc70c8-63d7-440a-924a-a0dd8324a0e0/3",
+		"source": "StreamDatabase"
+	},
+	"xenoflora": {
+		"badgeName": "Xenoflora",
+		"addedAt": "2026-12-04T20:16:00.714Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/e3e12ac0-d534-4f72-ac3c-b97bf10e075e/3",
+		"source": "StreamDatabase"
+	},
+	"2026-gtws-finals---skyline": {
+		"badgeName": "2026 GTWS Finals - Skyline",
+		"addedAt": "2026-12-05T00:06:37.878Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/efa59ca8-6a1e-4172-b86e-195c421d6707/3",
+		"source": "StreamDatabase"
+	},
+	"arc-duck": {
+		"badgeName": "ARC Duck",
+		"addedAt": "2026-12-07T15:06:33.102Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/b8bfa57c-71ca-42d8-bad9-67f43285fb93/3",
+		"source": "StreamDatabase"
+	},
+	"arc-logo": {
+		"badgeName": "ARC Logo",
+		"addedAt": "2026-12-07T15:06:33.102Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/27ebe6aa-19bd-4d53-bf1e-3e3f12d50f3e/3",
+		"source": "StreamDatabase"
+	},
+	"the-cube": {
+		"badgeName": "The CUBE",
+		"addedAt": "2026-12-07T18:00:47.219Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/3e58ff41-b1e5-4019-b87d-10ddf220b9b1/3",
+		"source": "StreamDatabase"
+	},
+	"ultra-gifter-2026": {
+		"badgeName": "Ultra Gifter 2026",
+		"addedAt": "2026-12-10T19:08:47.514Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/dab312e2-783a-4683-831b-59eb15cfe491/3",
+		"source": "StreamDatabase"
+	},
+	"epic-gifter-2026": {
+		"badgeName": "Epic Gifter 2026",
+		"addedAt": "2026-12-10T19:16:12.698Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/de5627e4-3d89-4b46-99c0-3109374027be/3",
+		"source": "StreamDatabase"
+	},
+	"ultimate-gifter-2026": {
+		"badgeName": "Ultimate Gifter 2026",
+		"addedAt": "2026-12-10T19:16:12.698Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/d56e765a-9c0c-47ef-a8aa-fc375fbc1da0/3",
+		"source": "StreamDatabase"
+	},
+	"proto-man": {
+		"badgeName": "Proto Man",
+		"addedAt": "2026-12-16T07:23:46.717Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/411a3fc2-565c-47ca-bfd1-a14850e3d737/3",
+		"source": "StreamDatabase"
+	},
+	"marvel-rivals-frogjolnir": {
+		"badgeName": "Marvel Rivals Frogjolnir",
+		"addedAt": "2026-12-17T01:34:28.379Z",
+		"removedAt": null,
+		"image": "https://static-cdn.jtvnw.net/badges/v1/4a958ac7-bf67-4c5a-8353-af82a03a5e70/3",
+		"source": "StreamDatabase"
+	}
+}

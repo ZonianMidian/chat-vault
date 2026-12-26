@@ -107,7 +107,9 @@ Optional hooks add metadata from outside sources:
 
 | Hook                                       | Adds                                                                                    |
 | ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `dates.local`                              | Bundled `{ id: { addedAt, removedAt } }` dates for emotes or badges                     |
+| `dates.local`                              | Bundled records of emotes and badges, see [Global records](#global-records)             |
+| `dates.track`                              | Kinds (`emotes`, `badges`) whose records are kept up to date with the global list       |
+| `dates.emoteAdded(id)`                     | When a new global emote was uploaded                                                    |
 | `dates.globalEmotes`, `dates.globalBadges` | Remote dates for global lists. `dates.globalSet` names the set that gets them           |
 | `usage.channel(channelId)`                 | Chat usage counts on channel tabs and sets; `potatChannelUsage(code)` covers PotatBotat |
 | `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                       |
@@ -134,6 +136,14 @@ Return `Channels` with the number of available entries in `total` and one page i
 
 If the global emotes belong to sets that `set(id)` can open, give each one its `setId` in `globalEmotes()`. The emote page then links to its set, and the page of that set is marked as global. Leave it out when the provider has no such set, like BetterTTV or YouTube.
 
+## Global records
+
+`dates.local` holds what is known about a provider's global `emotes` and `badges`, bundled as `data/global-emote-dates.json` and `data/global-badge-dates.json`. Emotes are keyed by ID and badges by `<id>`, or `<id>~<version>` for any version but `1`. Each entry is a `GlobalRecord` from [types.ts](../src/lib/server/providers/types.ts): `addedAt` is the oldest known date, `removedAt` the latest one, and `removed: true` marks a removal without a known date. Numeric IDs go in ascending order, except the ones much older than the IDs below them, which go by date. The rest follow by `addedAt`, with the undated ones first. The default order of the global lists follows it.
+
+List a kind in `dates.track` when its file has every current item, or all the missing ones count as new. [records.ts](../src/lib/server/metadata/records.ts) then compares the global list with the records on every background refresh. New and restored items count at once; removals, new names and new badge images must last two hours, and a list that lost more than a quarter of its items is ignored. The changes show up on the site right away, and with `git.publishEmotes` or `git.publishBadges` they are also committed to the file. The date of a new item comes from `dates.emoteAdded`, then `dates.globalEmotes` or `dates.globalBadges`, then the time it was first seen.
+
+`/emote/global` and `/badge/global` list removed items under their status filter, so they need an image. Emotes get it from `emoteImage` in the metadata, badges from `image` in the record. When the original file is gone, set `image` to a copy, or to `null` to leave the item out of the list. If no endpoint lists the badges, the records can be the list itself, as in Kick, and then every badge needs an `image`.
+
 ## Animation
 
 `animated` on emotes, badges and paints drives the Animated row of the Info tab and the animated/static filter, which only appears when a list has both. Leave it `undefined` when unknown, never guess `false`.
@@ -158,7 +168,7 @@ Caching is automatic. The registry wraps every capability and hook above (except
 - A value past its TTL is refreshed from upstream. If upstream fails or takes longer than a few seconds, the last good value is served instead (it is kept for days) and the request keeps running to update it. While upstream stays down, stale values are served at once and it is retried in the background.
 - Throw on failure; never return placeholder data such as `[]` or `null` for an outage. Errors are never stored, so a throw is what lets the stale value be served.
 - Only data shared beyond one capability, such as an index built from responses or a list every page reads, gets its own `cached(...)` call, with a comment saying why.
-- `globalEmotes` and `globalBadges` are also kept warm in the background: a timer started by the `init` hook in [`hooks.server.ts`](../src/hooks.server.ts) refetches them every few minutes once they are older than `cache.globalsMaxAge` (one hour by default), one at a time, skipping lists whose upstream is down. Global badges stay warm in the default locale and in any other locale a visitor has cached. See [`server/providers/refresh.ts`](../src/lib/server/providers/refresh.ts).
+- `globalEmotes`, `globalBadges` and `globalPaints` are also kept warm in the background: a timer started by the `init` hook in [`hooks.server.ts`](../src/hooks.server.ts) checks them every minute and refetches the ones older than `cache.globalsMaxAge` (five minutes by default), one at a time, skipping lists whose upstream is down. A list that takes many requests to build, like Kick's badges, should spread them over several refreshes. Global badges stay warm in the default locale and in any other locale a visitor has cached. See [`server/providers/refresh.ts`](../src/lib/server/providers/refresh.ts).
 - Usage hooks answer within a deadline of under two seconds. A page whose counts miss it renders without them and streams them once they arrive; the JSON API leaves them out until they are cached.
 
 ## Test

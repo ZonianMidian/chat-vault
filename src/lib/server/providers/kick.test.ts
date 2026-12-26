@@ -1,6 +1,6 @@
 import type { Badges } from '#lib/types/common.ts';
 
-import { publishKickBadges, commitMessage } from '#lib/providers/kick/publishBadges.server.ts';
+import { badgeCommitMessage, publishKickBadges } from '#lib/providers/kick/publishBadges.server.ts';
 import { getKickGlobalBadges, getKickBadge } from '#lib/providers/kick/badges.server.ts';
 import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -52,6 +52,8 @@ describe('Kick global badges', () => {
 
 		expect(find(badges, 'Flyby')?.image).toMatch(/\/Flyby_[\w-]+\.png\?width=144$/);
 		expect(find(badges, 'level', '78')).toBeDefined();
+		expect(find(badges, 'level')).toBeDefined();
+		expect(find(badges, 'global_admin')).toBeUndefined();
 		expect(find(badges, 'moderator')?.image).toBe('/images/badge/kick/moderator.svg');
 	});
 
@@ -115,7 +117,8 @@ describe('Kick global badges', () => {
 		expect(find(badges, 'Listed_one')).toBeDefined();
 		expect(find(badges, 'moderator')?.image).toBe('/images/badge/kick/moderator.svg');
 		expect(find(badges, 'Flyby')?.image).not.toContain(uuid);
-		for (const id of ['Foreign', '../channel', '__proto__', 'kicks_gifter', 'Gone'])
+		expect(find(badges, 'kicks_gifter')?.image).not.toContain('gifter.png');
+		for (const id of ['Foreign', '../channel', '__proto__', 'Gone'])
 			expect(find(badges, id)).toBeUndefined();
 
 		const requests = fetch.mock.calls.length;
@@ -133,21 +136,24 @@ describe('Kick global badges', () => {
 
 describe('publishKickBadges', () => {
 	it('names the badges in the title while they fit', () => {
-		expect(commitMessage(['SunsetK'])).toBe('feat(badges): add new Kick badge Sunset K');
-		expect(commitMessage(['Ghost', 'level~79'])).toBe(
+		expect(badgeCommitMessage(['SunsetK'])).toBe('feat(badges): add new Kick badge Sunset K');
+		expect(badgeCommitMessage(['Ghost', 'level~79'])).toBe(
 			'feat(badges): add new Kick badges Ghost and Level 79'
 		);
-		expect(commitMessage(['level~79', 'level~80', 'level~81', 'level~82', 'level~83'])).toBe(
+		expect(
+			badgeCommitMessage(['level~79', 'level~80', 'level~81', 'level~82', 'level~83'])
+		).toBe(
 			'feat(badges): add 5 new Kick badges\n\n- Level 79\n- Level 80\n- Level 81\n- Level 82\n- Level 83'
 		);
 	});
 
-	it('pushes only the two files and leaves the checkout alone', async () => {
+	it('pushes only the records and leaves the checkout alone', async () => {
 		const root = mkdtempSync(join(tmpdir(), 'kick-badges-'));
 		const work = join(root, 'work');
 		const git = (cwd: string, ...args: string[]) =>
 			execFileSync('git', args, { cwd, encoding: 'utf8', stdio: 'pipe' }).trim();
 		const data = 'src/lib/providers/kick/data';
+		const file = `${data}/global-badge-dates.json`;
 
 		try {
 			git(root, 'init', '--quiet', '--bare', '--initial-branch=main', 'origin.git');
@@ -161,8 +167,7 @@ describe('publishKickBadges', () => {
 				git(work, 'config', key, value);
 
 			mkdirSync(join(work, data), { recursive: true });
-			for (const file of ['badges.json', 'badge-dates.json'])
-				writeFileSync(join(work, data, file), readFileSync(join(data, file)));
+			writeFileSync(join(work, file), readFileSync(file));
 			writeFileSync(join(work, 'notes.txt'), 'one');
 			git(work, 'checkout', '--quiet', '-B', 'main');
 			git(work, 'add', '.');
@@ -190,13 +195,14 @@ describe('publishKickBadges', () => {
 			expect(git(origin, 'log', '--format=%s', 'main')).toBe(
 				'feat(badges): add new Kick badge New Badge\nfirst'
 			);
-			expect(git(origin, 'show', '--numstat', '--format=', 'main').split('\n')).toEqual([
-				`6\t0\t${data}/badge-dates.json`,
-				`1\t0\t${data}/badges.json`
-			]);
-			expect(JSON.parse(git(origin, 'show', `main:${data}/badges.json`)).NewBadge).toBe(
-				'NewBadge_1.png'
-			);
+			expect(git(origin, 'show', '--numstat', '--format=', 'main')).toBe(`7\t0\t${file}`);
+			expect(JSON.parse(git(origin, 'show', `main:${file}`)).NewBadge).toEqual({
+				badgeName: null,
+				addedAt: '2026-12-23T10:00:00.000Z',
+				removedAt: null,
+				image: `${cdn}/NewBadge_1.png`,
+				source: 'Kick'
+			});
 
 			expect(await publishKickBadges(found, work)).toBeNull();
 			expect(git(origin, 'rev-list', '--count', 'main')).toBe('2');

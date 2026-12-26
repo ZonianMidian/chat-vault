@@ -1,40 +1,27 @@
+import type { RecordKind, DateIndex } from '../providers/types';
 import type { Badges, Emotes } from '#lib/types/common.ts';
-import type { DateIndex } from '../providers/types';
 
 import { baseEmoteId, getProvider } from '#lib/providers/index.ts';
 import { DeadlineError, withDeadline } from '../cache';
 import { toIsoDate } from '#lib/utils/index.ts';
+import { badgeRecordId } from './records';
 import { providers } from '../providers';
 import { log } from '../logger';
 
 /** ms a page waits for remote dates; the request keeps running and fills the cache */
 const DATES_DEADLINE = 1500;
 
-export interface DateRange {
-	createdAt: Date | null;
-	deletedAt: Date | null;
-}
-
 /** Dates from a provider's `dates.globalEmotes` or `dates.globalBadges`, by provider */
 export type RemoteDates = Record<string, DateIndex | null>;
 
-interface LocalEntry {
-	added: null | string;
-	removed: null | string;
-}
-
-type Kind = 'emotes' | 'badges';
-
-function indexLocal(): Record<Kind, Map<string, LocalEntry>> {
-	const index = { emotes: new Map<string, LocalEntry>(), badges: new Map<string, LocalEntry>() };
+function indexLocal(): Record<RecordKind, Map<string, string>> {
+	const index = { emotes: new Map<string, string>(), badges: new Map<string, string>() };
 
 	for (const { id, dates } of providers) {
 		for (const kind of ['emotes', 'badges'] as const) {
 			for (const [itemId, entry] of Object.entries(dates?.local?.[kind] ?? {})) {
-				index[kind].set(`${id}:${itemId}`, {
-					added: toIsoDate(entry?.addedAt),
-					removed: toIsoDate(entry?.removedAt)
-				});
+				const added = toIsoDate(entry?.addedAt);
+				if (added) index[kind].set(`${id}:${itemId}`, added);
 			}
 		}
 	}
@@ -43,17 +30,6 @@ function indexLocal(): Record<Kind, Map<string, LocalEntry>> {
 }
 
 const local = indexLocal();
-
-const toRange = (entry: LocalEntry | undefined): DateRange => ({
-	createdAt: entry?.added ? new Date(entry.added) : null,
-	deletedAt: entry?.removed ? new Date(entry.removed) : null
-});
-
-export const localEmoteDates = (provider: string, id: string): DateRange =>
-	toRange(local.emotes.get(`${provider}:${baseEmoteId(provider, id)}`));
-
-export const localBadgeDates = (provider: string, id: string): DateRange =>
-	toRange(local.badges.get(`${provider}:${id}`));
 
 const idDate = (provider: string, id: string): null | string =>
 	getProvider(provider)?.emoteDate?.(id) ?? null;
@@ -117,7 +93,7 @@ export const withEmoteDates = <T extends Emotes>(
 		const base = baseEmoteId(provider, id);
 		return (
 			idDate(provider, id) ??
-			local.emotes.get(`${provider}:${base}`)?.added ??
+			local.emotes.get(`${provider}:${base}`) ??
 			remote?.[provider]?.[base]
 		);
 	});
@@ -129,5 +105,6 @@ export const withBadgeDates = <T extends Badges>(
 	withDates(
 		list,
 		({ id, provider, version }) =>
-			local.badges.get(`${provider}:${id}`)?.added ?? remote?.[provider]?.[`${id}/${version}`]
+			local.badges.get(`${provider}:${badgeRecordId({ id, version })}`) ??
+			remote?.[provider]?.[`${id}/${version}`]
 	);

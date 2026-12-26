@@ -1,4 +1,4 @@
-import { serializeFilters, applyFilters, parseFilters } from './filters';
+import { availableDimensions, serializeFilters, applyFilters, parseFilters } from './filters';
 import { expect, it } from 'vitest';
 
 const emotes = [
@@ -26,4 +26,15 @@ it('reads and writes the filters in a stable order', () => {
 	expect(parseFilters(null)).toEqual([]);
 	expect(serializeFilters(['static', 'zero-width'])).toBe('zero-width.static');
 	expect(serializeFilters([])).toBe('');
+});
+
+it('hides removed items unless a status is chosen', () => {
+	const list = [{ name: 'here' }, { name: 'gone', deleted: true, animated: true }];
+
+	expect(names(applyFilters(list, []))).toEqual(['here']);
+	expect(names(applyFilters(list, ['animated']))).toEqual([]);
+	expect(names(applyFilters(list, ['removed']))).toEqual(['gone']);
+	expect(names(applyFilters(list, ['any']))).toEqual(['here', 'gone']);
+	expect(availableDimensions(list)).toContain('status');
+	expect(availableDimensions([list[0]])).not.toContain('status');
 });

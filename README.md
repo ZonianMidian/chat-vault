@@ -1,5 +1,4 @@
-![ChatVault](https://github.com/user-attachments/assets/7cb4314d-b845-4b59-89f1-43e6a9479e4e)
-Chat Vault by [Zonian](https://twitch.tv/ZonianMidian) [![Crowdin](https://badges.crowdin.net/chat-vault/localized.svg)](https://crowdin.com/project/chat-vault)
+<img src="static/favicon.svg" alt="Chat Vault Logo" width="20"> Chat Vault by [Zonian](https://zonian.dev) [![Crowdin](https://badges.crowdin.net/chat-vault/localized.svg)](https://crowdin.com/project/chat-vault)
 ============
 
 Explores channels and chat content, such as emotes, badges and emote sets, across Twitch, YouTube, Kick, BetterTTV, FrankerFaceZ and 7TV.
@@ -7,6 +6,7 @@ Explores channels and chat content, such as emotes, badges and emote sets, acros
 ## Features
 
 - Search emotes across 7TV, BetterTTV, FrankerFaceZ and Twitch, or paste an emote link to open it.
+- Add `?hl=<language>` to any page to open it in that language, e.g. `/?hl=es`. The visitor's own language does not change.
 - Open `/emote/<provider>/<id>` to see an emote's images, owner, variants, origin and the channels that use it.
 - Browse global emotes at `/emote/global` and global badges at `/badge/global`.
 - Search channels on Twitch, Kick and YouTube, or open `/channel/<platform>/<login>` to see a channel's profile and emotes from every provider.
@@ -66,7 +66,8 @@ Omitted keys, at any depth, use the values in [example_config.json](example_conf
 | `cache.globalsMaxAge`  | Seconds global emote and badge lists may age before a background refresh. `0` turns it off.     |
 | `http.timeout`         | Upstream request timeout in milliseconds.                                                       |
 | `http.userAgent`       | `User-Agent` sent to upstream APIs. Empty keeps the default one.                                |
-| `kick.publishBadges`   | Commits newly found Kick badges and pushes them.               |
+| `git.publishEmotes`    | Commits global emotes that are added, removed or renamed and pushes them.                       |
+| `git.publishBadges`    | The same for Twitch and Kick global badges.                                                     |
 | `youtube.apiKey`       | Optional YouTube Data API v3 key, used when the keyless API fails.                              |
 | `youtube.invidious`    | Optional Invidious instance (domain or address) used as another fallback.                       |
 | `youtube.cookie`       | Optional `Cookie` header of a signed-in youtube.com session, for data YouTube hides from bots.  |
@@ -118,9 +119,13 @@ Each provider is a folder in `src/lib/providers/<id>/`: `index.ts` holds client-
 
 Open `/api` for interactive Swagger documentation or download the OpenAPI document at `/api/openapi.yml`. No key is needed.
 
-- Each IPv4 address or IPv6 /64 can make 120 JSON requests per minute. Searches, channel lists and translations have their own extra budgets. A `429` response includes `Retry-After`.
+- Each IPv4 address or IPv6 /64 can make 120 JSON requests per minute. Past that, the API answers `429` with `Retry-After`.
+- Emote and channel searches count towards that limit and share another of 60 per minute. So do channel details and the lists of channels or users of an emote, badge or paint, with their own 60.
+- Preview images and Discord layouts (`/og/...`) have a separate limit of 120 per minute, without `Retry-After`.
 - Public responses include `Cache-Control` and an `ETag`; send it back in `If-None-Match` to get `304 Not Modified`.
-- Errors look like `{"error":{"status":404,"message":"Resource not found"}}`.
+- API errors look like `{"error":{"status":404,"message":"Resource not found"}}`.
+
+These are the default limits. Change them with the `limits.*` keys of the [configuration](#configuration).
 
 ## Contributing
 

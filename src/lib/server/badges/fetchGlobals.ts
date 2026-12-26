@@ -3,6 +3,7 @@ import type { Badges } from '#lib/types/common.ts';
 import type { Translator } from '../i18n';
 
 import { type LateUsage, badgeUsage, withUses, badgeKey } from '../metadata/usage';
+import { badgeRecordId, inRecordOrder, removedBadges } from '../metadata/records';
 import { withImageMotion } from '#lib/server/metadata/files.ts';
 import { withBadgeDates, globalDates } from '../metadata/dates';
 import { translateDurations } from '#lib/utils/duration.ts';
@@ -42,6 +43,23 @@ export function fetchAllGlobalBadges(
 			);
 		});
 	});
+}
+
+/** The global badges and the ones each provider has removed, in the order of the records */
+export async function fetchGlobalBadgeArchive(
+	...args: Parameters<typeof fetchAllGlobalBadges>
+): Promise<Badges[]> {
+	const badges = await fetchAllGlobalBadges(...args);
+	const providers = [...new Set(badges.map(({ provider }) => provider))];
+	const archives = await Promise.all(
+		providers.map(async (provider) => {
+			const live = badges.filter((badge) => badge.provider === provider);
+			const all = [...live, ...(await removedBadges(provider, live))];
+			return inRecordOrder('badges', provider, all, badgeRecordId);
+		})
+	);
+
+	return archives.flat();
 }
 
 const translated = (badges: Badges[], locale: string) =>

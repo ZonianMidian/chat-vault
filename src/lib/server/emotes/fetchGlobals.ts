@@ -1,5 +1,6 @@
 import type { Emotes } from '#lib/types/common.ts';
 
+import { inRecordOrder, removedEmotes } from '../metadata/records';
 import { withImageMotion } from '#lib/server/metadata/files.ts';
 import { withEmoteDates, globalDates } from '../metadata/dates';
 import { withoutChannelCount } from '../metadata/usage';
@@ -25,6 +26,15 @@ export async function fetchGlobalEmotes(provider: string): Promise<Emotes[]> {
 
 export function fetchAllGlobalEmotes(): Promise<Emotes[]> {
 	return collectGlobals('Global Emotes', ({ id }) => fetchGlobalEmotes(id));
+}
+
+/** The global emotes and the ones each provider has removed, in the order of the records */
+export function fetchGlobalEmoteArchive(): Promise<Emotes[]> {
+	return collectGlobals('Global Emotes', async ({ id }) => {
+		const emotes = await fetchGlobalEmotes(id);
+		const all = [...emotes, ...(await removedEmotes(id, emotes))];
+		return inRecordOrder('emotes', id, all, (emote) => emote.id);
+	});
 }
 
 export async function findGlobalEmote(emoteId: string, provider: string): Promise<Emotes | null> {

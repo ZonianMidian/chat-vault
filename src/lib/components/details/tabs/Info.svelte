@@ -58,7 +58,7 @@
 	const listed = $derived(emote ?? badge);
 	const artists = $derived(emote?.artist ? [emote.artist] : (cosmetic?.artists ?? []));
 
-	const isDeleted = $derived(!!emote?.deleted || !!deletedAt);
+	const isDeleted = $derived(!!listed?.deleted || !!deletedAt);
 
 	const value = 'text-ink-sky';
 	const linkValue = 'text-ink-sky link hover:decoration-2';
@@ -85,6 +85,15 @@
 				</li>
 			{/each}
 		{:else}
+			{#if badge && isDeleted}
+				<MenuContent
+					icon={Shredder}
+					label="emote.info.status.label"
+					valueClass="text-ink-error"
+					content={$_('emote.info.status.deleted')}
+				/>
+			{/if}
+
 			{#if emote}
 				<MenuContent
 					icon={isDeleted ? Shredder : emote.public ? Eye : Lock}

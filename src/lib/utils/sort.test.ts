@@ -58,6 +58,28 @@ it('sorts by uses, with the ties by name and the unknown ones last in their orde
 	]);
 });
 
+it('sorts by date added, with the undated ones as the oldest by ID', () => {
+	const emotes = [
+		{ id: '86' },
+		{ id: '900', createdAt: '2015-01-01T00:00:00Z' },
+		{ id: '9' },
+		{ id: 'emotesv2_a', createdAt: '2024-01-01T00:00:00Z' },
+		{ id: 'emotesv2_b' },
+		{ id: '110', createdAt: '2012-01-01T00:00:00Z' },
+		{ id: '25' }
+	];
+	const ids = (mode: SortMode) =>
+		sortItems(emotes, mode, {
+			name: ({ id }) => id,
+			date: ({ createdAt }) => createdAt,
+			id: ({ id }) => id
+		}).map(({ id }) => id);
+
+	const oldest = ['9', '25', '86', 'emotesv2_b', '110', '900', 'emotesv2_a'];
+	expect(ids('date-asc')).toEqual(oldest);
+	expect(ids('date-desc')).toEqual(oldest.toReversed());
+});
+
 it('only offers the orders the data supports', () => {
 	const names = [{ title: 'a' }, { title: 'b' }];
 	expect(availableSortModes(names, { name: (item) => item.title })).toEqual([

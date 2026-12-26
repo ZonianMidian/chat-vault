@@ -1,6 +1,6 @@
 import type { Extras, Badge } from '#lib/types/common.ts';
 
-import { localBadgeDates } from '../metadata/dates';
+import { badgeRecordId, globalRecords, isRemoved } from '../metadata/records';
 import { getServerProvider } from '../providers';
 import { log } from '#lib/server/logger.ts';
 
@@ -23,17 +23,28 @@ async function buildExtras(badge: Badge): Promise<Extras> {
 	// Bare numeric IDs are channel sub badges, which no source dates
 	if (/^\d{1,5}$/.test(badgeId)) return result;
 
-	const local = localBadgeDates(provider, badge.id);
-	result.createdAt = local.createdAt;
-	result.deletedAt = local.deletedAt;
+	const lookup = getServerProvider(provider)?.extras?.badge?.(badge, badgeId);
+	const [records, info] = await Promise.all([
+		badge.global ? globalRecords('badges', provider) : null,
+		lookup?.catch((err: unknown) => {
+			log.error('Badge', `Could not get the history of ${provider}/${badgeId}`, err);
+			return null;
+		})
+	]);
 
-	const info = await getServerProvider(provider)?.extras?.badge?.(badge, badgeId);
+	const record = records?.[badgeRecordId({ id: badge.id, version })];
+	result.createdAt = record?.addedAt ? new Date(record.addedAt) : null;
+	result.deletedAt = record?.removedAt ? new Date(record.removedAt) : null;
+
 	if (info) {
-		result.createdAt = info.createdAt ?? result.createdAt;
+		result.createdAt ??= info.createdAt;
 		result.deletedAt ??= info.deletedAt;
 
 		if (info.origin) result.origin.push(info.origin);
 	}
+
+	// Other sources can still list the removal of a badge that came back
+	if (record && !isRemoved(record)) result.deletedAt = null;
 
 	return result;
 }

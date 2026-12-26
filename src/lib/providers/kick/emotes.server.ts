@@ -2,7 +2,7 @@ import type { EmoteContext } from '#lib/server/providers/context.ts';
 import type { Emotes, Emote, User } from '#lib/types/common.ts';
 import type { KickGlobals, KickEmotes } from './types';
 
-import { channelEmotes, emoteImage, getAvatar, kickOwner } from './shared.server';
+import { channelEmotes, uploadDate, emoteImage, getAvatar, kickOwner } from './shared.server';
 import { ProviderError, requestJson, exists } from '#lib/server/http.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { compareName } from '#lib/utils/index.ts';
@@ -55,6 +55,17 @@ export async function getKickEmote(emoteId: string, ctx: EmoteContext): Promise<
 	} else if (ctx.global) {
 		emote = ctx.global;
 		owner = kickOwner;
+	} else if (ctx.removed) {
+		emote = {
+			id,
+			name: ctx.removed.emoteName ?? '',
+			image: ctx.removed.image ?? emoteImage(id),
+			type: 'GLOBALS',
+			owner: null,
+			provider: 'kick',
+			...(ctx.removed.animated && { animated: true })
+		};
+		owner = kickOwner;
 	} else {
 		if (!/^\d+$/.test(id) || !(await exists(emoteImage(id)))) {
 			throw new ProviderError(source, 404);
@@ -77,7 +88,7 @@ export async function getKickEmote(emoteId: string, ctx: EmoteContext): Promise<
 		tags: [],
 		artist: null,
 		owner,
-		images: [emoteImage(id), emoteImage(id), emoteImage(id)],
+		images: [emote.image, emote.image, emote.image],
 		source: owner ? `https://kick.com/${owner.username}${subOnly ? '/subscribe' : ''}` : null,
 		createdAt: null,
 		approved: true,
@@ -92,6 +103,9 @@ export async function getKickEmote(emoteId: string, ctx: EmoteContext): Promise<
 		}
 	};
 }
+
+export const emoteUploadDate = async (id: string): Promise<string | null> =>
+	(await uploadDate(emoteImage(id))) ?? null;
 
 export async function getKickGlobalEmotes(): Promise<Emotes[]> {
 	const source = '[Kick] Global Emotes';

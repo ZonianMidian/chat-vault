@@ -5,15 +5,16 @@ import type {
 	KickUserProfile,
 	KickChatBadge
 } from './types';
+import type { GlobalRecord } from '#lib/server/providers/types.ts';
 
-import { ProviderError, requestJson, requestOk, request } from '#lib/server/http.ts';
+import { ProviderError, requestJson, requestOk } from '#lib/server/http.ts';
 import { policies, cached, peek } from '#lib/server/cache.ts';
 import { publishKickBadges } from './publishBadges.server';
+import BadgeRecords from './data/global-badge-dates.json';
 import { createQueue } from '#lib/server/queue.ts';
 import { config } from '#lib/server/config.ts';
-import { BADGE_CDN } from './shared.server';
+import { uploadDate } from './shared.server';
 import { log } from '#lib/server/logger.ts';
-import Catalogue from './data/badges.json';
 
 export interface KickBadgeFile {
 	image: string;
@@ -29,35 +30,40 @@ const SITE = 'https://kick.com/api/v2';
 const COMBINED_CHAT = 'https://combinedchat.com/kick-badges';
 const SOURCE = '[Kick] Global Badges';
 const CACHE_KEY = 'source:kick:badges';
+const LISTED_KEY = `${CACHE_KEY}:listed`;
 
 /** As often as the other global lists refresh */
 const policy = { ...policies.static, ttl: config.cache.globalsMaxAge || 60 * 60 };
+const listedPolicy = { ...policies.static, ttl: 60 * 60 };
 
 /**
  * Channels picked at random from the most watched, so later samples reach others. Kick starts
  * refusing chat histories after about 70 in a burst
  */
 const POOL = 100;
-const CHATS = 30;
-const DROP_CHATS = 12;
-const PROFILES = 15;
+const CHATS = 8;
+const DROP_CHATS = 4;
+const PROFILES = 4;
 const CONCURRENCY = 5;
 const TIMEOUT = 5000;
 
 const catalogue: Record<string, KickBadgeFile> = Object.fromEntries(
-	Object.entries(Catalogue).map(([key, file]) => [
-		key,
-		{ image: URL.parse(file, BADGE_CDN)!.href, animated: false }
-	])
+	Object.entries(BadgeRecords as Record<string, GlobalRecord>).flatMap(([key, record]) =>
+		record.image && !record.removedAt && !record.removed
+			? [[key, { image: record.image, animated: false }]]
+			: []
+	)
 );
 
-/** `<name>` or `level~<level>`, `null` for channel badges and anything unexpected */
+const levelKey = (level: number): string => (level === 1 ? 'level' : `level~${level}`);
+
+/** ID of the badge in the records, `null` for channel badges and anything unexpected */
 function badgeKey({ name, badge_type, metadata }: KickChatBadge): string | null {
 	if (badge_type !== 'global' || !/^[a-z\d][\w-]*$/i.test(name ?? '')) return null;
 	if (name !== 'level') return name;
 
 	const level = metadata?.level;
-	return Number.isInteger(level) ? `level~${level}` : null;
+	return Number.isInteger(level) ? levelKey(level!) : null;
 }
 
 function badgeImage(value: string): string | null {
@@ -175,26 +181,22 @@ async function listedBadges(): Promise<Found> {
 	const files =
 		/https:\/\/ext\.cdn\.kick\.com\/chat\/badges\/([a-z\d][\w-]*)_[\da-f-]{36}\.\w+/gi;
 	for (const [image, name] of (await res.text()).matchAll(files))
-		found.set(/^\d+$/.test(name) ? `level~${name}` : name, image);
+		found.set(/^\d+$/.test(name) ? levelKey(Number(name)) : name, image);
 
 	if (!found.size) throw new ProviderError(SOURCE, 502);
 	return found;
-}
-
-/** `null` when the file can't be reached, so the next refresh tries it again */
-async function readFile(image: string): Promise<{ uploadedAt: string | null } | null> {
-	const res = await request(image, { method: 'HEAD', timeout: TIMEOUT }).catch(() => null);
-	if (!res?.ok) return null;
-
-	const modified = Date.parse(res.headers.get('last-modified') ?? '');
-	return { uploadedAt: Number.isNaN(modified) ? null : new Date(modified).toISOString() };
 }
 
 /** Adds to what earlier refreshes found: a badge nobody wears right now still exists */
 async function discover(): Promise<Record<string, KickBadgeFile>> {
 	const badges = { ...(await peek<Record<string, KickBadgeFile>>(CACHE_KEY)) };
 
-	const results = await Promise.allSettled([listedBadges(), profileBadges(), chatBadges()]);
+	const listing = cached(LISTED_KEY, listedPolicy, async () => [...(await listedBadges())]);
+	const results = await Promise.allSettled([
+		listing.then((entries): Found => new Map(entries)),
+		profileBadges(),
+		chatBadges()
+	]);
 	const [listed, ...official] = results.map((result) => {
 		if (result.status === 'fulfilled') return result.value;
 		log.debug('Badge', 'A source of Kick badges failed', result.reason);
@@ -209,19 +211,23 @@ async function discover(): Promise<Record<string, KickBadgeFile>> {
 
 	await Promise.all(
 		[...found].map(async ([key, image]) => {
+			// Role badges are part of Kick's site, so the repository has a copy of them
+			if (catalogue[key]?.image.startsWith('/')) return;
 			if (catalogue[key]?.image === image) {
 				delete badges[key];
 				return;
 			}
 			if (badges[key]?.image === image) return;
 
-			const file = await readFile(image);
-			if (file) badges[key] = { image, createdAt: catalogue[key] ? null : file.uploadedAt };
+			const uploadedAt = await uploadDate(image);
+			// Unreachable files are tried again on the next refresh
+			if (uploadedAt !== undefined)
+				badges[key] = { image, createdAt: catalogue[key] ? null : uploadedAt };
 		})
 	);
 
 	const fresh = Object.entries(badges).filter(([key]) => !(key in catalogue));
-	if (config.kick.publishBadges && fresh.length) {
+	if (config.git.publishBadges && fresh.length) {
 		publishKickBadges(Object.fromEntries(fresh)).then(
 			(title) => title && log.info('Badge', `Published "${title}"`),
 			(err: unknown) => log.warn('Badge', 'Could not publish the new Kick badges', err)
