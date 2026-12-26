@@ -47,7 +47,9 @@
 		"logos": "Provider logos",
 		"logos_hint": "Show the provider logo on each emote in mixed lists.",
 		"blur": "Blur unapproved",
-		"blur_hint": "Blur emotes the provider has not approved yet until you hover them."
+		"blur_hint": "Blur emotes the provider has not approved yet until you hover them.",
+		"readable_colors": "Readable colors",
+		"readable_colors_hint": "Adjusts username colors that are hard to read."
 	},
 	"seo": {
 		"emotes": {

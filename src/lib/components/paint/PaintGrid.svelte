@@ -6,6 +6,7 @@
 	import { animated, appear } from '#lib/tools/motion.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 	import { paintCss } from '#lib/utils/paints.ts';
 	import { flip } from 'svelte/animate';
 	import { date, _ } from 'svelte-i18n';
@@ -29,6 +30,7 @@
 	} = $props();
 
 	const preferences = getPreferences();
+	const nameColor = $derived(preferences.nameColor(DEFAULT_COLOR));
 
 	const list = $derived(`${items.length}:${items[0]?.provider}:${items[0]?.id}`);
 	let limit = $derived.by(() => {
@@ -88,7 +90,7 @@
 					<Marquee
 						text={paint.title}
 						class="paint-text text-center text-lg font-extrabold"
-						style={paintCss(paint.style)}
+						style={paintCss(paint.style, nameColor)}
 					/>
 
 					{#if preferences.counts && paint.uses != null}

@@ -27,6 +27,7 @@ import { paintFacts, type Fact, isoDate } from '#lib/facts.ts';
 import { MOVING_CARD, SMALL_CARD, CARD } from '#lib/seo.ts';
 import { DEFAULT_PAINT_TEXT } from '#lib/utils/paints.ts';
 import { markIcons, factIcon, isMark } from './icons';
+import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { createQueue } from '#lib/server/queue.ts';
 import { etag } from '#lib/server/response.ts';
@@ -47,8 +48,8 @@ const IMAGE_SIZE = 256;
 const BLUR = 20;
 const MAX_RUNNING = 2;
 
-/** Name color on the dark theme */
-const DEFAULT_COLOR = '#CDD6F4';
+/** Text color of the dark theme */
+const TEXT_COLOR = '#CDD6F4';
 
 interface Preview {
 	image: Uint8Array<ArrayBuffer>;
@@ -389,7 +390,7 @@ async function logoImage(id: string): Promise<string[]> {
 
 	const size = { fit: 'contain', background: '#0000' } as const;
 	// The dark logo of FrankerFaceZ would not show on the background
-	const visible = file.replace('#271f3e', DEFAULT_COLOR);
+	const visible = file.replace('#271f3e', TEXT_COLOR);
 	const png = await sharp(Buffer.from(visible), { density: 288 })
 		.resize(LOGO * 2, LOGO * 2, size)
 		.png()

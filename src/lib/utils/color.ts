@@ -4,6 +4,9 @@ export interface Hsv {
 	value: number;
 }
 
+/** For users without a color and names with a paint. Can be read on light and dark backgrounds */
+export const DEFAULT_COLOR = '#808080';
+
 export const formats = ['hex', 'rgb', 'hsl'] as const;
 export type Format = (typeof formats)[number];
 

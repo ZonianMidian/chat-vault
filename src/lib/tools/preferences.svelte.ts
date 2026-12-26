@@ -1,5 +1,6 @@
 import { serializeFilters, parseFilters, type Filter } from '#lib/utils/filters.ts';
 import { parseSortMode, type SortMode } from '#lib/utils/sort.ts';
+import { readableColor } from '#lib/utils/readable.ts';
 import { deleteCookie, writeCookie } from './cookies';
 import { getContext, setContext } from 'svelte';
 import { setMotion } from './motion';
@@ -9,13 +10,15 @@ export interface SavedPreferences {
 	counts: boolean;
 	logos: boolean;
 	blur: boolean;
+	readableColors: boolean;
 	sort: SortMode;
 	filters: Filter[];
 }
 
 const KEY = Symbol('preferences');
 
-type PreferenceCookie = 'motion' | 'counts' | 'logos' | 'blur' | 'sort' | 'show';
+type PreferenceCookie =
+	'motion' | 'counts' | 'logos' | 'blur' | 'readable-colors' | 'sort' | 'show';
 
 export function readPreferences(
 	read: (name: string) => string | null | undefined
@@ -27,6 +30,7 @@ export function readPreferences(
 		counts: read('counts') === '1',
 		logos: read('logos') !== '0',
 		blur: read('blur') !== '0',
+		readableColors: read('readable-colors') !== '0',
 		sort: parseSortMode(read('sort')),
 		filters: parseFilters(read('show'))
 	};
@@ -43,14 +47,17 @@ export class Preferences {
 	counts = $state(false);
 	logos = $state(true);
 	blur = $state(true);
+	/** On by default, as on Twitch */
+	readableColors = $state(true);
 	sort = $state<SortMode>('default');
 	filters = $state.raw<readonly Filter[]>([]);
 
-	constructor({ motion, counts, logos, blur, sort, filters }: SavedPreferences) {
+	constructor({ motion, counts, logos, blur, readableColors, sort, filters }: SavedPreferences) {
 		this.motion = motion;
 		this.counts = counts;
 		this.logos = logos;
 		this.blur = blur;
+		this.readableColors = readableColors;
 		this.sort = sort;
 		this.filters = filters;
 	}
@@ -74,6 +81,19 @@ export class Preferences {
 	toggleBlur(): void {
 		this.blur = !this.blur;
 		save('blur', this.blur ? '' : '0');
+	}
+
+	toggleReadableColors(): void {
+		this.readableColors = !this.readableColors;
+		save('readable-colors', this.readableColors ? '' : '0');
+	}
+
+	/** Without a `theme` it follows the `color-scheme` of the page */
+	nameColor(color: string, theme?: 'dark' | 'light'): string {
+		if (!this.readableColors) return color;
+		return theme
+			? readableColor(color, theme)
+			: `light-dark(${readableColor(color, 'light')}, ${readableColor(color, 'dark')})`;
 	}
 
 	chooseSort(mode: SortMode): void {

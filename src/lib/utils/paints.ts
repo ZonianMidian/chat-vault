@@ -69,7 +69,7 @@ function baseColor({ image, layout }: PaintStyle, color: string): string {
 }
 
 /** Inline style for `.paint-text`. `color` is the name color some paints blend with */
-export function paintCss(style: PaintStyle, color = 'var(--color-base-content)'): string {
+export function paintCss(style: PaintStyle, color: string): string {
 	const { image, filter, opacity, repeat, layout, motion, outline } = style;
 	const rules = [`--user-color: ${color}`, `background-color: ${baseColor(style, color)}`];
 	const filters = [outline && `url(#${outlineId(outline)})`, filter].filter(Boolean);

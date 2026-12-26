@@ -1,7 +1,16 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 
-	import { CirclePause, Sparkles, Monitor, EyeOff, Hash, Eye, Tag } from '@lucide/svelte';
+	import {
+		CirclePause,
+		Sparkles,
+		Contrast,
+		Monitor,
+		EyeOff,
+		Hash,
+		Eye,
+		Tag
+	} from '@lucide/svelte';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { _ } from 'svelte-i18n';
 
@@ -106,4 +115,12 @@
 	EyeOff,
 	'text-ink-error',
 	Eye
+)}
+{@render toggle(
+	$_('settings.readable_colors'),
+	$_('settings.readable_colors_hint'),
+	preferences.readableColors,
+	() => preferences.toggleReadableColors(),
+	Contrast,
+	'text-ink-info'
 )}

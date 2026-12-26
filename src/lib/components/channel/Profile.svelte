@@ -2,8 +2,10 @@
 	import type { ChannelData, Roles } from '#lib/types/common.ts';
 
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
+	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { ChevronDown, Globe, Users } from '@lucide/svelte';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 	import { displayImage } from '#lib/utils/index.ts';
 	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
@@ -12,6 +14,8 @@
 	import MediaImage from '#lib/components/MediaImage.svelte';
 
 	let { channel }: { channel: ChannelData } = $props();
+
+	const preferences = getPreferences();
 
 	const user = $derived(channel.user);
 	const providerLabel = $derived(providerName(channel.provider));
@@ -108,7 +112,7 @@
 		<div class="mt-3 ml-0 min-w-0 text-center md:mt-12 md:ml-6 md:text-left">
 			<h1
 				class="flex max-w-full items-center justify-center gap-2 text-2xl font-semibold md:justify-start md:text-3xl"
-				style="color: color-mix(in srgb, var(--color-contrast) 25%, {user.color});"
+				style:color={preferences.nameColor(user.color ?? DEFAULT_COLOR)}
 			>
 				{#if user.badge}
 					<a

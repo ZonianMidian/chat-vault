@@ -10,6 +10,7 @@ it('reads what the visitor chose', () => {
 			counts: '1',
 			logos: '0',
 			blur: '0',
+			'readable-colors': '0',
 			sort: 'uses-desc',
 			show: 'static.zero-width'
 		})
@@ -18,6 +19,7 @@ it('reads what the visitor chose', () => {
 		counts: true,
 		logos: false,
 		blur: false,
+		readableColors: false,
 		sort: 'uses-desc',
 		filters: ['zero-width', 'static']
 	});
@@ -32,6 +34,7 @@ it('ignores values it does not understand', () => {
 		counts: false,
 		logos: true,
 		blur: true,
+		readableColors: true,
 		sort: 'default',
 		filters: []
 	});

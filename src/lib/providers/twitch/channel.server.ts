@@ -12,6 +12,7 @@ import {
 } from '#lib/utils/index.ts';
 import { indexChannelBadges, customBadges, getType } from './badges.server';
 import { twitchGql } from '#lib/server/sources/twitch/index.ts';
+import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 import { ProviderError } from '#lib/server/http.ts';
 import { emoteImage } from './shared.server';
 import { CHANNEL } from './queries.server';
@@ -114,7 +115,7 @@ export async function getTwitchChannel(userLogin: string, i18n: Translator): Pro
 		source: `https://twitch.tv/${userName}`,
 		user: {
 			id: data.id,
-			color: data.chatColor ?? '#666666',
+			color: data.chatColor ?? DEFAULT_COLOR,
 			backgroundColor: data.primaryColorHex ? `#${data.primaryColorHex}` : '#cba6f7',
 			createdAt: data.createdAt,
 			bio: data.description?.length ? data.description : null,

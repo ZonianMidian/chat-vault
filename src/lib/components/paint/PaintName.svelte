@@ -20,7 +20,7 @@
 	}: {
 		paint: PaintStyle;
 		text: string;
-		color?: string;
+		color: string;
 		onchange: (text: string) => void;
 	} = $props();
 

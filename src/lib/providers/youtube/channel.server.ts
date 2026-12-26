@@ -8,6 +8,7 @@ import type { Perks } from './perks.server';
 import { ensureIndexed, toBadgeList, toEmoteList, getPerks } from './perks.server';
 import { videoDetails, findStream, noStream } from './stream.server';
 import { resolveYouTubeChannelId } from './search.server';
+import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 import { loadChannelPage } from './profile.server';
 import { listUploads } from './videos.server';
 import { log } from '#lib/server/logger.ts';
@@ -80,7 +81,7 @@ export async function getYouTubeChannel(channel: string, i18n: Translator): Prom
 		source: basics.source,
 		user: {
 			id: basics.id,
-			color: '#666666',
+			color: DEFAULT_COLOR,
 			backgroundColor: '#0f0f0f',
 			createdAt: basics.createdAt,
 			bio: basics.description,

@@ -47,7 +47,9 @@
 		"logos": "Logos de proveedores",
 		"logos_hint": "Muestra el logo del proveedor en cada emote de las listas mixtas.",
 		"blur": "Difuminar no aprobados",
-		"blur_hint": "Difumina los emotes que el proveedor aún no aprobó hasta que pases el cursor sobre ellos."
+		"blur_hint": "Difumina los emotes que el proveedor aún no aprobó hasta que pases el cursor sobre ellos.",
+		"readable_colors": "Colores legibles",
+		"readable_colors_hint": "Ajusta los colores de usuario difíciles de leer."
 	},
 	"seo": {
 		"emotes": {

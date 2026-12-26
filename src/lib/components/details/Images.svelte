@@ -8,12 +8,12 @@
 	import { Layers2, EyeOff, Globe, Moon, Sun } from '@lucide/svelte';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { getImageSizes, imageRules } from '#lib/utils/images.ts';
+	import { DEFAULT_COLOR, parseColor } from '#lib/utils/color.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
 	import { debounce } from '#lib/utils/debounce.ts';
 	import { isDarkMode } from '#lib/tools/theme.ts';
-	import { parseColor } from '#lib/utils/color.ts';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
@@ -62,8 +62,12 @@
 
 	let paintText = $state(cleanPaintText(page.url.searchParams.get('t')) || DEFAULT_PAINT_TEXT);
 	let customColor = $state(parseColor(page.url.searchParams.get('c')));
-	const themeColor = $derived(darkBackground === false ? '#4C4F69' : '#CDD6F4');
-	const paintColor = $derived(customColor ?? (darkBackground === null ? undefined : themeColor));
+	const paintColor = $derived(
+		preferences.nameColor(
+			customColor ?? DEFAULT_COLOR,
+			darkBackground === null ? undefined : darkBackground ? 'dark' : 'light'
+		)
+	);
 
 	function shareParam(key: 't' | 'c', value: string | null) {
 		const url = new URL(location.href);
@@ -176,7 +180,7 @@
 		{:else}
 			{#if type === 'paint'}
 				<ColorPicker
-					color={customColor ?? themeColor}
+					color={customColor ?? DEFAULT_COLOR}
 					isDefault={!customColor}
 					onchange={setColor}
 				/>

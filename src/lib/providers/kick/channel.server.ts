@@ -6,6 +6,7 @@ import { subBadgeImage, channelEmotes, emoteImage, getAvatar } from './shared.se
 import { ProviderError, requestJson } from '#lib/server/http.ts';
 import { compareName, getFavicon } from '#lib/utils/index.ts';
 import { imageAnimated } from '#lib/server/metadata/files.ts';
+import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 
 const defaultOffline = 'https://kick.com/img/default-channel-banners/offline-banner.webp';
 
@@ -129,7 +130,7 @@ export async function getKickChannel(userLogin: string, i18n: Translator): Promi
 		source: `https://kick.com/${data.slug}`,
 		user: {
 			id: data.user_id.toString(),
-			color: '#666666',
+			color: DEFAULT_COLOR,
 			backgroundColor: '#000',
 			createdAt: data.chatroom.created_at,
 			bio: data.user.bio?.length ? data.user.bio : null,
