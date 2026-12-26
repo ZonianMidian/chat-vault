@@ -4,7 +4,7 @@ import { resolveChannel, fetchChannel } from '#lib/server/channels/fetchChannel.
 import { redirectToCanonical, requireParam } from '#lib/server/params.ts';
 import { fetchChannelEmotes } from '#lib/server/channels/fetchEmotes.ts';
 import { toHttpError, critical, optional } from '#lib/server/load.ts';
-import { LateUsage } from '#lib/server/metadata/usage.ts';
+import { getServerProvider } from '#lib/server/providers/index.ts';
 import { createTranslator } from '#lib/server/i18n.ts';
 import { deferred } from '#lib/server/crawlers.ts';
 
@@ -16,10 +16,11 @@ export const load: PageServerLoad = async (event) => {
 		.catch(toHttpError);
 	redirectToCanonical(url, [params.provider, params.login], [ref.provider, ref.login]);
 
-	const late = new LateUsage();
-	const channel = fetchChannel(ref, createTranslator(locals.locale), late);
+	const channel = fetchChannel(ref, createTranslator(locals.locale), { counts: false });
 	const providers = optional(
-		channel.then(({ user, provider }) => fetchChannelEmotes(user.id, provider, late)),
+		channel.then(({ user, provider }) =>
+			fetchChannelEmotes(user.id, provider, { counts: false })
+		),
 		[]
 	);
 
@@ -27,6 +28,7 @@ export const load: PageServerLoad = async (event) => {
 		...ref,
 		...(await critical(event, { channel })),
 		...(await deferred(event, { providers })),
-		usage: late.collect(channel, providers)
+		/** The page asks for the counts itself, only of the tab it shows */
+		hasUsage: !!getServerProvider(ref.provider)?.usage?.tracksChat
 	};
 };

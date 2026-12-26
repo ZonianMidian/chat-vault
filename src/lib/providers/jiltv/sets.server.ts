@@ -1,5 +1,5 @@
-import type { UsageCounts } from '#lib/server/providers/types.ts';
 import type { ChannelProvider, Set } from '#lib/types/common.ts';
+import type { UsagePage } from '#lib/utils/usage.ts';
 import type { JilTVSet } from './types';
 
 import { transformEntries, transformUser, entryFields, userFields, gql } from './shared.server';
@@ -95,10 +95,10 @@ interface JilTVUsage {
 	emoteSetUsage: { entries: { emoteId: string; count: number }[] };
 }
 
-export async function getJilTVUsage(id: string): Promise<UsageCounts> {
+export async function getJilTVUsage(id: string): Promise<UsagePage> {
 	const source = '[JilTV] Usage';
 	const set = (await channelSets(id, 'TWITCH'))?.activeSet;
-	if (!set) return {};
+	if (!set) return { counts: {}, more: false };
 	const { emoteSetUsage } = await gql<JilTVUsage>(
 		source,
 		`query EmoteUsage($id: ID!) {
@@ -111,5 +111,10 @@ export async function getJilTVUsage(id: string): Promise<UsageCounts> {
 		emoteSetUsage.entries.some((entry) => !entry?.emoteId || !Number.isInteger(entry.count))
 	)
 		throw new ProviderError(source, 502);
-	return Object.fromEntries(emoteSetUsage.entries.map(({ emoteId, count }) => [emoteId, count]));
+	return {
+		counts: Object.fromEntries(
+			emoteSetUsage.entries.map(({ emoteId, count }) => [emoteId, count])
+		),
+		more: false
+	};
 }

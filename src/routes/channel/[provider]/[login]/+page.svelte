@@ -17,7 +17,7 @@
 			<ChannelSkeleton />
 		{/snippet}
 		{#snippet ready(channel)}
-			<ChannelView {channel} providers={data.providers} usage={data.usage} />
+			<ChannelView {channel} providers={data.providers} hasUsage={data.hasUsage} />
 		{/snippet}
 		{#snippet failed(error)}
 			<LoadError {error} />

@@ -3,6 +3,15 @@ import type { ChannelProvider, ChannelData, Badges, Emotes, Set } from '#lib/typ
 /** Times used, by emote ID, or by `setId/version` for badges */
 export type UsageCounts = Record<string, number>;
 
+/** Part of the counts of a channel's chat, from the most used emote to the least */
+export interface UsagePage {
+	counts: UsageCounts;
+	more: boolean;
+}
+
+/** Channels can have thousands of counted emotes, mostly long-removed ones */
+export const USAGE_PAGES = 10;
+
 /** Anything with a usage counter */
 type Counted = Pick<Emotes, 'id' | 'provider' | 'uses'>;
 
@@ -50,10 +59,14 @@ export function countsFor(
 	return counts && ids.some((id) => (counts[id] ?? 0) > 0) ? counts : null;
 }
 
-/** Groups counted in one channel's chat: no counter at all unless one of their emotes was used */
+/**
+ * Groups counted in one channel's chat: no counter at all unless one of their emotes was used. With
+ * `complete` counts, the emotes missing from them were never used
+ */
 function withChatCounts<G extends { emotes: Emotes[] }>(
 	groups: G[],
-	counts: null | UsageCounts | undefined
+	counts: null | UsageCounts | undefined,
+	complete: boolean
 ): G[] {
 	const used = countsFor(
 		groups.flatMap((group) => group.emotes.map((emote) => emote.id)),
@@ -63,7 +76,7 @@ function withChatCounts<G extends { emotes: Emotes[] }>(
 
 	return groups.map((group) => ({
 		...group,
-		emotes: withUses(group.emotes, used, undefined, true)
+		emotes: withUses(group.emotes, used, undefined, complete)
 	}));
 }
 
@@ -83,13 +96,14 @@ export const contentEmoteIds = ({ content }: ChannelData): string[] =>
 /** A channel's own emotes, counted in its chat */
 export function withContentCounts(
 	channel: ChannelData,
-	counts: null | UsageCounts | undefined
+	counts: null | UsageCounts | undefined,
+	complete = true
 ): ChannelData {
 	if (!counts) return channel;
 
 	const keys = CONTENT_GROUPS.filter((key) => channel.content[key]);
 	const groups = keys.map((key) => channel.content[key]!);
-	const counted = withChatCounts(groups, counts);
+	const counted = withChatCounts(groups, counts, complete);
 	if (counted === groups) return channel;
 
 	const content = { ...channel.content };
@@ -101,9 +115,10 @@ export function withContentCounts(
 /** A provider's emotes on a channel, counted in its chat */
 export function withProviderCounts(
 	entry: ChannelProvider,
-	counts: null | UsageCounts | undefined
+	counts: null | UsageCounts | undefined,
+	complete = true
 ): ChannelProvider {
-	const sets = withChatCounts(entry.sets, counts);
+	const sets = withChatCounts(entry.sets, counts, complete);
 	return sets === entry.sets ? entry : { ...entry, sets };
 }
 

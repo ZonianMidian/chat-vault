@@ -807,6 +807,60 @@ paths:
                 '429': { $ref: '#/components/responses/RateLimited' }
                 '500': { $ref: '#/components/responses/InternalError' }
 
+    /api/channel/usage:
+        get:
+            tags: [Channels]
+            operationId: queryChannelUsage
+            summary: Count how often a channel's emotes are used
+            description: >-
+                Times each emote of one provider was used in a channel's chat, by emote ID and from the most used
+                to the least. Used by the site to load the counter page by page. Only Twitch chats are counted,
+                other channels return no counts.
+            parameters:
+                - name: platform
+                  in: query
+                  required: true
+                  description: Platform of the channel.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: 'twitch'
+                - name: id
+                  in: query
+                  required: true
+                  description: Channel ID on its platform.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '71092938'
+                - name: provider
+                  in: query
+                  required: true
+                  description: Provider of the emotes.
+                  schema: { type: string, minLength: 1, maxLength: 200, pattern: '^[\w-]+$' }
+                  example: '7tv'
+                - name: page
+                  in: query
+                  description: One-based page number.
+                  schema: { type: integer, minimum: 1, maximum: 10, default: 1 }
+                  example: 1
+                - $ref: '#/components/parameters/ifNoneMatch'
+            responses:
+                '200':
+                    description: One page of counts
+                    headers:
+                        Cache-Control: { $ref: '#/components/headers/Cache300' }
+                        ETag: { $ref: '#/components/headers/ETag' }
+                    content:
+                        application/json:
+                            schema: { $ref: '#/components/schemas/ChannelUsage' }
+                            examples:
+                                sevenTV:
+                                    value:
+                                        counts: { 01HBT1NQD00001YV9TYNC542M6: 73926 }
+                                        more: true
+                '304': { $ref: '#/components/responses/NotModified' }
+                '400': { $ref: '#/components/responses/BadRequest' }
+                '429': { $ref: '#/components/responses/RateLimited' }
+                '500': { $ref: '#/components/responses/InternalError' }
+                '503': { $ref: '#/components/responses/Unavailable' }
+
     /api/channel/{provider}/{login}:
         get:
             tags: [Channels]
@@ -1741,6 +1795,15 @@ components:
                 login: { type: string }
                 channel: { $ref: '#/components/schemas/Channel' }
                 providers: { type: array, items: { $ref: '#/components/schemas/ChannelProvider' } }
+        ChannelUsage:
+            type: object
+            required: [counts, more]
+            properties:
+                counts:
+                    type: object
+                    description: 'Uses by emote ID.'
+                    additionalProperties: { type: integer, minimum: 0 }
+                more: { type: boolean, description: 'The source has another page.' }
         ChannelProvider:
             type: object
             required: [provider, bots, sets]

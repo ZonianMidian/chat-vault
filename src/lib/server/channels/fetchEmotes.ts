@@ -1,6 +1,6 @@
 import type { ChannelProvider } from '#lib/types/common.ts';
 
-import { withoutChannelCount, type LateUsage, channelUsage } from '../metadata/usage';
+import { withoutChannelCount, type CountOptions, channelUsage } from '../metadata/usage';
 import { withProviderCounts } from '#lib/utils/usage.ts';
 import { providers } from '../providers';
 import { ProviderError } from '../http';
@@ -9,7 +9,7 @@ import { log } from '../logger';
 export async function fetchChannelEmotes(
 	channelId: string,
 	platform: string,
-	late?: LateUsage
+	{ counts = true }: CountOptions = {}
 ): Promise<ChannelProvider[]> {
 	const results = await Promise.all(
 		providers.map(async ({ id, channelEmotes }) => {
@@ -21,12 +21,8 @@ export async function fetchChannelEmotes(
 			try {
 				const [result, usage] = await Promise.all([
 					fetcher(channelId),
-					channelUsage(platform, channelId, id, undefined, late)
+					counts ? channelUsage(platform, channelId, id) : null
 				]);
-				late?.show(
-					id,
-					result.sets.flatMap((set) => set.emotes.map((emote) => emote.id))
-				);
 				return withProviderCounts(
 					{
 						...result,

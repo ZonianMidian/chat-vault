@@ -1,5 +1,5 @@
 import type { PotatChannelEmote, PotatProvider, PotatResponse, PotatBadge } from './types';
-import type { UsageCounts } from '#lib/server/providers/types.ts';
+import type { UsageCounts, UsagePage } from '#lib/utils/usage.ts';
 
 import { ProviderError, request } from '#lib/server/http.ts';
 
@@ -7,12 +7,9 @@ const API = 'https://api.potat.app';
 
 /** The largest page `/emotes/stats` accepts */
 export const PAGE_SIZE = 300;
-/** Channels can have thousands of rows, mostly long-removed emotes */
-const MAX_PAGES = 10;
-const PARALLEL_PAGES = 4;
 
 /** PotatBotat answers 400 or 404 when it has no data for an ID */
-async function call<T>(source: string, url: URL): Promise<null | T[]> {
+async function call<T>(source: string, url: URL): Promise<null | { rows: T[]; more: boolean }> {
 	let res: Response;
 	try {
 		res = await request(url);
@@ -26,7 +23,7 @@ async function call<T>(source: string, url: URL): Promise<null | T[]> {
 	if (!res.ok) throw new ProviderError(source, res.status);
 	if (!Array.isArray(body?.data)) throw new ProviderError(source, 502);
 
-	return body.data;
+	return { rows: body.data, more: body.pagination?.hasNextPage === true };
 }
 
 const toCount = (value: unknown): null | number => {
@@ -45,46 +42,35 @@ function addCounts(counts: UsageCounts, rows: PotatChannelEmote[]): void {
 	}
 }
 
+/** The cursor is the offset of the next row */
 export const encodeCursor = (offset: number): string =>
 	Buffer.from(String(offset)).toString('base64');
 
 /** Uses of one provider's emotes in a Twitch channel's chat, by emote ID */
-async function getChannelUsage(channelId: string, provider: PotatProvider): Promise<UsageCounts> {
-	const source = '[PotatBotat] Channel Usage';
+async function getChannelUsage(
+	channelId: string,
+	provider: PotatProvider,
+	page: number
+): Promise<UsagePage> {
+	const url = new URL(`${API}/emotes/stats`);
+	url.searchParams.set('id', channelId);
+	url.searchParams.set('provider', provider);
+	url.searchParams.set('limit', String(PAGE_SIZE));
+	if (page > 1) url.searchParams.set('after', encodeCursor((page - 1) * PAGE_SIZE));
+
+	const result = await call<PotatChannelEmote>('[PotatBotat] Channel Usage', url);
 	const counts: UsageCounts = {};
+	addCounts(counts, result?.rows ?? []);
 
-	const page = (offset: number) => {
-		const url = new URL(`${API}/emotes/stats`);
-		url.searchParams.set('id', channelId);
-		url.searchParams.set('provider', provider);
-		url.searchParams.set('limit', String(PAGE_SIZE));
-		if (offset) url.searchParams.set('after', encodeCursor(offset));
-
-		return call<PotatChannelEmote>(source, url);
-	};
-
-	// The cursor is a base64 offset, so the remaining pages can be fetched in parallel
-	for (let offset = 0; offset < MAX_PAGES * PAGE_SIZE;) {
-		const size = offset ? Math.min(PARALLEL_PAGES, MAX_PAGES - offset / PAGE_SIZE) : 1;
-		const rows = await Promise.all(
-			Array.from({ length: size }, (_, i) => page(offset + i * PAGE_SIZE))
-		);
-
-		for (const list of rows) addCounts(counts, list ?? []);
-		if (rows.some((list) => !list || list.length < PAGE_SIZE)) break;
-
-		offset += size * PAGE_SIZE;
-	}
-
-	return counts;
+	return { counts, more: !!result?.more };
 }
 
 /** Chatters seen wearing each Twitch global badge, by `setId/version` */
 export async function getBadgeUsage(): Promise<UsageCounts> {
-	const rows = await call<PotatBadge>('[PotatBotat] Badges', new URL(`${API}/twitch/badges`));
+	const result = await call<PotatBadge>('[PotatBotat] Badges', new URL(`${API}/twitch/badges`));
 	const counts: UsageCounts = {};
 
-	for (const row of rows ?? []) {
+	for (const row of result?.rows ?? []) {
 		const count = toCount(row?.user_count);
 		if (typeof row?.badge !== 'string' || row.version == null || count === null) continue;
 
@@ -97,5 +83,5 @@ export async function getBadgeUsage(): Promise<UsageCounts> {
 /** The `usage.channel` capability for the provider PotatBotat calls `code` */
 export const potatChannelUsage =
 	(code: PotatProvider) =>
-	(channelId: string): Promise<UsageCounts> =>
-		getChannelUsage(channelId, code);
+	(channelId: string, page: number): Promise<UsagePage> =>
+		getChannelUsage(channelId, code, page);

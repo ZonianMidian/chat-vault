@@ -1,9 +1,10 @@
+import type { UsageCounts, LateCounts, UsagePage } from '#lib/utils/usage.ts';
 import type { ChannelData, Emotes, Set } from '#lib/types/common.ts';
-import type { UsageCounts, LateCounts } from '#lib/utils/usage.ts';
 
-import { withContentCounts, contentEmoteIds, withUses } from '#lib/utils/usage.ts';
+import { withContentCounts, USAGE_PAGES, withUses } from '#lib/utils/usage.ts';
 import { DeadlineError, withDeadline } from '../cache';
 import { getServerProvider } from '../providers';
+import { ProviderError } from '../http';
 import { log } from '../logger';
 
 export { countsFor, withUses, badgeKey } from '#lib/utils/usage.ts';
@@ -34,6 +35,11 @@ function isBackingOff(key: string): boolean {
 
 	failedUntil.delete(key);
 	return false;
+}
+
+export interface CountOptions {
+	/** `false` leaves the usage sources alone, for whoever does not show the counts */
+	counts?: boolean;
 }
 
 /**
@@ -102,6 +108,46 @@ function load<T extends UsageCounts>(
 	);
 }
 
+type ChatCounter = (page: number) => Promise<UsagePage>;
+
+function chatCounter(platform: string, channelId: string, provider: string): ChatCounter | null {
+	const counter = getServerProvider(provider)?.usage?.channel;
+	return counter && getServerProvider(platform)?.usage?.tracksChat?.(channelId)
+		? (page) => counter(channelId, page)
+		: null;
+}
+
+const chatKey = (provider: string, channelId: string) => `channel:${provider}:${channelId}`;
+
+async function everyPage(counter: ChatCounter): Promise<UsageCounts> {
+	const all: UsageCounts = {};
+	for (let page = 1; page <= USAGE_PAGES; page++) {
+		const { counts, more } = await counter(page);
+		Object.assign(all, counts);
+		if (!more) break;
+	}
+	return all;
+}
+
+/** One page of what `channelUsage` puts together, for whoever shows the counts as they arrive */
+export async function channelUsagePage(
+	platform: string,
+	channelId: string,
+	provider: string,
+	page: number
+): Promise<UsagePage> {
+	const counter = chatCounter(platform, channelId, provider);
+	if (!counter) return { counts: {}, more: false };
+
+	const key = chatKey(provider, channelId);
+	if (isBackingOff(key)) throw new ProviderError(`[${provider}] Channel Usage`, 503);
+
+	return counter(page).catch((err) => {
+		backOff(key);
+		throw err;
+	});
+}
+
 /** Uses of `provider`'s emotes in the chat of a `platform` channel */
 export function channelUsage(
 	platform: string,
@@ -110,12 +156,10 @@ export function channelUsage(
 	deadline = USAGE_DEADLINE,
 	late?: LateUsage
 ): Promise<null | UsageCounts> {
-	const counter = getServerProvider(provider)?.usage?.channel;
-	if (!counter || !getServerProvider(platform)?.usage?.tracksChat?.(channelId)) {
-		return Promise.resolve(null);
-	}
+	const counter = chatCounter(platform, channelId, provider);
+	if (!counter) return Promise.resolve(null);
 
-	return load(`channel:${provider}:${channelId}`, () => counter(channelId), deadline, {
+	return load(chatKey(provider, channelId), () => everyPage(counter), deadline, {
 		usage: late,
 		key: provider
 	});
@@ -155,16 +199,10 @@ export function withoutChannelCount<T extends Emotes>(emote: T): T {
 /** Counted in the channel's own chat */
 export async function withContentUsage(
 	channel: ChannelData,
-	deadline = CRITICAL_DEADLINE,
-	late?: LateUsage
+	deadline = CRITICAL_DEADLINE
 ): Promise<ChannelData> {
 	const { provider, user } = channel;
-	late?.show(provider, contentEmoteIds(channel));
-
-	return withContentCounts(
-		channel,
-		await channelUsage(provider, user.id, provider, deadline, late)
-	);
+	return withContentCounts(channel, await channelUsage(provider, user.id, provider, deadline));
 }
 
 /** Counted in the chat of the channel that owns the set */

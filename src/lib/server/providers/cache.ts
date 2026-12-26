@@ -170,7 +170,11 @@ export function withCache(meta: ProviderMeta, server: ServerProvider): ServerPro
 		},
 		usage: usage && {
 			...usage,
-			channel: wrap('usage.channel', usage.channel, (channelId) => channelId),
+			channel: wrap(
+				'usage.channel',
+				usage.channel,
+				(channelId, page) => `${channelId}:${page}`
+			),
 			globalBadges: wrap('usage.globalBadges', usage.globalBadges, () => 'all'),
 			globalPaints: wrap('usage.globalPaints', usage.globalPaints, () => 'all')
 		}

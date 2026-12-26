@@ -33,6 +33,9 @@ describe('late usage counts', () => {
 		expect(counted.content.sub?.emotes[0].uses).toBe(3);
 		expect(counted.content.subT2).toBeNull();
 
+		const partial = withContentCounts(channel, { b: 3 }, false);
+		expect(partial.content.follower.emotes[0].uses).toBeUndefined();
+		expect(partial.content.sub?.emotes[0].uses).toBe(3);
 		expect(withContentCounts(channel, { b: 0 })).toBe(channel);
 		expect(withContentCounts(channel, null)).toBe(channel);
 	});

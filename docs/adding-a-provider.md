@@ -105,20 +105,20 @@ List the image kinds whose CDN sends no CORS headers in `images.noCors`. Preview
 
 Optional hooks add metadata from outside sources:
 
-| Hook                                       | Adds                                                                                    |
-| ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `dates.local`                              | Bundled records of emotes and badges, see [Global records](#global-records)             |
-| `dates.track`                              | Kinds (`emotes`, `badges`) whose records are kept up to date with the global list       |
-| `dates.emoteAdded(id)`                     | When a new global emote was uploaded                                                    |
-| `dates.globalEmotes`, `dates.globalBadges` | Remote dates for global lists. `dates.globalSet` names the set that gets them           |
-| `usage.channel(channelId)`                 | Chat usage counts on channel tabs and sets; `potatChannelUsage(code)` covers PotatBotat |
-| `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                       |
-| `usage.globalBadges()`                     | How many chatters wear each global badge                                                |
-| `usage.globalPaints()`                     | How many users own each global paint                                                    |
-| `extras.emote`, `extras.badge`             | Dates and history on emote and badge pages                                              |
-| `extras.supportsEmote`, `supportsBadge`    | Which items the extras source covers; others skip the lookup and the cache              |
-| `origins`                                  | How Supibot origin notes match this provider's emotes                                   |
-| `cache`                                    | Per-capability cache overrides; see [Caching](#caching)                                 |
+| Hook                                       | Adds                                                                                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dates.local`                              | Bundled records of emotes and badges, see [Global records](#global-records)                                                                |
+| `dates.track`                              | Kinds (`emotes`, `badges`) whose records are kept up to date with the global list                                                          |
+| `dates.emoteAdded(id)`                     | When a new global emote was uploaded                                                                                                       |
+| `dates.globalEmotes`, `dates.globalBadges` | Remote dates for global lists. `dates.globalSet` names the set that gets them                                                              |
+| `usage.channel(channelId, page)`           | One page of chat usage counts (`{ counts, more }`) for channel tabs and sets, most used first; `potatChannelUsage(code)` covers PotatBotat |
+| `usage.tracksChat(channelId)`              | On a platform: whether the usage source reads that channel's chat                                                                          |
+| `usage.globalBadges()`                     | How many chatters wear each global badge                                                                                                   |
+| `usage.globalPaints()`                     | How many users own each global paint                                                                                                       |
+| `extras.emote`, `extras.badge`             | Dates and history on emote and badge pages                                                                                                 |
+| `extras.supportsEmote`, `supportsBadge`    | Which items the extras source covers; others skip the lookup and the cache                                                                 |
+| `origins`                                  | How Supibot origin notes match this provider's emotes                                                                                      |
+| `cache`                                    | Per-capability cache overrides; see [Caching](#caching)                                                                                    |
 
 Fill the `Emotes` fields list responses already carry (`animated`, `zero_width`, `approved`, `createdAt`) without extra requests. Leave `uses` and missing dates to these hooks.
 
@@ -169,6 +169,7 @@ Caching is automatic. The registry wraps every capability and hook above (except
 - Throw on failure; never return placeholder data such as `[]` or `null` for an outage. Errors are never stored, so a throw is what lets the stale value be served.
 - Only data shared beyond one capability, such as an index built from responses or a list every page reads, gets its own `cached(...)` call, with a comment saying why.
 - `globalEmotes`, `globalBadges` and `globalPaints` are also kept warm in the background: a timer started by the `init` hook in [`hooks.server.ts`](../src/hooks.server.ts) checks them every minute and refetches the ones older than `cache.globalsMaxAge` (five minutes by default), one at a time, skipping lists whose upstream is down. A list that takes many requests to build, like Kick's badges, should spread them over several refreshes. Global badges stay warm in the default locale and in any other locale a visitor has cached. See [`server/providers/refresh.ts`](../src/lib/server/providers/refresh.ts).
+- Channel pages leave `usage.channel` alone. If the visitor turned the usage counter on, the open tab asks `/api/channel/usage` for its provider's pages, one after another, until every emote has its count, the source runs out or `USAGE_PAGES` is reached.
 - Usage hooks answer within a deadline of under two seconds. A page whose counts miss it renders without them and streams them once they arrive; the JSON API leaves them out until they are cached.
 
 ## Test

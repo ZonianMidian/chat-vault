@@ -16,6 +16,7 @@ import type {
 import type { BadgeContext, EmoteContext, PaintContext } from './context';
 import type { EmoteSearchOptions } from '#lib/emotes/search.ts';
 import type { PageRequest, SearchPage } from '../emotes/pages';
+import type { UsagePage } from '#lib/utils/usage.ts';
 import type { Translator } from '../i18n';
 
 /** Upload dates by emote ID, or by `setId/version` for badges */
@@ -119,7 +120,7 @@ export interface ServerProvider {
 	};
 	usage?: {
 		/** How often each of the provider's emotes was used in a channel's chat */
-		channel?(channelId: string): Promise<UsageCounts>;
+		channel?(channelId: string, page: number): Promise<UsagePage>;
 		globalBadges?(): Promise<UsageCounts>;
 		/** Owners of each global paint, by paint ID */
 		globalPaints?(): Promise<UsageCounts>;

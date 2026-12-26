@@ -169,7 +169,7 @@ const loaders: Record<ItemKind, Loader> = {
 
 	async channel(provider, login, i18n) {
 		const ref = await resolveChannel(provider, login);
-		const channel = await fetchChannel(ref, i18n);
+		const channel = await fetchChannel(ref, i18n, { counts: false });
 		const { user } = channel;
 
 		return {

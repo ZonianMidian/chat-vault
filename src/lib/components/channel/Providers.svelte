@@ -8,8 +8,10 @@
 	} from '#lib/types/common.ts';
 	import type { SortFields } from '#lib/utils/sort.ts';
 
+	import { withProviderCounts, withContentCounts, contentEmoteIds } from '#lib/utils/usage.ts';
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
+	import { ChannelUsage } from '#lib/tools/channelUsage.svelte.ts';
 	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
 	import { filterEmotes, debounce } from '#lib/utils/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
@@ -34,20 +36,34 @@
 	let {
 		channel,
 		providers = [],
-		isLoading = false
+		isLoading = false,
+		hasUsage = false
 	}: {
 		channel: ChannelData;
 		providers?: ChannelProvider[];
 		isLoading?: boolean;
+		hasUsage?: boolean;
 	} = $props();
 
 	const placeholderCount = 3;
 	const menuPrefix = $props.id();
 
 	const user = $derived(channel.user);
-	const native = $derived(channel.content);
+	const preferences = getPreferences();
+	const usage = untrack(() => new ChannelUsage(channel.provider, channel.user.id));
+
+	const nativeUsage = $derived(usage.of(channel.provider));
+	const native = $derived(
+		withContentCounts(channel, nativeUsage?.counts, !nativeUsage?.more).content
+	);
 
 	const available = $derived(providers.filter((provider) => provider.sets?.length));
+	const counted = $derived(
+		available.map((entry) => {
+			const found = usage.of(entry.provider);
+			return withProviderCounts(entry, found?.counts, !found?.more);
+		})
+	);
 
 	const hasNative = $derived(
 		[
@@ -65,22 +81,23 @@
 
 	// The URL hash picks others once mounted, these are in the HTML when the list arrived with it
 	let activeTab = $state<string>(untrack(getDefaultTab));
-	let currentSets = $state.raw<Record<string, Set>>(
-		untrack(() =>
-			Object.fromEntries(
-				available.flatMap((entry) => {
-					const set = getMainSet(entry);
-					return set ? [[entry.provider, set]] : [];
-				})
-			)
-		)
-	);
+	let selectedSets = $state.raw<Record<string, string>>({});
 	let searches = $state<Record<string, string>>({});
 	let openSetMenu = $state<string | null>(null);
 	const setMenuEls: Record<string, HTMLElement | undefined> = {};
 	const setTriggerEls: Record<string, HTMLButtonElement | undefined> = {};
 
-	const view = new ListView(getPreferences());
+	const currentSets = $derived<Record<string, Set>>(
+		Object.fromEntries(
+			counted.flatMap((entry) => {
+				const selected = selectedSets[entry.provider];
+				const set = entry.sets.find(({ id }) => id === selected) ?? getMainSet(entry);
+				return set ? [[entry.provider, set]] : [];
+			})
+		)
+	);
+
+	const view = new ListView(preferences);
 
 	const fields: SortFields<Emotes> = {
 		name: (emote) => emote.name,
@@ -165,25 +182,11 @@
 	function applyHash(): void {
 		const hash = parseHash();
 
-		const sets: Record<string, Set> = {};
-		const queries: Record<string, string> = {};
-
-		for (const provider of available) {
-			const selected =
-				provider === hash.provider
-					? provider.sets.find((set) => set.id === hash.setId)
-					: currentSets[provider.provider];
-
-			const set = selected ?? getMainSet(provider);
-			if (!set) continue;
-
-			sets[provider.provider] = set;
-			queries[provider.provider] =
-				provider === hash.provider ? hash.query : (searches[provider.provider] ?? '');
+		if (hash.provider) {
+			const { provider } = hash.provider;
+			selectedSets = { ...selectedSets, [provider]: hash.setId ?? '' };
+			searches[provider] = hash.query;
 		}
-
-		currentSets = sets;
-		searches = queries;
 		activeTab = hash.provider?.provider ?? getDefaultTab();
 
 		updateUrl();
@@ -207,7 +210,7 @@
 	}
 
 	function changeSet(providerKey: string, newSet: Set): void {
-		currentSets = { ...currentSets, [providerKey]: newSet };
+		selectedSets = { ...selectedSets, [providerKey]: newSet.id };
 		searches[providerKey] = '';
 		closeSetMenu(true);
 		updateUrl();
@@ -238,6 +241,23 @@
 		if (isLoading) return;
 
 		untrack(applyHash);
+	});
+
+	const tabEmoteIds = $derived(
+		activeTab === channel.provider
+			? contentEmoteIds(channel)
+			: (available
+					.find((entry) => entry.provider === activeTab)
+					?.sets.flatMap((set) => set.emotes.map((emote) => emote.id)) ?? [])
+	);
+
+	// Runs after the hash is applied. While the tabs load, it may name one that is not here yet
+	$effect(() => {
+		if (!hasUsage || !preferences.counts || (isLoading && window.location.hash)) return;
+
+		const tab = activeTab;
+		const ids = tabEmoteIds;
+		return untrack(() => usage.follow(tab, ids));
 	});
 
 	$effect(() => () => typedUrl.cancel());

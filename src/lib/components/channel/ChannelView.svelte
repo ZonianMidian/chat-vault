@@ -1,8 +1,6 @@
 <script lang="ts">
 	import type { ChannelProvider, ChannelData } from '#lib/types/common.ts';
-	import type { LateCounts } from '#lib/utils/usage.ts';
 
-	import { withProviderCounts, withContentCounts } from '#lib/utils/usage.ts';
 	import { channelShowcase, isMoving } from '#lib/showcase.ts';
 	import { channelFacts, writeFacts } from '#lib/facts.ts';
 	import { providerName } from '#lib/providers/index.ts';
@@ -19,23 +17,17 @@
 	import Seo from '#lib/components/Seo.svelte';
 
 	let {
-		channel: loaded,
+		channel,
 		providers: providersSource,
-		usage: usageSource = {}
+		hasUsage
 	}: {
 		channel: ChannelData;
 		providers: Promise<ChannelProvider[]> | ChannelProvider[];
-		/** Counts that missed the server's deadline */
-		usage?: Promise<LateCounts> | LateCounts;
+		/** The uses of its emotes can be counted */
+		hasUsage: boolean;
 	} = $props();
 
 	const providers = pending<ChannelProvider[]>(() => providersSource, []);
-	const late = pending<LateCounts>(() => usageSource, {});
-
-	const channel = $derived(withContentCounts(loaded, late.value[loaded.provider]));
-	const providerList = $derived(
-		providers.value.map((entry) => withProviderCounts(entry, late.value[entry.provider]))
-	);
 
 	const user = $derived(channel.user);
 
@@ -43,7 +35,7 @@
 
 	const labels = $derived({ name: user.username, provider: providerName(channel.provider) });
 	const summary = $derived(
-		channelSummary(channel, providerList, { t: $_, locale: page.data.locale })
+		channelSummary(channel, providers.value, { t: $_, locale: page.data.locale })
 	);
 	const keywords = $derived([
 		user.username,
@@ -51,7 +43,7 @@
 		labels.provider,
 		$_('navbar.emotes'),
 		$_('navbar.badges'),
-		...providerList.map(({ provider }) => providerName(provider))
+		...providers.value.map(({ provider }) => providerName(provider))
 	]);
 
 	const schema = $derived(
@@ -90,6 +82,6 @@
 		class="bg-neutral border-base-content/10 mx-auto w-full max-w-7xl space-y-6 rounded-xl border p-4 shadow-xs sm:p-6"
 	>
 		<Profile {channel} />
-		<Providers {channel} providers={providerList} isLoading={providers.loading} />
+		<Providers {channel} providers={providers.value} isLoading={providers.loading} {hasUsage} />
 	</div>
 </div>
