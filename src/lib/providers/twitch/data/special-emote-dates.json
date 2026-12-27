@@ -9,13 +9,21 @@
 		"source": "Twitch"
 	},
 	"2868": {
-		"emoteName": "miniK",
+		"emoteName": "MiniK",
 		"addedAt": "2013-09-27T00:00:00.000Z",
 		"removedAt": null,
 		"animated": false,
 		"type": "TURBO",
 		"setId": "457",
-		"source": "Twitch"
+		"source": "Twitch",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2026-12-26T23:59:53.401Z",
+				"from": "miniK",
+				"to": "MiniK"
+			}
+		]
 	},
 	"3286": {
 		"emoteName": "KappaHD",
