@@ -62,7 +62,10 @@ const isStandIn = (key: string): boolean =>
 
 const isKnown = (key: string): boolean => key in catalogue && !isStandIn(key);
 
-const levelKey = (level: number): string => (level === 1 ? 'level' : `level~${level}`);
+const levelKey = (level: number): string => `level~${level}`;
+
+/** The ID alone of a badge whose versions are listed from `~1` does not say which one it is */
+const isAmbiguous = (key: string): boolean => !(key in catalogue) && `${key}~1` in catalogue;
 
 /** ID of the badge in the records, `null` for channel badges and anything unexpected */
 function badgeKey({ name, badge_type, metadata }: KickChatBadge): string | null {
@@ -196,7 +199,8 @@ async function listedBadges(): Promise<Found> {
 
 /** Adds to what earlier refreshes found: a badge nobody wears right now still exists */
 async function discover(): Promise<Record<string, KickBadgeFile>> {
-	const badges = { ...(await peek<Record<string, KickBadgeFile>>(CACHE_KEY)) };
+	const stored = (await peek<Record<string, KickBadgeFile>>(CACHE_KEY)) ?? {};
+	const badges = Object.fromEntries(Object.entries(stored).filter(([key]) => !isAmbiguous(key)));
 
 	const listing = cached(LISTED_KEY, listedPolicy, async () => [...(await listedBadges())]);
 	const results = await Promise.allSettled([
@@ -218,6 +222,7 @@ async function discover(): Promise<Record<string, KickBadgeFile>> {
 
 	await Promise.all(
 		[...found].map(async ([key, image]) => {
+			if (isAmbiguous(key)) return;
 			// Role badges are part of Kick's site, so the repository has a copy of them
 			if (catalogue[key]?.image.startsWith('/') && !isStandIn(key)) return;
 			if (catalogue[key]?.image === image) {

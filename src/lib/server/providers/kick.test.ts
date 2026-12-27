@@ -3,9 +3,11 @@ import type { Badges } from '#lib/types/common.ts';
 import { badgeCommitMessage, publishKickBadges } from '#lib/providers/kick/publishBadges.server.ts';
 import { getKickGlobalBadges, getKickBadge } from '#lib/providers/kick/badges.server.ts';
 import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { kickBadgeFiles } from '#lib/providers/kick/globalBadges.server.ts';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createTranslator } from '#lib/server/i18n.ts';
 import { execFileSync } from 'node:child_process';
+import { storeAll } from '#lib/server/cache.ts';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -145,6 +147,23 @@ describe('Kick global badges', () => {
 			'?width=72',
 			'?width=144'
 		]);
+	});
+
+	it('lists level 1 once, even if it was stored without its version', async () => {
+		const image = `${cdn}/1_${uuid}.png`;
+		vi.useFakeTimers({ toFake: ['Date'], now: Date.now() - 24 * 60 * 60 * 1000 });
+		await storeAll(new Map([['source:kick:badges', { level: { image } }]]), 60);
+		vi.useRealTimers();
+
+		upstream([
+			[/livestreams\?/, { data: { livestreams: [{ channel: { id: 1, slug: 'one' } }] } }],
+			[/channels\/one\/users\/one/, { badges_v2: [global('level', image, 1)] }],
+			[/badges\//, {}]
+		]);
+		const files = await kickBadgeFiles();
+
+		expect(files).not.toHaveProperty('level');
+		expect(files['level~1'].image).toBe(image);
 	});
 });
 
