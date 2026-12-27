@@ -97,8 +97,17 @@ export const publishJson = (
 			}
 
 			const tree = (await git(['write-tree'])).trim();
+			// commit-tree ignores commit.gpgSign
+			const signed = await git([
+				'config',
+				'--type=bool',
+				'--default=false',
+				'--get',
+				'commit.gpgSign'
+			]);
+			const sign = signed.trim() === 'true' ? ['-S'] : [];
 			const id = (
-				await git(['commit-tree', tree, '-p', base, '-F', '-'], commit.message)
+				await git(['commit-tree', tree, '-p', base, ...sign, '-F', '-'], commit.message)
 			).trim();
 			await git(['push', '--quiet', 'origin', `${id}:refs/heads/${branch}`]);
 
