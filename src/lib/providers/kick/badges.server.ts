@@ -29,12 +29,14 @@ export async function getKickGlobalBadges(i18n: Translator): Promise<Badges[]> {
 			const added = createdAt ?? records[key]?.addedAt;
 			// Without a version it is the first one, or any amount when that one is listed too
 			const count = version ?? (`${id}~1` in files ? '0' : '1');
+			const name =
+				records[id]?.badgeName || i18n.t(`badge.kick.${id}`, { count }, readableName(id));
+			const value = id === 'kicks_gifter' ? i18n.number(Number(count)) : null;
 
 			return {
 				id,
-				title:
-					records[id]?.badgeName ||
-					i18n.t(`badge.kick.${id}`, { count }, readableName(id)),
+				title: value ? `${name} ${value}` : name,
+				...(value && { label: name, value }),
 				type: id === 'subscriber' ? 'SUBSCRIPTIONS' : 'GLOBALS',
 				version: version || '1',
 				description: null,
@@ -75,7 +77,7 @@ export async function getKickBadge(badgeId: string, ctx: BadgeContext): Promise<
 
 		images = [subBadgeImage(id)];
 		badge.animated = await imageAnimated(images[0]);
-	} else if (!channel && (!version || /^\d{1,5}$/.test(version))) {
+	} else if (!channel && (!version || /^\d{1,6}$/.test(version))) {
 		const globalData = findGlobalBadge(globals, id, version ?? '1', 'kick');
 		if (!globalData.badge) {
 			throw new ProviderError(source, 404);

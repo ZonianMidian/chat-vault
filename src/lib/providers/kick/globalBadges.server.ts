@@ -9,6 +9,7 @@ import type { GlobalRecord } from '#lib/server/providers/types.ts';
 
 import { ProviderError, requestJson, requestOk } from '#lib/server/http.ts';
 import { policies, cached, peek } from '#lib/server/cache.ts';
+import { imageAnimated } from '#lib/server/metadata/files.ts';
 import { publishKickBadges } from './publishBadges.server';
 import BadgeRecords from './data/global-badge-dates.json';
 import { createQueue } from '#lib/server/queue.ts';
@@ -19,7 +20,7 @@ import { log } from '#lib/server/logger.ts';
 export interface KickBadgeFile {
 	image: string;
 	createdAt?: string | null;
-	/** Unset for badges found while running, whose files were never inspected */
+	/** Unset for the files that could not be inspected */
 	animated?: boolean;
 }
 
@@ -54,6 +55,12 @@ const catalogue: Record<string, KickBadgeFile> = Object.fromEntries(
 			: []
 	)
 );
+
+/** Levels nobody was seen with yet use the drawing of Kick's site until their file is found */
+const isStandIn = (key: string): boolean =>
+	/^level(~|$)/.test(key) && !!catalogue[key]?.image.startsWith('/');
+
+const isKnown = (key: string): boolean => key in catalogue && !isStandIn(key);
 
 const levelKey = (level: number): string => (level === 1 ? 'level' : `level~${level}`);
 
@@ -207,26 +214,29 @@ async function discover(): Promise<Record<string, KickBadgeFile>> {
 	const found: Found = new Map(official.flatMap((source) => [...(source ?? [])]));
 	// Only Kick can replace the file of a known badge
 	for (const [key, image] of listed ?? [])
-		if (!found.has(key) && !(key in catalogue) && !(key in badges)) found.set(key, image);
+		if (!found.has(key) && !isKnown(key) && !(key in badges)) found.set(key, image);
 
 	await Promise.all(
 		[...found].map(async ([key, image]) => {
 			// Role badges are part of Kick's site, so the repository has a copy of them
-			if (catalogue[key]?.image.startsWith('/')) return;
+			if (catalogue[key]?.image.startsWith('/') && !isStandIn(key)) return;
 			if (catalogue[key]?.image === image) {
 				delete badges[key];
 				return;
 			}
 			if (badges[key]?.image === image) return;
 
-			const uploadedAt = await uploadDate(image);
+			const [uploadedAt, animated] = await Promise.all([
+				uploadDate(image),
+				imageAnimated(image)
+			]);
 			// Unreachable files are tried again on the next refresh
 			if (uploadedAt !== undefined)
-				badges[key] = { image, createdAt: catalogue[key] ? null : uploadedAt };
+				badges[key] = { image, createdAt: isKnown(key) ? null : uploadedAt, animated };
 		})
 	);
 
-	const fresh = Object.entries(badges).filter(([key]) => !(key in catalogue));
+	const fresh = Object.entries(badges).filter(([key]) => !isKnown(key));
 	if (config.git.publishBadges && fresh.length) {
 		publishKickBadges(Object.fromEntries(fresh)).then(
 			(title) => title && log.info('Badge', `Published "${title}"`),

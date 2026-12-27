@@ -52,7 +52,13 @@ describe('Kick global badges', () => {
 
 		expect(find(badges, 'Flyby')?.image).toMatch(/\/Flyby_[\w-]+\.png\?width=144$/);
 		expect(find(badges, 'level', '78')).toBeDefined();
+		expect(find(badges, 'level', '99')?.image).toBe('/images/badge/kick/level~99.svg');
 		expect(find(badges, 'level')).toBeDefined();
+		expect(find(badges, 'kicks_gifter', '250000')).toMatchObject({
+			title: 'Kicks Gifter 250,000',
+			label: 'Kicks Gifter',
+			value: '250,000'
+		});
 		expect(find(badges, 'global_admin')).toBeUndefined();
 		expect(find(badges, 'moderator')?.image).toBe('/images/badge/kick/moderator.svg');
 	});
@@ -113,7 +119,11 @@ describe('Kick global badges', () => {
 		});
 		expect(find(badges, 'DropBadge')).toBeDefined();
 		expect(find(badges, 'level', '79')).toBeDefined();
-		expect(find(badges, 'level', '80')).toBeDefined();
+		expect(find(badges, 'level', '80')).toMatchObject({
+			image: `${cdn}/80_${uuid}.png?width=144`,
+			createdAt: '2026-12-23T10:00:00.000Z'
+		});
+		expect(find(badges, 'level', '81')?.image).toBe('/images/badge/kick/level~81.svg');
 		expect(find(badges, 'Listed_one')).toBeDefined();
 		expect(find(badges, 'moderator')?.image).toBe('/images/badge/kick/moderator.svg');
 		expect(find(badges, 'Flyby')?.image).not.toContain(uuid);
@@ -126,6 +136,10 @@ describe('Kick global badges', () => {
 		expect(fetch).toHaveBeenCalledTimes(requests);
 
 		const flyby = await getKickBadge('Flyby/1', { i18n, globals: badges });
+		const gifter = await getKickBadge('kicks_gifter/250000', { i18n, globals: badges });
+		expect(gifter.name).toBe('Kicks Gifter 250,000');
+		expect(gifter.related.total).toBe(16);
+
 		expect(flyby.images.map((url) => new URL(url).search)).toEqual([
 			'?width=36',
 			'?width=72',
@@ -206,6 +220,18 @@ describe('publishKickBadges', () => {
 
 			expect(await publishKickBadges(found, work)).toBeNull();
 			expect(git(origin, 'rev-list', '--count', 'main')).toBe('2');
+
+			// A level the repository only has a drawing of
+			const level = { image: `${cdn}/80_1.png`, createdAt: '2026-12-24T10:00:00.000Z' };
+			expect(await publishKickBadges({ 'level~80': level }, work)).toBe(
+				'feat(badges): add new Kick badge Level 80'
+			);
+			const published = JSON.parse(git(origin, 'show', `main:${file}`));
+			expect(published['level~80']).toMatchObject({
+				image: level.image,
+				addedAt: level.createdAt
+			});
+			expect(await publishKickBadges({ 'level~80': level }, work)).toBeNull();
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

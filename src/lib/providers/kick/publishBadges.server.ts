@@ -21,7 +21,7 @@ export function badgeCommitMessage(keys: string[]): string {
 	);
 }
 
-/** Publishes the badges missing from the repository, see `publishJson` */
+/** Publishes the badges the repository lacks or only has a drawing of, see `publishJson` */
 export const publishKickBadges = (
 	found: Record<string, KickBadgeFile>,
 	cwd?: string
@@ -31,16 +31,17 @@ export const publishKickBadges = (
 		({ [PATH]: file }) => {
 			const records = file as Record<string, GlobalRecord>;
 			const missing = Object.keys(found)
-				.filter((key) => !(key in records))
+				.filter((key) => !(key in records) || records[key].image?.startsWith('/'))
 				.sort(compareKeys);
 			if (!missing.length) return null;
 
 			for (const key of missing) {
-				const { image, createdAt = null } = found[key];
+				const { image, createdAt = null, animated } = found[key];
 				records[key] = {
 					badgeName: null,
 					addedAt: createdAt,
 					removedAt: null,
+					...(animated != null && { animated }),
 					image,
 					source: 'Kick'
 				};
