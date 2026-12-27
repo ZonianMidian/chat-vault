@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-type Pick = <T>(items: readonly T[], count: number) => T[];
+type Pick = <T extends object>(items: readonly T[], count: number) => T[];
 
 /** `count` different items, in random order */
 export const sample: Pick = (items, count) => {
@@ -17,8 +17,8 @@ export const sample: Pick = (items, count) => {
 
 /** Always the same ones for a `seed`, whatever the order of the list */
 export const seededSample =
-	(seed: string) =>
-	<T extends object>(items: readonly T[], count: number): T[] =>
+	(seed: string): Pick =>
+	(items, count) =>
 		items
 			.map((item) => {
 				const { provider, id, version } = item as Record<string, unknown>;
@@ -29,14 +29,16 @@ export const seededSample =
 			.slice(0, count)
 			.map(({ item }) => item);
 
-/** Every provider gets its turn before one repeats */
+/** Every provider gets its turn before one repeats, in random order */
 export function sampleEach<T extends { provider: string }>(
 	items: readonly T[],
 	count: number,
-	pick: (items: readonly T[], count: number) => T[] = sample
+	pick: Pick = sample
 ): T[] {
-	const groups = [...Map.groupBy(items, ({ provider }) => provider).values()].map((group) =>
-		pick(group, count)
+	const byProvider = Map.groupBy(items, ({ provider }) => provider);
+	const providers = [...byProvider.keys()].map((provider) => ({ provider }));
+	const groups = pick(providers, providers.length).map(({ provider }) =>
+		pick(byProvider.get(provider) ?? [], count)
 	);
 
 	const picked: T[] = [];

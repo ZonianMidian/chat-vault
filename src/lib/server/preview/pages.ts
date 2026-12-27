@@ -1,6 +1,7 @@
 import {
 	type SharedImage,
 	type CardFormat,
+	INCOMPLETE_AGE,
 	previewImages,
 	previewPaints,
 	previewSearch,
@@ -16,11 +17,13 @@ import { type SearchEmote, searchProviders } from '#lib/emotes/search.ts';
 import { type TopEmotes, getTopEmotes } from '../sources/lurkology';
 import { resolveBadge, fetchBadge } from '../badges/fetchBadge';
 import { resolveEmote, fetchEmote } from '../emotes/fetchEmote';
+import { fetchAllSpecialEmotes } from '../emotes/fetchSpecials';
 import { fetchAllGlobalBadges } from '../badges/fetchGlobals';
 import { fetchAllGlobalEmotes } from '../emotes/fetchGlobals';
 import { type ItemKind, type Item, loadItem } from './items';
 import { searchChannels } from '../channels/searchChannel';
 import { channelPlatforms } from '#lib/channels/search.ts';
+import { setTimeout as wait } from 'node:timers/promises';
 import { type EmbedImages, writeEmbed } from './embed';
 import { cleanPaintText } from '#lib/utils/paints.ts';
 import { seededSample, sampleEach } from '../sample';
@@ -45,9 +48,10 @@ const EXAMPLES = 7;
 
 export const sections = [
 	'site',
-	'emote',
-	'badge',
-	'paint',
+	'emote-global',
+	'emote-special',
+	'badge-global',
+	'paint-global',
 	'emote-search',
 	'channel-search'
 ] as const;
@@ -60,14 +64,23 @@ export const cardFormat = (type: string, query: URLSearchParams): CardFormat =>
 /** Badges stored in this site are left out, the cards have enough without them */
 const isRemote = ({ image }: { image: string }): boolean => /^https:/.test(image);
 
-/** What people look at now, or nothing if its source fails */
-const trends = (search: Promise<SharedImage[]>): Promise<SharedImage[]> =>
-	search
-		.then((examples) => examples.filter(isRemote).slice(0, EXAMPLES))
-		.catch((err) => {
-			log.warn('Preview', 'Could not get the trends', err);
-			return [];
-		});
+/** ms to wait for what people look at now, the sites that show a link give up early */
+const TRENDS_DEADLINE = 3000;
+
+/** What people look at now. A source that is late still finishes, for the next preview */
+async function trends(search: Promise<SharedImage[]>): Promise<SharedImage[]> {
+	const examples = await Promise.race([
+		search,
+		wait(TRENDS_DEADLINE, null, { ref: false }).then(() => {
+			throw new Error(`No answer in ${TRENDS_DEADLINE}ms`);
+		})
+	]);
+	const shown = examples.filter(isRemote).slice(0, EXAMPLES);
+	if (!shown.length) throw new Error('There are none');
+	return shown;
+}
+
+const logTrends = (err: unknown): void => log.warn('Preview', 'Could not get the trends', err);
 
 /** With the logo of the provider, for images of several */
 const withLogo = ({ image, provider }: { image: string; provider: string }): SharedImage => ({
@@ -87,7 +100,7 @@ function popularEmotes({ byProvider }: Pick<TopEmotes, 'byProvider'>): SearchEmo
 /** Seconds until the next hour or day, when the selection changes */
 const untilNext = (period: number): number => Math.ceil((period - (Date.now() % period)) / 1000);
 
-/** A different selection of global items every day */
+/** A different selection of items every day */
 export async function sectionCard(section: Section, format: CardFormat): Promise<Response> {
 	const key = `${section}:${Math.floor(Date.now() / DAY)}`;
 	// The still and the moving card show the same items, and expire at once
@@ -95,15 +108,18 @@ export async function sectionCard(section: Section, format: CardFormat): Promise
 	const today = { format, maxAge: untilNext(DAY) };
 
 	switch (section) {
-		case 'emote':
+		case 'emote-global':
+		case 'emote-special': {
+			const emotes = await (section === 'emote-global'
+				? fetchAllGlobalEmotes()
+				: fetchAllSpecialEmotes());
 			return previewImages(
 				key,
-				sampleEach((await fetchAllGlobalEmotes()).filter(isRemote), IMAGES, pick).map(
-					withLogo
-				),
+				sampleEach(emotes.filter(isRemote), IMAGES, pick).map(withLogo),
 				today
 			);
-		case 'badge': {
+		}
+		case 'badge-global': {
 			const badges = await fetchAllGlobalBadges(createTranslator(defaultLocale));
 			return previewImages(
 				key,
@@ -111,7 +127,7 @@ export async function sectionCard(section: Section, format: CardFormat): Promise
 				today
 			);
 		}
-		case 'paint': {
+		case 'paint-global': {
 			const paints = (await fetchAllGlobalPaints()).filter(
 				({ title }) => title.length <= MAX_NAME && drawable(title) === title
 			);
@@ -137,7 +153,10 @@ export async function sectionCard(section: Section, format: CardFormat): Promise
 				`emotes:${Math.floor(Date.now() / HOUR)}`,
 				() => trends(getTopEmotes().then((top) => popularEmotes(top).map(withLogo))),
 				{ providers: searchProviders, round: false, format, maxAge: untilNext(HOUR) }
-			);
+			).catch((err) => {
+				logTrends(err);
+				return previewSite(INCOMPLETE_AGE);
+			});
 		case 'channel-search':
 			return previewSearch(
 				`channels:${Math.floor(Date.now() / HOUR)}`,
@@ -148,7 +167,10 @@ export async function sectionCard(section: Section, format: CardFormat): Promise
 								avatar ? [{ image: avatar, badge: platform }] : []
 							)
 						)
-					),
+					).catch((err) => {
+						logTrends(err);
+						return [];
+					}),
 				{
 					providers: channelPlatforms,
 					round: true,

@@ -29,8 +29,8 @@
 	path="/emote/global"
 	pageType="CollectionPage"
 	description={$_('landing.features.emotes.description')}
-	primaryImage={cardImage('emote')}
-	movingImage={movingCard('emote')}
+	primaryImage={cardImage('emote-global')}
+	movingImage={movingCard('emote-global')}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('global.emote') }]}
 	{schema}
 />

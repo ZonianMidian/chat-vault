@@ -29,8 +29,8 @@
 	path="/emote/special"
 	pageType="CollectionPage"
 	description={$_('seo.special_emotes.description')}
-	primaryImage={cardImage('emote')}
-	movingImage={movingCard('emote')}
+	primaryImage={cardImage('emote-special')}
+	movingImage={movingCard('emote-special')}
 	breadcrumbs={[{ name: $_('navbar.emotes'), path: '/emote' }, { name: $_('special.emote') }]}
 	{schema}
 />

@@ -15,4 +15,14 @@ describe('sample', () => {
 		expect(picked).toHaveLength(4);
 		expect(new Set(picked.map(({ provider }) => provider))).toEqual(new Set(['a', 'b', 'c']));
 	});
+
+	it('varies which providers get the places left over', () => {
+		const items = Array.from({ length: 60 }, (_, id) => ({ provider: 'abc'[id % 3], id }));
+		const repeated = Array.from({ length: 30 }, (_, seed) => {
+			const picked = sampleEach(items, 4, seededSample(`${seed}`));
+			const counts = Map.groupBy(picked, ({ provider }) => provider);
+			return [...counts].find(([, { length }]) => length === 2)?.[0];
+		});
+		expect(new Set(repeated)).toEqual(new Set(['a', 'b', 'c']));
+	});
 });

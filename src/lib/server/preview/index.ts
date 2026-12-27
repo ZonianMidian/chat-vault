@@ -39,7 +39,7 @@ import { createLru } from './lru';
 const HOUR = 60 * 60;
 const DAY = 24 * HOUR;
 /** Seconds a card with missing images is kept */
-const INCOMPLETE_AGE = 60;
+export const INCOMPLETE_AGE = 60;
 
 const TEXTURE_SIZE = 360;
 /** In a list of paints, with smaller names */
@@ -398,7 +398,7 @@ async function logoImage(id: string): Promise<string[]> {
 	return [`data:image/png;base64,${png.toString('base64')}`];
 }
 
-export async function previewSite(): Promise<Response> {
+export async function previewSite(maxAge = DAY): Promise<Response> {
 	const render = async (): Promise<Preview> => {
 		const logos = await Promise.all(providers.map(({ id }) => logoImage(id)));
 		return {
@@ -408,7 +408,7 @@ export async function previewSite(): Promise<Response> {
 		};
 	};
 
-	return toResponse(await remember('site', render, keep));
+	return toResponse(await remember('site', render, keep), maxAge);
 }
 
 /** One image as PNG, blurred if nobody approved it, for link previews that can't show the file */

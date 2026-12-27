@@ -36,8 +36,8 @@
 	path="/badge/global"
 	pageType="CollectionPage"
 	description={$_('landing.features.badges.description')}
-	primaryImage={cardImage('badge')}
-	movingImage={movingCard('badge')}
+	primaryImage={cardImage('badge-global')}
+	movingImage={movingCard('badge-global')}
 	breadcrumbs={[{ name: $_('navbar.badges') }]}
 	{schema}
 />

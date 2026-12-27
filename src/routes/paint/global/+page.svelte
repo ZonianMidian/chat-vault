@@ -26,8 +26,8 @@
 	description={$_('landing.features.paints.description', {
 		values: { providers: formatProviders(page.data.locale, page.data.paintProviders) }
 	})}
-	primaryImage={cardImage('paint')}
-	movingImage={movingCard('paint')}
+	primaryImage={cardImage('paint-global')}
+	movingImage={movingCard('paint-global')}
 	breadcrumbs={[{ name: $_('navbar.paints') }]}
 />
 

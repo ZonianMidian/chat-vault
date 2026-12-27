@@ -167,7 +167,7 @@ describe('publishKickBadges', () => {
 				git(work, 'config', key, value);
 
 			mkdirSync(join(work, data), { recursive: true });
-			writeFileSync(join(work, file), readFileSync(file));
+			writeFileSync(join(work, file), readFileSync(file, 'utf8').replaceAll('\r\n', '\n'));
 			writeFileSync(join(work, 'notes.txt'), 'one');
 			git(work, 'checkout', '--quiet', '-B', 'main');
 			git(work, 'add', '.');
