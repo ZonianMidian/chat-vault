@@ -1144,12 +1144,20 @@
 		"source": "Kick"
 	},
 	"5748008": {
-		"emoteName": "collectiblesgoldenloot",
+		"emoteName": "collectiblesGoldenLOOT",
 		"addedAt": "2026-06-29T04:19:11.000Z",
 		"removedAt": null,
 		"animated": true,
 		"type": "COLLECTIONS",
-		"source": "Kick"
+		"source": "Kick",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2026-12-27T06:02:17.263Z",
+				"from": "collectiblesgoldenloot",
+				"to": "collectiblesGoldenLOOT"
+			}
+		]
 	},
 	"5748009": {
 		"emoteName": "collectiblesASSEMBLE",
