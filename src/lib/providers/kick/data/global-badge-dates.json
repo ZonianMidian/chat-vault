@@ -1093,6 +1093,13 @@
 		"image": "https://ext.cdn.kick.com/chat/badges/78_59c5def5-646c-47b7-a2e8-68bb1202b20a.png",
 		"source": "Kick"
 	},
+	"level~79": {
+		"badgeName": null,
+		"addedAt": "2026-05-25T07:11:46.000Z",
+		"removedAt": null,
+		"image": "https://ext.cdn.kick.com/chat/badges/79_67250141-1e7d-4139-bc86-7e61a7d422e8.png",
+		"source": "Kick"
+	},
 	"GoldenK": {
 		"badgeName": "GoldenK",
 		"addedAt": "2026-06-29T07:23:13.000Z",
