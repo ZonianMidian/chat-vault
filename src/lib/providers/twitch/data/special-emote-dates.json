@@ -15,15 +15,7 @@
 		"animated": false,
 		"type": "TURBO",
 		"setId": "457",
-		"source": "Twitch",
-		"history": [
-			{
-				"type": "renamed",
-				"date": "2026-12-26T23:59:53.401Z",
-				"from": "miniK",
-				"to": "MiniK"
-			}
-		]
+		"source": "Twitch"
 	},
 	"3286": {
 		"emoteName": "KappaHD",

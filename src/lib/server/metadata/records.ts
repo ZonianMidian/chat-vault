@@ -96,8 +96,8 @@ export async function globalRecords(
 	return { ...bundled, ...tracked?.changes };
 }
 
-/** The items in the order of their records, with the ones not recorded yet at the end */
-export async function inRecordOrder<Item>(
+/** In the order of the records, where the items not recorded yet get the place they will have */
+export async function inRecordOrder<Item extends { createdAt?: string | null }>(
 	kind: RecordKind,
 	provider: string,
 	items: Item[],
@@ -106,8 +106,15 @@ export async function inRecordOrder<Item>(
 	const records = await globalRecords(kind, provider);
 	if (!records) return items;
 
-	const order = new Map(inDateOrder(records).map(([id], index) => [id, index]));
-	const position = (item: Item) => order.get(recordId(item)) ?? order.size;
+	const now = new Date().toISOString();
+	const unrecorded = items.flatMap((item) => {
+		const id = recordId(item);
+		return id in records ? [] : [[id, { addedAt: item.createdAt ?? now }] as const];
+	});
+	const all = { ...records, ...Object.fromEntries(unrecorded) };
+
+	const order = new Map(inDateOrder(all).map(([id], index) => [id, index]));
+	const position = (item: Item) => order.get(recordId(item))!;
 	return items.toSorted((a, b) => position(a) - position(b));
 }
 

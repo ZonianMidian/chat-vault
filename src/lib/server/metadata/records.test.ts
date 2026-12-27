@@ -123,9 +123,14 @@ describe('compareRecords', () => {
 	});
 });
 
-it('follows the order of the records, with the unknown items last', async () => {
+it('follows the order of the records, with a place for the ones not there yet', async () => {
 	const order = (provider: string, ids: string[]) =>
-		inRecordOrder('emotes', provider, ids, (id) => id);
+		inRecordOrder(
+			'emotes',
+			provider,
+			ids.map((id) => ({ id, createdAt: null })),
+			({ id }) => id
+		).then((items) => items.map(({ id }) => id));
 
 	expect(await order('kick', ['new', '37215', 'newer', '28631'])).toEqual([
 		'28631',
@@ -134,6 +139,22 @@ it('follows the order of the records, with the unknown items last', async () => 
 		'newer'
 	]);
 	expect(await order('bttv', ['b', 'a'])).toEqual(['b', 'a']);
+
+	const badges = [
+		{ id: 'SunsetK', createdAt: '2026-11-17T21:52:38.000Z' },
+		{ id: 'level~900', createdAt: '2026-12-26T00:00:00.000Z' },
+		{ id: 'NewBadge', createdAt: '2026-12-26T00:00:00.000Z' },
+		{ id: 'GoldenK', createdAt: '2026-06-29T07:23:13.000Z' },
+		{ id: 'level~78', createdAt: '2026-05-25T07:11:46.000Z' }
+	];
+	const sorted = await inRecordOrder('badges', 'kick', badges, ({ id }) => id);
+	expect(sorted.map(({ id }) => id)).toEqual([
+		'level~78',
+		'level~900',
+		'GoldenK',
+		'SunsetK',
+		'NewBadge'
+	]);
 });
 
 it('names the emotes in the title while they fit', () => {

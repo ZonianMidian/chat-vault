@@ -23,6 +23,30 @@ it('sorts by date, with the numeric IDs first and the undated records before the
 	]);
 });
 
+it('keeps the versions of a badge together, in ascending order', () => {
+	const records = {
+		'level~10': added('2026-05-25T07:11:03.000Z'),
+		'level~2': added('2026-05-25T07:11:15.000Z'),
+		vip: added('2022-12-26T00:00:00.000Z'),
+		level: added('2026-05-25T07:10:58.000Z'),
+		ghost: added('2026-05-25T07:11:00.000Z'),
+		'gifter~5': added(null),
+		gifter: added('2023-04-20T00:00:00.000Z'),
+		bot: added(null)
+	};
+
+	expect(inDateOrder(records).map(([id]) => id)).toEqual([
+		'bot',
+		'vip',
+		'gifter',
+		'gifter~5',
+		'level',
+		'level~2',
+		'level~10',
+		'ghost'
+	]);
+});
+
 it('places by date a numeric ID out of sequence', () => {
 	const records = {
 		'10': added('2019-01-01T00:00:00.000Z'),
