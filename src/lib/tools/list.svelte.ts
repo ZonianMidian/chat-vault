@@ -19,6 +19,7 @@ import {
 	sortItems
 } from '#lib/utils/sort.ts';
 import { replaceState } from '$app/navigation';
+import { currentUrl } from './address';
 import { page } from '$app/state';
 
 export interface ListOptions {
@@ -30,38 +31,35 @@ export interface ListOptions {
 }
 
 /**
- * Starts from the saved preferences unless the URL overrides them. With `params`, changes are
- * written to the URL so the view can be shared
+ * Only the chosen order is saved. With `shared`, the URL holds the order and filters so the view
+ * can be shared, and the order of a link wins over the saved one without replacing it
  */
 export class ListView {
 	#preferences: Preferences;
-	#sync: boolean;
-	#sort = $state<SortMode | null>(null);
-	#filters = $state.raw<readonly Filter[] | null>(null);
+	#shared: boolean;
+	#filters = $state.raw<readonly Filter[]>([]);
 
 	constructor(
 		preferences: Preferences,
-		params: Pick<URLSearchParams, 'get' | 'has'> | null = null
+		{ shared = false, filters = [] }: { shared?: boolean; filters?: readonly Filter[] } = {}
 	) {
 		this.#preferences = preferences;
-		this.#sync = params !== null;
-
-		if (params?.has('sort')) this.#sort = parseSortMode(params.get('sort'));
-		if (params?.has('show')) this.#filters = parseFilters(params.get('show'));
+		this.#shared = shared;
+		this.#filters = filters;
 	}
 
 	get sort(): SortMode {
-		return this.#sort ?? this.#preferences.sort;
+		const linked = this.#shared ? currentUrl().searchParams.get('sort') : null;
+		return linked === null ? this.#preferences.sort : parseSortMode(linked);
 	}
 
 	get filters(): readonly Filter[] {
-		return this.#filters ?? this.#preferences.filters;
+		return this.#shared ? parseFilters(currentUrl().searchParams.get('show')) : this.#filters;
 	}
 
 	chooseSort(mode: SortMode): void {
 		this.#preferences.chooseSort(mode);
-		this.#sort = null;
-		this.#write();
+		if (this.#shared) this.#write(mode, this.filters);
 	}
 
 	choose(dimension: FilterDimension, filter: Filter | null): void {
@@ -69,9 +67,8 @@ export class ListView {
 	}
 
 	filter(filters: readonly Filter[]): void {
-		this.#preferences.filter(filters);
-		this.#filters = null;
-		this.#write();
+		if (this.#shared) this.#write(this.sort, filters);
+		else this.#filters = filters;
 	}
 
 	clear(): void {
@@ -90,15 +87,13 @@ export class ListView {
 		};
 	}
 
-	#write(): void {
-		if (!this.#sync || typeof location === 'undefined') return;
-
+	#write(sort: SortMode, filters: readonly Filter[]): void {
 		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const url = new URL(location.href);
-		const show = serializeFilters(this.filters);
+		const show = serializeFilters(filters);
 
-		if (this.sort === 'default') url.searchParams.delete('sort');
-		else url.searchParams.set('sort', this.sort);
+		if (sort === 'default') url.searchParams.delete('sort');
+		else url.searchParams.set('sort', sort);
 		if (show) url.searchParams.set('show', show);
 		else url.searchParams.delete('show');
 

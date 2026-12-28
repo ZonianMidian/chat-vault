@@ -1,4 +1,3 @@
-import { serializeFilters, parseFilters, type Filter } from '#lib/utils/filters.ts';
 import { parseSortMode, type SortMode } from '#lib/utils/sort.ts';
 import { readableColor } from '#lib/utils/readable.ts';
 import { deleteCookie, writeCookie } from './cookies';
@@ -12,13 +11,11 @@ export interface SavedPreferences {
 	blur: boolean;
 	readableColors: boolean;
 	sort: SortMode;
-	filters: Filter[];
 }
 
 const KEY = Symbol('preferences');
 
-type PreferenceCookie =
-	'motion' | 'counts' | 'logos' | 'blur' | 'readable-colors' | 'sort' | 'show';
+type PreferenceCookie = 'motion' | 'counts' | 'logos' | 'blur' | 'readable-colors' | 'sort';
 
 export function readPreferences(
 	read: (name: string) => string | null | undefined
@@ -31,8 +28,7 @@ export function readPreferences(
 		logos: read('logos') !== '0',
 		blur: read('blur') !== '0',
 		readableColors: read('readable-colors') !== '0',
-		sort: parseSortMode(read('sort')),
-		filters: parseFilters(read('show'))
+		sort: parseSortMode(read('sort'))
 	};
 }
 
@@ -50,16 +46,14 @@ export class Preferences {
 	/** On by default, as on Twitch */
 	readableColors = $state(true);
 	sort = $state<SortMode>('default');
-	filters = $state.raw<readonly Filter[]>([]);
 
-	constructor({ motion, counts, logos, blur, readableColors, sort, filters }: SavedPreferences) {
+	constructor({ motion, counts, logos, blur, readableColors, sort }: SavedPreferences) {
 		this.motion = motion;
 		this.counts = counts;
 		this.logos = logos;
 		this.blur = blur;
 		this.readableColors = readableColors;
 		this.sort = sort;
-		this.filters = filters;
 	}
 
 	chooseMotion(motion: boolean | null): void {
@@ -99,12 +93,6 @@ export class Preferences {
 	chooseSort(mode: SortMode): void {
 		this.sort = mode;
 		save('sort', mode === 'default' ? '' : mode);
-	}
-
-	filter(filters: readonly Filter[]): void {
-		const serialized = serializeFilters(filters);
-		this.filters = parseFilters(serialized);
-		save('show', serialized);
 	}
 }
 

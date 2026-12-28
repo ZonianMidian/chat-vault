@@ -34,7 +34,7 @@
 		set?: Set | null;
 	} = $props();
 
-	const view = new ListView(getPreferences(), page.url.searchParams);
+	const view = new ListView(getPreferences(), { shared: true });
 
 	const fields: SortFields<Emotes> = {
 		name: (emote) => emote.name,

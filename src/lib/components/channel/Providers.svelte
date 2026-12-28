@@ -7,6 +7,7 @@
 		Set
 	} from '#lib/types/common.ts';
 	import type { SortFields } from '#lib/utils/sort.ts';
+	import type { Filter } from '#lib/utils/filters.ts';
 
 	import { withProviderCounts, withContentCounts, contentEmoteIds } from '#lib/utils/usage.ts';
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
@@ -15,6 +16,7 @@
 	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
 	import { filterEmotes, debounce } from '#lib/utils/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { popover } from '#lib/tools/motion.ts';
 	import { ChevronDown } from '@lucide/svelte';
 	import { locale, _ } from 'svelte-i18n';
@@ -97,7 +99,8 @@
 		)
 	);
 
-	const view = new ListView(preferences);
+	const view = new ListView(preferences, { filters: recall<Filter[]>('filters') });
+	keep(() => ({ filters: view.filters }));
 
 	const fields: SortFields<Emotes> = {
 		name: (emote) => emote.name,
@@ -331,7 +334,7 @@
 		{#snippet content()}
 			{#if hasNative}
 				<TabContent isActive={activeTab === channel.provider}>
-					<Content content={native} userData={user} provider={channel.provider} />
+					<Content content={native} userData={user} provider={channel.provider} {view} />
 				</TabContent>
 			{/if}
 

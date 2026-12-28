@@ -77,7 +77,7 @@ export function availableDimensions(items: readonly object[]): FilterDimension[]
 	});
 }
 
-/** Drops saved filters this list does not support, so other pages are not emptied */
+/** Drops the filters this list does not support, so they do not empty it */
 export const activeFilters = (
 	filters: readonly Filter[],
 	available: readonly FilterDimension[]

@@ -11,8 +11,7 @@ it('reads what the visitor chose', () => {
 			logos: '0',
 			blur: '0',
 			'readable-colors': '0',
-			sort: 'uses-desc',
-			show: 'static.zero-width'
+			sort: 'uses-desc'
 		})
 	).toEqual({
 		motion: false,
@@ -20,22 +19,18 @@ it('reads what the visitor chose', () => {
 		logos: false,
 		blur: false,
 		readableColors: false,
-		sort: 'uses-desc',
-		filters: ['zero-width', 'static']
+		sort: 'uses-desc'
 	});
 	expect(read({ motion: '1' }).motion).toBe(true);
 });
 
 it('ignores values it does not understand', () => {
-	expect(
-		read({ motion: 'yes', counts: 'true', sort: 'random', show: 'everything', blur: 'no' })
-	).toEqual({
+	expect(read({ motion: 'yes', counts: 'true', sort: 'random', blur: 'no' })).toEqual({
 		motion: null,
 		counts: false,
 		logos: true,
 		blur: true,
 		readableColors: true,
-		sort: 'default',
-		filters: []
+		sort: 'default'
 	});
 });

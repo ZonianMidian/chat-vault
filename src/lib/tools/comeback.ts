@@ -1,7 +1,7 @@
 import type { OnNavigate } from '$app/navigation';
 
 import { onNavigate } from '$app/navigation';
-import { page } from '$app/state';
+import { currentUrl } from './address';
 import { untrack } from 'svelte';
 
 interface Spot {
@@ -41,14 +41,14 @@ export function keep(read: () => Record<string, unknown>): void {
 	onNavigate((navigation) => {
 		const { from } = navigation;
 		if (from && !staysHere(navigation))
-			Object.assign(pageAt(addressOf(from.url)).state, read());
+			Object.assign(pageAt(addressOf(currentUrl())).state, read());
 	});
 }
 
 /** What was kept with that name, only when the visitor came through the browser history */
 export function recall<T>(name: string): T | undefined {
 	if (!returning) return undefined;
-	return untrack(() => pages.get(addressOf(page.url))?.state[name]) as T | undefined;
+	return untrack(() => pages.get(addressOf(currentUrl()))?.state[name]) as T | undefined;
 }
 
 /** Ignores transforms, so tiles that are still sliding count as already in place */
@@ -118,7 +118,7 @@ export function trackComebacks(): void {
 		stop();
 		latest = navigation;
 
-		if (from) pageAt(addressOf(from.url)).spot = currentSpot();
+		if (from) pageAt(addressOf(currentUrl())).spot = currentSpot();
 
 		returning = type === 'popstate';
 		if (!returning && to) pages.delete(addressOf(to.url));

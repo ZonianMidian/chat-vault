@@ -10,7 +10,6 @@
 	import { withStatus } from '#lib/utils/filters.ts';
 	import { appear } from '#lib/tools/motion.ts';
 	import { locale, _ } from 'svelte-i18n';
-	import { page } from '$app/state';
 
 	import PaintGrid from '#lib/components/paint/PaintGrid.svelte';
 	import ListToolbar from '#lib/components/ListToolbar.svelte';
@@ -39,7 +38,7 @@
 		placeholderGroups?: number;
 	} = $props();
 
-	const view = new ListView(getPreferences(), page.url.searchParams);
+	const view = new ListView(getPreferences(), { shared: true });
 
 	let search = $state(recall<string>('search') ?? '');
 	let closed = $state(recall<Record<string, boolean>>('closed') ?? {});
