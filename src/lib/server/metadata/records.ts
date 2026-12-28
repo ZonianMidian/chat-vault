@@ -180,16 +180,22 @@ export async function availableEmotes(provider: string, kind: EmoteKind): Promis
 	);
 }
 
-/** The record of an emote that was global or special and no longer is */
-export async function removedEmoteRecord(
-	provider: string,
-	id: string
-): Promise<GlobalRecord | null> {
-	for (const kind of ['emotes', 'specials'] as const) {
-		const record = (await globalRecords(kind, provider))?.[id];
-		if (record && isRemoved(record)) return record;
-	}
-	return null;
+/**
+ * The record of a global or special emote. One can leave a list for the other with the same ID, so
+ * the list where it is still available wins, then the one it left last
+ */
+export async function emoteRecord(provider: string, id: string): Promise<GlobalRecord | null> {
+	const lists = await Promise.all([
+		globalRecords('emotes', provider),
+		globalRecords('specials', provider)
+	]);
+	const records = lists.flatMap((list) => list?.[id] ?? []);
+
+	return (
+		records.find((record) => !isRemoved(record)) ??
+		records.sort((a, b) => (b.removedAt ?? '').localeCompare(a.removedAt ?? ''))[0] ??
+		null
+	);
 }
 
 /** The recorded badges that are no longer in `live` */

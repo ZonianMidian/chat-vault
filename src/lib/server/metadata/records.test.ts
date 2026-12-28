@@ -3,7 +3,8 @@ import {
 	type GlobalRecords,
 	publishRecords,
 	compareRecords,
-	inRecordOrder
+	inRecordOrder,
+	emoteRecord
 } from './records';
 import { writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -155,6 +156,19 @@ it('follows the order of the records, with a place for the ones not there yet', 
 		'SunsetK',
 		'NewBadge'
 	]);
+});
+
+it('prefers the list where an emote is still available', async () => {
+	// Left the global emotes and can be unlocked since, with the same ID
+	expect(await emoteRecord('kick', '6550061')).toMatchObject({
+		emoteName: 'collectiblesGnomeRave',
+		removedAt: null
+	});
+	expect(await emoteRecord('kick', '37221')).toMatchObject({
+		emoteName: 'EZ',
+		removedAt: '2026-07-02T13:32:06.000Z'
+	});
+	expect(await emoteRecord('kick', '1')).toBeNull();
 });
 
 it('names the emotes in the title while they fit', () => {

@@ -2,7 +2,7 @@ import type { Emotes, Extras, Emote } from '#lib/types/common.ts';
 import type { Data } from '../sources/supibot/types';
 
 import { getProvider, baseEmoteId } from '#lib/providers/index.ts';
-import { globalRecords, isRemoved } from '../metadata/records';
+import { emoteRecord, isRemoved } from '../metadata/records';
 import { getServerProvider } from '../providers';
 import { getOrigins } from '../sources/supibot';
 import { log } from '#lib/server/logger.ts';
@@ -99,9 +99,8 @@ async function buildExtras(emote: Emote): Promise<Extras> {
 	const entry = getServerProvider(provider);
 	const emoteId = baseEmoteId(provider, emote.id);
 
-	const [globals, specials, origins, info] = await Promise.all([
-		globalRecords('emotes', provider),
-		globalRecords('specials', provider),
+	const [record, origins, info] = await Promise.all([
+		emoteRecord(provider, emoteId),
 		getOrigins(),
 		entry?.extras?.emote?.(emote, emoteId).catch((err: unknown) => {
 			log.error('Emote', `Could not get the history of ${provider}/${emote.id}`, err);
@@ -109,7 +108,6 @@ async function buildExtras(emote: Emote): Promise<Extras> {
 		})
 	]);
 
-	const record = globals?.[emoteId] ?? specials?.[emoteId];
 	result.createdAt = record?.addedAt ? new Date(record.addedAt) : null;
 	result.deletedAt = record?.removedAt ? new Date(record.removedAt) : null;
 
