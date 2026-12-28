@@ -5,6 +5,7 @@
 	import { providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { groupByProvider } from '#lib/utils/index.ts';
 	import { withStatus } from '#lib/utils/filters.ts';
 	import { appear } from '#lib/tools/motion.ts';
@@ -40,8 +41,9 @@
 
 	const view = new ListView(getPreferences(), page.url.searchParams);
 
-	let search = $state('');
-	let closed = $state<Record<string, boolean>>({});
+	let search = $state(recall<string>('search') ?? '');
+	let closed = $state(recall<Record<string, boolean>>('closed') ?? {});
+	keep(() => ({ search, closed: $state.snapshot(closed) }));
 
 	const fields: SortFields<T> = {
 		name: (item) => String((item as unknown as Record<string, unknown>)[nameKey] ?? ''),

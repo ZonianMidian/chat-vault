@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { CHANNELS_PER_PAGE, type Channels, type Channel } from '#lib/types/common.ts';
 	import { providerName, getProvider } from '#lib/providers/index.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
@@ -39,6 +40,7 @@
 	let waiting = $state(false);
 	let failed = $state(false);
 	let currentPage = $state(1);
+	keep(() => ({ channelsPage: currentPage }));
 
 	const userRequests: Record<number, Promise<boolean>> = {};
 	let queue = Promise.resolve(true);
@@ -154,7 +156,7 @@
 
 	// Before the tab opens, so the first page is usually there when it does
 	onMount(() => {
-		if (!initial || initial.total > 0) void open(1);
+		if (!initial || initial.total > 0) void open(recall<number>('channelsPage') ?? 1);
 	});
 </script>
 

@@ -1,8 +1,3 @@
-<script module lang="ts">
-	/** Tiles shown in the lists of the pages left behind, to restore the scroll on return */
-	const expanded: Record<string, number> = {};
-</script>
-
 <script lang="ts">
 	import type { TooltipContent, TooltipPart, CountKind } from '#lib/tools/tooltip.svelte.ts';
 	import type { Channel, Variant, Badges, Emotes, User } from '#lib/types/common.ts';
@@ -12,12 +7,10 @@
 	import { channelLogin, getCheerName } from '#lib/utils/index.ts';
 	import { Shredder, Layers2, EyeOff } from '@lucide/svelte';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { appear, glide } from '#lib/tools/motion.ts';
-	import { beforeNavigate } from '$app/navigation';
 	import { date, _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
-	import { browser } from '$app/env';
-	import { page } from '$app/state';
 
 	import MediaImage from '#lib/components/MediaImage.svelte';
 	import UsageCount from '#lib/components/UsageCount.svelte';
@@ -55,13 +48,12 @@
 
 	const preferences = getPreferences();
 
-	const memory = $derived(
-		browser && items.length > batch
-			? `${page.url.pathname}|${items.length}|${items[0] ? itemKey(items[0]) : ''}`
-			: null
+	// Another search or filter starts from the first batch
+	const list = $derived(
+		`${linkPrefix}:${items[0] ? field(items[0], providerKey) : ''}:${items.length}`
 	);
-
-	let limit = $derived(batch > 0 ? Math.max(batch, (memory && expanded[memory]) || 0) : Infinity);
+	let limit = $derived(batch > 0 ? (recall<number>(list) ?? batch) : Infinity);
+	keep(() => (limit > batch ? { [list]: limit } : {}));
 
 	const shown = $derived(items.length > limit ? items.slice(0, limit) : items);
 
@@ -80,14 +72,6 @@
 			seen[key] = true;
 			return key;
 		});
-	});
-
-	// Only for coming back to the page: a new search or filter starts from the first batch
-	beforeNavigate(() => {
-		if (memory) expanded[memory] = limit;
-	});
-	$effect(() => {
-		if (memory) delete expanded[memory];
 	});
 
 	const showLogo = $derived(logo && preferences.logos);

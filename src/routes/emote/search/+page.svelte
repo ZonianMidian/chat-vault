@@ -42,12 +42,13 @@
 	import { isLink } from '#lib/channels/getChannelByLink.ts';
 	import { pending } from '#lib/tools/pending.svelte.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { withLateUses } from '#lib/utils/usage.ts';
 	import { appear } from '#lib/tools/motion.ts';
+	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
 	import OptionDropdown from '#lib/components/OptionDropdown.svelte';
@@ -182,14 +183,15 @@
 	const late = pending<LateCounts>(() => data.usage, {});
 
 	let first: SearchEmote[] = [];
-	let more = $state.raw<SearchEmote[]>([]);
-	let cursor = $state<string | null>(null);
+	let more = $state.raw(recall<SearchEmote[]>('more') ?? []);
+	let cursor = $state(recall<string | null>('cursor') ?? null);
+	keep(() => ({ more, cursor }));
 	let loading = $state(false);
 	let stalled = $state(false);
 	let failedMore = $state.raw<ProviderId[]>([]);
 	let sentinel = $state<HTMLElement>();
 	let generation = 0;
-	let shownSearch: string | undefined;
+	let shownSearch = untrack(() => (more.length ? page.url.search : undefined));
 
 	$effect(() => {
 		const current = data.result;
@@ -451,7 +453,10 @@
 						withLateUses([...result.emotes, ...more], late.value, keyOf, true)
 					)}
 
-					<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
+					<div
+						bind:this={sentinel}
+						class="show-more flex min-h-10 flex-col items-center gap-3"
+					>
 						{#if loading}
 							<span
 								role="status"

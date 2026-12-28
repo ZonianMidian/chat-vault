@@ -5,6 +5,7 @@
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { appear, glide } from '#lib/tools/motion.ts';
 	import { DEFAULT_COLOR } from '#lib/utils/color.ts';
 	import { paintCss } from '#lib/utils/paints.ts';
@@ -31,11 +32,9 @@
 	const preferences = getPreferences();
 	const nameColor = $derived(preferences.nameColor(DEFAULT_COLOR));
 
-	const list = $derived(`${items.length}:${items[0]?.provider}:${items[0]?.id}`);
-	let limit = $derived.by(() => {
-		void list;
-		return BATCH;
-	});
+	const list = $derived(`paint:${items[0]?.provider}:${items.length}`);
+	let limit = $derived(recall<number>(list) ?? BATCH);
+	keep(() => (limit > BATCH ? { [list]: limit } : {}));
 
 	const shown = $derived(items.slice(0, limit));
 

@@ -6,6 +6,7 @@
 	import { type SortFields, effectiveSort } from '#lib/utils/sort.ts';
 	import { getPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { ListView, arrange } from '#lib/tools/list.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { locale, _ } from 'svelte-i18n';
 
 	import SearchError from '#lib/components/SearchError.svelte';
@@ -55,7 +56,8 @@
 	);
 
 	const view = new ListView(getPreferences());
-	let search = $state('');
+	let search = $state(recall<string>('search') ?? '');
+	keep(() => ({ search }));
 	const fields: SortFields<Emotes | Badges> = {
 		name: (item) => ('name' in item ? item.name : [item.title, item.value].join(' ')),
 		uses: (item) => item.uses,

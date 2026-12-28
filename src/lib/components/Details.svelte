@@ -12,6 +12,7 @@
 	import type { FileSizes } from '#lib/components/details/Images.svelte';
 
 	import { WandSparkles, BookText, Images, Globe, Users, Info } from '@lucide/svelte';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { appear, rise } from '#lib/tools/motion.ts';
 	import { _ } from 'svelte-i18n';
 
@@ -60,7 +61,8 @@
 		fileSizes?: Promise<FileSizes> | FileSizes;
 	} = $props();
 
-	let activeTab = $state('info');
+	let activeTab = $state(recall<string>('tab') ?? 'info');
+	keep(() => ({ tab: activeTab }));
 
 	const emote = $derived(type === 'emote' ? (item as Emote | null) : null);
 	const channelsTotal = $derived(emote?.channels?.total ?? 0);

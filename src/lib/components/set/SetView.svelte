@@ -8,6 +8,7 @@
 	import { setShowcase, isMoving } from '#lib/showcase.ts';
 	import { providerName } from '#lib/providers/index.ts';
 	import { tooltip } from '#lib/tools/tooltip.svelte.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { writeFacts, setFacts } from '#lib/facts.ts';
 	import { getChannelPath } from '#lib/utils/text.ts';
 	import { filterEmotes } from '#lib/utils/index.ts';
@@ -43,7 +44,8 @@
 		id: (emote) => emote.id
 	};
 
-	let search = $state('');
+	let search = $state(recall<string>('search') ?? '');
+	keep(() => ({ search }));
 
 	const all = $derived(set?.emotes ?? []);
 	const options = $derived(view.options(all, fields));

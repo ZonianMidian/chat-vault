@@ -28,12 +28,13 @@
 	import { formatProviders, providerName, providerLogo } from '#lib/providers/index.ts';
 	import { getChannelInfo, isLink } from '#lib/channels/getChannelByLink.ts';
 	import { describeError, debounce } from '#lib/utils/index.ts';
+	import { recall, keep } from '#lib/tools/comeback.ts';
 	import { appear } from '#lib/tools/motion.ts';
+	import { onMount, untrack } from 'svelte';
 	import { cardImage } from '#lib/seo.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 
 	import OptionDropdown from '#lib/components/OptionDropdown.svelte';
@@ -81,13 +82,14 @@
 	const keyOf = (channel: User) => `${channel.platform}:${channel.id ?? channel.username}`;
 
 	let first: User[] = [];
-	let more = $state.raw<User[]>([]);
-	let cursor = $state<string | null>(null);
+	let more = $state.raw(recall<User[]>('more') ?? []);
+	let cursor = $state(recall<string | null>('cursor') ?? null);
+	keep(() => ({ more, cursor }));
 	let loading = $state(false);
 	let stalled = $state(false);
 	let sentinel = $state<HTMLElement>();
 	let generation = 0;
-	let shownSearch: string | undefined;
+	let shownSearch = untrack(() => (more.length ? page.url.search : undefined));
 
 	$effect(() => {
 		const current = data.result;
@@ -354,7 +356,10 @@
 					{@render section(false, [...result.channels, ...more])}
 
 					{#if !data.options.query}
-						<div bind:this={sentinel} class="flex min-h-10 flex-col items-center gap-3">
+						<div
+							bind:this={sentinel}
+							class="show-more flex min-h-10 flex-col items-center gap-3"
+						>
 							{#if loading}
 								<span
 									role="status"

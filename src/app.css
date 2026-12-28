@@ -467,6 +467,12 @@ html {
 	width: 1.75em;
 }
 
+/* Scroll anchoring would follow whatever comes after a list that is still growing, skipping the new items */
+.show-more,
+main :is(div, section):has(.show-more) ~ * {
+	overflow-anchor: none;
+}
+
 .container-h {
 	@apply min-h-[calc(100vh-72px)];
 }

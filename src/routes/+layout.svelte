@@ -2,6 +2,7 @@
 	import { polyfillCountryFlagEmojis } from 'country-flag-emoji-polyfill';
 	import { createPreferences } from '#lib/tools/preferences.svelte.ts';
 	import { migrateLegacyStorage } from '#lib/tools/preferences.ts';
+	import { trackComebacks } from '#lib/tools/comeback.ts';
 	import { onMount, untrack } from 'svelte';
 	import { locale, _ } from 'svelte-i18n';
 	import '@fontsource-variable/inter';
@@ -13,6 +14,7 @@
 	let { data, children } = $props();
 
 	createPreferences(untrack(() => data.preferences));
+	trackComebacks();
 
 	// svelte-ignore state_referenced_locally
 	locale.set(data.locale);
