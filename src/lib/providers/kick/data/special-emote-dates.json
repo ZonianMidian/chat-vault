@@ -520,12 +520,20 @@
 		"source": "Kick"
 	},
 	"5747923": {
-		"emoteName": "collectiblesSeemsGood",
+		"emoteName": "collectiblesseemsgood",
 		"addedAt": "2026-06-29T04:15:24.000Z",
 		"removedAt": null,
 		"animated": false,
 		"type": "COLLECTIONS",
-		"source": "Kick"
+		"source": "Kick",
+		"history": [
+			{
+				"type": "renamed",
+				"date": "2026-12-28T12:09:40.173Z",
+				"from": "collectiblesSeemsGood",
+				"to": "collectiblesseemsgood"
+			}
+		]
 	},
 	"5747924": {
 		"emoteName": "collectiblesShrug",
