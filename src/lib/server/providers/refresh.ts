@@ -106,7 +106,11 @@ let submittedAt = 0;
 async function submitDuePages(): Promise<Revalidation> {
 	if (Date.now() - submittedAt < GLOBALS_MAX_AGE) return 'skipped';
 	submittedAt = Date.now();
-	return submitNewPages();
+
+	const outcome = await submitNewPages();
+	// There may be more left for the next check
+	if (outcome === 'refreshed') submittedAt = 0;
+	return outcome;
 }
 
 const state = globalThis as typeof globalThis & { __chatVaultRefresher?: Refresher };

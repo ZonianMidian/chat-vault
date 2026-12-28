@@ -206,7 +206,7 @@
 	},
 	"emote": {
 		"label": "Emote",
-		"search": "Search emotes",
+		"search": "Search Emotes",
 		"search_description": "Search emotes from {providers} at once, or browse the ones trending right now.",
 		"info": {
 			"artist": "Artist",

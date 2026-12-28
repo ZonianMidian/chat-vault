@@ -9,7 +9,8 @@ import { log } from './logger';
 
 /** Shared by Bing, Yandex, Seznam, Naver and others, one submission reaches them all */
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const MAX_URLS = 10_000;
+/** The rest waits for the next run */
+const MAX_PER_RUN = 10;
 const REDIS_KEY = 'indexnow:submitted';
 
 const KEY_FORMAT = /^[\w-]{8,128}$/;
@@ -32,8 +33,9 @@ async function remember(paths: string[]): Promise<void> {
 }
 
 /**
- * Tells search engines about sitemap pages they were not told about yet. Without Redis, the pages
- * found after a start count as known, so restarts do not submit everything again
+ * Tells search engines about sitemap pages they were not told about yet, one by one: Bing asks not to
+ * send them in batches. The pages found with nothing remembered count as known, since the sitemap
+ * already lists them all
  */
 export async function submitNewPages(): Promise<Revalidation> {
 	const key = indexNowKey();
@@ -42,25 +44,23 @@ export async function submitNewPages(): Promise<Revalidation> {
 
 	const paths = (await sitemapEntries()).map(({ path }) => path);
 	const submitted = await readSubmitted();
-	if (!submitted) {
+	if (!submitted?.size) {
 		await remember(paths);
 		return 'skipped';
 	}
 
-	const fresh = paths.filter((path) => !submitted.has(path)).slice(0, MAX_URLS);
+	const fresh = paths.filter((path) => !submitted.has(path)).slice(0, MAX_PER_RUN);
 	if (!fresh.length) return 'fresh';
 
-	await requestOk('IndexNow', ENDPOINT, {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json; charset=utf-8' },
-		body: JSON.stringify({
-			host: new URL(origin).host,
+	for (const path of fresh) {
+		const query = new URLSearchParams({
+			url: origin + path,
 			key,
-			keyLocation: `${origin}/${key}.txt`,
-			urlList: fresh.map((path) => origin + path)
-		})
-	});
-	await remember(fresh);
+			keyLocation: `${origin}/${key}.txt`
+		});
+		await requestOk('IndexNow', `${ENDPOINT}?${query}`);
+		await remember([path]);
+	}
 	log.info('IndexNow', `Submitted ${fresh.length} pages`);
 
 	return 'refreshed';
