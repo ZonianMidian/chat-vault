@@ -1103,10 +1103,10 @@
 	},
 	"level~80": {
 		"badgeName": null,
-		"addedAt": "2026-05-25T07:11:46.000Z",
+		"addedAt": "2026-05-25T07:11:47.000Z",
 		"removedAt": null,
 		"animated": false,
-		"image": "/images/badge/kick/level~80.svg",
+		"image": "https://ext.cdn.kick.com/chat/badges/80_5e858a14-a3de-4918-8cef-113ad53cc485.png",
 		"source": "Kick"
 	},
 	"level~81": {
